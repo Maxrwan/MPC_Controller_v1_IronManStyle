@@ -76,6 +76,33 @@ def test_live_admission_cannot_be_forged():
         runtime.require_admission(ROOT, forged)
 
 
+def test_portable_source_manifest_requires_host_trust_anchor(monkeypatch, tmp_path):
+    from apex.sim_ready import source_export
+
+    member = tmp_path / "example.py"
+    member.write_text("# source fixture only\n")
+    receipt = {
+        "schema": "apex.sim-ready.source-export/1",
+        "origin": source_export.ORIGIN,
+        "revision": "1" * 40,
+        "verified_w1_base": runtime.BASE,
+        "members": {"example.py": runtime.sha(member)},
+    }
+    manifest = tmp_path / source_export.MANIFEST
+    manifest.write_text(json.dumps(receipt))
+    anchor = runtime.sha(manifest)
+    monkeypatch.setattr("apex.sim_ready.reference.admit_resources", lambda root: {})
+    assert source_export.admit_export(tmp_path, "1" * 40, anchor)["head"] == "1" * 40
+    for wrong in [None, "0" * 64]:
+        with pytest.raises(ValueError):
+            source_export.admit_export(tmp_path, "1" * 40, wrong)
+    with pytest.raises(ValueError, match="identity mismatch"):
+        source_export.admit_export(tmp_path, "2" * 40, anchor)
+    member.write_text("# changed source\n")
+    with pytest.raises(ValueError, match="member mismatch"):
+        source_export.admit_export(tmp_path, "1" * 40, anchor)
+
+
 @pytest.mark.parametrize("fault", ["record", "version", "metadata", "missing", "duplicate"])
 def test_installed_identity_failures(monkeypatch, tmp_path, fault):
     content = tmp_path / "METADATA"

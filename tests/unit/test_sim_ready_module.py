@@ -16,7 +16,7 @@ EXAMPLE = runpy.run_path(
 fb = EXAMPLE["feedback"]
 
 
-def ready():
+def ready(*, preposition=True):
     module = ControlModule(EXAMPLE["factory"], endpoint_id="test", timing_mode=HELD)
     assert module.initialize(fb(0, 0), 0, actual_input=(0, 0), actual_input_time=0).status == (
         "INITIALIZED"
@@ -24,6 +24,18 @@ def ready():
     pending = module.begin_preparation(fb(0, 0), 0, startup=True)
     assert module.session.buffer.active is None
     assert module.complete_preparation(pending, fb(0, 0), 0).status == "ACCEPTED"
+    if preposition:
+        checked = module.check_startup_preposition(fb(0, 0), 0)
+        prelaunch = ApplicationReport(module.session.session_id, "test", 1, 0, 0, checked.command)
+        assert (
+            module.observe_startup_preposition(
+                prelaunch,
+                fb(0, 0),
+                0,
+                prelaunch_wall_seconds=0.001,
+            ).status
+            == "OBSERVED_BY_CALLER"
+        )
     return module
 
 
@@ -34,7 +46,7 @@ def advance(module, first_step, last_step):
         )
 
 
-def report(module, checked, *, app_id=1):
+def report(module, checked, *, app_id=2):
     return ApplicationReport(
         module.session.session_id,
         "test",
@@ -49,6 +61,7 @@ def test_complete_example_and_completion_before_release():
     result = EXAMPLE["run"]()
     trace = result["trace"]
     assert len(result["applications"]) == 16
+    assert result["prelaunch_application"]["command"] == (0.2, 0)
     assert len([e for e in trace if e["event"] == "tvlqr"]) == 31
     assert [e["release_time"] for e in trace if e["event"] == "release"] == [0.1, 0.2, 0.3]
     for t in [0.2, 0.3]:
@@ -90,14 +103,61 @@ def test_busy_release_is_recorded_without_overlap():
     assert len(module.preparations) == 2
 
 
+def test_original_urgent_demand_is_exposed_and_serviced_with_genuine_release_state():
+    module = ready()
+    packet = module.session.buffer.active
+    states = packet.states.copy()
+    states[:, 5] = 0.06
+    module.session.buffer.active = replace(packet, states=states)
+    assert module.calculate_tvlqr(fb(0, 0), 0).command is not None
+    assert not module.diagnostics()["urgent_pending"]
+    assert module.calculate_tvlqr(fb(0, 0), 0.01).command is not None
+    assert module.diagnostics()["urgent_pending"]
+    ticket = module.begin_preparation(fb(0.02, 1), 0.02, urgent=True)
+    assert isinstance(ticket, Preparation) and ticket.available_time == pytest.approx(0.12)
+    assert module.session.components.planner.last_release == fb(0.02, 1).state
+    assert not module.diagnostics()["urgent_pending"]
+
+
+@pytest.mark.parametrize("fault", ["missing", "incomplete", "off_grid"])
+def test_invalid_gain_schedule_rejected_without_replacing_old_authority(fault):
+    module = ready()
+    old = module.session.buffer.active
+    planner = module.session.components.planner
+    original = planner.prepare
+
+    def invalid(*args, **kwargs):
+        packet, diagnostics = original(*args, **kwargs)
+        if fault == "missing":
+            packet = replace(packet, gain_times=np.empty(0), gains=np.empty((0, 4)))
+        elif fault == "incomplete":
+            packet = replace(packet, gain_times=packet.gain_times[:-1], gains=packet.gains[:-1])
+        else:
+            packet = replace(packet, gain_times=packet.gain_times + 0.001)
+        return packet, diagnostics
+
+    planner.prepare = invalid
+    advance(module, 1, 5)
+    ticket = module.begin_preparation(fb(0.1, 5), 0.1)
+    advance(module, 6, 10)
+    result = module.complete_preparation(ticket, fb(0.2, 10), 0.2)
+    assert result.status == "REJECTED" and result.reasons == ("GAINS_INVALID",)
+    assert module.session.buffer.active is old and not module.session.inhibited
+    assert module.calculate_tvlqr(fb(0.2, 10), 0.2).command is not None
+
+
 def test_ignored_command_never_changes_actual_input_or_release_prediction_context():
     module = ready()
+    packet = module.session.buffer.active
+    controls = packet.controls.copy()
+    controls[:, 0] = 0.4
+    module.session.buffer.active = replace(packet, controls=controls)
     a = module.calculate_tvlqr(fb(0, 0), 0)
     checked = module.check_application(a, fb(0, 0), 0)
     module.observe_applied(report(module, checked), fb(0, 0), 0)
     held = module.calculate_tvlqr(fb(0, 0), 0.01)
-    assert held.command[0] == pytest.approx(0.01)
-    assert module.applied[0] == 0
+    assert held.command[0] == pytest.approx(0.21)
+    assert module.applied[0] == pytest.approx(0.2)
     np.testing.assert_array_equal(module.session.components.tracker.previous, module.applied)
     c = module.calculate_tvlqr(fb(0.02, 1), 0.02)
     assert c.command[0] == held.command[0]
@@ -113,10 +173,10 @@ def test_ignored_command_never_changes_actual_input_or_release_prediction_contex
     [
         {"session": "wrong"},
         {"endpoint_id": "wrong"},
-        {"application_id": 2},
+        {"application_id": 3},
         {"proposal_id": 20},
         {"application_time": 0.02},
-        {"command": (0.2, 0)},
+        {"command": (0.3, 0)},
     ],
 )
 def test_false_application_reports_reject(change):
@@ -124,7 +184,7 @@ def test_false_application_reports_reject(change):
     checked = module.check_application(module.calculate_tvlqr(fb(0, 0), 0), fb(0, 0), 0)
     wrong = replace(report(module, checked), **change)
     assert module.observe_applied(wrong, fb(0, 0), 0).status == "INHIBITED"
-    assert module.applied == (0, 0)
+    assert module.applied == (0.2, 0)
 
 
 def test_missing_and_duplicate_application_reports():
@@ -189,3 +249,33 @@ def test_steering_application_uses_actual_elapsed_time():
     proposal = session.propose(fb(0.02, 1), 0.02, (0, 0))
     checked = session.check_application(proposal, fb(0.02, 1), 0.02, (0, 0), 0.019)
     assert checked.command[0] == pytest.approx(0.001)
+
+
+def test_original_startup_preposition_requires_real_report_before_motion():
+    module = ready(preposition=False)
+    assert module.calculate_tvlqr(fb(0, 0), 0).reasons == ("STARTUP_PREPOSITION_REPORT_REQUIRED",)
+    module = ready()
+    proposal = module.calculate_tvlqr(fb(0, 0), 0)
+    checked = module.check_application(proposal, fb(0, 0), 0)
+    assert proposal.command == checked.command == (0.2, 0)
+    assert module.diagnostics()["startup_preposition_observed"]
+    assert any(event.operation == "startup_preposition_observed" for event in module.session.events)
+
+
+@pytest.mark.parametrize("fault", ["command", "late", "wall", "duplicate"])
+def test_prelaunch_does_not_bypass_moving_rate_or_report_identity(fault):
+    module = ready(preposition=False)
+    checked = module.check_startup_preposition(fb(0, 0), 0)
+    actual = ApplicationReport(module.session.session_id, "test", 1, 0, 0, checked.command)
+    if fault == "command":
+        actual = replace(actual, command=(0.3, 0))
+    now, duration = (0.02 if fault == "late" else 0), (-1 if fault == "wall" else 0.001)
+    result = module.observe_startup_preposition(
+        actual, fb(0, 0), now, prelaunch_wall_seconds=duration
+    )
+    if fault == "duplicate":
+        assert result.status == "OBSERVED_BY_CALLER"
+        result = module.observe_startup_preposition(
+            actual, fb(0, 0), 0, prelaunch_wall_seconds=duration
+        )
+    assert result.status == "INHIBITED"

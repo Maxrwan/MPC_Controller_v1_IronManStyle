@@ -1099,3 +1099,11 @@ matches alone are not binary equivalence. Host tooling is separate from the runt
 Implementation/test/handoff detail: [SIM-READY-V1 guide](sim_ready/README.md). This decision
 does not accept an external closed loop, waive clearance, authorize extra numerical tests,
 or change model parameters, physical safety requirements, ROS adapters or engine conversion.
+
+Focused Engineering Review corrections: require complete100Hz gain coverage before packet
+insertion, preserving old authority on rejection; expose the original plan0 prelaunch nominal
+preposition as a separately checked and endpoint-reported gated step with explicit unmodelled
+wall duration before moving commands. Retain original urgent demand observation/latching and
+expose eligible genuine-state release requests to Simulation's scheduler. The Git-free alternative
+image uses an explicit host-Git-verified source export, anchored by a separately supplied SHA256;
+there is no implicit fallback or source-admission weakening.

@@ -79,6 +79,18 @@ backend that refuses solving; mocked packets remain explicitly scripted. A plugi
 check is not a genuine numerical smoke. Keep the admission host isolated from ROS2Humble's
 Python3.10 environment. No detached Control worker is required for the offline contract.
 
+The available alternative image has no Git executable. Use the explicit portable export
+route rather than silently bypassing source admission. On the host, run
+`python -P -S scripts/sim_ready/export.py --revision EXACT_SHA --destination /tmp/NEW_EXPORT`.
+The host validates the exact clean Git revision, W1 preservation and resource identities,
+then copies tracked files and prints a `manifest_sha256`. Mount the export read-only in
+Linux and pass that independently retained digest with `--source-manifest-sha DIGEST` to
+the launcher, or `source_manifest_sha=DIGEST` to `open_control`. Linux checks every exported
+file, the exact inventory, origin/revision/W1 identity and resource pins. There is no
+automatic fallback from Git failure and no trust in a colocated manifest without the
+separate digest. The export preserves received source structure and contains no Git history
+or ignored experiment outputs; their originals remain in the repository untouched.
+
 ## Callable interface and event order
 
 Use `ControlModule` with an admitted composition factory for genuine integration. Default
@@ -91,14 +103,21 @@ select `simulation_50hz_held_feedback` for the approved simulation mode. This me
    validates the forward model domain, original corridor and initial reference alignment.
 2. `begin_preparation(feedback, 0, startup=True)` runs the original gated startup. Call
    `complete_preparation(ticket, feedback, 0)` and require accepted valid authority before
-   any first nominal proposal. Startup host cost is retained separately, not called zero-cost.
+   any first nominal proposal. Then call `check_startup_preposition(feedback, 0)`. Simulation
+   must keep motion gated, preposition exactly the accepted startup packet's first nominal
+   pair, and report it through `observe_startup_preposition(report, feedback, 0,
+   prelaunch_wall_seconds=ACTUAL_OBSERVED_DURATION)`. This distinct prelaunch operation
+   records the original unmodelled prelaunch time and authentic pair. Moving commands and
+   recurring releases remain inhibited until that report. It cannot bypass rate checks during
+   motion. Startup host cost and preposition duration are retained separately, not called zero-cost.
 3. Submit authentic `Feedback(step_id, step/50, state, clock)` every20ms through
    `submit_feedback`. At the intermediate10ms callback pass the **identical original sample**.
    Sample ID0/capture0 starts each epoch. Consecutive IDs/times are required; restamping,
    missing, conflicting, reordered, future or older samples inhibit until explicit reset.
 4. At each100ms event, deliver eligible completion/handoff **before** a new release. Completion
    uses genuine current feedback. `complete_preparation` checks the original local ticket,
-   source state and timeline, then delegates continuity/reserve/expiry to original W1/buffer
+   source state and timeline, requires the full original100Hz gain schedule, then delegates
+   continuity/reserve/expiry to original W1/buffer
    rules. A late event keeps original timestamps and is accepted/rejected by those rules.
 5. Call `calculate_tvlqr(feedback, now)` every10ms. Native reference/gain lookup uses decision
    time. Retain capture time/ID separately. At20ms events, call `check_application` on that
@@ -125,6 +144,14 @@ The original10ms proposal steering clamp remains; a20ms application is additiona
 against actual elapsed application time. There is no new gain/rate law. Architecture A still
 forecasts on its original100Hz feedback grid; mismatch with held external feedback is an
 explicit simulation fidelity limitation. The original NumPy plant substep remains≤5ms.
+
+The original urgent-replan observer still samples native TVLQR error on each100Hz decision,
+retains its two-consecutive-sample thresholds/latch and consumes demand on a serviced release.
+`diagnostics().urgent_pending` exposes demand to Simulation. At non-nominal opportunities,
+Simulation may call `begin_preparation(..., urgent=True)` with the genuine current20ms sample;
+there is no automatic Control-owned scheduler. Nominal100ms opportunities retain priority.
+Urgent demand stays latched while busy. Odd held-feedback callbacks cannot supply a genuine
+release-time state and are not eligible for a solve under this specific joint interface.
 
 Only VALID_NOMINAL carries a command. Replacement REJECTED may retain usable old authority;
 no nominal authority yields explicit inhibition. Unknown/missing application disposition blocks
@@ -161,7 +188,8 @@ termination/cleanup. No ROS/Gym classes, scheduling loop or external plant is ow
 
 `examples/sim_ready/fake_endpoint.py` is a working executable connection example. Its packets
 and state samples are labelled SCRIPTED_ONLY; it never invokes a solver or a plant. It shows
-31 TVLQR calls,16 checked model reports,100/200/300ms releases, deferred completions and shutdown.
+31 TVLQR calls,16 moving checked model reports plus one distinct prelaunch report,
+100/200/300ms releases, deferred completions and shutdown.
 
 `configs/sim_ready/levine_local.json` records one potential2s synthetic case and finite caps.
 Its initial state is an explicit reference-based synthetic candidate, not the Gym spawn.

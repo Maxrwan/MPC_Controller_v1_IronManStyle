@@ -243,9 +243,14 @@ def resource_envelope():
     }
 
 
-def bootstrap_linux(root, site, *, revision, target="linux_arm64"):
+def bootstrap_linux(root, site, *, revision, target="linux_arm64", source_manifest_sha=None):
     root = Path(root).resolve()
-    source = admit_source(root, revision)
+    if source_manifest_sha is None:
+        source = admit_source(root, revision)
+    else:
+        from .source_export import admit_export
+
+        source = admit_export(root, revision, source_manifest_sha)
     if target not in ("linux_arm64", "linux_arm64_py31214"):
         raise ValueError("Unknown explicitly admitted runtime target")
     policy = json.loads((root / "configs/sim_ready" / (target + ".json")).read_text())
@@ -290,10 +295,20 @@ def require_admission(root, admission):
 
 
 def open_control(
-    root, site, *, revision, endpoint_id, timing_mode="strict", journal=None, target="linux_arm64"
+    root,
+    site,
+    *,
+    revision,
+    endpoint_id,
+    timing_mode="strict",
+    journal=None,
+    target="linux_arm64",
+    source_manifest_sha=None,
 ):
     """Callable Linux entry point for Simulation's isolated Python 3.12 host."""
-    admission = bootstrap_linux(root, site, revision=revision, target=target)
+    admission = bootstrap_linux(
+        root, site, revision=revision, target=target, source_manifest_sha=source_manifest_sha
+    )
     from .composition import compose_levine
     from .module import ControlModule
 

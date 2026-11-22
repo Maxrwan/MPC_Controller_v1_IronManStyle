@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--target", default="linux_arm64")
     parser.add_argument("--verify-interface", action="store_true")
+    parser.add_argument("--source-manifest-sha")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / "src"))
@@ -22,7 +23,13 @@ def main():
 
     if os.environ.get("PYTHONDONTWRITEBYTECODE") != "1":
         raise ValueError("Bytecode writes must be disabled")
-    admission = bootstrap_linux(root, args.site, revision=args.revision, target=args.target)
+    admission = bootstrap_linux(
+        root,
+        args.site,
+        revision=args.revision,
+        target=args.target,
+        source_manifest_sha=args.source_manifest_sha,
+    )
     track, reference = load_levine(root)
     compatibility = None
     if args.verify_interface:

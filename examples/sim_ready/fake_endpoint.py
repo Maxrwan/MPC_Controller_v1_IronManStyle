@@ -75,6 +75,7 @@ def factory():
 class FakeEndpoint:
     def __init__(self, module):
         self.module, self.applications = module, []
+        self.prelaunch_report = None
         self.ended = False
 
     def latch(self, checked, sample, now):
@@ -83,7 +84,7 @@ class FakeEndpoint:
         report = ApplicationReport(
             checked.session,
             self.module.endpoint_id,
-            len(self.applications) + 1,
+            len(self.applications) + 2,
             checked.proposal_id,
             now,
             checked.command,
@@ -93,6 +94,24 @@ class FakeEndpoint:
         if result.status != "OBSERVED_BY_CALLER":
             raise ValueError("Application report rejected: " + str(result.reasons))
         return report
+
+    def preposition(self, checked, sample):
+        from time import perf_counter
+
+        start = perf_counter()
+        if self.ended or self.prelaunch_report is not None or checked.command is None:
+            raise ValueError("No eligible prelaunch preposition")
+        report = ApplicationReport(
+            checked.session, self.module.endpoint_id, 1, 0, 0, checked.command
+        )
+        self.prelaunch_report = report
+        result = self.module.observe_startup_preposition(
+            report,
+            sample,
+            0,
+            prelaunch_wall_seconds=perf_counter() - start,
+        )
+        assert result.status == "OBSERVED_BY_CALLER"
 
     def end(self):
         self.ended = True
@@ -108,6 +127,7 @@ def run():
     )
     startup = module.begin_preparation(sample, 0.0, startup=True)
     assert module.complete_preparation(startup, sample, 0.0).status == "ACCEPTED"
+    endpoint.preposition(module.check_startup_preposition(sample, 0), sample)
     for index in range(31):
         now = index / 100
         if index % 2 == 0:
@@ -141,6 +161,7 @@ def run():
         "scope": "SCRIPTED_FAKE_ENDPOINT_ONLY",
         "trace": trace,
         "applications": [asdict(a) for a in endpoint.applications],
+        "prelaunch_application": asdict(endpoint.prelaunch_report),
         "end_confirmed_by_fake_owner": endpoint.ended,
         "late_pending_result_discarded": pending is not None,
     }

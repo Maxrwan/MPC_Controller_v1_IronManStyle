@@ -8,7 +8,11 @@ facade, explicit held-feedback Session, release/availability boundary, exact nat
 application reports, pinned Levine provider, bounded Linux admission/cleanup and fake-endpoint
 example are implemented. No ROS/Gym scheduler, model/parameter/equation/solver-option change.
 
-Initial focused software check:50 passed, no optimization calls. Independent Engineering Review
+Focused software checks after review corrections:94 passed, no optimization calls. Engineering
+Review identified and corrected gain-coverage and original gated-preposition gaps; startup now
+requires an explicit endpoint prelaunch report. A host-verified hash-anchored export supports
+the Git-free alternative image. Original urgent demand is exposed to Simulation's scheduler.
+Independent Engineering Review
 and exact-revision native/interface verification follow within the current authorization.
 The separate runtime amendment is implemented as explicit3.12.14 and3.12.16 target policies.
 Available ARM64 image is `apex-pi-compute:v0` (`c0bc422a682f…`), not Simulation's supplied

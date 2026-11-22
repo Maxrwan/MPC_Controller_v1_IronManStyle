@@ -84,6 +84,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--target", default="linux_arm64")
     parser.add_argument("--verify-interface", action="store_true")
+    parser.add_argument("--source-manifest-sha")
     args = parser.parse_args()
     probe = Path(__file__).with_name("probe.py")
     command = [
@@ -100,6 +101,8 @@ def main():
     ]
     if args.verify_interface:
         command.append("--verify-interface")
+    if args.source_manifest_sha:
+        command.extend(["--source-manifest-sha", args.source_manifest_sha])
     result = supervise(command, args.output)
     print(json.dumps(result))
     return 0 if result["complete"] else 2

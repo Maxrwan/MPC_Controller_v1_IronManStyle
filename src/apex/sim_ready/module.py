@@ -6,6 +6,7 @@ from time import perf_counter, process_time
 from apex.preintegration import validation as v
 from apex.preintegration.records import Output, Prepared
 
+from .startup import StartupPreposition
 from .timing import STRICT, SimulationSession, tick
 
 
@@ -35,7 +36,7 @@ class ApplicationReport:
         object.__setattr__(self, "command", tuple(self.command))
 
 
-class ControlModule:
+class ControlModule(StartupPreposition):
     """Initialize → gated startup → external callbacks → close/reset.
 
     No thread, process, simulator scheduler, transport, engine conversion or plant
@@ -79,6 +80,7 @@ class ControlModule:
         self._pending, self._checked = None, None
         self._plan_id, self._release_tick, self._proposal_tick = 0, -1, -1
         self._application_id = 0
+        self._prepositioned, self._prelaunch_checked = False, None
         self.terminal_reason = None
         self.preparations = []
 
@@ -93,6 +95,35 @@ class ControlModule:
             return Output("INHIBITED", self.session.session_id, None, ("MODULE_TERMINAL",))
         self.terminal_reason = str(error)
         return self.session._failure(operation, now, error)
+
+    def _require_preposition(self):
+        if not self._prepositioned:
+            raise v.BoundaryError("STARTUP_PREPOSITION_REPORT_REQUIRED")
+
+    def _validate_report(self, report, checked, feedback, now):
+        if not isinstance(report, ApplicationReport) or checked is None:
+            raise v.BoundaryError("APPLICATION_REPORT_IDENTITY")
+        v.identity(report.application_id, "APPLICATION_ID")
+        v.identity(report.proposal_id, "PROPOSAL_ID")
+        v.number(report.application_time, "APPLICATION_TIME")
+        if (
+            report.session != self.session.session_id
+            or report.endpoint_id != self.endpoint_id
+            or report.application_id != self._application_id + 1
+            or report.proposal_id != checked.proposal_id
+            or report.application_time != checked.time
+            or now != report.application_time
+            or feedback.time != now
+            or any(isinstance(value, bool) for value in report.command)
+            or report.command != checked.command
+        ):
+            raise v.BoundaryError("APPLICATION_REPORT_MISMATCH")
+
+    def _adopt_report(self, report):
+        self.applied, self.last_application = report.command, report.application_time
+        self._application_id = report.application_id
+        tracker = self.session.components.tracker
+        tracker.previous = v.command(self.applied, tracker.lower, tracker.upper)
 
     def initialize(self, feedback, now, *, actual_input, actual_input_time):
         """Caller declares the actual initial held pair; never inferred from a solve."""
@@ -130,17 +161,35 @@ class ControlModule:
         except Exception as error:
             return self._fail("feedback", now, error)
 
-    def begin_preparation(self, feedback, now, *, startup=False):
+    def begin_preparation(self, feedback, now, *, startup=False, urgent=False):
         try:
             self._live()
-            event = tick(now, period=0.1)
-            if feedback.time != now or (startup and event != 0) or (not startup and event == 0):
+            event = tick(now)
+            nominal = event % 10 == 0
+            if not startup:
+                self._require_preposition()
+            if (
+                feedback.time != now
+                or event % 2
+                or (startup and event != 0)
+                or (not startup and event == 0)
+                or type(urgent) is not bool
+            ):
                 raise v.BoundaryError("GENUINE_RELEASE_EVENT_REQUIRED")
+            if not nominal and (not urgent or not self.session.components.urgent.pending):
+                raise v.BoundaryError("RELEASE_NOT_ELIGIBLE")
             self.session._check(feedback, now)
             if event <= self._release_tick:
                 raise v.BoundaryError("DUPLICATE_RELEASE")
             self._release_tick = event
             if self._pending is not None:
+                if not nominal:
+                    return Output(
+                        "NOT_READY",
+                        self.session.session_id,
+                        now,
+                        ("URGENT_DEMAND_LATCHED_WHILE_BUSY",),
+                    )
                 self.session._event("release", now, "MISSED_RELEASE", ("PREPARATION_BUSY",))
                 return Output("MISSED_RELEASE", self.session.session_id, now, ("PREPARATION_BUSY",))
             if self._checked is not None:
@@ -183,6 +232,7 @@ class ControlModule:
                 ):
                     raise v.BoundaryError("PREPARATION_SOURCE_MISMATCH")
             self._pending = (ticket, prepared)
+            self.session.components.urgent.consume()
             self._plan_id += 1
             self.preparations.append({"ticket": ticket, "diagnostics": diagnostics})
             self.session._event(
@@ -194,6 +244,7 @@ class ControlModule:
                 host_cpu_seconds=cpu,
                 capture_time=feedback.time,
                 sample_id=feedback.sample_id,
+                urgent=not nominal,
             )
             return ticket
         except Exception as error:
@@ -212,6 +263,22 @@ class ControlModule:
                     "NOT_READY", self.session.session_id, now, ("SIMULATED_AVAILABILITY_PENDING",)
                 )
             prepared = self._pending[1]
+            if prepared.packet is not None:
+                import numpy as np
+
+                packet = prepared.packet
+                expected = np.arange(packet.timestamps[0], packet.horizon_end_time - 1e-9, 0.01)
+                if (
+                    packet.gains.shape != (len(expected), 4)
+                    or packet.gain_times.shape != expected.shape
+                    or not np.allclose(packet.gain_times, expected, rtol=0, atol=1e-10)
+                ):
+                    self.session.observe_completion(prepared, now)
+                    self._pending = None
+                    self.session._event(
+                        "offer", now, "REJECTED", ("GAINS_INVALID",), plan_id=packet.plan_id
+                    )
+                    return Output("REJECTED", self.session.session_id, now, ("GAINS_INVALID",))
             result = self.session.complete(prepared, feedback, now)
             self._pending = None
             if result.status == "INHIBITED":
@@ -230,6 +297,7 @@ class ControlModule:
     def calculate_tvlqr(self, feedback, now):
         try:
             self._live()
+            self._require_preposition()
             event = tick(now)
             if event <= self._proposal_tick:
                 raise v.BoundaryError("DUPLICATE_TVLQR_EVENT")
@@ -244,6 +312,12 @@ class ControlModule:
             result = self.session.propose(feedback, now, self.applied)
             if result.status == "INHIBITED":
                 self.terminal_reason = ";".join(result.reasons)
+            elif self.session.components.urgent.observe(
+                self.session.last_tracker_diagnostics["error"]
+            ):
+                self.session._event(
+                    "urgent_replan", now, "DEMAND_LATCHED", busy=self._pending is not None
+                )
             return result
         except Exception as error:
             return self._fail("calculate_tvlqr", now, error)
@@ -251,6 +325,7 @@ class ControlModule:
     def check_application(self, proposal, feedback, now):
         try:
             self._live()
+            self._require_preposition()
             if tick(now) % 2 or feedback.time != now or proposal.time != now:
                 raise v.BoundaryError("GENUINE_APPLICATION_EVENT_REQUIRED")
             if self._checked is not None:
@@ -274,33 +349,13 @@ class ControlModule:
         try:
             self._live()
             checked = self._checked
-            if not isinstance(report, ApplicationReport) or checked is None:
-                raise v.BoundaryError("APPLICATION_REPORT_IDENTITY")
-            v.identity(report.application_id, "APPLICATION_ID")
-            v.identity(report.proposal_id, "PROPOSAL_ID")
-            v.number(report.application_time, "APPLICATION_TIME")
-            if (
-                report.session != self.session.session_id
-                or report.endpoint_id != self.endpoint_id
-                or report.application_id != self._application_id + 1
-                or report.proposal_id != checked.proposal_id
-                or report.application_time != checked.time
-                or now != report.application_time
-                or feedback.time != now
-                or report.command != checked.command
-            ):
-                raise v.BoundaryError("APPLICATION_REPORT_MISMATCH")
+            self._validate_report(report, checked, feedback, now)
             result = self.session.observe_applied(checked, feedback, now)
             if result.status != "OBSERVED_BY_CALLER":
                 self.terminal_reason = ";".join(result.reasons)
                 return result
-            self.applied, self.last_application = report.command, report.application_time
-            self._application_id, self._checked = report.application_id, None
-            self.session.components.tracker.previous = v.command(
-                self.applied,
-                self.session.components.tracker.lower,
-                self.session.components.tracker.upper,
-            )
+            self._adopt_report(report)
+            self._checked = None
             self.session._event(
                 "model_application_report",
                 now,
@@ -323,6 +378,7 @@ class ControlModule:
     def close(self, reason="CALLER_CLOSED"):
         self.terminal_reason = reason
         self._pending, self._checked = None, None
+        self._prelaunch_checked = None
         self.session.buffer.active = None
         return self.session.close()
 
@@ -333,6 +389,9 @@ class ControlModule:
             "timing_mode": self.session.timing_mode,
             "applied": self.applied,
             "last_application_time": self.last_application,
+            "last_application_id": self._application_id,
+            "startup_preposition_observed": self._prepositioned,
+            "urgent_pending": self.session.components.urgent.pending,
             "active_plan_id": self.session.buffer.active_plan_id,
             "pending": None if self._pending is None else self._pending[0],
             "endpoint_observation": "CALLER_MODEL_REPORT_ONLY",
