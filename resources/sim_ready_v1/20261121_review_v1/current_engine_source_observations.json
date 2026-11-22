@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-21",
+  "status": "VERIFIED",
+  "scope": "engine source bytes; not running physics/CG/parameter-memory validation",
+  "files": [
+    {
+      "container": "apex-humble-sim-1",
+      "path": "/opt/f1tenth_gym/gym/f110_gym/envs/f110_env.py",
+      "local_path": "runs/mpc_phase5/engine_sources/f110_env.py",
+      "status": "VERIFIED",
+      "method": "read-only stopped-container archive to memory; source bytes only",
+      "sha256": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436",
+      "local_sha256": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436",
+      "matches_preserved_source": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "path": "/opt/f1tenth_gym/gym/f110_gym/envs/base_classes.py",
+      "local_path": "runs/mpc_phase5/engine_sources/base_classes.py",
+      "status": "VERIFIED",
+      "method": "read-only stopped-container archive to memory; source bytes only",
+      "sha256": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+      "local_sha256": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+      "matches_preserved_source": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "path": "/opt/f1tenth_gym/gym/f110_gym/envs/dynamic_models.py",
+      "local_path": "runs/mpc_phase5/engine_sources/dynamic_models.py",
+      "status": "VERIFIED",
+      "method": "read-only stopped-container archive to memory; source bytes only",
+      "sha256": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+      "local_sha256": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+      "matches_preserved_source": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "path": "/opt/f1tenth_gym/gym/f110_gym/envs/laser_models.py",
+      "local_path": "runs/mpc_phase5/engine_sources/laser_models.py",
+      "status": "VERIFIED",
+      "method": "read-only stopped-container archive to memory; source bytes only",
+      "sha256": "0130b9d354972fe2876666d6c0b801e9562e694d7f8011d63badd8471f605730",
+      "local_sha256": "0130b9d354972fe2876666d6c0b801e9562e694d7f8011d63badd8471f605730",
+      "matches_preserved_source": true
+    }
+  ]
+}

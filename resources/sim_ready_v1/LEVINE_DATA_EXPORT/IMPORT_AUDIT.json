@@ -1,0 +1,352 @@
+{
+  "method": "stdlib AST inspection of all included source; no project imports executed",
+  "local_dependency_closure": "ESTABLISHED_BY_STATIC_INSPECTION_FOR_DOCUMENTED_OFFLINE_LOAD_PATH",
+  "unresolved_local_imports": [],
+  "required_external_distributions": {
+    "numpy": "2.5.3",
+    "PyYAML": "6.0.3"
+  },
+  "optional_external_modules": [
+    "ament_index_python"
+  ],
+  "runtime_loading_tested_in_export": false,
+  "dynamic_imports_note": "No importlib/__import__ loading found in the included offline path; optional ROS from_installed is not supported here",
+  "imports": [
+    {
+      "source": "planning_adapter.track",
+      "line": 2,
+      "module": "copy",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 3,
+      "module": "dataclasses",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 4,
+      "module": "pathlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 5,
+      "module": "math",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 6,
+      "module": "numbers",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 55,
+      "module": "ament_index_python.packages",
+      "status": "optional_ROS_only_from_installed"
+    },
+    {
+      "source": "planning_adapter.track",
+      "line": 61,
+      "module": "apex_track",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter.derive",
+      "line": 2,
+      "module": "json",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.derive",
+      "line": 3,
+      "module": "pathlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.derive",
+      "line": 4,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "planning_adapter.derive",
+      "line": 6,
+      "module": "planning_adapter.reference",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter",
+      "line": 2,
+      "module": "planning_adapter.reference",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter",
+      "line": 3,
+      "module": "planning_adapter.track",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter",
+      "line": 4,
+      "module": "planning_adapter.derive",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 2,
+      "module": "hashlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 3,
+      "module": "json",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 4,
+      "module": "re",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 5,
+      "module": "pathlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 7,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 9,
+      "module": "planning_adapter.track",
+      "status": "included_local"
+    },
+    {
+      "source": "planning_adapter.reference",
+      "line": 44,
+      "module": "t5_reference.loader",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference",
+      "line": 2,
+      "module": "t5_reference.export",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference",
+      "line": 4,
+      "module": "t5_reference.loader",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference",
+      "line": 5,
+      "module": "t5_reference.mapping",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 3,
+      "module": "__future__",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 5,
+      "module": "hashlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 6,
+      "module": "json",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 7,
+      "module": "dataclasses",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 8,
+      "module": "datetime",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 9,
+      "module": "pathlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 11,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 13,
+      "module": "t5_reference.mapping",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference.export",
+      "line": 38,
+      "module": "apex_track",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 8,
+      "module": "__future__",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 10,
+      "module": "hashlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 11,
+      "module": "json",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 12,
+      "module": "pathlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 14,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 16,
+      "module": "t5_reference.export",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference.loader",
+      "line": 17,
+      "module": "t5_reference.mapping",
+      "status": "included_local"
+    },
+    {
+      "source": "t5_reference.mapping",
+      "line": 10,
+      "module": "__future__",
+      "status": "stdlib"
+    },
+    {
+      "source": "t5_reference.mapping",
+      "line": 12,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 42,
+      "module": "hashlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 43,
+      "module": "os",
+      "status": "stdlib"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 45,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 46,
+      "module": "yaml",
+      "status": "external_required"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 48,
+      "module": "apex_track.boundary_io",
+      "status": "included_local"
+    },
+    {
+      "source": "apex_track.track",
+      "line": 49,
+      "module": "apex_track.frenet",
+      "status": "included_local"
+    },
+    {
+      "source": "apex_track",
+      "line": 14,
+      "module": "apex_track.frenet",
+      "status": "included_local"
+    },
+    {
+      "source": "apex_track",
+      "line": 15,
+      "module": "apex_track.boundary_io",
+      "status": "included_local"
+    },
+    {
+      "source": "apex_track",
+      "line": 16,
+      "module": "apex_track.track",
+      "status": "included_local"
+    },
+    {
+      "source": "apex_track.boundary_io",
+      "line": 3,
+      "module": "hashlib",
+      "status": "stdlib"
+    },
+    {
+      "source": "apex_track.boundary_io",
+      "line": 5,
+      "module": "numpy",
+      "status": "external_required"
+    },
+    {
+      "source": "apex_track.frenet",
+      "line": 38,
+      "module": "csv",
+      "status": "stdlib"
+    },
+    {
+      "source": "apex_track.frenet",
+      "line": 39,
+      "module": "math",
+      "status": "stdlib"
+    },
+    {
+      "source": "apex_track.frenet",
+      "line": 41,
+      "module": "numpy",
+      "status": "external_required"
+    }
+  ]
+}

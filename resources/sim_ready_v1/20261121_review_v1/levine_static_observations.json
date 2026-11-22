@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-21",
+  "status": "VERIFIED",
+  "installed_file_checks": [
+    {
+      "container": "apex-humble-sim-1",
+      "installed_path": "/humble_ws/install/apex_track/share/apex_track/tracks/levine/track.yaml",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/track.yaml",
+      "status": "VERIFIED",
+      "method": "stopped-container Docker cp -L to memory for explicitly selected public track/map artifacts; no execution",
+      "limitation": "loaded geometry/numerical identity not recomputed; bytes verified",
+      "archive_entries": [
+        {
+          "name": "track.yaml",
+          "kind": "symlink",
+          "link_target": "/humble_ws/build/apex_track/tracks/levine/track.yaml"
+        }
+      ],
+      "installed_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "local_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "matches_local": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "installed_path": "/humble_ws/install/apex_track/share/apex_track/tracks/levine/centerline.csv",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/centerline.csv",
+      "status": "VERIFIED",
+      "method": "stopped-container Docker cp -L to memory for explicitly selected public track/map artifacts; no execution",
+      "limitation": "loaded geometry/numerical identity not recomputed; bytes verified",
+      "archive_entries": [
+        {
+          "name": "centerline.csv",
+          "kind": "symlink",
+          "link_target": "/humble_ws/build/apex_track/tracks/levine/centerline.csv"
+        }
+      ],
+      "installed_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "local_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "matches_local": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "installed_path": "/humble_ws/install/apex_track/share/apex_track/tracks/levine/boundaries.csv",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/boundaries.csv",
+      "status": "VERIFIED",
+      "method": "stopped-container Docker cp -L to memory for explicitly selected public track/map artifacts; no execution",
+      "limitation": "loaded geometry/numerical identity not recomputed; bytes verified",
+      "archive_entries": [
+        {
+          "name": "boundaries.csv",
+          "kind": "symlink",
+          "link_target": "/humble_ws/build/apex_track/tracks/levine/boundaries.csv"
+        }
+      ],
+      "installed_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "local_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "matches_local": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "installed_path": "/humble_ws/install/f1tenth_gym_ros/share/f1tenth_gym_ros/maps/levine.yaml",
+      "local_path": "apex_ws/src/f1tenth_gym_ros/maps/levine.yaml",
+      "status": "VERIFIED",
+      "method": "stopped-container Docker cp -L to memory for explicitly selected public track/map artifacts; no execution",
+      "limitation": "loaded geometry/numerical identity not recomputed; bytes verified",
+      "archive_entries": [
+        {
+          "name": "levine.yaml",
+          "kind": "symlink",
+          "link_target": "/humble_ws/build/f1tenth_gym_ros/maps/levine.yaml"
+        }
+      ],
+      "installed_sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "local_sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "matches_local": true
+    },
+    {
+      "container": "apex-humble-sim-1",
+      "installed_path": "/humble_ws/install/f1tenth_gym_ros/share/f1tenth_gym_ros/maps/levine.png",
+      "local_path": "apex_ws/src/f1tenth_gym_ros/maps/levine.png",
+      "status": "VERIFIED",
+      "method": "stopped-container Docker cp -L to memory for explicitly selected public track/map artifacts; no execution",
+      "limitation": "loaded geometry/numerical identity not recomputed; bytes verified",
+      "archive_entries": [
+        {
+          "name": "levine.png",
+          "kind": "symlink",
+          "link_target": "/humble_ws/build/f1tenth_gym_ros/maps/levine.png"
+        }
+      ],
+      "installed_sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "local_sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "matches_local": true
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "installed_path": "/workspace/apex/runs/path_planning_phase2/installed_export/levine/track.yaml",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/track.yaml",
+      "status": "VERIFIED",
+      "installed_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "local_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "matches_local": true,
+      "method": "stopped sidecar regular baked file archive read; no code execution"
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "installed_path": "/workspace/apex/runs/path_planning_phase2/installed_export/levine/centerline.csv",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/centerline.csv",
+      "status": "VERIFIED",
+      "installed_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "local_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "matches_local": true,
+      "method": "stopped sidecar regular baked file archive read; no code execution"
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "installed_path": "/workspace/apex/runs/path_planning_phase2/installed_export/levine/boundaries.csv",
+      "local_path": "runs/path_planning_phase2/installed_export/levine/boundaries.csv",
+      "status": "VERIFIED",
+      "installed_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "local_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "matches_local": true,
+      "method": "stopped sidecar regular baked file archive read; no code execution"
+    }
+  ],
+  "boundary_table_summary": {
+    "station_rows": 1255,
+    "s_first_m": "0.0000",
+    "s_last_m": "62.7238",
+    "raw_left_min_m": 0.6775,
+    "raw_left_max_m": 1.8275,
+    "raw_right_min_m": 0.7221,
+    "raw_right_max_m": 1.6175,
+    "left_virtual_stations": 0,
+    "right_virtual_stations": 83,
+    "scope": "CSV metadata/profile bounds only; no geometry reconstruction or safety recomputation"
+  }
+}

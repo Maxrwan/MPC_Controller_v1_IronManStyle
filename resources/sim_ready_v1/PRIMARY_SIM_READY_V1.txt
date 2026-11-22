@@ -1,0 +1,754 @@
+PRIMARY APEX — SIM-READY-V1: FINAL CONTROL MODULE IMPLEMENTATION AND SIMULATION HANDOFF
+
+Decision: AUTHORIZE BOUNDED CONTROL-SIDE IMPLEMENTATION, FOCUSED VALIDATION AND CONDITIONAL LOCAL NUMERICAL TESTING
+
+Project: Defensive Racing AI
+
+Repository: Maxrwan/MPC_Controller_v1_IronManStyle
+
+Priority: HIGH — Immediate Simulation Integration
+
+Frozen scientific baseline: 48adbdf64d492592d15e23c917aca71fa58aa8a5
+
+Existing Control integration branch: codex/pre-int-w1
+
+Verified PRE-INT-W1 candidate: 90e20cbe7abeed3d08c8f55d26886dd28ae75b19
+
+Original executable producer: e577f2c00bde2092f6bd1bd403b72aa9ca10713a
+
+Authoritative Simulation interface document: APEX_Control_Simulation_Interface_Amendment_Revision_04_2026-11-22.pdf
+
+1. Strategic objective
+
+We are entering the final Control-to-Simulation integration stage.
+
+Our immediate objective is to deliver the existing APEX NMPC/TVLQR system as a portable, usable Control module that the Simulation team can connect to its ROS 2 Humble / F1TENTH-based simulator.
+
+This assignment concerns simulation integration, not physical-vehicle modeling.
+
+The existing Controller architecture, vehicle dynamics, optimization mathematics, tire physics, longitudinal-force allocation, trajectory-buffer logic and TVLQR equations must remain scientifically unchanged.
+
+The goal is not to rebuild APEX or develop additional research capabilities.
+
+The desired final deliverable is:
+
+SIM-READY-V1 — A Linux-compatible APEX Control module, with a stable integration API, the agreed timing compatibility mode, validated Levine reference support, focused tests and a working integration example.
+
+Do not stop at a planning document when executable implementation work is possible.
+
+2. Input materials and authority
+
+The Project Owner will provide the complete Simulation-team handoff.
+
+Review all supplied original documents and source resources, particularly:
+
+* README.md
+* CONTROL_DECISIONS_REQUIRED.md
+* SIM_LINUX_ENVIRONMENT.md
+* SIM_TIMING_CONTRACT.md
+* APPLIED_INPUT_CONTRACT.md
+* SIM_EPISODE_TERMINATION_SPEC.md
+* LEVINE_REFERENCE_HANDOFF.md
+* PLANNING_CLEARANCE_REVIEW.md
+* SIM_DEPENDENCY_INVENTORY.json
+* EVIDENCE_INDEX.md
+* LEVINE_DATA_EXPORT
+* planning_adapter
+* apex_track
+* reference and t5_reference
+* Provided source, manifests, dependency locks and existing Phase 5/6/7 reports.
+
+Revision 04 of the APEX Control–Simulation Interface Amendment is the authoritative proposed joint interface specification for this task.
+
+It supersedes earlier revisions and timing discussions.
+
+Do not assume a proposed Simulation contract has already been implemented or jointly accepted.
+
+Inspect the current GitHub repository and existing reviewed PRE-INT-W1 implementation before selecting the source base.
+
+Distinguish historical reports from later Verification and Primary decisions. Record exact source identities.
+
+3. Engineering ownership boundaries
+
+Control owns
+
+* NMPC/TVLQR implementation.
+* Controller configuration and state/input definitions.
+* Linux numerical runtime compatibility.
+* Control-side runtime and dependency admission.
+* Controller initialization and reset.
+* NMPC preparation and packet lifecycle.
+* TVLQR calculation and command validity.
+* Optional explicit 50 Hz held-feedback compatibility mode.
+* Actual previous-applied-input semantics within Control.
+* Minimal Control-owned worker/process entry point if required.
+* Levine reference consumption and local compatibility testing.
+* Scientific source preservation.
+* Control-side testing and documentation.
+
+Simulation owns
+
+* ROS 2 and Gym integration.
+* Simulator physics stepping.
+* Simulation clock and event scheduler.
+* Generation of authentic vehicle state observations.
+* Scheduling 100 Hz TVLQR calls.
+* Scheduling eligible 10 Hz NMPC releases.
+* Deterministic simulated result-availability events.
+* Selecting the actual 50 Hz command.
+* Simulator steering and longitudinal-input conversion.
+* Command latching and actual simulation application.
+* Physics/world/Frenet transformation.
+* Episode initialization, termination and cleanup.
+
+Planning / Safety own
+
+* Unresolved Levine clearance requirements.
+* Approval of permitted moving-test conditions.
+* Independent physical safety requirements.
+
+Do not take over Simulation-owned responsibilities merely because its existing adapter is incompatible with our Control interface.
+
+Likewise, do not require Simulation to modify our controller implementation.
+
+4. Implementation isolation
+
+Create a dedicated branch:
+
+codex/sim-ready-v1
+
+Select the appropriate reviewed PRE-INT-W1-derived source base.
+
+Preserve the frozen Performance Synthetic v1 source and all accepted historical evidence.
+
+Do not merge or cherry-pick unrelated Workbench, Safety, Efficiency, archival or research branches.
+
+Prefer additive Control-side modules and test files.
+
+Existing PRE-INT-W1 interface files may receive the smallest necessary compatibility changes, provided:
+
+* Their original strict behavior remains unchanged by default.
+* No accepted controller mathematics change.
+* Existing source-integrity requirements remain effective.
+* New functionality is explicitly configuration-gated.
+* Every changed behavior has focused tests.
+
+5. Linux ARM64 runtime compatibility
+
+The Simulation team’s proposed execution environment includes:
+
+* Linux ARM64.
+* Python 3.12.16.
+* CasADi 3.8.1.
+* OpenBLAS numerical backend.
+* Existing pinned dependency manifests.
+* A separate ROS 2 Humble environment.
+
+The original W1 runtime was admitted under a macOS environment.
+
+Implement a new strict Linux target without weakening or replacing the Darwin admission rules.
+
+Verify:
+
+1. Python/runtime identity.
+2. Installed numerical dependencies and their actual source identities.
+3. NumPy, SciPy and CasADi availability.
+4. IPOPT and linear-solver availability.
+5. Loaded native numerical libraries.
+6. BLAS/threading configuration.
+7. Worker environment isolation.
+8. Source/configuration integrity.
+9. Resource limits and cleanup.
+
+Resolve discrepancies between Docker metadata and actual runtime behavior using genuine admission checks.
+
+Do not assert native binary equivalence merely because package versions match.
+
+Do not change solver options, vehicle physics or controller algorithms to accommodate Linux.
+
+Keep the Control-side runtime independent of ROS 2 Python-version conflicts.
+
+Deliver a documented Linux Control entry point.
+
+If the supplied environment cannot be admitted, implement the compatible software portions and report the exact dependency blocker.
+
+6. Portable APEX Control interface
+
+Reuse PRE-INT-W1 rather than inventing another controller API.
+
+Expose the minimum callable operations necessary for external integration:
+
+* Initialize.
+* Reset.
+* Submit feedback.
+* Begin NMPC preparation.
+* Complete NMPC preparation.
+* Offer/validate prepared trajectory.
+* Calculate TVLQR command.
+* Check application eligibility.
+* Observe the actual applied command.
+* Return diagnostics or explicit inhibition.
+* Close and clean up.
+
+Canonical vehicle state:
+
+x = [vx, vy, r, e_psi, s_abs, e_y]
+
+Canonical Control input:
+
+u = [delta, a_cmd]
+
+Preserve the current units, bounds, reference-frame definitions, identities and trajectory authority.
+
+The API must not depend on ROS message classes, Gym internals or a Simulation-specific transport.
+
+Provide a small fake-endpoint integration example demonstrating genuine interface use.
+
+7. FINAL SIMULATION TIMING CONTRACT
+
+This section is authoritative and supersedes all earlier timing suggestions.
+
+The first integrated simulation is allowed to operate entirely in deterministic simulation time.
+
+It does not need to execute faster than, or synchronized to, real wall time.
+
+The agreed initial timing is:
+
+* Simulator physics: 50 Hz.
+* Simulator physics step: 20 ms.
+* TVLQR calculation: 100 Hz.
+* TVLQR interval: 10 ms.
+* Genuine feedback: 50 Hz.
+* Applied simulator commands: 50 Hz.
+* NMPC preparation releases: nominally 10 Hz.
+* NMPC release interval: 100 ms.
+* Simulated NMPC result-availability offset: 100 ms.
+
+These are simulation-time scheduling parameters, not promises of actual host computational performance.
+
+7.1 TVLQR held-feedback mode
+
+Simulation generates one genuine state every 20 ms.
+
+TVLQR is invoked every 10 ms.
+
+Each authentic state may therefore be used for two consecutive TVLQR calculations.
+
+Example:
+
+Time	Feedback	TVLQR	Simulator application
+0 ms	Genuine x0	Call A	Select valid A
+10 ms	Held x0	Call B	Ignore B
+20 ms	Genuine x1	Call C	Select valid C
+30 ms	Held x1	Call D	Ignore D
+40 ms	Genuine x2	Call E	Select valid E
+
+Mathematically:
+
+x_held(t) = x_sim(0.020k)
+
+for:
+
+0.020k <= t < 0.020(k+1).
+
+The second call must preserve the authentic sample identity and original capture time.
+
+It must not fabricate a fresh state measurement.
+
+The source-state age at the intermediate call is 10 ms.
+
+7.2 Required Control-side adaptation
+
+The current PRE-INT-W1 interface requires capture time to match decision time.
+
+Implement an explicitly configured compatibility mode:
+
+simulation_50hz_held_feedback
+
+This mode must:
+
+* Admit one legitimate 10 ms reuse of the latest genuine sample.
+* Preserve original capture time and sample ID.
+* Reject feedback older than the approved 10 ms tolerance.
+* Reject restamped, conflicting, reordered, missing and future samples.
+* Distinguish sample time from decision time.
+* Preserve correct reference/TVLQR gain lookup at the actual decision time.
+* Preserve packet authority and expiry checks.
+* Preserve actual applied-input history.
+* Leave default strict timing behavior unchanged.
+
+An ignored intermediate command must never become the actual previous applied command.
+
+Inspect the existing tracker and session behavior carefully, because some tracker functions update internal previous-command state.
+
+Ensure a non-applied TVLQR output cannot silently affect the next applied steering-rate calculation or handoff prediction.
+
+Do not modify TVLQR gains or feedback equations.
+
+The second TVLQR output may differ from the first because the nominal trajectory and gain are time-varying.
+
+Do not assume repeated state always means repeated command.
+
+Label this mode truthfully:
+
+50 Hz genuine feedback / 100 Hz TVLQR calculation / 50 Hz applied commands.
+
+7.3 NMPC release scheduling
+
+NMPC preparation is requested at nominal 100 ms simulation-time intervals.
+
+Simulation counts five genuine 20 ms physics steps per release.
+
+Define:
+
+dt_sim = 0.020 s
+
+T_NMPC = 5 * dt_sim = 0.100 s
+
+Nominal releases occur at:
+
+t_release,k = 0.100k
+
+subject to startup, worker availability and existing replan policies.
+
+At every eligible release, use the latest authentic vehicle state available at that release time.
+
+For example:
+
+At 100 ms:
+
+* Receive genuine x5.
+* Begin preparation using x5.
+* Record release timestamp 100 ms.
+* Predict the intended handoff state at 200 ms.
+* Run the original N8 NMPC and construct the associated trajectory/gains.
+
+Do not wait until 200 ms and begin a new solve using x5 while pretending it is the current state.
+
+That would add an unintended measurement delay.
+
+7.4 Five-step simulated NMPC computation delay
+
+For the initial deterministic simulation, prescribe:
+
+tau_NMPC = 0.100 s
+
+The simulated availability time is:
+
+t_available = t_release + tau_NMPC
+
+The state used for the solve must remain the genuine state captured at release.
+
+The existing Architecture A predictor must forecast the handoff state across this availability interval.
+
+For example:
+
+Time	Event
+0 ms	Gated startup trajectory established
+100 ms	Release Plan 1 using genuine x5
+120–180 ms	Simulation continues; Plan 1 pending
+200 ms	Plan 1 becomes eligible; Plan 2 may release using genuine x10
+220–280 ms	Simulation continues; Plan 2 pending
+300 ms	Plan 2 becomes eligible; next release if eligible
+
+The underlying numerical solve may execute synchronously in host time during offline simulation.
+
+If it succeeds, store the prepared result and expose it only at the designated simulation-time availability event.
+
+Never use future plant states that were unavailable at the original release to construct that result.
+
+Record actual preparation wall time and CPU time separately from the prescribed 100 ms simulated delay.
+
+This modeled latency is not evidence of real-time computational feasibility.
+
+The original gated startup procedure must be preserved.
+
+7.5 Packet availability and scheduling authority
+
+Preserve existing trajectory-buffer logic.
+
+A newly solved trajectory is not automatically valid or active.
+
+At simulated availability:
+
+* Confirm preparation genuinely succeeded.
+* Confirm source/session/plan identity.
+* Confirm actual packet timestamps and required gains.
+* Check continuity and current eligibility.
+* Check packet reserve and expiry.
+* Accept or reject according to existing buffer semantics.
+
+If a previous preparation is still outstanding, record a missed release rather than starting an overlapping solve.
+
+If completion and a new nominal release occur at the same simulated instant, preserve accepted event ordering: process eligible completion/handoff before the next release.
+
+Do not invent packets or shift timestamps to conceal late completion.
+
+Do not alter the existing NMPC mathematics, horizon, prediction method or packet acceptance rules.
+
+7.6 Non-real-time implementation choice
+
+Because the initial simulator operates in discrete simulation time, a separate concurrent worker is not automatically necessary.
+
+Evaluate the existing implementation first.
+
+Prefer the simplest implementation that maintains correct release-time snapshots, genuine preparation results and deferred simulated availability.
+
+If offline synchronous preparation followed by deterministic event scheduling reproduces the agreed semantics, use that.
+
+Introduce a detached Control worker only if required by the actual integration interface or execution environment.
+
+Do not create unnecessary multiprocessing complexity.
+
+Preserve genuine execution timing observations even when simulation time is artificially controlled.
+
+8. Preserve the original Control mathematics
+
+Do not modify:
+
+* Dynamic bicycle model.
+* Tire-force formulation.
+* Longitudinal allocation.
+* Load transfer.
+* CasADi prediction equations.
+* NMPC objective function.
+* Solver formulation.
+* NMPC horizon or discretization.
+* TVLQR mathematics.
+* Actuation predictor mathematics.
+* Architecture A packet semantics.
+* Accepted scientific configuration.
+
+Do not change the frozen runner’s internal plant step to 20 ms.
+
+The existing NumPy runner has its own numerical integration requirements. The external simulator’s 20 ms physics step is a separate interface contract.
+
+No AWD-specific implementation or physical System Identification is authorized.
+
+9. Longitudinal input contract
+
+Preserve APEX’s native input:
+
+u = [delta, a_cmd]
+
+where:
+
+Fx_total = m * a_cmd
+
+Under the accepted bicycle model:
+
+dvx/dt = a_cmd + r * vy
+
+The longitudinal command represents requested total longitudinal tire force divided by mass.
+
+It is not a speed setpoint.
+
+Control must provide exact:
+
+* Input units.
+* Sign convention.
+* Steering interpretation.
+* Longitudinal limits.
+* Steering rate limits.
+* Command validity requirements.
+* Previous-applied-input semantics.
+
+The Simulation team owns converting this command into its engine’s input convention.
+
+If the engine accepts direct longitudinal force, Simulation may use:
+
+Fx_requested = m * a_cmd
+
+subject to the simulator’s force limits and the agreed vehicle-model identity.
+
+If the engine accepts velocity/PID commands only, Simulation must provide and validate a documented approximate conversion.
+
+A one-step kinematic example is:
+
+vx_target = vx + (a_cmd + r*vy) * dt_sim
+
+This is an illustrative speed-target approximation, not direct force equivalence.
+
+Do not introduce a velocity-command mode into APEX.
+
+Do not present a Gym input conversion as part of the accepted controller mathematics.
+
+Simulation must record the command actually applied, including the engine’s relevant saturation or conversion effects where observable.
+
+10. Applied-command ownership
+
+The interface must distinguish:
+
+1. Control-requested command.
+2. Control-checked command.
+3. Simulation-selected command.
+4. Simulation-latched command.
+5. Command used by the simulator over the physics interval.
+6. Any actual acknowledgment or observation available.
+
+Intermediate 10 ms TVLQR proposals are not applied.
+
+They must not be recorded as applied commands.
+
+Control must consume authentic previous-applied-input information and application times.
+
+Do not fabricate successful acknowledgments.
+
+Do not silently assume a requested command was applied perfectly.
+
+An invalid or unavailable Control command must produce an explicit inhibited outcome.
+
+Simulation owns the agreed nominal-only no-command behavior and episode termination.
+
+Do not invent an independent physical braking or emergency-stop controller.
+
+11. Levine reference integration and local testing
+
+Use the provided Levine geometry, Planning reference, track boundaries, metadata and test vectors.
+
+Reuse existing Control reference loaders and Planning adapters where possible.
+
+Validate:
+
+* Pinned file identities.
+* Track length.
+* Centerline coordinates.
+* Boundary-width conventions.
+* Frenet transformations.
+* Heading and lateral error signs.
+* Wrapped and unwrapped progress.
+* Seam consistency.
+* Reference speed and acceleration semantics.
+* Initial state.
+* Vehicle/reference-point assumptions.
+* Model-domain compatibility.
+
+Canonical Frenet quantities include:
+
+e_y = -sin(psi_ref)*(X-X_ref) + cos(psi_ref)*(Y-Y_ref)
+
+e_psi = wrap(psi-psi_ref)
+
+Keep s_abs unwrapped and use modulo track length only for periodic geometry lookup.
+
+Do not regenerate Planning’s racing line.
+
+Do not silently substitute the original gamma2 synthetic track.
+
+Do not invent missing Levine geometry or physical parameters.
+
+Where feasible, configure a new isolated local APEX synthetic test using Levine and the original controller.
+
+Preserve original Performance Synthetic v1 source, profiles and evidence.
+
+The local Levine test is for Control compatibility and scientific observation; it does not establish equivalence to the Simulation team’s external plant.
+
+Unresolved Planning/Safety clearance findings R1–R3 remain open for the appropriate moving-test approval.
+
+12. Bounded local numerical authorization
+
+After Control implementation, focused review and exact source/runtime/reference admission, authorize at most one genuine two-second local synthetic Levine smoke test, subject to a valid bounded synthetic start and applicable Planning/Safety authorization.
+
+This is a new, separately identified test, not a retry of historical W1 allowances.
+
+Use declared finite limits supported by the host.
+
+Proposed maximum limits:
+
+* Wall time: 180 seconds.
+* Worker CPU time: 120 seconds.
+* Worker RSS: 1 GiB.
+* Output: 128 MiB.
+
+Do not weaken safeguards to force admission.
+
+No retries, sweeps, long racing laps or additional numerical experiments.
+
+If local numerical admission or required authorization is blocked, deliver the completed software module and report the exact blocker.
+
+Do not run a ROS/Gym moving simulation on behalf of the Simulation team.
+
+13. Focused verification
+
+Implement proportionate software tests covering the actual changed Control boundaries.
+
+At minimum:
+
+Timing
+
+* Original strict W1 timing mode preserved.
+* Valid held-feedback 0/10/20/30 ms sequence.
+* Genuine state identity and capture-time preservation.
+* Correct 100 Hz reference lookup.
+* Invalid sample reuse and restamping rejection.
+* Ignored command not treated as applied.
+
+NMPC
+
+* Release every five physics steps when eligible.
+* Release uses the genuine current state.
+* Predicted handoff time equals release plus 100 ms.
+* Real solver output is retained until simulated availability.
+* No premature packet authority.
+* Coincident completion/release event ordering.
+* Busy release recorded and no overlap.
+* Invalid or expired packet rejection.
+* Correct startup behavior.
+
+Application
+
+* Valid checked command selection.
+* Authentic previous-applied-input bookkeeping.
+* Steering rate based on actual application history.
+* Missing/duplicate/false application reports rejected.
+* Inhibited output and terminal behavior.
+
+Runtime
+
+* Linux source/dependency admission.
+* Native library/thread identity.
+* Wrong-target rejection.
+* Worker cleanup.
+* Session reset and stale-result rejection.
+
+Reference
+
+* Levine source identity.
+* Geometry and Frenet parity.
+* Seam and width semantics.
+* Invalid initial-state and model-domain rejection.
+
+Use one focused independent Engineering Review for changed Control-side code, then proportionate Verification of the new interface behavior.
+
+Do not repeat the entire historical scientific campaign.
+
+A mocked solver may support interface tests but is not proof of Linux numerical execution.
+
+14. Simulation-team integration deliverable
+
+Provide one concise handoff describing exactly what the Simulation team must implement:
+
+* Genuine state every 20 ms.
+* Intermediate held-state callback at 10 ms.
+* Original timestamps and sample identities.
+* TVLQR calculation at 100 Hz.
+* Selection of one valid applied command every 20 ms.
+* NMPC preparation request every five physics steps.
+* Genuine release-time state supplied to Control.
+* Five-step deterministic simulated packet availability.
+* Correct completion-before-release event ordering.
+* No overlapping preparation.
+* Accurate command-application history.
+* Correct [delta, a_cmd] engine conversion.
+* World/Frenet/Levine coordinate alignment.
+* Explicit nominal-only episode termination.
+* Correct worker and session cleanup.
+
+Simulation must not need to modify the existing NMPC or TVLQR mathematical implementation.
+
+A module that passes Control-side tests is considered ready to integrate, but not yet an accepted external closed loop.
+
+15. Scientific change ownership
+
+The Project Owner will personally implement future consequential changes to physical-vehicle parameters and scientific model equations.
+
+Codex must not independently modify:
+
+* Real vehicle parameters.
+* AWD force-allocation equations.
+* Tire dynamics.
+* Bicycle-model force balances.
+* Physical steering or braking characteristics.
+
+Those changes require separate Primary decisions.
+
+Codex may prepare supporting tests, explain dependencies and review the Project Owner’s scientific modifications.
+
+This restriction does not prevent the authorized Linux portability, integration API and timing compatibility implementation.
+
+16. Final implementation workflow
+
+Follow:
+
+WORK → Engineering Review → Verification
+
+Use a risk-proportional scope.
+
+Complete the work in this sequence:
+
+A. Source and handoff reconciliation
+
+Select the correct verified W1 base and confirm relevant Simulation contracts.
+
+B. Control implementation
+
+Implement Linux admission, callable interface and the explicit held-feedback compatibility mode.
+
+C. Timing integration
+
+Provide the Control-side interfaces required for deterministic five-step NMPC scheduling and simulated packet availability, without duplicating Simulation’s scheduler.
+
+D. Levine compatibility
+
+Load, validate and configure the supplied Levine reference for local synthetic testing.
+
+E. Focused Engineering Review
+
+Review changed software, authority semantics and scientific preservation.
+
+F. Focused Verification
+
+Check the complete fake-endpoint sequence, source/runtime integrity, timing and command history.
+
+G. Conditional local numerical smoke
+
+Execute the single authorized two-second synthetic Levine test only if the prerequisites pass.
+
+H. Final handoff
+
+Provide a usable Control module, clear launch instructions and the Simulation team’s exact connection checklist.
+
+Avoid repeated planning cycles, excessive archival paperwork and unrelated feature additions.
+
+17. Final deliverables
+
+Return:
+
+1. Exact implementation revision and branch.
+2. Linux-compatible Control entry point.
+3. Source/dependency/native-runtime admission results.
+4. Working original NMPC/TVLQR integration API.
+5. Explicit optional 50 Hz held-feedback mode.
+6. Correct separation of 10 Hz NMPC release and simulated packet availability.
+7. Validated applied-command history.
+8. Pinned Levine loader and local test configuration.
+9. Fake-Simulation integration example.
+10. Focused test and Engineering Review outcomes.
+11. Genuine local test result, if admitted.
+12. Launch/reset/shutdown instructions.
+13. Simulation-team integration handoff.
+14. Outstanding dependencies and their responsible owners.
+
+Do not present an unfinished mathematical or interface implementation as plug-and-play.
+
+Do not claim an external closed-loop Simulation test passed unless the Simulation team actually executed it.
+
+18. Completion and stopping conditions
+
+Use:
+
+SIM_READY_V1_CONTROL_MODULE_DELIVERED
+
+only if the Control-owned module, Linux compatibility, timing interface, local reference validation and focused testing are complete.
+
+If Control-owned implementation remains blocked, stop with:
+
+SIM_READY_V1_BLOCKED_ON_CONTROL_DEPENDENCY
+
+If Control is ready but an external Simulation adapter, clearance or joint integration decision remains pending, report that condition separately without classifying it as an internal Control failure.
+
+Do not modify accepted scientific mathematics or attempt unapproved numerical experiments.
+
+Final objective: Deliver the existing APEX controller as a portable, scientifically preserved module, ready to connect to the Simulation team’s agreed discrete-time environment.
+
+Core principle: Control owns the controller. Simulation owns the simulated world. Preserve both interfaces and validate their interaction.

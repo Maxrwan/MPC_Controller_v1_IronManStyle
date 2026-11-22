@@ -1,0 +1,31 @@
+{
+  "schema": "apex.sim-ready.linux-target/1",
+  "system": "Linux",
+  "machine": "aarch64",
+  "python": [3, 12, 14],
+  "image_id": "sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3",
+  "image_name": "apex-pi-compute:v0",
+  "intended_simulation_sidecar": false,
+  "executable_sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57",
+  "distributions": {
+    "pip": "25.0.1", "python-dateutil": "2.9.0.post0", "pyyaml": "6.0.3",
+    "scipy": "1.18.1", "pandas": "3.0.6", "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0", "six": "1.17.0", "casadi": "3.8.1", "numpy": "2.5.3"
+  },
+  "metadata_sha256": {
+    "pip": "4fa7318cf30f979db7cec45c12cbbc2b4f88a15f12eefbf59a6291d0a03af926",
+    "python-dateutil": "a9d436da322be808332f98d88325998e87cb693a678a9969feb4cfad729a6e93",
+    "pyyaml": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+    "scipy": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+    "pandas": "c2e8c472e1f49c30b7b00dc1cde8b8ed384b1b6d85b4d5ffe163e800e71dbc61",
+    "psutil": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+    "threadpoolctl": "09b19e721560cd12246402d44e53c1ede5194b8398ef60822f02cab86ccf8d1f",
+    "six": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
+    "casadi": "aa30796458b42a9c6b135c4ecdec5bc7907c89996d5e7a848eea81a21d7bf087",
+    "numpy": "451a9b8028000588e66b0b415587b6aef0bbc51a96d8e8a0cba0dc23acf64f99"
+  },
+  "ipopt_header_version": "3.14.19",
+  "linear_solver": "mumps",
+  "native_binary_equivalence": "NOT_ASSERTED",
+  "tooling_policy": "Runtime-only distribution closure; pytest/ruff remain host tools. This separate target does not replace the supplied 3.12.16 sidecar."
+}

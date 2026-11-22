@@ -1,0 +1,356 @@
+{
+  "date": "2026-11-21",
+  "timezone": "Africa/Cairo",
+  "status": "VERIFIED",
+  "scope": "selected read-only Docker metadata and stopped-container file metadata; no loaded-library runtime probe",
+  "containers": [
+    {
+      "id": "96e8ad06e74a9c059c8209288211c77f0a53c05036018dc5987dcfd2d61f0bec",
+      "name": "apex-mpc-mpc-1",
+      "image_id": "sha256:a43d0d9209faebf5edd6175ccbd6546faf0873167cb5e180bef5042a87fe930a",
+      "image_tag": "apex-mpc:py312-arm64-v1",
+      "state": "exited",
+      "started_at": "2026-11-19T03:25:08.824893835Z",
+      "finished_at": "2026-11-19T20:13:22.618938589Z",
+      "restart_count": 0,
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/f1tenth_project/APEX-Humble/runs/mpc_docker_sidecar/output",
+          "target": "/diagnostics",
+          "rw": true
+        }
+      ],
+      "networks": [
+        "apex-humble-x11"
+      ],
+      "nano_cpus": 1000000000,
+      "memory_bytes": 1073741824,
+      "pids_limit": 128,
+      "read_only_rootfs": true,
+      "image_os": "linux",
+      "image_architecture": "arm64",
+      "configured_default_command": [
+        "sleep",
+        "infinity"
+      ],
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    {
+      "id": "7a226efd51ec448519751154045947e8a1067b0691f1c7354c28ade506b9ceab",
+      "name": "apex-humble-sim-1",
+      "image_id": "sha256:08c87735d7b3bc261e8a9fe78c140449ee829030bb1b65f888fe89c5365ee3be",
+      "image_tag": "apex-humble:humble-arm64-stage2",
+      "state": "exited",
+      "started_at": "2026-11-19T03:32:29.517678553Z",
+      "finished_at": "2026-11-19T20:13:20.546532463Z",
+      "restart_count": 0,
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/apex-humble-build/_data",
+          "target": "/humble_ws/build",
+          "rw": true
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/apex-humble-install/_data",
+          "target": "/humble_ws/install",
+          "rw": true
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/apex-humble-log/_data",
+          "target": "/humble_ws/log",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "source": "/host_mnt/Users/omarelmowafy/f1tenth_project/APEX-Humble",
+          "target": "/workspace/apex",
+          "rw": true
+        }
+      ],
+      "networks": [
+        "apex-humble-x11"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false,
+      "image_os": "linux",
+      "image_architecture": "arm64"
+    },
+    {
+      "id": "c4a10c6c57ae72ec3eafc1db17d7da288e005109d412f71b24a77ea97f4923ad",
+      "name": "apex-humble-visualization-1",
+      "image_id": "sha256:08c87735d7b3bc261e8a9fe78c140449ee829030bb1b65f888fe89c5365ee3be",
+      "image_tag": "apex-humble:humble-arm64-stage2",
+      "state": "exited",
+      "started_at": "2026-11-19T03:32:29.51743122Z",
+      "finished_at": "2026-11-19T20:13:20.822322088Z",
+      "restart_count": 0,
+      "mounts": [],
+      "networks": [
+        "apex-humble-x11"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false,
+      "image_os": "linux",
+      "image_architecture": "arm64"
+    },
+    {
+      "id": "e898b8003345caffce8923c67b0afda0aca1d5e01b24bb816ba99b5b59fdc25b",
+      "name": "apex-migration-final-20261101T170536",
+      "image_id": "sha256:cf5f4a75a3bb72c85c91154a77110ab623afc004c2b160ff29191b957676b419",
+      "image_tag": "sha256:cf5f4a75a3bb72c85c91154a77110ab623afc004c2b160ff29191b957676b419",
+      "state": "exited",
+      "started_at": "2026-11-01T17:16:43.36893575Z",
+      "finished_at": "2026-11-01T17:16:46.099047543Z",
+      "restart_count": 0,
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/f1tenth_project/f1tenth_gym_ros",
+          "target": "/project",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/APEX_migration_backups/20261101T170536_797000Z/verification",
+          "target": "/verification",
+          "rw": true
+        }
+      ],
+      "networks": [
+        "none"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false
+    },
+    {
+      "id": "518c7c068b33b101b6c065629692628517286379607077d0784ab77a4464b5c6",
+      "name": "apex-migration-check-20261101T170536",
+      "image_id": "sha256:cf5f4a75a3bb72c85c91154a77110ab623afc004c2b160ff29191b957676b419",
+      "image_tag": "sha256:cf5f4a75a3bb72c85c91154a77110ab623afc004c2b160ff29191b957676b419",
+      "state": "exited",
+      "started_at": "2026-11-01T17:09:46.465750543Z",
+      "finished_at": "2026-11-01T17:09:49.256943378Z",
+      "restart_count": 0,
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/f1tenth_project/f1tenth_gym_ros",
+          "target": "/project",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/APEX_migration_backups/20261101T170536_797000Z/verification",
+          "target": "/verification",
+          "rw": true
+        }
+      ],
+      "networks": [
+        "none"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false
+    },
+    {
+      "id": "4d8cf6ded4b689502a40560146f77cd5326112733c4928b7246ffabd68ebcfb5",
+      "name": "f1tenth_gym_ros-sim-1",
+      "image_id": "sha256:cf5f4a75a3bb72c85c91154a77110ab623afc004c2b160ff29191b957676b419",
+      "image_tag": "f1tenth_gym_ros",
+      "state": "exited",
+      "started_at": "2026-11-01T23:32:46.583703838Z",
+      "finished_at": "2026-11-02T13:35:50.478234129Z",
+      "restart_count": 0,
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/Users/omarelmowafy/f1tenth_project/f1tenth_gym_ros",
+          "target": "/sim_ws/src/f1tenth_gym_ros",
+          "rw": true
+        }
+      ],
+      "networks": [
+        "f1tenth_gym_ros_x11"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false
+    },
+    {
+      "id": "56827de3586a686cc3180facf7fb85f9f2fb8214a2ec03e5d746a0f739cb7d1e",
+      "name": "f1tenth_gym_ros-novnc-1",
+      "image_id": "sha256:d681abdebe82b1d32180a3446a1f333f6991a6f142718ba8c59db9252a7f1e83",
+      "image_tag": "theasp/novnc:latest",
+      "state": "exited",
+      "started_at": "2026-11-01T23:32:46.576757838Z",
+      "finished_at": "2026-11-02T13:35:51.340937296Z",
+      "restart_count": 0,
+      "mounts": [],
+      "networks": [
+        "f1tenth_gym_ros_x11"
+      ],
+      "nano_cpus": 0,
+      "memory_bytes": 0,
+      "pids_limit": null,
+      "read_only_rootfs": false
+    }
+  ],
+  "stopped_file_observations": [
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/usr/local/include/python3.12/patchlevel.h",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 1301,
+      "sha256": "9c8423c7da7b7205bbccce70f4899f93e7383ac1d0c8d35e5709acfa726fc880",
+      "version_macros": [
+        [
+          "PY_MAJOR_VERSION",
+          "3"
+        ],
+        [
+          "PY_MINOR_VERSION",
+          "12"
+        ],
+        [
+          "PY_MICRO_VERSION",
+          "16"
+        ],
+        [
+          "PY_VERSION",
+          "\"3.12.16\""
+        ]
+      ]
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/usr/local/lib/python3.12/site-packages/numpy-2.5.3.dist-info/METADATA",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 6635,
+      "sha256": "451a9b8028000588e66b0b415587b6aef0bbc51a96d8e8a0cba0dc23acf64f99",
+      "distribution": "numpy",
+      "version": "2.5.3"
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/usr/local/lib/python3.12/site-packages/scipy-1.18.1.dist-info/METADATA",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 62353,
+      "sha256": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+      "distribution": "scipy",
+      "version": "1.18.1"
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/usr/local/lib/python3.12/site-packages/casadi-3.8.1.dist-info/METADATA",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 2168,
+      "sha256": "aa30796458b42a9c6b135c4ecdec5bc7907c89996d5e7a848eea81a21d7bf087",
+      "distribution": "casadi",
+      "version": "3.8.1"
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/opt/apex/pip-freeze.txt",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 481,
+      "sha256": "cdaffa98af5263eaa997593ac4180f40bd7f93abfe8eba885a03c4c9784ff7c6",
+      "freeze_entries": [
+        "casadi==3.8.1",
+        "cloudpickle==3.1.2",
+        "colorama==0.4.6",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.66.0",
+        "iniconfig==2.3.0",
+        "Jinja2==3.1.6",
+        "joblib==1.6.0",
+        "kiwisolver==1.5.1",
+        "MarkupSafe==3.0.3",
+        "matplotlib==3.11.2",
+        "numpy==2.5.3",
+        "osqp==1.1.3",
+        "packaging==26.3",
+        "pandas==3.0.6",
+        "pillow==12.3.0",
+        "pip==25.0.1",
+        "pluggy==1.6.0",
+        "psutil==7.2.2",
+        "Pygments==2.21.0",
+        "pyparsing==3.3.3",
+        "pytest==9.1.1",
+        "python-dateutil==2.9.0.post0",
+        "PyYAML==6.0.3",
+        "scipy==1.18.1",
+        "setuptools==84.0.0",
+        "six==1.17.0",
+        "threadpoolctl==3.7.0",
+        "tzdata==2026.4"
+      ]
+    },
+    {
+      "container": "apex-mpc-mpc-1",
+      "path": "/usr/local/lib/python3.12/site-packages/casadi/include/coin-or/IpoptConfig.h",
+      "status": "VERIFIED",
+      "method": "Docker archive API via docker cp to memory; no extraction/execution",
+      "error": null,
+      "size_bytes": 1121,
+      "sha256": "3f4533c2e842a26c5c0a94fe98a56a290c3f67bc237e1360f4347b66d602a6bd",
+      "version_macros": [
+        [
+          "IPOPT_VERSION",
+          "\"3.14.19\""
+        ],
+        [
+          "IPOPT_VERSION_MAJOR",
+          "3"
+        ],
+        [
+          "IPOPT_VERSION_MINOR",
+          "14"
+        ],
+        [
+          "IPOPT_VERSION_RELEASE",
+          "19"
+        ]
+      ]
+    }
+  ],
+  "daemon_metadata": {
+    "OSType": "linux",
+    "Architecture": "aarch64",
+    "KernelVersion": "6.12.54-linuxkit",
+    "OperatingSystem": "Docker Desktop",
+    "ServerVersion": "28.5.2",
+    "NCPU": 4,
+    "MemTotal": 4109787136
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "track_id": "levine",
+  "track_hash": "a44e46d238cf50c2",
+  "boundary_hash": "4b4ba85fac93f3ba",
+  "lap_length_m": 62.77379646790066,
+  "seed_samples": 12555,
+  "seed_spacing_m": 0.004999904139219487,
+  "crossing_tolerance_m": 1e-06,
+  "min_frenet_center_clearance_m": 0.24841361913726207,
+  "min_map_center_clearance_m": 0.253552741446662,
+  "min_body_corner_map_clearance_m": 0.09431511838631318,
+  "body_corner_samples_below_10cm": 52,
+  "regions": [
+    {
+      "kind": "frenet_center_corridor",
+      "corner": "",
+      "threshold_m": 0.25,
+      "start_bracket_m": [
+        49.33890207119257,
+        49.33890268153243
+      ],
+      "end_bracket_m": [
+        49.35957489261585,
+        49.359575502955714
+      ],
+      "seed_samples": 5,
+      "min_sampled_value": 0.24841361913726207,
+      "worst_sample_s_m": 49.344053949957114,
+      "whole_lap": false,
+      "region_id": "R1",
+      "worst_racing_xy_m": [
+        -13.15484477344557,
+        0.32477730366101765
+      ]
+    },
+    {
+      "kind": "body_corner_map",
+      "corner": "rear_right",
+      "threshold_m": 0.1,
+      "start_bracket_m": [
+        44.43334182628754,
+        44.4333424366274
+      ],
+      "end_bracket_m": [
+        44.55432522450391,
+        44.55432583484377
+      ],
+      "seed_samples": 25,
+      "min_sampled_value": 0.09509679238883875,
+      "worst_sample_s_m": 44.52414635974953,
+      "whole_lap": false,
+      "region_id": "R2",
+      "worst_racing_xy_m": [
+        -14.233281930994382,
+        4.775342765024543
+      ]
+    },
+    {
+      "kind": "body_corner_map",
+      "corner": "front_right",
+      "threshold_m": 0.1,
+      "start_bracket_m": [
+        43.862230339412605,
+        43.862230949752465
+      ],
+      "end_bracket_m": [
+        43.99704648023289,
+        43.99704709057275
+      ],
+      "seed_samples": 27,
+      "min_sampled_value": 0.09431511838631318,
+      "worst_sample_s_m": 43.964157096156946,
+      "whole_lap": false,
+      "region_id": "R3",
+      "worst_racing_xy_m": [
+        -14.202922738916353,
+        5.348420998074086
+      ]
+    }
+  ],
+  "screening": {
+    "normalized_v1": {
+      "speed_min_mps": 5.22712,
+      "speed_max_mps": 6.0,
+      "max_sampled_lateral_demand_mps2": 9.806765412116254,
+      "lateral_demand_upper_bound_mps2": 9.806765412116254,
+      "acceleration_max_mps2": 1.9143745903726548,
+      "braking_min_mps2": -2.542092522295343,
+      "steering_peak_rad": 0.10716042000173535,
+      "steering_rate_peak_rad_s": 0.2723358988391238,
+      "lap_time_estimate_s": 10.59099011620059,
+      "periodic_linear_no_overshoot": true,
+      "planning_numerical_checks": [
+        {
+          "name": "row spacing",
+          "passed": true,
+          "worst": 0.050020000000003506,
+          "limit": 0.05,
+          "margin": -2.0000000003503327e-05,
+          "at_s": 20.657648,
+          "unit": "m"
+        },
+        {
+          "name": "speed max",
+          "passed": true,
+          "worst": 6.0,
+          "limit": 6.0,
+          "margin": 0.0,
+          "at_s": 0.0,
+          "unit": "m/s"
+        },
+        {
+          "name": "speed min",
+          "passed": true,
+          "worst": 5.22712,
+          "limit": 0.5,
+          "margin": 4.72712,
+          "at_s": 49.118594,
+          "unit": "m/s"
+        },
+        {
+          "name": "steering angle",
+          "passed": true,
+          "worst": 0.10716042000173535,
+          "limit": 0.4,
+          "margin": 0.29283957999826465,
+          "at_s": 49.318605,
+          "unit": "rad"
+        },
+        {
+          "name": "steering rate",
+          "passed": true,
+          "worst": 0.2723358988391238,
+          "limit": 1.0,
+          "margin": 0.7276641011608762,
+          "at_s": 45.867369,
+          "unit": "rad/s"
+        },
+        {
+          "name": "sideways acceleration",
+          "passed": true,
+          "worst": 9.806765412116254,
+          "limit": 9.81,
+          "margin": 0.0032345878837460873,
+          "at_s": 40.965551,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "acceleration",
+          "passed": true,
+          "worst": 1.9143745903726548,
+          "limit": 2.0,
+          "margin": 0.08562540962734522,
+          "at_s": 52.669789,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "braking",
+          "passed": true,
+          "worst": -2.542092522295343,
+          "limit": -3.0,
+          "margin": 0.4579074777046568,
+          "at_s": 46.767725,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "grip ellipse",
+          "passed": true,
+          "worst": 0.9998161076048185,
+          "limit": 1.0,
+          "margin": 0.00018389239518146194,
+          "at_s": 50.168798,
+          "unit": "-"
+        },
+        {
+          "name": "room to the walls",
+          "passed": true,
+          "worst": 0.0009258581662994758,
+          "limit": 0.0,
+          "margin": 0.0009258581662994758,
+          "at_s": 49.368606,
+          "unit": "m"
+        },
+        {
+          "name": "Frenet valid (1 - kappa_c e_y)",
+          "passed": true,
+          "worst": 0.42623131772311185,
+          "limit": 0.1,
+          "margin": 0.32623131772311187,
+          "at_s": 9.653693,
+          "unit": "-"
+        },
+        {
+          "name": "columns agree (Frenet relation)",
+          "passed": true,
+          "worst": 0.005987418928040611,
+          "limit": 0.02,
+          "margin": 0.01401258107195939,
+          "at_s": 9.253629,
+          "unit": "-"
+        },
+        {
+          "name": "finish line smooth (kappa)",
+          "passed": true,
+          "worst": -0.007855,
+          "limit": 0.0,
+          "margin": 0.007855,
+          "at_s": 62.723777,
+          "unit": "excess step"
+        }
+      ],
+      "producer_T4_comparison": "not inherited; speed candidate is a derivative",
+      "native_conservative_numeric_limits": {
+        "lateral_mps2": 2.0,
+        "acceleration_mps2": 0.65,
+        "braking_mps2": 0.85,
+        "steering_rad": 0.4,
+        "steering_rate_rad_s": 1.0
+      },
+      "conservative_numeric_screen_pass": false,
+      "caveat": "Numeric screening against stated native limits, not native file-loader acceptance or full dynamics feasibility",
+      "physical_safety_approved": false,
+      "driving_approved": false
+    },
+    "constant_1mps_v1": {
+      "speed_min_mps": 1.0,
+      "speed_max_mps": 1.0,
+      "max_sampled_lateral_demand_mps2": 0.358575,
+      "lateral_demand_upper_bound_mps2": 0.358575,
+      "acceleration_max_mps2": 0.0,
+      "braking_min_mps2": 0.0,
+      "steering_peak_rad": 0.10716042000173535,
+      "steering_rate_peak_rad_s": 0.0453893164731873,
+      "lap_time_estimate_s": 62.138693768725304,
+      "periodic_linear_no_overshoot": true,
+      "planning_numerical_checks": [
+        {
+          "name": "row spacing",
+          "passed": true,
+          "worst": 0.050020000000003506,
+          "limit": 0.05,
+          "margin": -2.0000000003503327e-05,
+          "at_s": 20.657648,
+          "unit": "m"
+        },
+        {
+          "name": "speed max",
+          "passed": true,
+          "worst": 1.0,
+          "limit": 6.0,
+          "margin": 5.0,
+          "at_s": 0.0,
+          "unit": "m/s"
+        },
+        {
+          "name": "speed min",
+          "passed": true,
+          "worst": 1.0,
+          "limit": 0.5,
+          "margin": 0.5,
+          "at_s": 0.0,
+          "unit": "m/s"
+        },
+        {
+          "name": "steering angle",
+          "passed": true,
+          "worst": 0.10716042000173535,
+          "limit": 0.4,
+          "margin": 0.29283957999826465,
+          "at_s": 49.318605,
+          "unit": "rad"
+        },
+        {
+          "name": "steering rate",
+          "passed": true,
+          "worst": 0.0453893164731873,
+          "limit": 1.0,
+          "margin": 0.9546106835268127,
+          "at_s": 45.867369,
+          "unit": "rad/s"
+        },
+        {
+          "name": "sideways acceleration",
+          "passed": true,
+          "worst": 0.358575,
+          "limit": 9.81,
+          "margin": 9.451425,
+          "at_s": 49.318605,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "acceleration",
+          "passed": true,
+          "worst": 0.0,
+          "limit": 2.0,
+          "margin": 2.0,
+          "at_s": 0.0,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "braking",
+          "passed": true,
+          "worst": 0.0,
+          "limit": -3.0,
+          "margin": 3.0,
+          "at_s": 0.0,
+          "unit": "m/s^2"
+        },
+        {
+          "name": "grip ellipse",
+          "passed": true,
+          "worst": 0.036551987767584095,
+          "limit": 1.0,
+          "margin": 0.9634480122324159,
+          "at_s": 49.318605,
+          "unit": "-"
+        },
+        {
+          "name": "room to the walls",
+          "passed": true,
+          "worst": 0.0009258581662994758,
+          "limit": 0.0,
+          "margin": 0.0009258581662994758,
+          "at_s": 49.368606,
+          "unit": "m"
+        },
+        {
+          "name": "Frenet valid (1 - kappa_c e_y)",
+          "passed": true,
+          "worst": 0.42623131772311185,
+          "limit": 0.1,
+          "margin": 0.32623131772311187,
+          "at_s": 9.653693,
+          "unit": "-"
+        },
+        {
+          "name": "columns agree (Frenet relation)",
+          "passed": true,
+          "worst": 0.005987418928040611,
+          "limit": 0.02,
+          "margin": 0.01401258107195939,
+          "at_s": 9.253629,
+          "unit": "-"
+        },
+        {
+          "name": "finish line smooth (v)",
+          "passed": true,
+          "worst": 0.0,
+          "limit": 0.0,
+          "margin": -0.0,
+          "at_s": 62.723777,
+          "unit": "excess step"
+        }
+      ],
+      "producer_T4_comparison": "not inherited; speed candidate is a derivative",
+      "native_conservative_numeric_limits": {
+        "lateral_mps2": 2.0,
+        "acceleration_mps2": 0.65,
+        "braking_mps2": 0.85,
+        "steering_rad": 0.4,
+        "steering_rate_rad_s": 1.0
+      },
+      "conservative_numeric_screen_pass": true,
+      "caveat": "Numeric screening against stated native limits, not native file-loader acceptance or full dynamics feasibility",
+      "physical_safety_approved": false,
+      "driving_approved": false
+    }
+  },
+  "simulator_body": {
+    "width_m": 0.31,
+    "length_m": 0.58
+  },
+  "alignment": {
+    "configured_spawn_xy_m": [
+      0.0,
+      0.0
+    ],
+    "spawn_projection_s_m": 0.02499999999999705,
+    "racing_start_xy_m": [
+      -0.024999999999997052,
+      -0.668774
+    ],
+    "spawn_to_racing_start_m": 0.6692411098221626,
+    "reference_xy_at_spawn_progress_m": [
+      -3.469446951953614e-18,
+      -0.6689874146341462
+    ],
+    "spawn_lateral_target_error_m": 0.6689874146341462
+  },
+  "caveat": "Crossings detected on a 5 mm grid refined to <=1 micrometer in s; subgrid unseen runs and whole-body/swept-volume safety are not certified. Geometry is unchanged by speed reduction."
+}

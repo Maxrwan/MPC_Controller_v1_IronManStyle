@@ -1,0 +1,56 @@
+{
+  "boundary_hash": "4b4ba85fac93f3ba",
+  "columns": [
+    "s_track_m",
+    "e_y_ref_m",
+    "e_psi_ref_rad",
+    "kappa_ref_1pm",
+    "v_ref_mps"
+  ],
+  "csv_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+  "derivative_version": "levine-constant-1mps-offline-v1",
+  "driving_approved": false,
+  "format_version": 1,
+  "lap_length": 62.77379646790066,
+  "n_points": 1255,
+  "problems": [],
+  "producer_assumptions": {
+    "margin": 0.25,
+    "vehicle_config_hash": null,
+    "vehicle_limits": {
+      "a_accel_max": 2.0,
+      "a_brake_max": 3.0,
+      "g": 9.81,
+      "mu": 1.0,
+      "v_max": 6.0,
+      "v_min": 0.5
+    }
+  },
+  "producer_validated_release": false,
+  "provenance": {
+    "derivative_csv_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+    "geometry_columns_unchanged": true,
+    "installed_lap_length_m": 62.77379646790066,
+    "line_endings": "LF",
+    "normalized_csv_sha256": "010b7ba2f297ca2c8043db33586a0bb0f991f29d28b4f6bb5109ee9636576f50",
+    "original_as_crlf_sha256": "2ae9ced02b40e91a5d34b725f527530b42c4bc41271b3edd9af6535d75d23909",
+    "original_csv_sha256": "010b7ba2f297ca2c8043db33586a0bb0f991f29d28b4f6bb5109ee9636576f50",
+    "original_metadata_sha256": "1ba6fbde404100a77452e7bade6c446d485ecbc979026307d7f88a76a03f2242",
+    "period_correction_m": 4.679006622154702e-07,
+    "producer_expected_csv_sha256": "2ae9ced02b40e91a5d34b725f527530b42c4bc41271b3edd9af6535d75d23909",
+    "source_lap_length_m": 62.773796,
+    "speed_transformation": "constant_1.0_mps_offline_only"
+  },
+  "semantics": {
+    "acceleration": "omitted_total_longitudinal_force_over_mass_target_zero",
+    "frame": "map; Frenet left-positive; radians CCW",
+    "interpolation": "periodic_linear_channels_unwrapped_relative_heading",
+    "progress": "installed_apex_track_centerline_arc_length_m",
+    "speed": "body_longitudinal_mps_zero_nominal_sideslip",
+    "units": "SI"
+  },
+  "track_hash": "a44e46d238cf50c2",
+  "track_id": "levine",
+  "valid": true,
+  "validation_scope": "integrity and structural validity only; no inherited T6/physical approval"
+}

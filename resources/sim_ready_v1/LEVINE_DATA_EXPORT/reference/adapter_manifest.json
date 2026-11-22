@@ -1,0 +1,39 @@
+{
+  "driving_approved": false,
+  "offline_only": true,
+  "outputs": {
+    "planning_reference.csv": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+    "planning_reference_meta.json": "5e9673e88469a2ce06495121631b15103746ea9f7e1ec105a42d9deee76b4a03"
+  },
+  "producer_validated_release": false,
+  "provenance": {
+    "derivative_csv_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+    "geometry_columns_unchanged": true,
+    "installed_lap_length_m": 62.77379646790066,
+    "line_endings": "LF",
+    "normalized_csv_sha256": "010b7ba2f297ca2c8043db33586a0bb0f991f29d28b4f6bb5109ee9636576f50",
+    "original_as_crlf_sha256": "2ae9ced02b40e91a5d34b725f527530b42c4bc41271b3edd9af6535d75d23909",
+    "original_csv_sha256": "010b7ba2f297ca2c8043db33586a0bb0f991f29d28b4f6bb5109ee9636576f50",
+    "original_metadata_sha256": "1ba6fbde404100a77452e7bade6c446d485ecbc979026307d7f88a76a03f2242",
+    "period_correction_m": 4.679006622154702e-07,
+    "producer_expected_csv_sha256": "2ae9ced02b40e91a5d34b725f527530b42c4bc41271b3edd9af6535d75d23909",
+    "source_lap_length_m": 62.773796,
+    "speed_transformation": "constant_1.0_mps_offline_only"
+  },
+  "schema": "apex.planning-adapter/1",
+  "semantics": {
+    "acceleration": "omitted_total_longitudinal_force_over_mass_target_zero",
+    "frame": "map; Frenet left-positive; radians CCW",
+    "interpolation": "periodic_linear_channels_unwrapped_relative_heading",
+    "progress": "installed_apex_track_centerline_arc_length_m",
+    "speed": "body_longitudinal_mps_zero_nominal_sideslip",
+    "units": "SI"
+  },
+  "track": {
+    "boundary_hash": "4b4ba85fac93f3ba",
+    "lap_length_m": 62.77379646790066,
+    "track_hash": "a44e46d238cf50c2",
+    "track_id": "levine"
+  },
+  "version": "levine-constant-1mps-offline-v1"
+}

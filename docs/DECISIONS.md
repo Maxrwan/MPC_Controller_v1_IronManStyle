@@ -1067,3 +1067,35 @@ measured smoke with valid scientific/finalization gates. Milestone candidate is 
 Engineering/Primary disposition. Original failures and claims remain. No formal Verification,
 external Simulation integration, physical Safety or embedded qualification is implied. All
 conditional numerical allowances are now consumed.
+
+## ADR-166 — SIM-READY-V1 extends W1 without changing scientific source
+
+2026-11-22. Primary authorizes a dedicated W1-derived Linux Control integration module,
+explicit simulation held-feedback mode and conditional single2s Levine smoke. The fresh
+branch starts at W1 Verification delivery19073ddb; candidate90e20cb and executablee577f2c
+remain distinct from accepted scientific baseline48adbdf. Existing scientific and W1 files
+are preserved, as are original resource folders and historical evidence.
+
+The additive Session subclasses W1 only for explicitly configured20/10ms sample admission
+and restoration of the actual previous applied command after proposal-only tracker calls.
+Strict default timing delegates unchanged to W1. Native tracker equations, gain lookup,
+prediction and packet buffer are reused. A facade holds the genuine local preparation token
+until a separate release+100ms availability event; Simulation owns scheduling/physics/latching.
+One pending preparation, same-event exact checked native-pair caller reports and explicit
+inhibition bound authority. No concurrent worker is needed for offline simulation time.
+
+Levine uses unmodified supplied providers and exact copied byte identities, with original
+Frenet clipping, reference signs, unwrapped progress and0.08m tracker margin. The original
+N8/0.1s/four-substep synthetic composition is preserved with a separately identified reference.
+R1–R3 and moving-start/actual-input approval remain open; no moving run is admitted by loading.
+
+A separate Primary patch-version amendment permits individually verified Linux ARM64
+CPython3.12.14 without replacing3.12.16 or Darwin admission. The available Pi image is a
+distinct alternative to the absent supplied MPC sidecar; exact image/executable/runtime-only
+distribution identities are pinned separately. Original solver options remain unchanged.
+Native admission checks actual RECORD/import/ELF/plugin/backend/thread identities; version
+matches alone are not binary equivalence. Host tooling is separate from the runtime closure.
+
+Implementation/test/handoff detail: [SIM-READY-V1 guide](sim_ready/README.md). This decision
+does not accept an external closed loop, waive clearance, authorize extra numerical tests,
+or change model parameters, physical safety requirements, ROS adapters or engine conversion.

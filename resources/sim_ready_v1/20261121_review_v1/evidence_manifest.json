@@ -1,0 +1,894 @@
+{
+  "date": "2026-11-21",
+  "status": "VERIFIED",
+  "artifacts": [
+    {
+      "id": "E001",
+      "path": "apex_ws/src/apex_sim_integration/config/integration.yaml",
+      "sha256": "5c8b1fd09c763da72c929b22f6af5793c0968e5339fa836b3ef1545c8b6447a9",
+      "bytes": 688,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E002",
+      "path": "apex_ws/src/f1tenth_gym_ros/config/sim.yaml",
+      "sha256": "663d8d30fa2b2c4cd04d1d8f57c5bd09f0e5b16de998665a07c47e75cfa16259",
+      "bytes": 1930,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E003",
+      "path": "apex_ws/src/f1tenth_gym_ros/f1tenth_gym_ros/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E004",
+      "path": "apex_ws/src/f1tenth_gym_ros/f1tenth_gym_ros/gym_bridge.py",
+      "sha256": "770a3528382b7ea30ca5c098626a412581618b122851338a99bb93e251538564",
+      "bytes": 28701,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E005",
+      "path": "apex_ws/src/f1tenth_gym_ros/f1tenth_gym_ros/step_truth.py",
+      "sha256": "4976ad74ff5cd8cc09220eac0d19e70c3b418c669d6da55332c03ccab193cd8f",
+      "bytes": 16352,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E006",
+      "path": "apex_ws/src/f1tenth_gym_ros/f1tenth_gym_ros/truth_ros.py",
+      "sha256": "058e062bad6d4da1091b00c9c009e9a7987d9efc6c8a0b953796408bb3741fe5",
+      "bytes": 2389,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E007",
+      "path": "apex_ws/src/f1tenth_gym_ros/launch/humble_simulator.launch.py",
+      "sha256": "68d483d43eaaaa0dfa6598aaa16591b7b7259a7853718f0be4e6ca25ce669ef5",
+      "bytes": 3436,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E008",
+      "path": "apex_ws/src/f1tenth_gym_ros/maps/Spielberg_map.png",
+      "sha256": "3378ea1da231e00b4c41015311f7f3a63fb62420d8c54aaa23b6d1ca7c947e56",
+      "bytes": 62176,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E009",
+      "path": "apex_ws/src/f1tenth_gym_ros/maps/Spielberg_map.yaml",
+      "sha256": "86c0eb7546bb035ee6e0173eddc8a2953f8c079944acd28374856f8cc245f6f1",
+      "bytes": 154,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E010",
+      "path": "apex_ws/src/f1tenth_gym_ros/maps/levine.png",
+      "sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "bytes": 13273,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E011",
+      "path": "apex_ws/src/f1tenth_gym_ros/maps/levine.yaml",
+      "sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "bytes": 132,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E012",
+      "path": "apex_ws/src/f1tenth_gym_ros/package.xml",
+      "sha256": "9f5b4ba3856cf4db0edd105d50ade68dc57dcac2bb55eaf9032b80e904b40b78",
+      "bytes": 1441,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E013",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/__init__.py",
+      "sha256": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+      "bytes": 971,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E014",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/boundaries.py",
+      "sha256": "91fa0a543bddc8c683480b98c17a48121444009eacc403ebea01c9052ee0485c",
+      "bytes": 14134,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E015",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/boundary_io.py",
+      "sha256": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+      "bytes": 1721,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E016",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/frenet.py",
+      "sha256": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+      "bytes": 13819,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E017",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/track.py",
+      "sha256": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+      "bytes": 5494,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E018",
+      "path": "apex_ws/src/grad_perception/apex_track/apex_track/vectors.py",
+      "sha256": "30dae5bbbe2a27c6ea925c51c8ac62b8aebfef87f9b5ee1075ed85687ec93d31",
+      "bytes": 5556,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E019",
+      "path": "apex_ws/src/grad_perception/apex_track/tracks/levine/boundaries.csv",
+      "sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "bytes": 32920,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E020",
+      "path": "apex_ws/src/grad_perception/apex_track/tracks/levine/centerline.csv",
+      "sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "bytes": 4209,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E021",
+      "path": "apex_ws/src/grad_perception/apex_track/tracks/levine/test_vectors.csv",
+      "sha256": "d3105bcd2b5130f56c30f63f5e27dce50ee94ad36d388547af0b35f81ea3fa95",
+      "bytes": 1947,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E022",
+      "path": "apex_ws/src/grad_perception/apex_track/tracks/levine/track.yaml",
+      "sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "bytes": 471,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E023",
+      "path": "apex_ws/src/pure_pursuit_ground_truth/config/pure_pursuit.yaml",
+      "sha256": "962a86279c9fb3b30958236db1fc21e261587c2e1c334af4de11f07d2f68fc29",
+      "bytes": 1269,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E024",
+      "path": "docker/humble/Dockerfile",
+      "sha256": "23a9da9e395ed777fdec1544b93ef41668496751ed7ce1ba13fc07f89aadfafe",
+      "bytes": 5878,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E025",
+      "path": "docker/humble/compose.yaml",
+      "sha256": "1f147c3d3d643e9ffb943638a6f9b7d0a1a01502e840040ae9c053b6e3acb82d",
+      "bytes": 1486,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E026",
+      "path": "docker/humble/dependencies.lock",
+      "sha256": "da75c88397c323a8840ab457c700915114d49ecce42600adad77d8772ab308e2",
+      "bytes": 1788,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E027",
+      "path": "docker/mpc/Dockerfile",
+      "sha256": "d4c7177b13cb49bb568056d5964431307a33005340d1489f2b6bf0e02967acb3",
+      "bytes": 3948,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E028",
+      "path": "docker/mpc/compose.yaml",
+      "sha256": "ea13f952919c7d3022aabb1cec96edfd4cae2e71118df1b4c95262254e3664f2",
+      "bytes": 1002,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E029",
+      "path": "docker/mpc/requirements-linux-arm64.lock",
+      "sha256": "bdd1a8b6bb645e2a3fc2cc990eadf668edd06728a84341d6bd229d279b8a2fab",
+      "bytes": 3328,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E030",
+      "path": "docker/mpc/wheel_sources.json",
+      "sha256": "ccc134821f69ba6c4a3fdc2f85ce0055c95441ead4d47755ccca3e321876268e",
+      "bytes": 14117,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E031",
+      "path": "docker/mpc_phase6/compose.override.yaml",
+      "sha256": "24dd127e527945c315d5346b1cb414fff419d3c0757e0c568601d95ae7b41071",
+      "bytes": 845,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E032",
+      "path": "docs/MPC_DOCKER_SIDECAR_SETUP.md",
+      "sha256": "f1c88af6f01a9aae4e2717f50fd0322e9d3a3dd2aa0a1e486b494ebd7c7176dc",
+      "bytes": 25159,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E033",
+      "path": "docs/MPC_PHASE4_SOLVER_AND_TRUTH_REPORT.md",
+      "sha256": "59e485608b67031fd39e6e7250cff28bcff197e8ec5292925c8693719420b7e2",
+      "bytes": 21032,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E034",
+      "path": "docs/MPC_PHASE5_TRUTH_PUBLICATION_REPORT.md",
+      "sha256": "7670bf34bc65b468ff14b2c53698fff3fad43fa6a0ace44c75452788c4d514ea",
+      "bytes": 24455,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E035",
+      "path": "docs/MPC_PHASE6_STATE_HANDOFF_REPORT.md",
+      "sha256": "888804df4aeccf1b939e37609331f50205e9141c1fae10d082d5e0ab3b8ade68",
+      "bytes": 24029,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E036",
+      "path": "docs/MPC_PHASE7A_SHADOW_RUNNER_REPORT.md",
+      "sha256": "165f5adc07e36fd1573f4ad4d05510f902cb0f627743762cbb04d7b7c8a7fd0e",
+      "bytes": 21267,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E037",
+      "path": "docs/MPC_PHASE7B2_W1_SOURCE_INTEGRATION_PLAN.md",
+      "sha256": "2b2d01d5a80c412c8d935bc333aba70330537375e86ffa82c01da8e998ad651e",
+      "bytes": 32399,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E038",
+      "path": "docs/MPC_PHASE7B3_TIMING_AND_INTERFACE_REPORT.md",
+      "sha256": "f48aceb370a6347ab04f905bac16a53db1368e972f4ba6394304bc8d04a64990",
+      "bytes": 25746,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E039",
+      "path": "docs/MPC_PHASE7B4_PORT_AND_RUNTIME_SPEC.md",
+      "sha256": "ce957f6f8bdf27d53f67bd5dc4bd21235ebefbcfd13fb24acd336ffa4c103765",
+      "bytes": 59848,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E040",
+      "path": "docs/MPC_PHASE7B_CONTROL_RECONCILIATION.md",
+      "sha256": "c2ad0e17c57313600152d91bb35dd491f14be05a709dcd16c06df2c51d42e3a0",
+      "bytes": 45645,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E041",
+      "path": "docs/PATH_PLANNING_PHASE1_VALIDATION.md",
+      "sha256": "dc1165ff972bb82f79baa9506e16b504a632a51a9e74b161b2ca7099a4330f7b",
+      "bytes": 27327,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E042",
+      "path": "docs/PATH_PLANNING_PHASE2_ADAPTER_REPORT.md",
+      "sha256": "370ce9e3a639eacabf65f8222a459095576d9c814c081aec1e1629d897b9776e",
+      "bytes": 22068,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E043",
+      "path": "docs/SIMULATOR_TIMING_RESOLUTION.md",
+      "sha256": "0e14a32434c5ab68c348633d9710601ab7297f844cce3c008b0cdca8766a525a",
+      "bytes": 18447,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E044",
+      "path": "docs/mpc_phase5/STEP_TRUTH_V2_CONTRACT.md",
+      "sha256": "88a232d41a98203a159aa2e13fe0a1d94c8d1a36179eeaa68b33acef8dc69b1e",
+      "bytes": 9440,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E045",
+      "path": "docs/mpc_phase6/STATE_HANDOFF_V1_CONTRACT.md",
+      "sha256": "81e4a1119dee03da8644c30ca08e9a28d35bd8a75d02e5eb6e112e9cac741706",
+      "bytes": 8352,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E046",
+      "path": "docs/path_planning_phase1/validation.json",
+      "sha256": "01467c828861353e29c4a8cd55833f49d9f5a01109bef52ed2cdbc86ae5ab124",
+      "bytes": 9241,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E047",
+      "path": "docs/path_planning_phase2/audit.json",
+      "sha256": "3c6967678bb15cfac406b37e3d90c387d4b9460516638d1cc3591e935c9a229f",
+      "bytes": 10995,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E048",
+      "path": "docs/path_planning_phase2/clearance_regions.csv",
+      "sha256": "2d0f9dbccfff15669053a3738f0049bc121744e723f25531bc65166ba833fa20",
+      "bytes": 552,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E049",
+      "path": "docs/path_planning_phase2/clearance_regions.png",
+      "sha256": "9d013b72c49f04d0438d7060cbf29399e1f07a21e9a3c12e65a23e7f34d451f3",
+      "bytes": 147057,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E050",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/docs/pre_sid/preintegration/LOCAL_INTERFACE.md",
+      "sha256": "3a5cb162a02a1f8f75c58238883dbc09171e2e217280d657063466021f578851",
+      "bytes": 5995,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E051",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/docs/pre_sid/preintegration/PREINTEGRATION_PLAN.md",
+      "sha256": "fc9a0e771680b41a80eff1af07600d2f63485d5e7411ba948ee7554838f3157b",
+      "bytes": 67579,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E052",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/docs/pre_sid/preintegration/WORK.md",
+      "sha256": "13f5617b92522677ac57abcd3ac6cf3ab9324aa746aab22785a4dde3e5f463b6",
+      "bytes": 24267,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E053",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/src/apex/preintegration/local.py",
+      "sha256": "dda7d415a9474c2c47f3e5a58962a3c2e84966dbb06d228709b5626f88e11c6c",
+      "bytes": 4629,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E054",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/src/apex/preintegration/profile.py",
+      "sha256": "b4cb3411e586df225775b08a8bfa5414e6b73741e9bbae594ce5d639e4cdd093",
+      "bytes": 15358,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E055",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/src/apex/preintegration/records.py",
+      "sha256": "3224967ca26d3bc37af14e08a0308e25e59f00dfeb22b4395f3c7c97ac8c5d66",
+      "bytes": 1905,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E056",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/src/apex/preintegration/session.py",
+      "sha256": "c52205678b8cffa67d3a685cb1be5c9fd0aa31922f37cad5444a4b2e4dc6e924",
+      "bytes": 14081,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E057",
+      "path": "external/control_w1/90e20cbe7abeed3d08c8f55d26886dd28ae75b19/src/apex/preintegration/validation.py",
+      "sha256": "5e20e706da76281e499fa0010ccfefb2770796e07c601e8a19c5cad29270c2ef",
+      "bytes": 3244,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E058",
+      "path": "external/mpc_source/src/apex/control/trajectory/tracker.py",
+      "sha256": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27",
+      "bytes": 4703,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E059",
+      "path": "external/mpc_source/src/apex/state.py",
+      "sha256": "b2b16555f8ae83f041ee821906305accc56010b643bb3fa514f90a8a17e66862",
+      "bytes": 1311,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E060",
+      "path": "external/path_planning/out/run_perception_levine/t5/planning_reference.csv",
+      "sha256": "010b7ba2f297ca2c8043db33586a0bb0f991f29d28b4f6bb5109ee9636576f50",
+      "bytes": 59624,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E061",
+      "path": "external/path_planning/out/run_perception_levine/t5/planning_reference_meta.json",
+      "sha256": "1ba6fbde404100a77452e7bade6c446d485ecbc979026307d7f88a76a03f2242",
+      "bytes": 1592,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E062",
+      "path": "external/path_planning/out/run_perception_levine/t6/feasibility_report.json",
+      "sha256": "60037a6355322d5221e62cec4c75607f32f0d8184e5eaa049e8604d3442ff260",
+      "bytes": 4689,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E063",
+      "path": "external/path_planning/t5_reference/loader.py",
+      "sha256": "f9b816cde511ad0d6f619cf43678f206b08220b2aadc18c16fd4f94ff8e049c4",
+      "bytes": 3909,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E064",
+      "path": "references/levine/README.md",
+      "sha256": "9ebdefd6968744237c552a1bec7c4ebfbd811fa3c3eed4371ffe2369514f5c8d",
+      "bytes": 1320,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E065",
+      "path": "runs/mpc_docker_sidecar/installed_geometry_check/comparison.json",
+      "sha256": "d09e18a68c972d1a5fa869b854d006eaac33ab40d0f8707040ad23a8ef48db07",
+      "bytes": 1270,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E066",
+      "path": "runs/mpc_docker_sidecar/output/phase7a/accepted-v1/integration/summary.json",
+      "sha256": "1b846c0046e9bfd08853f1ddd38528d971b8aa581a2315f781e343a16386c034",
+      "bytes": 9481,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E067",
+      "path": "runs/mpc_docker_sidecar/output/validation-v2/environment.json",
+      "sha256": "f872a31d2b1d54a900f4af73a96212667c45e854a7a0eaf411ebfe81131417c4",
+      "bytes": 2892,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E068",
+      "path": "runs/mpc_docker_sidecar/output/validation-v2/tests.xml",
+      "sha256": "2d6808b8d215e82e0eb2e6e63f1a2359939a3cbaf663407ef8bbbfe50a73ba46",
+      "bytes": 75325,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E069",
+      "path": "runs/mpc_phase5/engine_sources/base_classes.py",
+      "sha256": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+      "bytes": 22787,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E070",
+      "path": "runs/mpc_phase5/engine_sources/dynamic_models.py",
+      "sha256": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+      "bytes": 18191,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E071",
+      "path": "runs/mpc_phase5/engine_sources/f110_env.py",
+      "sha256": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436",
+      "bytes": 14714,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E072",
+      "path": "runs/mpc_phase5/engine_sources/laser_models.py",
+      "sha256": "0130b9d354972fe2876666d6c0b801e9562e694d7f8011d63badd8471f605730",
+      "bytes": 23357,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E073",
+      "path": "runs/mpc_phase7b2/sidecar_environment.json",
+      "sha256": "e4b5e34104f2611da3cd63dc376d7d446c6170df9cfbb11c011cf940a08fa824",
+      "bytes": 1266,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E074",
+      "path": "runs/mpc_phase7b2/static_audit.json",
+      "sha256": "71100b628b0d86093282889b183921331adee48e2b8371504fd1ce372becdff2",
+      "bytes": 3158,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E075",
+      "path": "runs/mpc_phase7b3/accepted-v1/summary.json",
+      "sha256": "fff77b60b61296e9d9a605b9a8a20d9e04be4750f2c1c14b5ee9022b7d0fa591",
+      "bytes": 6082,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E076",
+      "path": "runs/mpc_phase7b3/accepted-v1/tests.json",
+      "sha256": "bcdd7e028fd2d5538657eb34c3e40cd6a33f68017dbd1a5f4e859e8d28a9db7f",
+      "bytes": 6595,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E077",
+      "path": "runs/mpc_phase7b4/decision_register.json",
+      "sha256": "b5d5c835680b706ba4de8f18ff9470dc900b01073cdfd369a8aa9389f3872aec",
+      "bytes": 2903,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E078",
+      "path": "runs/path_planning_phase2/humble_tests.xml",
+      "sha256": "06737daa008eb4a265680e0a0f855ba4c12687951fea1907d53907fb2d78715a",
+      "bytes": 10749,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E079",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/__init__.py",
+      "sha256": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+      "bytes": 971,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E080",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/boundaries.py",
+      "sha256": "91fa0a543bddc8c683480b98c17a48121444009eacc403ebea01c9052ee0485c",
+      "bytes": 14134,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E081",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/boundary_io.py",
+      "sha256": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+      "bytes": 1721,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E082",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/frenet.py",
+      "sha256": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+      "bytes": 13819,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E083",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/track.py",
+      "sha256": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+      "bytes": 5494,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E084",
+      "path": "runs/path_planning_phase2/installed_export/apex_track/vectors.py",
+      "sha256": "30dae5bbbe2a27c6ea925c51c8ac62b8aebfef87f9b5ee1075ed85687ec93d31",
+      "bytes": 5556,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E085",
+      "path": "runs/path_planning_phase2/installed_export/levine/boundaries.csv",
+      "sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "bytes": 32920,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E086",
+      "path": "runs/path_planning_phase2/installed_export/levine/centerline.csv",
+      "sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "bytes": 4209,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E087",
+      "path": "runs/path_planning_phase2/installed_export/levine/test_vectors.csv",
+      "sha256": "d3105bcd2b5130f56c30f63f5e27dce50ee94ad36d388547af0b35f81ea3fa95",
+      "bytes": 1947,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E088",
+      "path": "runs/path_planning_phase2/installed_export/levine/track.yaml",
+      "sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "bytes": 471,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E089",
+      "path": "runs/path_planning_phase2/installed_geometry_oracle.json",
+      "sha256": "6e66086619abd79d4870cf5c73e6d8c5ba33264d0ba7e876216b657f6da63a2b",
+      "bytes": 495087,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E090",
+      "path": "runs/path_planning_phase2/mpc_tests.xml",
+      "sha256": "cc5f837cffc113b7afac02e1d79e72ae34ca3cb66d64605ecaf86f6235746efb",
+      "bytes": 8545,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E091",
+      "path": "tools/mpc_contract/__init__.py",
+      "sha256": "7a1811df2078c43fc04d1855e2c91112bf6a49941b9e4cccf021c78824a74210",
+      "bytes": 81,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E092",
+      "path": "tools/mpc_contract/core.py",
+      "sha256": "d2582301cad5bb58db7b659c68c864f7d8127e586bbfd72b012eae1cea28b2cb",
+      "bytes": 11848,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E093",
+      "path": "tools/mpc_contract/experiments.py",
+      "sha256": "16330a07f02ab28c8eb6bbcb9d3780124fb7522c7fddebd9df39ff1c107a86cb",
+      "bytes": 6426,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E094",
+      "path": "tools/mpc_contract/fixtures.py",
+      "sha256": "04e7d3c0e322965db7cc995acf9df2ce5d90f795e8ac7d023dc3e74c2946095b",
+      "bytes": 4366,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E095",
+      "path": "tools/mpc_contract/isolation.py",
+      "sha256": "ae7d492e5ae9e3376c88111f374c08978724877cba2203622e71fc2eea71bd17",
+      "bytes": 748,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E096",
+      "path": "tools/mpc_contract/shadow.py",
+      "sha256": "892c3f2c712ba63b2c60f291936d0288e6d13899d8ebbad8b6ecace339ad6a4f",
+      "bytes": 1472,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E097",
+      "path": "tools/mpc_handoff/__init__.py",
+      "sha256": "5bdca1532ea620a5935cb84ea79747a9f62770458d0ef9d1f9875bea2ab1718c",
+      "bytes": 161,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E098",
+      "path": "tools/mpc_handoff/core.py",
+      "sha256": "58d798c13d77317968e31c44947b5d1fcfe53be8f09f9905da1673c4b7dce143",
+      "bytes": 10534,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E099",
+      "path": "tools/mpc_handoff/fixtures.py",
+      "sha256": "74c7bd696c52ae1f19ba57edf3a773912c87a402361c36d3e66e40970a834feb",
+      "bytes": 1295,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E100",
+      "path": "tools/mpc_handoff/offline.py",
+      "sha256": "75674f68c2f3bd91948f8ff878ad4d4dc76636a291ecd042c017c5d2312f1271",
+      "bytes": 8444,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E101",
+      "path": "tools/mpc_handoff/protocol.py",
+      "sha256": "94346a8a0fbe43db64657adf20c4a3f884a857ab61782a80b0c73b3e6d85b471",
+      "bytes": 11914,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E102",
+      "path": "tools/mpc_handoff/replay.py",
+      "sha256": "d51d54f20157366a06b9a7ad5f15523fbb52c7a4c2b175d5ab0f365041c48ff9",
+      "bytes": 2642,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E103",
+      "path": "tools/mpc_handoff/ros_consumer.py",
+      "sha256": "a6b436989ee73dde414dcdb3138cd8bea07d6502f28a9736b0fd63bf72f8dd7e",
+      "bytes": 3340,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E104",
+      "path": "tools/mpc_handoff/runtime.py",
+      "sha256": "503c5b4494f4c573fa1d674dd903c9f843fd85fd8937d0c4cf5d9da1224e6947",
+      "bytes": 2765,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E105",
+      "path": "tools/mpc_handoff/transport.py",
+      "sha256": "3f3ee82ec73535edfc23de33eb433f4f66e3aa465747cb4dae0f38e6e7209e16",
+      "bytes": 6681,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E106",
+      "path": "tools/planning_adapter/README.md",
+      "sha256": "a9b06d3adc00eae82b747e4e2cfdad93b0db05a36686521831f39777bd400c62",
+      "bytes": 2733,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E107",
+      "path": "tools/planning_adapter/__init__.py",
+      "sha256": "f6168b6792c3347b1fd844d88bd3dd0356c8eb55b56cf5fdc2dc485e1d16322d",
+      "bytes": 271,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E108",
+      "path": "tools/planning_adapter/derive.py",
+      "sha256": "f3e5c86f397522304dcc1c7e7cbcba977d1cda93f1ec673a22f44baae8cd8d63",
+      "bytes": 4397,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E109",
+      "path": "tools/planning_adapter/reference.py",
+      "sha256": "3ee40b11cfc04948edfafc1b5e701b443d1b36a93365583f590000bbbc058969",
+      "bytes": 6194,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E110",
+      "path": "tools/planning_adapter/regions.py",
+      "sha256": "87408d3ca42508e0df903b1dbdc6e6c1134ecc9a517158d367484847256cc428",
+      "bytes": 2126,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    },
+    {
+      "id": "E111",
+      "path": "tools/planning_adapter/track.py",
+      "sha256": "80f1db46c83077b0894ef66f76c55191c5275654b982d5ea628bffcb4298a328",
+      "bytes": 3286,
+      "status": "VERIFIED",
+      "scope": "current file bytes; historical contents do not imply current runtime or approval"
+    }
+  ]
+}

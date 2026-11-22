@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-21",
+  "authoritative_inventory_directory": "docs/simulation_control_handoff/20261121_review_v1",
+  "authoritative_handoff_sha256": "878865b399b18b1a8b6c29ef794518d22f68b3aff71f3589b76e804b72bdaeff",
+  "authoritative_index_sha256": "816bebdf1c81aba151d1815d84e9666ea64146ca6b1a96255fdb92aff3fe59ef",
+  "reference_version": "levine-constant-1mps-offline-v1",
+  "copies": [
+    {
+      "export_path": "track/track.yaml",
+      "original_project_path": "runs/path_planning_phase2/installed_export/levine/track.yaml",
+      "original_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "export_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "inventory_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+      "bytes": 471
+    },
+    {
+      "export_path": "track/centerline.csv",
+      "original_project_path": "runs/path_planning_phase2/installed_export/levine/centerline.csv",
+      "original_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "export_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "inventory_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+      "bytes": 4209
+    },
+    {
+      "export_path": "track/boundaries.csv",
+      "original_project_path": "runs/path_planning_phase2/installed_export/levine/boundaries.csv",
+      "original_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "export_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "inventory_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+      "bytes": 32920
+    },
+    {
+      "export_path": "reference/planning_reference.csv",
+      "original_project_path": "references/levine/constant_1mps_v1/planning_reference.csv",
+      "original_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+      "export_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+      "inventory_sha256": null,
+      "bytes": 59624
+    },
+    {
+      "export_path": "reference/planning_reference_meta.json",
+      "original_project_path": "references/levine/constant_1mps_v1/planning_reference_meta.json",
+      "original_sha256": "5e9673e88469a2ce06495121631b15103746ea9f7e1ec105a42d9deee76b4a03",
+      "export_sha256": "5e9673e88469a2ce06495121631b15103746ea9f7e1ec105a42d9deee76b4a03",
+      "inventory_sha256": null,
+      "bytes": 2129
+    },
+    {
+      "export_path": "reference/adapter_manifest.json",
+      "original_project_path": "references/levine/constant_1mps_v1/adapter_manifest.json",
+      "original_sha256": "036c5d38920d2e85280ea5839b132fa03f289d237fb1e97b970e04cb2865d8e7",
+      "export_sha256": "036c5d38920d2e85280ea5839b132fa03f289d237fb1e97b970e04cb2865d8e7",
+      "inventory_sha256": null,
+      "bytes": 1815
+    },
+    {
+      "export_path": "python/apex_track/__init__.py",
+      "original_project_path": "runs/path_planning_phase2/installed_export/apex_track/__init__.py",
+      "original_sha256": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+      "export_sha256": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+      "inventory_sha256": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+      "bytes": 971
+    },
+    {
+      "export_path": "python/apex_track/track.py",
+      "original_project_path": "runs/path_planning_phase2/installed_export/apex_track/track.py",
+      "original_sha256": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+      "export_sha256": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+      "inventory_sha256": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+      "bytes": 5494
+    },
+    {
+      "export_path": "python/apex_track/frenet.py",
+      "original_project_path": "runs/path_planning_phase2/installed_export/apex_track/frenet.py",
+      "original_sha256": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+      "export_sha256": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+      "inventory_sha256": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+      "bytes": 13819
+    },
+    {
+      "export_path": "python/apex_track/boundary_io.py",
+      "original_project_path": "runs/path_planning_phase2/installed_export/apex_track/boundary_io.py",
+      "original_sha256": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+      "export_sha256": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+      "inventory_sha256": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+      "bytes": 1721
+    },
+    {
+      "export_path": "python/planning_adapter/__init__.py",
+      "original_project_path": "tools/planning_adapter/__init__.py",
+      "original_sha256": "f6168b6792c3347b1fd844d88bd3dd0356c8eb55b56cf5fdc2dc485e1d16322d",
+      "export_sha256": "f6168b6792c3347b1fd844d88bd3dd0356c8eb55b56cf5fdc2dc485e1d16322d",
+      "inventory_sha256": "f6168b6792c3347b1fd844d88bd3dd0356c8eb55b56cf5fdc2dc485e1d16322d",
+      "bytes": 271
+    },
+    {
+      "export_path": "python/planning_adapter/track.py",
+      "original_project_path": "tools/planning_adapter/track.py",
+      "original_sha256": "80f1db46c83077b0894ef66f76c55191c5275654b982d5ea628bffcb4298a328",
+      "export_sha256": "80f1db46c83077b0894ef66f76c55191c5275654b982d5ea628bffcb4298a328",
+      "inventory_sha256": "80f1db46c83077b0894ef66f76c55191c5275654b982d5ea628bffcb4298a328",
+      "bytes": 3286
+    },
+    {
+      "export_path": "python/planning_adapter/reference.py",
+      "original_project_path": "tools/planning_adapter/reference.py",
+      "original_sha256": "3ee40b11cfc04948edfafc1b5e701b443d1b36a93365583f590000bbbc058969",
+      "export_sha256": "3ee40b11cfc04948edfafc1b5e701b443d1b36a93365583f590000bbbc058969",
+      "inventory_sha256": "3ee40b11cfc04948edfafc1b5e701b443d1b36a93365583f590000bbbc058969",
+      "bytes": 6194
+    },
+    {
+      "export_path": "python/planning_adapter/derive.py",
+      "original_project_path": "tools/planning_adapter/derive.py",
+      "original_sha256": "f3e5c86f397522304dcc1c7e7cbcba977d1cda93f1ec673a22f44baae8cd8d63",
+      "export_sha256": "f3e5c86f397522304dcc1c7e7cbcba977d1cda93f1ec673a22f44baae8cd8d63",
+      "inventory_sha256": "f3e5c86f397522304dcc1c7e7cbcba977d1cda93f1ec673a22f44baae8cd8d63",
+      "bytes": 4397
+    },
+    {
+      "export_path": "python/t5_reference/__init__.py",
+      "original_project_path": "external/path_planning/t5_reference/__init__.py",
+      "original_sha256": "e4444958d12d5a37ce86d93b4d957f248f836dba7e31cbbd3c1183d571e9e4f7",
+      "export_sha256": "e4444958d12d5a37ce86d93b4d957f248f836dba7e31cbbd3c1183d571e9e4f7",
+      "inventory_sha256": null,
+      "bytes": 626
+    },
+    {
+      "export_path": "python/t5_reference/loader.py",
+      "original_project_path": "external/path_planning/t5_reference/loader.py",
+      "original_sha256": "f9b816cde511ad0d6f619cf43678f206b08220b2aadc18c16fd4f94ff8e049c4",
+      "export_sha256": "f9b816cde511ad0d6f619cf43678f206b08220b2aadc18c16fd4f94ff8e049c4",
+      "inventory_sha256": "f9b816cde511ad0d6f619cf43678f206b08220b2aadc18c16fd4f94ff8e049c4",
+      "bytes": 3909
+    },
+    {
+      "export_path": "python/t5_reference/export.py",
+      "original_project_path": "external/path_planning/t5_reference/export.py",
+      "original_sha256": "f26706208afe8c4f9c5b40cb50c7819702d99c6a6ae0db5ae3ec4448c85c549f",
+      "export_sha256": "f26706208afe8c4f9c5b40cb50c7819702d99c6a6ae0db5ae3ec4448c85c549f",
+      "inventory_sha256": null,
+      "bytes": 6405
+    },
+    {
+      "export_path": "python/t5_reference/mapping.py",
+      "original_project_path": "external/path_planning/t5_reference/mapping.py",
+      "original_sha256": "3f28ce0173a6105ce7afe1dc5e15ab377609f07276dacddb08d2508d7abf82c3",
+      "export_sha256": "3f28ce0173a6105ce7afe1dc5e15ab377609f07276dacddb08d2508d7abf82c3",
+      "inventory_sha256": null,
+      "bytes": 7880
+    },
+    {
+      "export_path": "map/levine.png",
+      "original_project_path": "apex_ws/src/f1tenth_gym_ros/maps/levine.png",
+      "original_sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "export_sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "inventory_sha256": "f5983fdc8e1a2395f533502a582089d0c0b76835523f4d21a00982da4af2b29e",
+      "bytes": 13273
+    },
+    {
+      "export_path": "map/levine.yaml",
+      "original_project_path": "apex_ws/src/f1tenth_gym_ros/maps/levine.yaml",
+      "original_sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "export_sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "inventory_sha256": "6c422686da9fdc28ace3613aae31520102225516c2f09aea51b6aedce383c1fe",
+      "bytes": 132
+    },
+    {
+      "export_path": "evidence/audit.json",
+      "original_project_path": "docs/path_planning_phase2/audit.json",
+      "original_sha256": "3c6967678bb15cfac406b37e3d90c387d4b9460516638d1cc3591e935c9a229f",
+      "export_sha256": "3c6967678bb15cfac406b37e3d90c387d4b9460516638d1cc3591e935c9a229f",
+      "inventory_sha256": "3c6967678bb15cfac406b37e3d90c387d4b9460516638d1cc3591e935c9a229f",
+      "bytes": 10995
+    },
+    {
+      "export_path": "evidence/clearance_regions.csv",
+      "original_project_path": "docs/path_planning_phase2/clearance_regions.csv",
+      "original_sha256": "2d0f9dbccfff15669053a3738f0049bc121744e723f25531bc65166ba833fa20",
+      "export_sha256": "2d0f9dbccfff15669053a3738f0049bc121744e723f25531bc65166ba833fa20",
+      "inventory_sha256": "2d0f9dbccfff15669053a3738f0049bc121744e723f25531bc65166ba833fa20",
+      "bytes": 552
+    },
+    {
+      "export_path": "evidence/clearance_regions.png",
+      "original_project_path": "docs/path_planning_phase2/clearance_regions.png",
+      "original_sha256": "9d013b72c49f04d0438d7060cbf29399e1f07a21e9a3c12e65a23e7f34d451f3",
+      "export_sha256": "9d013b72c49f04d0438d7060cbf29399e1f07a21e9a3c12e65a23e7f34d451f3",
+      "inventory_sha256": "9d013b72c49f04d0438d7060cbf29399e1f07a21e9a3c12e65a23e7f34d451f3",
+      "bytes": 147057
+    },
+    {
+      "export_path": "LEVINE_REFERENCE_HANDOFF.md",
+      "original_project_path": "docs/simulation_control_handoff/20261121_review_v1/LEVINE_REFERENCE_HANDOFF.md",
+      "original_sha256": "878865b399b18b1a8b6c29ef794518d22f68b3aff71f3589b76e804b72bdaeff",
+      "export_sha256": "878865b399b18b1a8b6c29ef794518d22f68b3aff71f3589b76e804b72bdaeff",
+      "inventory_sha256": null,
+      "bytes": 9612
+    }
+  ]
+}

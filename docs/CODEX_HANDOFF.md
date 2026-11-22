@@ -1,3 +1,27 @@
+# SIM-READY-V1 — isolated Control implementation
+
+**WORK_COMPLETE_PENDING_REVIEW.** Branch `codex/sim-ready-v1`, based on W1 formal
+Verification delivery `19073ddb318d136f88b0fe45ca122da48fa0e535`; exact reviewed W1
+candidate `90e20cb`, executable producer `e577f2c`, frozen science `48adbdf`.
+All original W1/scientific files and supplied originals are preserved. Additive portable
+facade, explicit held-feedback Session, release/availability boundary, exact native-pair
+application reports, pinned Levine provider, bounded Linux admission/cleanup and fake-endpoint
+example are implemented. No ROS/Gym scheduler, model/parameter/equation/solver-option change.
+
+Initial focused software check:50 passed, no optimization calls. Independent Engineering Review
+and exact-revision native/interface verification follow within the current authorization.
+The separate runtime amendment is implemented as explicit3.12.14 and3.12.16 target policies.
+Available ARM64 image is `apex-pi-compute:v0` (`c0bc422a682f…`), not Simulation's supplied
+MPC sidecar (`a43d0d9209fa…`); native loaded-library/thread validation remains pending.
+
+Conditional2s Levine moving smoke NOT RUN: Planning/Safety clearance R1–R3 disposition,
+bounded moving-start approval and authentic initial actual input are absent. Historical W1
+claims remain consumed and unchanged. External Simulation adapter, model/CG alignment,
+engine conversion and step-owner termination remain separate joint integration work.
+See [module and integration guide](sim_ready/README.md). Delivery SHA/URL follows commit/push.
+
+---
+
 # PRE-INT-W1 — formal Verification delivery
 
 **CONTROL_PREINTEGRATION_VERIFIED_PENDING_PRIMARY_ACCEPTANCE — PASS.**
