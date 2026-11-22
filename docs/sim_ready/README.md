@@ -1,7 +1,8 @@
 # SIM-READY-V1 Control module
 
-WORK_COMPLETE_PENDING_REVIEW. Independent Engineering Review and exact-revision Linux
-native/interface verification are pending. The conditional moving smoke is NOT RUN:
+**SIM_READY_V1_CONTROL_MODULE_DELIVERED.** Independent Engineering Review and focused
+Verification passed implementation `4fe3a45e1138f4a5b5a0a26186f9e33e82a4bf04`.
+The containing delivery changes documentation/evidence only. The conditional moving smoke is NOT RUN:
 Planning/Safety R1–R3 disposition, bounded moving-start approval and an authentic initial
 applied-input seed are absent. No historical W1 allowance is reused.
 
@@ -42,7 +43,7 @@ Two distinct policies are retained:
 | Target | Identity and disposition |
 |---|---|
 | `linux_arm64` | Supplied Linux/aarch64 CPython 3.12.16 sidecar, exact 29 dependency pins plus explicitly admitted pip25.0.1; three supplied METADATA identities; not locally available |
-| `linux_arm64_py31214` | Available alternative `apex-pi-compute:v0`, immutable image `sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3`, exact CPython3.12.14 executable and ten runtime distributions; native verification pending |
+| `linux_arm64_py31214` | Verified alternative `apex-pi-compute:v0`, immutable image `sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3`, exact CPython3.12.14 executable and ten runtime distributions; native/interface Verification PASS |
 
 The available image is **not** Simulation's `apex-mpc:py312-arm64-v1`, whose supplied
 image ID is `sha256:a43d0d9209faebf5edd6175ccbd6546faf0873167cb5e180bef5042a87fe930a`.
@@ -197,3 +198,38 @@ The spawn is about0.669m away; the old0.30m/s cap conflicts with the dynamic min
 R1–R3 clearance, simulator CG/reference origin and moving-start approval remain Planning/
 Safety/Simulation responsibilities. Their absence blocks the conditional moving test. No retry,
 long lap, ROS/Gym movement, parameter/model change or physical safety claim is authorized here.
+
+## Verification and remaining owners
+
+[Independent review](ENGINEERING_REVIEW.md) passed corrected implementation4fe3a45.
+Fresh focused Verification:94 passed/0 failed/skipped, with optimizer construction denied;
+17 new Python paths pass lint/format. New timing/API/reference/runtime tests and original
+strict W1 Session/feedback tests are included. The historical scientific campaign was not
+repeated because the original scientific/W1 implementation and configurations are unchanged.
+
+The exact host-verified source export passed Linux ARM64 CPython3.12.14 native/interface
+admission:6197 installed RECORD member hashes;77 initially loaded native files including
+IPOPT3.14.19/MUMPS; actual one-thread NumPy/SciPy OpenBLAS pools and one OS thread before
+and after the interface checks. A separately labelled native getter probe confirmed1thread
+for CasADi's private OpenBLAS, which threadpoolctl does not enumerate. No binary-equivalence
+claim is made. Original N8 symbolic composition and Levine preview passed with a denying
+backend. The fake endpoint completed31 decisions,16 moving checked reports and one gated
+prelaunch report, with release/completion ordering and confirmed fake-owner shutdown.
+
+The container memory/PID caps, worker CPU/output caps and supervisor wall/cleanup checks
+passed; actual verification wall was5.22s, descriptive only. A separate fresh3.12.16-policy
+negative was correctly inhibited on the3.12.14 image and cleaned up. These are software/
+native admission checks, not numerical experiments or real-time performance measurements.
+
+[Machine record](verification.json) binds exact revisions, source/runtime identities, tests,
+limits and logs. [Evidence archive](verification_evidence.tar.gz) includes the hash-indexed
+native inventories and raw test/endpoint records for review after push. The local raw directory
+is `results/sim_ready_v1/verification_4fe3a45/`. The containing delivery changes documentation
+and evidence only; runtime/source/test bytes equal the reviewed implementation.
+
+Control-owned implementation is delivered. Simulation owns its external adapter, actual
+sidecar enrollment, scheduler, engine conversion/native applied-input observability,
+world/Frenet/CG alignment and enforced no-more-steps termination. Planning/Safety own R1–R3
+and permitted moving-start conditions. The supplied3.12.16 sidecar remains untested because
+that distinct image is absent. The single local2s allowance has not been consumed; no new
+optimization, local moving smoke or external closed-loop run occurred in this assignment.

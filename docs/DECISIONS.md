@@ -1107,3 +1107,10 @@ wall duration before moving commands. Retain original urgent demand observation/
 expose eligible genuine-state release requests to Simulation's scheduler. The Git-free alternative
 image uses an explicit host-Git-verified source export, anchored by a separately supplied SHA256;
 there is no implicit fallback or source-admission weakening.
+
+Final focused Engineering Review passed implementation4fe3a45. Fresh Verification passed94
+software tests and a bounded Linux ARM64/Python3.12.14 native/interface probe with original
+N8 symbolic composition and denied optimization. Installed/native file hashes, IPOPT/MUMPS
+availability and actual SINGLE observations are retained. The distinct3.12.16 policy rejects
+that image; the supplied sidecar remains absent/unverified. Control delivery does not consume
+the conditional moving-smoke allowance or resolve external adapter/Planning/Safety decisions.

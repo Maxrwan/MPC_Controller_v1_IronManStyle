@@ -1,6 +1,6 @@
 # SIM-READY-V1 — isolated Control implementation
 
-**WORK_COMPLETE_PENDING_REVIEW.** Branch `codex/sim-ready-v1`, based on W1 formal
+**SIM_READY_V1_CONTROL_MODULE_DELIVERED.** Branch `codex/sim-ready-v1`, based on W1 formal
 Verification delivery `19073ddb318d136f88b0fe45ca122da48fa0e535`; exact reviewed W1
 candidate `90e20cb`, executable producer `e577f2c`, frozen science `48adbdf`.
 All original W1/scientific files and supplied originals are preserved. Additive portable
@@ -8,21 +8,30 @@ facade, explicit held-feedback Session, release/availability boundary, exact nat
 application reports, pinned Levine provider, bounded Linux admission/cleanup and fake-endpoint
 example are implemented. No ROS/Gym scheduler, model/parameter/equation/solver-option change.
 
-Focused software checks after review corrections:94 passed, no optimization calls. Engineering
-Review identified and corrected gain-coverage and original gated-preposition gaps; startup now
-requires an explicit endpoint prelaunch report. A host-verified hash-anchored export supports
-the Git-free alternative image. Original urgent demand is exposed to Simulation's scheduler.
-Independent Engineering Review
-and exact-revision native/interface verification follow within the current authorization.
-The separate runtime amendment is implemented as explicit3.12.14 and3.12.16 target policies.
-Available ARM64 image is `apex-pi-compute:v0` (`c0bc422a682f…`), not Simulation's supplied
-MPC sidecar (`a43d0d9209fa…`); native loaded-library/thread validation remains pending.
+Exact implementation `4fe3a45e1138f4a5b5a0a26186f9e33e82a4bf04`: independent Engineering
+Review PASS; fresh focused Verification94 passed/0 failed/skipped; lint/format17 files PASS.
+Review corrected gain-coverage and original gated-preposition gaps. Authentic prelaunch reports,
+urgent demand exposure, held-feedback identity, deferred authority and application history pass.
+Host-verified hash-anchored export supports the Git-free image. Source/native admission and
+the complete fake endpoint passed on Linux ARM64 CPython3.12.14:6197 installed RECORD member
+hashes,77 loaded native files, IPOPT/MUMPS loading, two observed OpenBLAS pools at1thread and
+one actual OS thread before/after interface checks. A separate CasADi-private OpenBLAS getter
+probe also reported1thread. Native probe performed zero optimizations and zero plant steps.
+
+The explicit3.12.14 target uses `apex-pi-compute:v0` (`c0bc422a682f…`), distinct from the
+absent supplied MPC sidecar (`a43d0d9209fa…`). Separate3.12.16 policy remains; its wrong-target
+rejection passed on this3.12.14 image. Darwin admission is unchanged. Kernel memory/PID and
+CPU/output/wall limits plus worker cleanup passed. No real-time/binary-equivalence claim.
 
 Conditional2s Levine moving smoke NOT RUN: Planning/Safety clearance R1–R3 disposition,
 bounded moving-start approval and authentic initial actual input are absent. Historical W1
 claims remain consumed and unchanged. External Simulation adapter, model/CG alignment,
 engine conversion and step-owner termination remain separate joint integration work.
-See [module and integration guide](sim_ready/README.md). Delivery SHA/URL follows commit/push.
+See [module and integration guide](sim_ready/README.md), [Verification record](sim_ready/verification.json)
+and [independent review](sim_ready/ENGINEERING_REVIEW.md). Raw hash-bound evidence remains in
+`results/sim_ready_v1/verification_4fe3a45/`; a hash-bound compressed copy is included in
+`docs/sim_ready/verification_evidence.tar.gz` for the pushed review delivery.
+The containing delivery changes only documentation/evidence; delivery SHA/URL follows commit/push.
 
 ---
 
