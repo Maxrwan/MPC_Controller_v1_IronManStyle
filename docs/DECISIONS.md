@@ -1140,3 +1140,13 @@ Independent review and actual packaged interface/native admission must pass befo
 The fixed host ledger and exclusive worker-start record prevent automatic retry/resume. This
 case does not consume/reset any historical W1 or unused external moving-smoke allowance.
 Failure stops numerical work and remains evidence; software packaging can still complete.
+
+Closure outcome: exact reviewed implementationb66788b passed independent Engineering Review,
+112 focused software checks and packaged Linux native/interface Verification. Its sole approved
+offline 2 s case passed with 20 genuine preparations/19 recurring handoffs, the complete
+200-decision/100-application history at 100 Hz/50 Hz and original independent 5 ms NumPy
+plant stepping. Finalized
+evidence, caps and cleanup passed both programmatic and independent read-only reconciliation.
+The new claim is consumed without retry; no historical or external allowance was changed.
+Standalone Control handoff is complete; external Simulation and physical/clearance acceptance
+remain separate. See [closure report](sim_ready/CLOSURE_VERIFICATION.md).

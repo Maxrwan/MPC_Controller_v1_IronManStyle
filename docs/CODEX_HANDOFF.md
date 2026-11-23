@@ -1,3 +1,45 @@
+# SIM-READY-V1 — final standalone Control handoff
+
+**SIM_READY_V1_CONTROL_HANDOFF_COMPLETE**
+
+**LOCAL_LEVINE_NUMERICAL_SMOKE_PASS**
+
+Exact reviewed implementation `b66788b08f75b4fd959d5d1b3c9cfb88944b550d`, branch
+`codex/sim-ready-v1`. The containing delivery changes documentation/evidence only. Original
+scientific source48adbdf, W1 implementation and accepted Control core4fe3a45 remain unchanged.
+Previous review/verification records and supplied resource bytes are preserved.
+
+Independent Engineering Review PASS before execution; fresh focused Verification112 passed,
+0failed/skipped;26-file lint/format PASS. The actual exported package passed source/runtime,
+native, original N8 composition and fake-endpoint checks through its own Docker wrapper.
+Pinned Linux ARM64 imagec0bc422a682f/Python3.12.14 is reused, not rebuilt or redistributed.
+
+The distinct new offline case ran once and passed:20 genuine `Solve_Succeeded` preparations,
+19 recurring accepted handoffs,200 TVLQR decisions,100 genuine physics steps/400 original5ms
+substeps and101 actual modeled application reports including gated startup preposition.
+No misses, rejection, inhibition or fallback. Maximum lateral reference error4.908e-5m;
+minimum clipped corridor center clearance0.283183m; maximum soft-corridor slack9.092e-11m.
+One observed native thread; peak sampled RSS169,582,592bytes; worker CPU6.507s; container
+launch-through-cleanup9.153s;2,754,086bytes retained. End reasonAUTHORIZED_2S_END, independent
+NumPy owner confirmed no more steps. No real-time, physical safety or external compatibility claim.
+
+Post-exit audit and separate independent read-only reconciliation passed source/claim/review/
+package identities, all raw hashes, chronology, actual applied history, native observations,
+resource caps and cleanup. The new ledger`results/sim_ready_v1/closure_offline_2s/` is
+CONSUMED_NO_RETRY. Historical W1 and the unused external moving allowance remain unchanged.
+
+Deliverable guide: [SIM_READY_V1_CONTROL_HANDOFF](sim_ready/FINAL_HANDOFF.md).
+[Closure report](sim_ready/CLOSURE_VERIFICATION.md), [machine record](sim_ready/closure_status.json)
+and [hash-indexed evidence](sim_ready/closure_evidence.tar.gz) accompany the pushed source.
+The final release receipt supplies exact delivery/archive/manifest identities and artifact paths.
+Simulation owns its adapter/scheduler, engine conversion, actual external application reporting,
+frame/CG alignment, external demonstration and termination. Planning/Safety retain R1–R3 and
+external moving-start/driving approval. Those external tasks do not block this standalone closure.
+
+---
+
+Historical closure WORK and previous deliveries follow.
+
 # SIM-READY-V1 — final Control closure WORK
 
 **WORK_COMPLETE_PENDING_REVIEW.** This assignment adds final source-bundle packaging,

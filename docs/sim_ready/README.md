@@ -1,5 +1,10 @@
 # SIM-READY-V1 Control module
 
+Final closure is complete: see [standalone package guide](FINAL_HANDOFF.md) and
+[closure Verification](CLOSURE_VERIFICATION.md). The newly authorized independent offline
+case passed once and is consumed. The earlier gated moving allowance described below remains
+unrun and separate; its historical records have not been changed.
+
 **SIM_READY_V1_CONTROL_MODULE_DELIVERED.** Independent Engineering Review and focused
 Verification passed implementation `4fe3a45e1138f4a5b5a0a26186f9e33e82a4bf04`.
 The containing delivery changes documentation/evidence only. The conditional moving smoke is NOT RUN:

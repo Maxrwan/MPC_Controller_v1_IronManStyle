@@ -1,5 +1,9 @@
 # SIM_READY_V1_CONTROL_HANDOFF
 
+**SIM_READY_V1_CONTROL_HANDOFF_COMPLETE**
+
+**LOCAL_LEVINE_NUMERICAL_SMOKE_PASS**
+
 This is the standalone Control package for Simulation. It preserves the original N8/0.1s/
 0.8s horizon/four-substep NMPC, combined-grip model, Architecture A prediction, TVLQR and
 packet buffer. The supplied Levine provider and existing soft corridor/0.08m margin are
@@ -20,6 +24,10 @@ The Docker image is **not included or rebuilt**. Load the owner-provided image a
 docker load --input /path/to/apex-pi-compute-v0-image.tar
 docker image inspect sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3
 ```
+
+On the verified producer host, that archive can be transferred separately using
+`docker image save --output apex-pi-compute-v0-image.tar sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3`.
+The source bundle does not pretend to contain or recreate those numerical binaries.
 
 The wrapper requires that exact Linux/ARM64 image, Python3.12.14 and the pinned numerical
 distributions. It does not pull a similarly named image or install into ROS. The intended
@@ -88,7 +96,12 @@ Primary separately authorized one new offline2s NumPy-plant case with initial st
 preposition,100Hz calculation/50Hz feedback and application,100ms release/availability and
 the independent original5ms NumPy substep are required. It has its own consumed/no-retry claim;
 it neither consumes historical W1 allowances nor grants an external moving test. Consult the
-final closure evidence for its actual PASS/FAIL/BLOCKED outcome. Do not rerun a consumed case.
+final closure evidence for its actual outcome. **The sole case passed and is consumed; do not
+rerun it.** It completed20genuine successful preparations,19recurring handoffs,200TVLQR
+calculations and100moving application events over2simulated seconds. Review/verification,
+metrics and limitations are in `source/docs/sim_ready/CLOSURE_VERIFICATION.md` and
+`source/docs/sim_ready/closure_status.json`. The containing delivery is a documentation-only
+descendant of reviewed implementation `b66788b08f75b4fd959d5d1b3c9cfb88944b550d`.
 
 Simulation owns Gym/ROS, its scheduler, actual engine conversion and saturation, application
 reporting, world/Frenet/model-origin alignment, external closed-loop demonstration and confirmed
