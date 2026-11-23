@@ -1114,3 +1114,29 @@ N8 symbolic composition and denied optimization. Installed/native file hashes, I
 availability and actual SINGLE observations are retained. The distinct3.12.16 policy rejects
 that image; the supplied sidecar remains absent/unverified. Control delivery does not consume
 the conditional moving-smoke allowance or resolve external adapter/Planning/Safety decisions.
+
+## ADR-167 — Close standalone Control with a source bundle and separate offline case
+
+2026-11-23. Primary final closure accepts the existing Control design, supplied Levine
+boundary representation and existing synthetic vehicle. No corridor, reference, controller,
+solver, prediction or tire equation is changed. The required runtime is the already verified
+Linux ARM64/Python3.12.14 imagec0bc422a682f; other Simulation environments remain external.
+
+The final bundle contains the host-Git-admitted source export, a standalone stdlib Docker
+wrapper, explicit image/runtime/source manifests and handoff instructions. It mounts source
+read-only and diagnostics separately. The numerical image is neither rebuilt nor represented
+as redistributed. The actual package must pass its container interface check.
+
+A distinct one-use claim authorizes one offline2s original-NMPC/TVLQR case with the approved
+state[1,0,-0.002733,-0.008398,0,-0.493774] and actual synthetic input[0,0]. A separate test
+owner advances the original independently constructed NumPy plant at5ms internal substeps,
+emits genuine20ms feedback, preserves10ms held-state callbacks and owns actual modeled latches.
+Startup remains gated through genuine solve, packet acceptance and observed nominal preposition.
+The local sampled0–3m reference screen and every substep model/corridor observations establish
+only bounded compatibility. Original soft constraints/margin remain; their diagnostics are
+reported without recasting them as full-track physical clearance. R1–R3 remain documented.
+
+Independent review and actual packaged interface/native admission must pass before the claim.
+The fixed host ledger and exclusive worker-start record prevent automatic retry/resume. This
+case does not consume/reset any historical W1 or unused external moving-smoke allowance.
+Failure stops numerical work and remains evidence; software packaging can still complete.

@@ -1,3 +1,24 @@
+# SIM-READY-V1 — final Control closure WORK
+
+**WORK_COMPLETE_PENDING_REVIEW.** This assignment adds final source-bundle packaging,
+the pinned-image deployment wrapper and one source/review/package-gated offline numerical
+case. Existing reviewed controller/W1/scientific code and previous evidence are unchanged.
+The user explicitly approved the independent NumPy plant start and initial held pair for
+this new offline case; it is separate from the unused external moving-smoke allowance.
+
+New boundary checks:14 passed with optimizer construction denied. Full focused checks and
+independent Engineering Review precede packaged Verification and the sole genuine attempt.
+No genuine optimization has started. The fixed new-case ledger will be
+`results/sim_ready_v1/closure_offline_2s/`, consumed/no-retry once dispatched. Resources remain
+180s wall,120s worker CPU,1GiB memory,128MiB output. No ROS/Gym or external actuator is used.
+
+Deployment guide: [final Control handoff](sim_ready/FINAL_HANDOFF.md). New worker uses original
+N8/TVLQR and separate NumPy plant with5ms substeps, genuine20ms observations, held intermediate
+10ms calls and20ms application reports. Original100ms release/availability and packet rules
+remain. External Simulation/Planning/Safety tasks do not block standalone packaging.
+
+---
+
 # SIM-READY-V1 — isolated Control implementation
 
 **SIM_READY_V1_CONTROL_MODULE_DELIVERED.** Branch `codex/sim-ready-v1`, based on W1 formal
