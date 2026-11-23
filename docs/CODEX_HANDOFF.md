@@ -6,7 +6,7 @@ case. Existing reviewed controller/W1/scientific code and previous evidence are 
 The user explicitly approved the independent NumPy plant start and initial held pair for
 this new offline case; it is separate from the unused external moving-smoke allowance.
 
-Focused software checks:110 passed with optimizer construction denied. Full focused checks and
+Focused software checks:112 passed with optimizer construction denied. Full focused checks and
 independent Engineering Review precede packaged Verification and the sole genuine attempt.
 No genuine optimization has started. The fixed new-case ledger will be
 `results/sim_ready_v1/closure_offline_2s/`, consumed/no-retry once dispatched. Resources remain
@@ -23,6 +23,9 @@ all finalized file hashes, genuine preparation/application/plant chronology and 
 exit. The fixed case also samples actual worker CPU/RSS/thread counts while running, checks
 CasADi's private OpenBLAS getter and retains a final whole-ledger index. Normal launcher behavior
 is unchanged unless its explicit observation hook is supplied for this offline case.
+Final budget disposition includes evidence hashing/index writes; late or oversized finalization
+persists FAIL and refreshes the final-result digest without circular self-hashing. Controlled
+clock and final-index-size negatives cover this gate before the sole numerical dispatch.
 
 ---
 

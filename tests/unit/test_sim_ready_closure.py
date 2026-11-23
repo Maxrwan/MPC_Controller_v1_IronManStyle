@@ -266,3 +266,40 @@ def test_worker_index_excludes_still_open_supervisor_stdout(tmp_path, capsys):
     assert all(digest(output / name) == value for name, value in index.items())
     result = json.loads((output / "worker_result.jsonl").read_text().splitlines()[-1])
     assert result["status"] == "BLOCKED" and not result["genuine_optimization_started"]
+
+
+def test_late_finalization_cannot_publish_pass_and_preserves_hashes(monkeypatch, tmp_path):
+    attempt = runpy.run_path(str(ROOT / "scripts/sim_ready/offline_attempt.py"))
+    clock = [179.9]
+    monkeypatch.setattr(attempt["finalize"].__globals__["time"], "monotonic", lambda: clock[0])
+    (tmp_path / "evidence.json").write_text("{}\n")
+
+    def delayed_hash(path):
+        clock[0] += 1
+        return digest(path)
+
+    result = attempt["finalize"](tmp_path, {"status": "PASS"}, 0, delayed_hash)
+    assert result["status"] == "FAIL" and clock[0] > 180
+    assert json.loads((tmp_path / "final_result.json").read_text())["status"] == "FAIL"
+    index = json.loads((tmp_path / "final_index.json").read_text())
+    assert "final_index.json" not in index
+    assert all(digest(tmp_path / name) == value for name, value in index.items())
+
+
+def test_final_index_counts_toward_retained_output_budget(monkeypatch, tmp_path):
+    attempt = runpy.run_path(str(ROOT / "scripts/sim_ready/offline_attempt.py"))
+    actual_stat = Path.stat
+
+    def sizes(path, **kwargs):
+        result = actual_stat(path, **kwargs)
+        if path.name == "final_index.json":
+            return SimpleNamespace(st_size=134217729, st_mode=result.st_mode)
+        return result
+
+    monkeypatch.setattr(Path, "stat", sizes)
+    result = attempt["finalize"](
+        tmp_path, {"status": "PASS"}, attempt["finalize"].__globals__["time"].monotonic(), digest
+    )
+    assert (
+        result["status"] == "FAIL" and result["finalization_failure"] == "POST_WRITE_RESOURCE_LIMIT"
+    )

@@ -11,6 +11,29 @@ ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "results/sim_ready_v1/closure_offline_2s"
 
 
+def finalize(ledger, result, started, sha):
+    """PASS is usable only after final evidence writes and this budget disposition."""
+    ledger = Path(ledger)
+    final_result, index = ledger / "final_result.json", ledger / "final_index.json"
+    final_result.write_text(json.dumps(result, indent=2) + "\n")
+    members = {
+        str(p.relative_to(ledger)): sha(p)
+        for p in sorted(ledger.rglob("*"))
+        if p.is_file() and p != index
+    }
+    index.write_text(json.dumps(members, indent=2) + "\n")
+    # Include hashing/index creation, not just the numerical worker and Docker exit.
+    if (
+        time.monotonic() - started > 180
+        or sum(p.stat().st_size for p in ledger.rglob("*") if p.is_file()) > 134217728
+    ):
+        result["status"], result["finalization_failure"] = "FAIL", "POST_WRITE_RESOURCE_LIMIT"
+        final_result.write_text(json.dumps(result, indent=2) + "\n")
+        members["final_result.json"] = sha(final_result)
+        index.write_text(json.dumps(members, indent=2) + "\n")
+    return result
+
+
 def execute(bundle_path, manifest_sha, review, review_sha, packaged):
     docker = runpy.run_path(str(ROOT / "scripts/sim_ready/docker.py"))
     gate = runpy.run_path(str(ROOT / "scripts/sim_ready/closure_gate.py"))
@@ -51,12 +74,7 @@ def execute(bundle_path, manifest_sha, review, review_sha, packaged):
     if time.monotonic() - started > 180:
         result["status"], result["finalization_failure"] = "FAIL", "FINALIZATION_WALL_LIMIT"
     result.update(attempt_key=claim["attempt_key"], claim_consumed=True, retry_allowed=False)
-    (LEDGER / "final_result.json").write_text(json.dumps(result, indent=2) + "\n")
-    final_index = {
-        str(p.relative_to(LEDGER)): gate["sha"](p) for p in sorted(LEDGER.rglob("*")) if p.is_file()
-    }
-    (LEDGER / "final_index.json").write_text(json.dumps(final_index, indent=2) + "\n")
-    return result
+    return finalize(LEDGER, result, started, gate["sha"])
 
 
 if __name__ == "__main__":
