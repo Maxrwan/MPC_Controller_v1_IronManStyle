@@ -18,7 +18,7 @@ def process_group_exists(group):
         return False
 
 
-def supervise(command, output, *, wall_seconds=180):
+def supervise(command, output, *, wall_seconds=180, observer=None):
     if not 1 < wall_seconds <= 180:
         raise ValueError("Finite wall cap in (1,180] seconds required")
     output = Path(output)
@@ -43,6 +43,10 @@ def supervise(command, output, *, wall_seconds=180):
         )
         try:
             while worker.poll() is None:
+                if observer is not None:
+                    reason = observer(worker.pid)
+                    if reason is not None:
+                        break
                 if time.monotonic() - start >= wall_seconds - 1:
                     reason = "LAUNCH_THROUGH_CLEANUP_WALL_LIMIT"
                     break

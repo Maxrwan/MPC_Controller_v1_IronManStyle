@@ -15,6 +15,35 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 
+def native_thread_witness():
+    """Admission introspection only; usable by the scripted preflight without a claim."""
+    import ctypes
+    import os
+
+    import psutil
+    from threadpoolctl import threadpool_info
+
+    from apex.sim_ready.runtime import check_threading
+
+    process, pools = psutil.Process(), threadpool_info()
+    check_threading(pools, process.num_threads())
+    library = ctypes.CDLL(
+        "/usr/local/lib/python3.12/site-packages/casadi/libcasadi-tp-openblas.so.0",
+        mode=os.RTLD_NOLOAD | os.RTLD_NOW,
+    )
+    getter = library.openblas_get_num_threads
+    getter.argtypes, getter.restype = [], ctypes.c_int
+    private_threads = getter()
+    if private_threads != 1:
+        raise ValueError("CasADi private OpenBLAS is not SINGLE")
+    return {
+        "actual_os_threads": process.num_threads(),
+        "threadpools": pools,
+        "casadi_private_openblas_threads": private_threads,
+        "rss_bytes": process.memory_info().rss,
+    }
+
+
 class Evidence:
     def __init__(self, directory):
         self.directory = Path(directory)
@@ -132,6 +161,10 @@ def main(argv=None):
             "resolved",
             {
                 "configuration": module.session.components.snapshot,
+                "solver_type": type(module.session.components.controller.solver).__module__
+                + "."
+                + type(module.session.components.controller.solver).__name__,
+                "physical_plant_type": type(plant).__module__ + "." + type(plant).__name__,
                 "construction_wall_seconds": time.perf_counter() - construction,
                 "prediction_and_plant_are_distinct": plant
                 is not module.session.components.controller.problem.model,
@@ -148,17 +181,7 @@ def main(argv=None):
         result = run_sequence(module, owner, evidence.emit)
         if result["status"] == "PASS" and (owner.substeps != 400 or owner.sample_id != 100):
             raise ValueError("Incomplete genuine physical observation window")
-        import psutil
-        from threadpoolctl import threadpool_info
-
-        evidence.emit(
-            "native_after",
-            {
-                "actual_os_threads": psutil.Process().num_threads(),
-                "threadpools": threadpool_info(),
-                "rss_bytes": psutil.Process().memory_info().rss,
-            },
-        )
+        evidence.emit("native_after", native_thread_witness())
     except Exception as error:
         result = {
             "status": "FAIL" if numerical_started else "BLOCKED",
@@ -195,7 +218,7 @@ def main(argv=None):
         files = {
             str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(output.rglob("*"))
-            if p.is_file()
+            if p.is_file() and p.name != "probe.log"  # Supervisor still owns open stdout.
         }
         (output / "index.json").write_text(json.dumps(files, indent=2) + "\n")
     print(json.dumps(result, default=Evidence.encode, allow_nan=False))

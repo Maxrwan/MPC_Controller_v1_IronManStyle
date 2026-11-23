@@ -6,7 +6,7 @@ case. Existing reviewed controller/W1/scientific code and previous evidence are 
 The user explicitly approved the independent NumPy plant start and initial held pair for
 this new offline case; it is separate from the unused external moving-smoke allowance.
 
-New boundary checks:14 passed with optimizer construction denied. Full focused checks and
+Focused software checks:110 passed with optimizer construction denied. Full focused checks and
 independent Engineering Review precede packaged Verification and the sole genuine attempt.
 No genuine optimization has started. The fixed new-case ledger will be
 `results/sim_ready_v1/closure_offline_2s/`, consumed/no-retry once dispatched. Resources remain
@@ -16,6 +16,13 @@ Deployment guide: [final Control handoff](sim_ready/FINAL_HANDOFF.md). New worke
 N8/TVLQR and separate NumPy plant with5ms substeps, genuine20ms observations, held intermediate
 10ms calls and20ms application reports. Original100ms release/availability and packet rules
 remain. External Simulation/Planning/Safety tasks do not block standalone packaging.
+
+Review correction before any numerical launch: exclude the still-open supervisor stdout from
+the worker's own inventory, then independently reconcile required data, source/claim bindings,
+all finalized file hashes, genuine preparation/application/plant chronology and resources after
+exit. The fixed case also samples actual worker CPU/RSS/thread counts while running, checks
+CasADi's private OpenBLAS getter and retains a final whole-ledger index. Normal launcher behavior
+is unchanged unless its explicit observation hook is supplied for this offline case.
 
 ---
 

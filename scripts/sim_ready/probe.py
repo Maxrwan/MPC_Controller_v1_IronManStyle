@@ -38,6 +38,9 @@ def main():
         compatibility = runpy.run_path(str(root / "scripts/sim_ready/compatibility.py"))["verify"](
             root, admission
         )
+        compatibility["closure_native_witness"] = runpy.run_path(
+            str(root / "scripts/sim_ready/offline_worker.py")
+        )["native_thread_witness"]()
         policy = json.loads((root / "configs/sim_ready" / (args.target + ".json")).read_text())
         compatibility["post_interface_native"] = native_probe(admission.environment, policy)
     print(

@@ -3,6 +3,7 @@
 import argparse
 import json
 import runpy
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -15,6 +16,7 @@ def execute(bundle_path, manifest_sha, review, review_sha, packaged):
     gate = runpy.run_path(str(ROOT / "scripts/sim_ready/closure_gate.py"))
     bundle = docker["inspect_bundle"](bundle_path, manifest_sha)
     docker["image_admission"]()
+    started = time.monotonic()
     claim = gate["claim_once"](LEDGER, bundle, review, review_sha, packaged)
     name = "apex-control-offline-" + uuid4().hex[:12]
     worker = [
@@ -25,7 +27,7 @@ def execute(bundle_path, manifest_sha, review, review_sha, packaged):
         bundle["source_manifest_sha256"],
     ]
     command = docker["docker_command"](bundle_path, LEDGER, bundle, name=name, worker=worker)
-    deployment = docker["run_container"](command, LEDGER, name=name)
+    deployment = docker["run_container"](command, LEDGER, name=name, started=started)
     result_file = LEDGER / "output/worker_result.jsonl"
     result = (
         json.loads(result_file.read_text().splitlines()[-1])
@@ -39,8 +41,21 @@ def execute(bundle_path, manifest_sha, review, review_sha, packaged):
         if result["status"] != "BLOCKED":
             result["status"] = "FAIL"
         result["deployment_failure"] = deployment
+    if result["status"] == "PASS":
+        try:
+            checks = runpy.run_path(str(ROOT / "scripts/sim_ready/offline_audit.py"))
+            audit = checks["audit"](LEDGER, claim)
+            (LEDGER / "post_exit_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+        except Exception as error:
+            result["status"], result["integrity_failure"] = "FAIL", str(error)
+    if time.monotonic() - started > 180:
+        result["status"], result["finalization_failure"] = "FAIL", "FINALIZATION_WALL_LIMIT"
     result.update(attempt_key=claim["attempt_key"], claim_consumed=True, retry_allowed=False)
     (LEDGER / "final_result.json").write_text(json.dumps(result, indent=2) + "\n")
+    final_index = {
+        str(p.relative_to(LEDGER)): gate["sha"](p) for p in sorted(LEDGER.rglob("*")) if p.is_file()
+    }
+    (LEDGER / "final_index.json").write_text(json.dumps(final_index, indent=2) + "\n")
     return result
 
 

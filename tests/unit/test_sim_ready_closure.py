@@ -218,3 +218,51 @@ def test_failed_startup_never_advances_even_scripted_owner():
     )
     assert result["status"] == "FAIL" and owner.plant.calls == 0
     assert not owner.motion_released and owner.ended and module.session.closed
+
+
+def test_supervisor_monitor_can_revoke_worker_without_numerical_execution(tmp_path):
+    import sys
+
+    launch = runpy.run_path(str(ROOT / "scripts/sim_ready/launch.py"))
+    result = launch["supervise"](
+        [sys.executable, "-c", "import time; time.sleep(10)"],
+        tmp_path / "observed",
+        wall_seconds=3,
+        observer=lambda pid: "TEST_MONITOR_STOP",
+    )
+    assert not result["complete"] and result["cleanup_confirmed"]
+    assert result["reason"] == "TEST_MONITOR_STOP"
+
+
+def test_worker_index_excludes_still_open_supervisor_stdout(tmp_path, capsys):
+    bundle, review, packaged = claim_inputs(tmp_path)
+    ledger = tmp_path / "fixture-ledger"
+    GATE["claim_once"](ledger, bundle, review, digest(review), packaged)
+    output = ledger / "output"
+    output.mkdir()
+    stdout = output / "probe.log"
+    stdout.write_text("supervisor prefix\n")
+    worker = runpy.run_path(str(ROOT / "scripts/sim_ready/offline_worker.py"))
+    # Deliberately wrong exact revision fails stdlib source admission, before any numerical call.
+    assert (
+        worker["main"](
+            [
+                "--revision",
+                bundle["source_revision"],
+                "--source-manifest-sha",
+                bundle["source_manifest_sha256"],
+                "--ledger",
+                str(ledger),
+                "--output",
+                str(output),
+            ]
+        )
+        == 1
+    )
+    stdout.write_text(stdout.read_text() + capsys.readouterr().out)
+    index = json.loads((output / "index.json").read_text())
+    assert "probe.log" not in index
+    assert "worker_result.jsonl" in index
+    assert all(digest(output / name) == value for name, value in index.items())
+    result = json.loads((output / "worker_result.jsonl").read_text().splitlines()[-1])
+    assert result["status"] == "BLOCKED" and not result["genuine_optimization_started"]
