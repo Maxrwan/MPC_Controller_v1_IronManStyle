@@ -1587,3 +1587,14 @@ slots for ordinary user clicks. Check full-lap capacity once at explicit launch,
 scientific lease, excluding harmless UI/reference processes. Preserve runtime caps and source guards.
 Allow verified complete-enough failed operational evidence to be inspected descriptively without
 inventing summary or success. See [operational WORK](workbench_v2_operational/WORK.md).
+
+
+## 2026-11-28 — Isolated Workbench frequency/latency WORK
+
+Use an explicit frequency-study entrypoint on a separate branch/checkout, port 8504 and results
+namespace, with the original accepted V2 execution lease. Reuse V2 orchestration/Canvas/evidence
+readers; compose existing AsyncConfig/DiagnosticTiming dataclasses. Source-bound experimental WORK
+authority is distinct from acceptance/review and never resets historical counters. Only release
+period changes; prediction dt/N, frozen science and SIM-READY stay unchanged. Pi replay requires
+source-bound ordered original complete-preparation observations and stops on exhaustion. No
+estimated surrogate, new controller, simulation engine or configuration framework.

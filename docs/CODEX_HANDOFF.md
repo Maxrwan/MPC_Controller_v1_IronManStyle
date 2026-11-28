@@ -1,4 +1,18 @@
-# Current handoff — V2 accepted-interactive operational
+# Current handoff — isolated frequency/latency WORK
+
+Branch `codex/workbench-frequency-study`, base `cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f`.
+[WORK](workbench_frequency_study/WORK.md), [guide](workbench_frequency_study/README.md),
+[Primary](workbench_frequency_study/PRIMARY_WORK.md), [record](workbench_frequency_study/work_record.json).
+Four scheduler frequencies and controlled/Pi replay intake implemented over V2. Genuine Pi timing
+data remains pending; no fabricated fallback. Source-isolated no-solve chronology/configuration,
+metadata, lifecycle/resource/guard checks passed after retained development corrections.
+No genuine NMPC experiment/Pi investigation or broad Verification. Accepted V2 checkout/policy/history,
+335 canonical files, frozen science and SIM-READY preserved. Exact committed WORK binding and actual
+launcher/UI finalization remain; then stop WORK_COMPLETE_PENDING_REVIEW. No automatic science/adoption.
+
+---
+
+# Historical handoff — V2 accepted-interactive operational
 
 **WORKBENCH_V2_ACCEPTED_INTERACTIVE_OPERATIONAL.** Branch `codex/workbench-v2-ui`.
 Accepted implementation `5d88a5478109d5ce93207170ceec60938a87e793`, frozen science

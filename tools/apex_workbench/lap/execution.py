@@ -187,8 +187,10 @@ def start(value):
             "execution_lock": str(jobs.LEASE_ROOT / ".execution.lock"),
             "provenance": {
                 "limits": config.limits(value),
-                "git_revision": policy["reviewed_revision"],
-                "review_sha256": policy["review_sha256"],
+                "git_revision": policy["source_revision"]
+                if config.STUDY
+                else policy["reviewed_revision"],
+                "review_sha256": policy.get("review_sha256"),
                 "authority_sha256": policy["authority_sha256"],
                 "access_stage": policy["stage"],
                 "admission_sha256": storage.sha256(directory / "admission.json"),
@@ -346,6 +348,15 @@ def worker_main(directory, lock_fd):
             ):
                 raise ValueError("Captured operational admission changed")
             operational.retained(storage.read_json(directory / "admission.json")["policy"], request)
+        if config.STUDY:
+            if (
+                storage.sha256(directory / "admission.json")
+                != request["provenance"]["admission_sha256"]
+            ):
+                raise ValueError("Captured experimental admission changed")
+            config.frequency.retained(
+                storage.read_json(directory / "admission.json")["policy"], request
+            )
         summary = run(directory, request)
         storage.write_json(directory / "worker_result.json", summary, exclusive=True)
         return 2 if summary["failure"] else 0

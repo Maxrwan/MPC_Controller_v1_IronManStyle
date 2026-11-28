@@ -11,13 +11,17 @@ import psutil
 
 from tools.apex_workbench.configuration import ROOT
 
-APP = ROOT / "tools/apex_workbench/lap/app.py"
-URL = "http://127.0.0.1:8503"
+STUDY = os.environ.get("APEX_FREQUENCY_STUDY") == "1"
+PORT = 8504 if STUDY else 8503
+APP = ROOT / (
+    "tools/apex_workbench/frequency_app.py" if STUDY else "tools/apex_workbench/lap/app.py"
+)
+URL = f"http://127.0.0.1:{PORT}"
 
 
 def listener():
     found = subprocess.run(
-        ["/usr/sbin/lsof", "-nP", "-iTCP@127.0.0.1:8503", "-sTCP:LISTEN", "-Fp"],
+        ["/usr/sbin/lsof", "-nP", f"-iTCP@127.0.0.1:{PORT}", "-sTCP:LISTEN", "-Fp"],
         capture_output=True,
         text=True,
         timeout=2,
@@ -54,9 +58,9 @@ def main():
             return 0
         with socket.socket() as port:
             try:
-                port.bind(("127.0.0.1", 8503))
+                port.bind(("127.0.0.1", PORT))
             except OSError:
-                print("Port8503 is occupied. V2 did not stop or replace its owner.")
+                print(f"Port{PORT} is occupied. V2 did not stop or replace its owner.")
                 return 1
         process = subprocess.Popen(
             [
@@ -68,7 +72,7 @@ def main():
                 "--server.address",
                 "127.0.0.1",
                 "--server.port",
-                "8503",
+                str(PORT),
                 "--server.headless",
                 "true",
                 "--browser.gatherUsageStats",

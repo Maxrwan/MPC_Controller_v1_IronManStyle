@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.apex_workbench.lap import ui_data, ui_theme, ui_views
+from tools.apex_workbench.lap import config, ui_data, ui_theme, ui_views
 
 st.set_page_config(
     page_title="APEX · Engineering Workbench",
@@ -16,6 +16,13 @@ st.set_page_config(
 )
 ui_theme.install()
 ui_theme.header()
+if config.STUDY:
+    st.caption(
+        (
+            "Planner frequency study · isolated experimental WORK · accepted "
+            "V2 and SIM-READY-V1 remain separate"
+        )
+    )
 if "ui_next" in st.session_state:
     st.session_state["ui_page"] = st.session_state.pop("ui_next")
 page = st.radio(

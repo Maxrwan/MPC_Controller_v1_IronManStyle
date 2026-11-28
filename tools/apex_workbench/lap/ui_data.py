@@ -22,7 +22,11 @@ MAX_PAYLOAD_BYTES = 8 * 2**20
 
 
 def recordings(family=None):
-    roots = [("V2", panels.records()), ("Transient", short.records())]
+    roots = (
+        [("V2", panels.records())]
+        if config.STUDY
+        else [("V2", panels.records()), ("Transient", short.records())]
+    )
     return [
         {"family": kind, "directory": path}
         for kind, paths in roots
@@ -40,7 +44,17 @@ def label(record):
         duration = value["maximum_simulation_s"] if record["family"] == "V2" else 2
         return (
             f"{name.title()} · {duration:g} s · {record['family']} · "
-            f"{record['directory'].name[:19]}"
+            + (
+                (
+                    str(value["experiment"]["frequency_hz"])
+                    + " Hz · "
+                    + value["experiment"]["latency_profile"]
+                    + " · "
+                )
+                if "experiment" in value
+                else ""
+            )
+            + f"{record['directory'].name[:19]}"
         )
     except (OSError, ValueError, KeyError, TypeError):
         return record["directory"].name + " · metadata unavailable"

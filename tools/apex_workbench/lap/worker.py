@@ -18,9 +18,20 @@ from tools.apex_workbench.lap.analysis import laps
 def resolve(value):
     value = config.validate(value)
     parts = list(short.resolve(value["scratch"]))
+    if config.STUDY:
+        from tools.apex_workbench.frequency import latency
+
+        config.frequency.validate(value["experiment"], require_trace=True)
+        parts = list(latency.compose(parts, value["experiment"]))
     parts[4] = replace(parts[4], duration=value["maximum_simulation_s"], laps=2)
     from dataclasses import asdict
 
+    experiment = {}
+    if config.STUDY:
+        experiment = {
+            "experiment": value["experiment"],
+            "timing": latency.snapshot(parts[5], value["experiment"]),
+        }
     parts[-1] = config.v1.frozen.canonical_snapshot(
         {
             **parts[-1],
@@ -30,6 +41,7 @@ def resolve(value):
             "track_length_m": parts[0].length,
             "sector_fractions": config.PROFILE["sectors_fraction"],
             "lap_rule": config.PROFILE["lap_rule"],
+            **experiment,
         }
     )
     return tuple(parts)
@@ -199,6 +211,10 @@ def run(directory, request):
             ),
             "classification": config.PROFILE["classification"],
         }
+        if config.STUDY:
+            from tools.apex_workbench.frequency.analysis import scheduling
+
+            summary["scheduling"] = scheduling(raw, request["effective"]["experiment"])
         storage.write_json(directory / "summary.json", summary, exclusive=True)
         return summary
     finally:

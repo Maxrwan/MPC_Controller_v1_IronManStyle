@@ -182,7 +182,20 @@ def read_run(directory, *, recover_failed=False):
         ):
             raise ValueError("Retained per-run operational admission differs")
         operational.retained(captured_admission["policy"], request)
-    if recovering and not original_recovery and not operational_capture:
+    experimental_capture = (
+        config.STUDY and request.get("provenance", {}).get("access_stage") == "experimental-work"
+    )
+    if config.STUDY:
+        if not experimental_capture:
+            raise ValueError("Experimental WORK capture stage differs")
+        admission = storage.artifact_json(directory, "admission.json")
+        if (
+            anchor["admission.json"] != request["provenance"]["admission_sha256"]
+            or admission["host"]["status"] != "PASS"
+        ):
+            raise ValueError("Experimental admission evidence differs")
+        config.frequency.retained(admission["policy"], request)
+    if recovering and not original_recovery and not (operational_capture or experimental_capture):
         raise ValueError("No approved failed-native operational provenance")
     view = {"directory": directory, "status": status, "request": request, "anchor": anchor}
     if "native.json" in manifest:
@@ -228,6 +241,10 @@ def read_run(directory, *, recover_failed=False):
             or request["capture"]["source_sha256"] != config.v1.frozen.source_hashes()
         ):
             raise ValueError("V2 parameter/scientific source provenance differs")
+        if config.STUDY:
+            from tools.apex_workbench.frequency.latency import validate_snapshot
+
+            validate_snapshot(request["effective"]["experiment"], pre["resolved"])
         if recovering:
             if post.get("raw_available") is not True:
                 raise ValueError("Failed-native recovery has no complete native snapshot")
@@ -243,5 +260,12 @@ def read_run(directory, *, recover_failed=False):
             }
         else:
             view["summary"] = storage.artifact_json(directory, "summary.json")
+            if config.STUDY:
+                from tools.apex_workbench.frequency.analysis import scheduling
+
+                if view["summary"].get("scheduling") != scheduling(
+                    view["raw"], request["effective"]["experiment"]
+                ):
+                    raise ValueError("Experimental scheduling summary differs from native events")
     current(view)
     return view

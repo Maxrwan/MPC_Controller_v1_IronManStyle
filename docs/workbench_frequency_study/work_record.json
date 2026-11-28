@@ -1,0 +1,169 @@
+{
+  "schema": "apex-frequency-work/1",
+  "stage": "WORK_IMPLEMENTED_PENDING_FINAL_LAUNCH_CHECK",
+  "base": "cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f",
+  "branch": "codex/workbench-frequency-study",
+  "frozen_scientific_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "primary_sha256": "7f7f20b41d977c1956d9698fa02077192c8c4554b169e020d814cc99154bd17b",
+  "test_invocations": [
+    {
+      "name": "pure_1",
+      "junit": "results/apex_workbench_frequency_study/checks/pure_1.xml",
+      "log": "results/apex_workbench_frequency_study/checks/pure_1.log",
+      "tests": 31,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.572
+    },
+    {
+      "name": "focused_1",
+      "junit": "results/apex_workbench_frequency_study/checks/focused_1.xml",
+      "log": "results/apex_workbench_frequency_study/checks/focused_1.log",
+      "tests": 32,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 40.812
+    },
+    {
+      "name": "focused_closure",
+      "junit": "results/apex_workbench_frequency_study/checks/focused_closure.xml",
+      "log": "results/apex_workbench_frequency_study/checks/focused_closure.log",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.75
+    },
+    {
+      "name": "compatibility",
+      "junit": "results/apex_workbench_frequency_study/checks/compatibility.xml",
+      "log": "results/apex_workbench_frequency_study/checks/compatibility.log",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 12.026
+    },
+    {
+      "name": "ui_final",
+      "junit": "results/apex_workbench_frequency_study/checks/ui_final.xml",
+      "log": "results/apex_workbench_frequency_study/checks/ui_final.log",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.59
+    },
+    {
+      "name": "metadata_final",
+      "junit": "results/apex_workbench_frequency_study/checks/metadata_final.xml",
+      "log": "results/apex_workbench_frequency_study/checks/metadata_final.log",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.813
+    },
+    {
+      "name": "guards",
+      "junit": "results/apex_workbench_frequency_study/checks/guards.xml",
+      "log": "results/apex_workbench_frequency_study/checks/guards.log",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 1.541
+    }
+  ],
+  "counts_not_combined": true,
+  "failure_disposition": {
+    "pure_1": "Stale AppTest widget reference after rerun; stable widget keys and reacquisition implemented",
+    "focused_1": "Intermediate positional-after-keyword UI syntax defect corrected; original source-isolated chronology check passed",
+    "all_functional_failures_closed": true
+  },
+  "scientific_executions": 0,
+  "genuine_optimizer_calls": 0,
+  "pi_findings": "PENDING_EXTERNAL_SOURCE; no Pi values supplied; replay intake tested with labelled software fixtures only",
+  "formal_verification": "NOT_RUN_NOT_AUTHORIZED",
+  "independent_review": "PENDING",
+  "artifacts": {
+    "results/apex_workbench_frequency_study/checks/lint_development.log": {
+      "bytes": 1184,
+      "sha256": "1b19b7c3f2eb1480aaf1247a600d9f2c129c755455eec4a3c34f3a8d1ed4053f"
+    },
+    "results/apex_workbench_frequency_study/checks/focused_closure.xml": {
+      "bytes": 6122,
+      "sha256": "877595f1603be5f718babd20fa94a5cbe86e1b7cf099b1a17a5c0c4fa45a1a09"
+    },
+    "results/apex_workbench_frequency_study/checks/compatibility.log": {
+      "bytes": 100,
+      "sha256": "274b455b683abb2f8269619fbe87a325ecaa1ad5527a8ef62e13b65152e30a21"
+    },
+    "results/apex_workbench_frequency_study/checks/guards.xml": {
+      "bytes": 1196,
+      "sha256": "6918559f5527002a3a1494f27e3632edd5962178a3f60bf8d6937867ef95a176"
+    },
+    "results/apex_workbench_frequency_study/checks/metadata_final.log": {
+      "bytes": 113,
+      "sha256": "92b2f97cfa8316dc7e74ecf4dedae2c9c05d9edd470a843eb374a0419d8a6303"
+    },
+    "results/apex_workbench_frequency_study/checks/ui_final.log": {
+      "bytes": 98,
+      "sha256": "0d70d5e3025d41820ee8d7865e5ffaa062debd9f4fd30ca4b26f7820dfb180f9"
+    },
+    "results/apex_workbench_frequency_study/checks/lint.log": {
+      "bytes": 236,
+      "sha256": "fe2109edb3582d1697e0370e4067865c4a47a1c62dcc84e7a732401ecf4839a7"
+    },
+    "results/apex_workbench_frequency_study/checks/focused_1.xml": {
+      "bytes": 7375,
+      "sha256": "9f5b815ef91d106b289b3f5867393e24637e00e95d6846d281edcd414ce97840"
+    },
+    "results/apex_workbench_frequency_study/checks/lint_import_fix.log": {
+      "bytes": 38,
+      "sha256": "aac3a0503d8b95052cc85fb9f1717dc82b74aa55853a5aa9749b41e30275d472"
+    },
+    "results/apex_workbench_frequency_study/checks/pure_1.log": {
+      "bytes": 2102,
+      "sha256": "fcf7d4dbdc8338a9e71e7d31a19346802a8ab49eb580d3a549dbbb6a3e803a31"
+    },
+    "results/apex_workbench_frequency_study/checks/lint_final.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/apex_workbench_frequency_study/checks/focused_1.log": {
+      "bytes": 3863,
+      "sha256": "94a4d47b3fc495b5b71a945c85927196e542fa98cf41014c2348dca3414c7c76"
+    },
+    "results/apex_workbench_frequency_study/checks/pure_1.xml": {
+      "bytes": 5946,
+      "sha256": "f03bd42bcf30e5b2f367df8ff887a5cdddf8bdb32d40f99f74d7df5371f017de"
+    },
+    "results/apex_workbench_frequency_study/checks/focused_closure.log": {
+      "bytes": 113,
+      "sha256": "12fba689692e52725f16cf514a8b5d6b78e88d680924d33cf92a012700d86b7b"
+    },
+    "results/apex_workbench_frequency_study/checks/compatibility.xml": {
+      "bytes": 3427,
+      "sha256": "c36fbc862f7fa47efc27059eac262f6dd05a39205bd760c2badf013e25fa5fa4"
+    },
+    "results/apex_workbench_frequency_study/checks/guards.log": {
+      "bytes": 98,
+      "sha256": "f931ef0b26a1e41a6ca6e192babe44f04c236aa11c27815d1807b276669fe219"
+    },
+    "results/apex_workbench_frequency_study/checks/metadata_final.xml": {
+      "bytes": 6524,
+      "sha256": "4263a7aaff839063a9472e47ab722662bc5e835c1100d959b1c62084791977ea"
+    },
+    "results/apex_workbench_frequency_study/checks/ui_final.xml": {
+      "bytes": 403,
+      "sha256": "f05008d5cf21f281e586a331a81a0345c0d5a78b82bda52d489345ede894e225"
+    },
+    "results/apex_workbench_frequency_study/checks/preservation_before_ui.json": {
+      "bytes": 255832,
+      "sha256": "ceb78be2224ada08c4305372018429895b9cbd8a6ffc02134095ab000de355b1"
+    }
+  }
+}

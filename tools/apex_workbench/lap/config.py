@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,8 +13,16 @@ from tools.apex_workbench.configuration import ROOT
 
 HERE = Path(__file__).parent
 PROFILE = storage.read_json(HERE / "profile.json")
-OUTPUT = ROOT / "results/apex_workbench_v2_lap"
+STUDY = os.environ.get("APEX_FREQUENCY_STUDY") == "1"
+OUTPUT = ROOT / (
+    "results/apex_workbench_frequency_study" if STUDY else "results/apex_workbench_v2_lap"
+)
 RUNS = OUTPUT / "runs"
+if STUDY:
+    from tools.apex_workbench import jobs
+    from tools.apex_workbench.frequency import configuration as frequency
+
+    jobs.LEASE_ROOT = frequency.shared_lease()
 LEGACY_REVISION = "fdd494eb7ddf9b456b88cba243fbc704a4fd83c0"
 
 
@@ -25,6 +34,8 @@ def legacy_profile():
 
 def validate_retained(value):
     """Read the exact historical profile; never authorize a new execution with its digest."""
+    if STUDY:
+        return validate(value)
     if value.get("profile_sha256") == storage.sha256(HERE / "profile.json"):
         return validate(value)
     digest, old = legacy_profile()
@@ -46,8 +57,8 @@ def safe(path):
 
 
 def defaults(mode="extended", duration=10):
-    return {
-        "schema": "apex-lap-configuration/1",
+    value = {
+        "schema": "apex-frequency-lap-configuration/1" if STUDY else "apex-lap-configuration/1",
         "profile": PROFILE["id"],
         "profile_sha256": storage.sha256(HERE / "profile.json"),
         "scientific_source": v1.frozen.SOURCE,
@@ -55,6 +66,9 @@ def defaults(mode="extended", duration=10):
         "maximum_simulation_s": duration if mode == "extended" else 80,
         "scratch": v1.defaults(),
     }
+    if STUDY:
+        value["experiment"] = frequency.defaults()
+    return value
 
 
 def validate(value):
@@ -71,7 +85,10 @@ def validate(value):
         PROFILE["extended_seconds"] if value["mode"] == "extended" else [80]
     ):
         raise ValueError("Unsupported finite simulation ceiling")
-    return {**value, "scratch": v1.validate(value["scratch"])}
+    result = {**value, "scratch": v1.validate(value["scratch"])}
+    if STUDY:
+        result["experiment"] = frequency.validate(value["experiment"])
+    return result
 
 
 def limits(value):
@@ -88,6 +105,9 @@ def producers():
         if p.is_file()
     ]
     paths += [str(p.relative_to(ROOT)) for p in (HERE / "ui_web").rglob("*") if p.is_file()]
+    if STUDY:
+        paths += ["Launch_APEX_Frequency_Study.command", "tools/apex_workbench/frequency_app.py"]
+        paths += [str(p.relative_to(ROOT)) for p in (HERE.parent / "frequency").glob("*.py")]
     return {name: storage.sha256(ROOT / name) for name in sorted(set(paths))}
 
 
@@ -101,6 +121,8 @@ def policy_identity(policy):
 
 def access(value, *, consume=None, run_id=None):
     value = validate(value)
+    if STUDY:
+        return frequency.access(value, run_id=run_id)
     policy = storage.read_json(safe(OUTPUT / "access.json"))
     review_path = safe(Path(policy["review_record"]))
     review = storage.read_json(review_path)

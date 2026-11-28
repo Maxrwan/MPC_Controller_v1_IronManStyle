@@ -40,7 +40,9 @@ def configure():
     )
     previous = configured()
     old_costs = previous.get("scratch", previous)
-    modes = ["Extended", "Transient · 2 s", "Full lap"]
+    modes = (
+        ["Extended", "Full lap"] if config.STUDY else ["Extended", "Transient · 2 s", "Full lap"]
+    )
     old_mode = (
         "Transient · 2 s"
         if "scratch" not in previous
@@ -73,6 +75,10 @@ def configure():
                 "crossing; 80 s ceiling. Current resource and source admission is shown on Run."
             )
         )
+    if config.STUDY:
+        from tools.apex_workbench.frequency import ui as study_ui
+
+        study_ui.configure(value, previous)
     if st.button("Reset cost multipliers"):
         for name, default in transient.defaults()["costs"].items():
             st.session_state["ui_cost_" + name] = default
@@ -124,7 +130,13 @@ def configure():
                     folder.mkdir(parents=True, exist_ok=True)
                     path = folder / (
                         f"{costs['configuration_id']}_{value['mode']}_"
-                        f"{value['maximum_simulation_s']}s_v{costs['version']}.json"
+                        f"{value['maximum_simulation_s']}s_v{costs['version']}"
+                        + (
+                            f"_{value['experiment']['frequency_hz']}Hz_{value['experiment']['latency_profile']}"
+                            if config.STUDY
+                            else ""
+                        )
+                        + ".json"
                     )
                     storage.write_json(path, checked, exclusive=True)
                 st.success("Saved unreviewed draft: " + str(path))
@@ -174,6 +186,10 @@ def run():
     with st.expander("Selected cost multipliers & execution profile"):
         st.json(value, expanded=False)
         st.json(config.limits(value) if v2 else transient.PROFILE["limits"], expanded=False)
+    if config.STUDY:
+        from tools.apex_workbench.frequency.ui import caption
+
+        caption(value)
     ready = False
     try:
         (config.access if v2 else transient.access)(value)
@@ -191,18 +207,24 @@ def run():
             "Full Lap needs >1,610,612,736 bytes available RAM and >1,610,612,736 bytes disk; "
             "the Workbench and read-only viewer may stay open. No automatic retry."
         )
-        try:
-            budget = ui_data.full_lap_gate()
-            estimate, ceilings = budget["conservative_extrapolation"], budget["limits"]
+        if config.STUDY:
             st.caption(
-                f"Current Full Lap projection: {estimate['cpu_s']:.2f} / "
-                f"{ceilings['cpu_s']} CPU s; "
-                f"{estimate['wall_s']:.2f} / {ceilings['wall_s']} wall s. "
-                "Resource projection fits; the selected experiment's "
-                "source-bound gate remains separate."
+                "Original finite resource ceilings apply. Historical pilot projections "
+                "do not qualify new frequency/latency treatments."
             )
-        except ERRORS as error:
-            st.warning("Full-lap resource projection unavailable: " + str(error))
+        else:
+            try:
+                budget = ui_data.full_lap_gate()
+                estimate, ceilings = budget["conservative_extrapolation"], budget["limits"]
+                st.caption(
+                    f"Current Full Lap projection: {estimate['cpu_s']:.2f} / "
+                    f"{ceilings['cpu_s']} CPU s; "
+                    f"{estimate['wall_s']:.2f} / {ceilings['wall_s']} wall s. "
+                    "Resource projection fits; the selected experiment's "
+                    "source-bound gate remains separate."
+                )
+            except ERRORS as error:
+                st.warning("Full-lap resource projection unavailable: " + str(error))
     if st.button("Run experiment", type="primary", disabled=not ready):
         try:
             directory = execution.start(value) if v2 else jobs.start_run(transient.ADAPTER, value)
@@ -277,6 +299,10 @@ def guarded(records, render):
             return
         with scope.container():
             for view in views:
+                if config.STUDY:
+                    from tools.apex_workbench.frequency.ui import caption
+
+                    caption(view["request"]["effective"])
                 if view.get("recovery"):
                     st.warning(view["recovery"]["classification"])
                 elif view["status"].get("scientific_outcome") != "completed":
@@ -469,6 +495,10 @@ def analyze():
             )
         elif group == "Solver & events":
             plans = view["raw"]["plans"]
+            if config.STUDY:
+                from tools.apex_workbench.frequency.ui import diagnostics
+
+                diagnostics(view)
             plot(
                 plans,
                 [
@@ -521,7 +551,7 @@ def compare():
             "tracking measurements. No automatic best-controller score."
         ),
     )
-    family = st.selectbox("Recording family", ["V2", "Transient"])
+    family = st.selectbox("Recording family", ["V2"] if config.STUDY else ["V2", "Transient"])
     choices = ui_data.recordings(family)
     if len(choices) < 2:
         st.info(
@@ -539,9 +569,24 @@ def compare():
         return
 
     def present(views):
-        decision = (
-            analysis.comparison(*views) if family == "V2" else short_analysis.comparison(*views)
-        )
+        if config.STUDY:
+            from tools.apex_workbench.frequency.analysis import comparison, scheduling
+
+            decision = comparison(*views)
+            st.dataframe(
+                [
+                    {
+                        "recording": ui_data.label(record),
+                        **scheduling(view["raw"], view["request"]["effective"]["experiment"]),
+                    }
+                    for record, view in zip(selected, views)
+                ],
+                hide_index=True,
+            )
+        else:
+            decision = (
+                analysis.comparison(*views) if family == "V2" else short_analysis.comparison(*views)
+            )
         st.info(decision["classification"])
         ms = [metrics(v) for v in views]
         theme.cards(

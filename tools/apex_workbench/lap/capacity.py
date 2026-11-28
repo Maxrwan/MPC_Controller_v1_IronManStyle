@@ -46,6 +46,8 @@ def observe(value):
         Path("/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle"),
         Path("/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle"),
     }
+    if config.STUDY:
+        roots.add(config.frequency.expected_lease_root().parents[1])
     guards = []
     for root in roots:
         for directory, folders, files in os.walk(root / "results", followlinks=False):
