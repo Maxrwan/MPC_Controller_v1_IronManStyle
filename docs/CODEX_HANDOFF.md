@@ -1,3 +1,44 @@
+# Current handoff — submitted Pi 5 computational results review
+
+**WORK_COMPLETE_PENDING_REVIEW.** 28 November 2026. Read-only analysis of submitted
+`/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/`, based on package delivery
+`2a6597410309a187ddbfd1ce393dcc09af71a7bb`, branch `codex/pi-compute-benchmark-v0`.
+[Primary review and proposed decisions](../exports/pi_compute_benchmark_v0/reviews/pi5_20261128/PRIMARY_REVIEW.md),
+[machine record](../exports/pi_compute_benchmark_v0/reviews/pi5_20261128/review_record.json),
+[timing tables](../exports/pi_compute_benchmark_v0/reviews/pi5_20261128/timing_distributions.csv).
+
+Both the standalone startup self-check and the separate three-window run reported
+COMPLETE. The closed-loop run contains 26 real optimizations (3 cold, 23 warm),
+600 TVLQR updates, no reported solver failure/fallback/tracker miss and 21 accepted
+handoffs. **Every recurring full preparation exceeded 100 ms**: mean 206.083 ms,
+p95 245.297 ms, maximum 252.114 ms. Recurring IPOPT alone averaged 72.007 ms, with
+0/23 above 100 ms. There were 35 busy misses in 57 nominal planner opportunities;
+two measured successful calls remained scheduler-pending at the 2 s endpoints.
+Validated/applied tracker cost averaged 2.713 ms, maximum 3.075 ms, 0/600 above 10 ms.
+
+Both runs' 81 recorded package hashes match the exact delivery Git objects; each
+worker's 57 imported APEX hashes and resolved configurations match frozen source.
+All JSON timing distributions and timing-summary CSV values were recomputed from
+raw records. The saved image archive binds the Pi config digest to the delivered
+OCI index. All 63 submitted input files are hash-inventoried and remain unchanged.
+Source, Workbench, PRE-INT-W1, benchmark runtime and historical results are untouched;
+the change adds only the compact review, analysis/plot recipes and this handoff.
+New full raw archives/derived outputs remain under the package's ignored results.
+
+Sampled main-run peak temperature was 53.45 C and peak worker RSS 183.375 MiB;
+pre/post host throttling reports were zero, sampled process thread counts and
+reported numerical pool limits were one. Actual frequency, cooling, power and
+competing load were not recorded. These short submitted observations do not establish
+10 Hz planner readiness, WCET, real-time guarantees, physical Safety or deployment.
+
+Recommended Primary decision: retain the demonstrated compute execution with these
+limits; separately authorize a bounded investigation of complete preparation
+(prediction/geometry/reference/gains), or explicitly specify a different planner
+schedule. No new controller run, Pi access, tuning, formal Verification, hardware IO,
+actuation or follow-on experiment was performed or authorized by this review.
+
+---
+
 # Current handoff — Raspberry Pi compute benchmark package v0
 
 **WORK_COMPLETE_PENDING_REVIEW.** 9 November 2026. Primary authorized bounded portable

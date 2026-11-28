@@ -1,0 +1,41 @@
+{
+  "config_digest": "sha256:cc975412979a3bac1555f22d6c3df7410d67c3e3f209f399b21ca5c4cd5869f0",
+  "architecture": "arm64",
+  "os": "linux",
+  "config_blob_sha256_verified": true,
+  "oci_index": {
+    "schemaVersion": 2,
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "manifests": [
+      {
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "digest": "sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3",
+        "size": 856,
+        "annotations": {
+          "io.containerd.image.name": "docker.io/library/apex-pi-compute:v0",
+          "org.opencontainers.image.ref.name": "v0"
+        }
+      }
+    ]
+  },
+  "docker_save_manifest": [
+    {
+      "Config": "blobs/sha256/cc975412979a3bac1555f22d6c3df7410d67c3e3f209f399b21ca5c4cd5869f0",
+      "RepoTags": [
+        "apex-pi-compute:v0"
+      ],
+      "Layers": [
+        "blobs/sha256/333125b5cee9fb6718bdcb523fc93b4adc71b7c37ada6146a20c193430e549b9",
+        "blobs/sha256/9ed2bd026f9ca0e0bf1847b54ff64a6ee63fe6abc352ba2a928558060e9cb49a",
+        "blobs/sha256/e7149a79e79b687d3de2d82f2cf6c7ee0d425fee1b58cfcf5f77172ffb20377e",
+        "blobs/sha256/98a88de3b9e64e69723df9c664862aea75f62c5732af6dc7c07d532b1b2363ac",
+        "blobs/sha256/9f837a8d2fed791ca534ef4d4c732fc0d46d50686e4aa04108f2db4729626c2c",
+        "blobs/sha256/e350a8cefe371e7e6840885f67249a94d337cee72a25125020f334bd2e121ebe",
+        "blobs/sha256/1992d712f8b95e702162d5e76e69c06a498cc7f2bbb9ff3bde0d6208a680ff30",
+        "blobs/sha256/5465e6c3cef7895241c248844cdcb5f497c3f74bb4b153ad3ca7fcc134dccf63",
+        "blobs/sha256/ceb2885c5781c0c246bfbbbbddf1083ceab01a8ef6316647f68c3cbd9efeaa53"
+      ]
+    }
+  ],
+  "explanation": "Pi host reports image configuration digest; Docker Desktop records OCI index digest. The saved archive binds both; different digest types do not indicate different contents."
+}
