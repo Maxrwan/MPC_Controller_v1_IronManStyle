@@ -75,6 +75,17 @@
       "errors": 0,
       "skips": 0,
       "seconds": 1.541
+    },
+    {
+      "name": "pi_integration",
+      "junit": "results/apex_workbench_frequency_study/checks/pi_integration.xml",
+      "log": "results/apex_workbench_frequency_study/checks/pi_integration.log",
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 12.632,
+      "deselected": 1
     }
   ],
   "counts_not_combined": true,
@@ -85,7 +96,7 @@
   },
   "scientific_executions": 0,
   "genuine_optimizer_calls": 0,
-  "pi_findings": "PENDING_EXTERNAL_SOURCE; no Pi values supplied; replay intake tested with labelled software fixtures only",
+  "pi_findings": "Original genuine Pi5 timing inputs supplied; read-only provenance/field audit completed. Separate performance interpretation remains pending.",
   "formal_verification": "NOT_RUN_NOT_AUTHORIZED",
   "independent_review": "PENDING",
   "artifacts": {
@@ -109,6 +120,10 @@
       "bytes": 113,
       "sha256": "92b2f97cfa8316dc7e74ecf4dedae2c9c05d9edd470a843eb374a0419d8a6303"
     },
+    "results/apex_workbench_frequency_study/checks/pi_source_audit.json": {
+      "bytes": 10989,
+      "sha256": "847af8155b5d3f2d538ce8297e94e0772222f19296f628daf737519620af3298"
+    },
     "results/apex_workbench_frequency_study/checks/ui_final.log": {
       "bytes": 98,
       "sha256": "0d70d5e3025d41820ee8d7865e5ffaa062debd9f4fd30ca4b26f7820dfb180f9"
@@ -116,6 +131,10 @@
     "results/apex_workbench_frequency_study/checks/lint.log": {
       "bytes": 236,
       "sha256": "fe2109edb3582d1697e0370e4067865c4a47a1c62dcc84e7a732401ecf4839a7"
+    },
+    "results/apex_workbench_frequency_study/checks/pi_integration.log": {
+      "bytes": 114,
+      "sha256": "0e599fa5b9a6eac5b7b0ea46c729562adc2c3b021f07342afeb9a659e4d01ee4"
     },
     "results/apex_workbench_frequency_study/checks/focused_1.xml": {
       "bytes": 7375,
@@ -129,9 +148,17 @@
       "bytes": 2102,
       "sha256": "fcf7d4dbdc8338a9e71e7d31a19346802a8ab49eb580d3a549dbbb6a3e803a31"
     },
+    "results/apex_workbench_frequency_study/checks/pi_lint_development.log": {
+      "bytes": 354,
+      "sha256": "fc49aa4253287cda34d202917bca26a1c478ca6e96a125a83867ac5443ebb728"
+    },
     "results/apex_workbench_frequency_study/checks/lint_final.log": {
       "bytes": 19,
       "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/apex_workbench_frequency_study/checks/work_access_install.json": {
+      "bytes": 45479,
+      "sha256": "bc437f8c660dc8c729cc6fcb301a0de327f4f4df4597d9a19b1bbd8eaddadab1"
     },
     "results/apex_workbench_frequency_study/checks/focused_1.log": {
       "bytes": 3863,
@@ -140,6 +167,10 @@
     "results/apex_workbench_frequency_study/checks/pure_1.xml": {
       "bytes": 5946,
       "sha256": "f03bd42bcf30e5b2f367df8ff887a5cdddf8bdb32d40f99f74d7df5371f017de"
+    },
+    "results/apex_workbench_frequency_study/checks/source_invalidation.json": {
+      "bytes": 317,
+      "sha256": "b5f08986619e4ae9bba12d7c19f7cc8a8d9a0f53900f5e14bffa49f4d1f7671c"
     },
     "results/apex_workbench_frequency_study/checks/focused_closure.log": {
       "bytes": 113,
@@ -157,6 +188,10 @@
       "bytes": 6524,
       "sha256": "4263a7aaff839063a9472e47ab722662bc5e835c1100d959b1c62084791977ea"
     },
+    "results/apex_workbench_frequency_study/checks/pi_integration.xml": {
+      "bytes": 7751,
+      "sha256": "44a3769478308b05375c9c3dadb1d9b3f71d843f29ca72d1642fc198af44dfa3"
+    },
     "results/apex_workbench_frequency_study/checks/ui_final.xml": {
       "bytes": 403,
       "sha256": "f05008d5cf21f281e586a331a81a0345c0d5a78b82bda52d489345ede894e225"
@@ -165,5 +200,44 @@
       "bytes": 255832,
       "sha256": "ceb78be2224ada08c4305372018429895b9cbd8a6ffc02134095ab000de355b1"
     }
+  },
+  "pi_input_audit": {
+    "path": "results/apex_workbench_frequency_study/checks/pi_source_audit.json",
+    "source_capture": "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP",
+    "profiles": [
+      {
+        "package": "results/apex_workbench_frequency_study/latency_profiles/01_straight.json",
+        "sha256": "9f6444b95c3f4c7d64cc41ed4d79a9d711601d38af56903a4e70c85abce384ec",
+        "source": "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-straight/plans.json",
+        "source_sha256": "bb19fcb7e2c31a7fcfa0456dcf1940b1e5e638d99e3e00702e3e4cdb660079fa",
+        "recurring_samples": 8,
+        "startup_excluded": 1,
+        "repeat_policy": "Explicitly selected synthetic cyclic extension; original sample order and bytes retained",
+        "case": "straight"
+      },
+      {
+        "package": "results/apex_workbench_frequency_study/latency_profiles/02_high_curvature.json",
+        "sha256": "98db890a36e30eb7e532a17d3425a11621c78f41ae09eda063c372bac3d66fca",
+        "source": "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-high_curvature/plans.json",
+        "source_sha256": "cdc9ad23bd382479c04401555114463e2caa82b9d07ed20664d4cf00937f1329",
+        "recurring_samples": 7,
+        "startup_excluded": 1,
+        "repeat_policy": "Explicitly selected synthetic cyclic extension; original sample order and bytes retained",
+        "case": "high_curvature"
+      },
+      {
+        "package": "results/apex_workbench_frequency_study/latency_profiles/03_curvature_transition.json",
+        "sha256": "5a1721b7c712507907c8162a37fbeece979ef35349518fd8975c3c9e43bf3252",
+        "source": "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-curvature_transition/plans.json",
+        "source_sha256": "990dd448fc385649f562003673d52b91257db171767268ad6b7ac92f09af8a9d",
+        "recurring_samples": 8,
+        "startup_excluded": 1,
+        "repeat_policy": "Explicitly selected synthetic cyclic extension; original sample order and bytes retained",
+        "case": "curvature_transition"
+      }
+    ],
+    "all_vendor_files_match_frozen": 66,
+    "source_originals_unchanged": true,
+    "repeat_semantics": "Explicit synthetic cyclic extension of ordered source samples; finite 8001-entry availability budget, not new measurements"
   }
 }

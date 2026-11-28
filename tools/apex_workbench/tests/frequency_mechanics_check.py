@@ -38,9 +38,14 @@ AsyncRunner.run = forbidden
 if "--pi-only" in sys.argv:
     import hashlib
 
-    raw = '{"durations":[0.035,0.155,0.045]}'
+    raw = json.dumps(
+        [
+            {"plan_id": i, "startup": i == 0, "prepare_wall_s": delay}
+            for i, delay in enumerate([0.9, 0.035, 0.155, 0.045])
+        ]
+    )
     trace = {
-        "schema": latency.SCHEMA,
+        "schema": latency.ROW_SCHEMA,
         "capture_id": "SOFTWARE_FIXTURE_NOT_PI_EVIDENCE",
         "hardware": "Raspberry Pi 5",
         "measurement": "complete_preparation_wall",
@@ -48,15 +53,19 @@ if "--pi-only" in sys.argv:
         "source_name": "fixture.json",
         "source_sha256": hashlib.sha256(raw.encode()).hexdigest(),
         "source_json_utf8": raw,
-        "values_pointer": "/durations",
-        "skip_startup_entries": 0,
+        "values_pointer": "",
+        "skip_startup_entries": 1,
+        "duration_field": "prepare_wall_s",
+        "repeat_observed": True,
+        "provenance": {"classification": "SOFTWARE_FIXTURE_NOT_PI_EVIDENCE"},
     }
     value = config.defaults(duration=5)
     value["experiment"].update(frequency_hz=3, latency_profile="pi5", pi5_trace=trace)
     parts = worker.resolve(value)
     assert parts[3].horizon == 8 and parts[3].dt == 0.1
     assert parts[4].planner_dt == 1 / 3 and parts[4].tracker_dt == 0.01
-    assert [parts[5].planner_delay(i) for i in (1, 2, 3)] == [0.035, 0.155, 0.045]
+    assert [parts[5].planner_delay(i) for i in range(1, 10)] == [0.035, 0.155, 0.045] * 3
+    assert len(parts[5].planner) == 8001
     assert parts[5].codriver_delay(0) == 0.005
     latency.validate_snapshot(value["experiment"], parts[-1])
     print(

@@ -1598,3 +1598,10 @@ authority is distinct from acceptance/review and never resets historical counter
 period changes; prediction dt/N, frozen science and SIM-READY stay unchanged. Pi replay requires
 source-bound ordered original complete-preparation observations and stops on exhaustion. No
 estimated surrogate, new controller, simulation engine or configuration framework.
+
+
+Pi inputs supplied during the same WORK: support original append-ordered plan rows through an
+explicit version-2 input contract. Select one observed window and explicitly label cyclic reuse
+for finite longer experiments; preserve version-1 finite replay. Original source bytes, startup
+exclusion, preparation IDs, timer semantics and provenance remain captured. No new Pi investigation
+or claim of continuous measured full-lap latency.

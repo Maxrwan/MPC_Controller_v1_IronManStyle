@@ -42,32 +42,45 @@ pattern and 5 ms codriver availability. Startup preparation remains before simul
 Actual host solve/preparation durations are retained separately; simulated availability never implies
 that this Mac or a Pi met a computational deadline.
 
-**B — Pi5 representative:** the replay intake is implemented, but genuine Pi timing findings are
-pending and no Pi values are supplied with this delivery. The Run button blocks until an original,
-ordered, complete-preparation timing replay package is supplied. IPOPT-only times, summary statistics,
-unknown units, missing values, negative/nonfinite values and changed source bytes are rejected.
+**B — Pi5 representative:** three source-bound observation windows are preloaded from the user's
+retained Pi5 capture: straight (8 recurring timings), high curvature (7) and curvature transition (8).
+Select the observation window. **Repeat observed sequence for this finite experiment** explicitly
+extends that short sequence cyclically into the original finite 8,001-entry timing budget. This is a
+synthetic reuse of measured observations, not a measured full-lap delay distribution. Uncheck it for
+strict finite replay; exhaustion is then a genuine retained failure. Details: [Pi input audit](PI_INPUTS.md).
+
+All 66 recorded vendored source hashes match frozen science; the retained producer worker hash
+matches the inspected `prepare_wall_s` wrapper. No Pi performance investigation or new measurement
+was executed here. IPOPT-only times and summary statistics are not accepted as complete preparation.
 
 A package uses these exact fields:
 
 | Field | Meaning |
 |---|---|
-| `schema` | `apex-pi5-preparation-replay/1` |
+| `schema` | `/1` for numeric arrays; `apex-pi5-preparation-replay/2` for original plan rows |
 | `capture_id`, `source_name` | Capture identity and original filename |
 | `hardware` | `Raspberry Pi 5` (declared capture attribution) |
 | `measurement`, `units` | `complete_preparation_wall`, `s` |
 | `source_json_utf8`, `source_sha256` | Exact original UTF-8 JSON and its byte hash |
-| `values_pointer` | RFC 6901 pointer to the original ordered numeric duration array |
+| `values_pointer` | RFC 6901 pointer to the original ordered array; empty string selects the JSON root |
 | `skip_startup_entries` | Explicit leading startup entries excluded; first remaining sample is recurring launch 1 |
+
+Version 2 additionally retains `duration_field=prepare_wall_s`, an explicit boolean `repeat_observed`
+and source/configuration/producer `provenance`. Startup flags and contiguous plan IDs enforce original
+row order; no recurring row is silently dropped.
 
 Use `python -m tools.apex_workbench.frequency.latency --help` to package an original trace without
 editing it. Upload the resulting package on Configure. Package/source size is bounded at 256 KiB.
-There is no averaging, sorting, padding, repetition or invented extrapolation. A recurring preparation
+There is no averaging, sorting or missing-value padding. Cyclic extension is explicitly selected
+and captured, and never presented as new measurements. A recurring preparation
 consumes one sample, including urgent launches; a busy missed release consumes none. Replay exhaustion
 retains the canonical `diagnostic_trace_exhausted` failure. Codriver availability remains controlled
 5 ms, so this is planner-delay replay, not a complete Pi platform replay.
 
 Byte/source binding preserves the provided artifact; it does not authenticate hardware, thermal,
-load or capture provenance. Launch-order correlation is preserved, not wall-clock phase or a new
+load or capture provenance. The supplied host log records Pi5 hardware; its bytes and configurations are
+hash-retained by the input audit. Launch-order correlation is preserved within each observed cycle,
+not across synthetic cycle boundaries, wall-clock phase or a new
 frequency's measured delay distribution. Replaying a trace at another release rate does not establish
 latency independence from load, release frequency, delay estimation or controller state.
 
@@ -89,7 +102,7 @@ urgent launches/misses are shown separately.
 ## Deferred scientific study
 
 No genuine NMPC experiment or Pi investigation is executed by this implementation task. Controlled
-optimizer-free scheduler checks establish software chronology, not racing viability. Pi findings and
+optimizer-free scheduler checks establish software chronology, not racing viability. The separate Pi performance interpretation and
 matched screening results are still needed before recommending a frequency, Path A/B or hardware plan.
 Use the existing accepted baseline constraints and report raw failures/partial coverage. Do not invent
 new feasibility/stability thresholds. Repeated laps, robustness grids, return maps/Floquet work,

@@ -374,3 +374,101 @@ def test_capacity_retains_original_checkout_measurement_guards(study, monkeypatc
     monkeypatch.setattr(capacity.shutil, "disk_usage", lambda root: SimpleNamespace(free=5 * 2**30))
     result = capacity.observe(study.defaults("full_lap"))
     assert result["status"] == "BLOCKED" and str(guard) in result["active_guards"]
+
+
+def row_package():
+    p = package()
+    raw = json.dumps(
+        [
+            {"plan_id": i, "startup": i == 0, "prepare_wall_s": d}
+            for i, d in enumerate([0.9, 0.035, 0.155, 0.045])
+        ]
+    )
+    p.update(
+        schema=latency.ROW_SCHEMA,
+        source_json_utf8=raw,
+        source_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+        values_pointer="",
+        duration_field="prepare_wall_s",
+        repeat_observed=True,
+        provenance={"classification": "SOFTWARE_FIXTURE_NOT_PI_EVIDENCE"},
+    )
+    return p
+
+
+def test_original_rows_project_without_lexeme_or_order_changes():
+    p = row_package()
+    before = copy.deepcopy(p)
+    assert latency.values(p) == (0.035, 0.155, 0.045)
+    assert p == before
+    assert "SYNTHETIC" in latency.identity(p)["replay_rule"]
+    p["repeat_observed"] = False
+    assert "no wrap" in latency.identity(p)["replay_rule"]
+
+
+@pytest.mark.parametrize(
+    "fault", ["drop_recurring", "keep_startup", "reorder", "gap", "solve_only", "implicit_repeat"]
+)
+def test_row_replay_rejects_hidden_exclusion_reordering_or_semantics(fault):
+    p = row_package()
+    if fault == "drop_recurring":
+        p["skip_startup_entries"] = 2
+    elif fault == "keep_startup":
+        p["skip_startup_entries"] = 0
+    elif fault == "solve_only":
+        p["duration_field"] = "solve_time"
+    elif fault == "implicit_repeat":
+        p["repeat_observed"] = 1
+    else:
+        rows = json.loads(p["source_json_utf8"])
+        if fault == "reorder":
+            rows[1], rows[2] = rows[2], rows[1]
+        if fault == "gap":
+            rows[2]["plan_id"] = 50
+        p["source_json_utf8"] = json.dumps(rows)
+        p["source_sha256"] = hashlib.sha256(p["source_json_utf8"].encode()).hexdigest()
+    with pytest.raises(ValueError):
+        latency.values(p)
+
+
+def test_preloaded_pi_controls_preserve_selection_across_navigation(study, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    from tools.apex_workbench import jobs, storage
+    from tools.apex_workbench.lap import ui_data
+
+    library = study.OUTPUT / "latency_profiles"
+    library.mkdir()
+    p = row_package()
+    p["provenance"]["capture_window"] = "straight"
+    storage.write_json(library / "01_straight.json", p)
+    monkeypatch.setattr(ui_data, "recordings", lambda family=None: [])
+    monkeypatch.setattr(jobs, "LEASE_ROOT", study.OUTPUT / "lease")
+    monkeypatch.setattr(
+        study,
+        "access",
+        lambda value, **kwargs: configuration.validate(value["experiment"], require_trace=True),
+    )
+    app = AppTest.from_file(str(study.ROOT / "tools/apex_workbench/lap/app.py")).run(timeout=20)
+    next(s for s in app.selectbox if s.label == "Computational latency profile").set_value(
+        "pi5"
+    ).run(timeout=20)
+    assert (
+        not app.exception
+        and app.session_state["ui_configuration"]["experiment"]["pi5_trace"]["repeat_observed"]
+        is True
+    )
+    next(
+        s for s in app.checkbox if s.label == "Repeat observed sequence for this finite experiment"
+    ).uncheck().run(timeout=20)
+    next(b for b in app.button if b.label == "Review run setup").click().run(timeout=20)
+    assert (
+        not app.exception
+        and not next(b for b in app.button if b.label == "Run experiment").disabled
+    )
+    next(b for b in app.button if b.label == "Back to configuration").click().run(timeout=20)
+    assert (
+        not app.exception
+        and app.session_state["ui_configuration"]["experiment"]["pi5_trace"]["repeat_observed"]
+        is False
+    )

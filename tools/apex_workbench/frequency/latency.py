@@ -7,6 +7,8 @@ import re
 
 MAX_BYTES = 256 * 2**10
 SCHEMA = "apex-pi5-preparation-replay/1"
+ROW_SCHEMA = "apex-pi5-preparation-replay/2"
+ROW_FIELDS = {"duration_field", "repeat_observed", "provenance"}
 FIELDS = {
     "schema",
     "capture_id",
@@ -41,10 +43,13 @@ def loads(raw):
 
 
 def values(package):
-    if type(package) is not dict or set(package) != FIELDS:
+    if type(package) is not dict:
+        raise ValueError("Use the versioned Pi5 replay package fields")
+    rows = package.get("schema") == ROW_SCHEMA
+    if set(package) != (FIELDS | ROW_FIELDS if rows else FIELDS):
         raise ValueError("Use the versioned Pi5 replay package fields")
     if (
-        package["schema"] != SCHEMA
+        package["schema"] not in (SCHEMA, ROW_SCHEMA)
         or package["hardware"] != "Raspberry Pi 5"
         or package["measurement"] != "complete_preparation_wall"
         or package["units"] != "s"
@@ -59,7 +64,7 @@ def values(package):
     if hashlib.sha256(raw.encode()).hexdigest() != package["source_sha256"]:
         raise ValueError("Original Pi timing source hash differs")
     pointer = package["values_pointer"]
-    if type(pointer) is not str or not pointer.startswith("/"):
+    if type(pointer) is not str or (pointer != "" and not pointer.startswith("/")):
         raise ValueError("An RFC6901 pointer to the ordered duration array is required")
     node = loads(raw)
     for token in pointer.split("/")[1:]:
@@ -75,6 +80,33 @@ def values(package):
     skip = package["skip_startup_entries"]
     if type(node) is not list or type(skip) is not int or not 0 <= skip < len(node):
         raise ValueError("Ordered recurring samples required after explicit startup exclusion")
+    if rows:
+        if (
+            package["duration_field"] != "prepare_wall_s"
+            or type(package["repeat_observed"]) is not bool
+            or type(package["provenance"]) is not dict
+        ):
+            raise ValueError(
+                "Row replay requires original complete prepare_wall_s and explicit "
+                "repetition/provenance"
+            )
+        if any(
+            type(row) is not dict
+            or type(row.get("startup")) is not bool
+            or type(row.get("plan_id")) is not int
+            for row in node
+        ):
+            raise ValueError("Original plan IDs and startup flags are required")
+        if any(row["startup"] is not True for row in node[:skip]) or any(
+            row["startup"] is not False for row in node[skip:]
+        ):
+            raise ValueError(
+                "Exclude exactly the original leading startup rows; no recurring rows "
+                "may be dropped"
+            )
+        if any(b["plan_id"] != a["plan_id"] + 1 for a, b in zip(node, node[1:])):
+            raise ValueError("Original preparation order/identity has a gap or duplicate")
+        node = [row[package["duration_field"]] for row in node]
     if not 1 <= len(node) <= 100_000 or any(
         type(x) not in (int, float) or not math.isfinite(x) or x < 0 for x in node
     ):
@@ -84,13 +116,22 @@ def values(package):
 
 def identity(package):
     sequence = values(package)
+    repeated = package.get("repeat_observed", False)
+    rule = (
+        (
+            "SYNTHETIC cyclic reuse of the observed recurring sequence in original order; "
+            "source sample index=(plan_id-1)%recurring_samples. Expanded to the existing "
+            "finite 8001-entry availability budget; duplicate cycles are not new measurements."
+        )
+        if repeated
+        else (
+            "Original order, one sample per launched recurring preparation; startup excluded, "
+            "no wrap/padding; exhaustion stops with retained failure"
+        )
+    )
     return {k: v for k, v in package.items() if k != "source_json_utf8"} | {
         "recurring_samples": len(sequence),
-        "replay_rule": (
-            "Original order, one sample per launched recurring preparation; "
-            "startup excluded, no wrap/padding; exhaustion stops with retained"
-            " failure"
-        ),
+        "replay_rule": rule,
         "limitations": (
             "User-supplied capture attribution; source hash preserves bytes, "
             "not hardware authenticity. Chronological order retained by launch"
@@ -110,7 +151,12 @@ def compose(parts, selection):
     parts[4] = replace(parts[4], planner_dt=1 / selection["frequency_hz"])
     if selection["latency_profile"] == "pi5":
         original = parts[5]
-        parts[5] = DiagnosticTiming("replay", values(selection["pi5_trace"]), original.codriver)
+        trace = selection["pi5_trace"]
+        sequence = values(trace)
+        if trace.get("repeat_observed", False):
+            count = len(original.codriver)
+            sequence = (sequence * ((count + len(sequence) - 1) // len(sequence)))[:count]
+        parts[5] = DiagnosticTiming("replay", sequence, original.codriver)
     return tuple(parts)
 
 
@@ -148,7 +194,12 @@ def validate_snapshot(selection, resolved):
     if selection["latency_profile"] == "pi5":
         if (
             timing["pi5_source"] != identity(selection["pi5_trace"])
-            or timing["history_length"] != len(values(selection["pi5_trace"]))
+            or timing["history_length"]
+            != (
+                8001
+                if selection["pi5_trace"].get("repeat_observed", False)
+                else len(values(selection["pi5_trace"]))
+            )
             or timing["planner_pattern_s"] is not None
         ):
             raise ValueError("Pi preparation replay snapshot differs")
@@ -174,6 +225,8 @@ if __name__ == "__main__":
     parser.add_argument("--values-pointer", required=True)
     parser.add_argument("--skip-startup-entries", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--duration-field", choices=["prepare_wall_s"])
+    parser.add_argument("--repeat-observed", action="store_true")
     args = parser.parse_args()
     original = args.source.read_bytes()
     package = {
@@ -188,6 +241,15 @@ if __name__ == "__main__":
         "values_pointer": args.values_pointer,
         "skip_startup_entries": args.skip_startup_entries,
     }
+    if args.duration_field:
+        package.update(
+            schema=ROW_SCHEMA,
+            duration_field=args.duration_field,
+            repeat_observed=args.repeat_observed,
+            provenance={"attribution": "User supplied; inspect original capture provenance"},
+        )
+    elif args.repeat_observed:
+        raise ValueError("Explicit cyclic extension requires a version-2 original row trace")
     values(package)
     if len(json.dumps(package, indent=2).encode()) > MAX_BYTES:
         raise ValueError("Packaged original evidence exceeds 256 KiB")

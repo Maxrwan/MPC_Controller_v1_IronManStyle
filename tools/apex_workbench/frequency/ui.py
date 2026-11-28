@@ -30,23 +30,65 @@ def configure(value, previous):
         ),
     )
     if selection["latency_profile"] == "pi5":
-        uploaded = st.file_uploader(
-            "Pi5 source-bound replay package",
-            type=["json"],
-            help=(
-                "Original ordered complete-preparation wall timings in the "
-                "documented replay package. Summary statistics are insufficient."
-            ),
+        from tools.apex_workbench.lap import config
+
+        library = config.OUTPUT / "latency_profiles"
+        choices = (
+            sorted(p for p in library.glob("*.json") if p.is_file() and not p.is_symlink())
+            if library.exists()
+            else []
         )
-        if uploaded is not None:
+        old_trace = old.get("pi5_trace") or {}
+        old_case = old_trace.get("provenance", {}).get("capture_window")
+        choice_index = next(
+            (i for i, p in enumerate(choices) if old_case and p.stem.endswith(old_case)), 0
+        )
+        chosen = st.selectbox(
+            "Pi5 observation window",
+            [*choices, None],
+            index=choice_index,
+            format_func=lambda p: p.stem if p else "Upload another source-bound trace",
+            key="frequency_pi_source",
+        )
+        if chosen is not None:
             try:
-                package = latency.loads(uploaded.getvalue())
+                package = latency.loads(config.safe(chosen).read_bytes())
                 latency.values(package)
                 st.session_state["frequency_pi5_trace"] = package
-            except (ValueError, KeyError, TypeError, IndexError) as error:
+            except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
                 st.session_state.pop("frequency_pi5_trace", None)
                 st.error("Pi5 replay rejected: " + str(error))
+        else:
+            uploaded = st.file_uploader(
+                "Pi5 source-bound replay package",
+                type=["json"],
+                help=(
+                    "Original ordered complete-preparation wall timings and source binding, "
+                    "not summary statistics."
+                ),
+            )
+            if uploaded is not None:
+                try:
+                    package = latency.loads(uploaded.getvalue())
+                    latency.values(package)
+                    st.session_state["frequency_pi5_trace"] = package
+                except (ValueError, KeyError, TypeError, IndexError) as error:
+                    st.session_state.pop("frequency_pi5_trace", None)
+                    st.error("Pi5 replay rejected: " + str(error))
+            else:
+                st.session_state.pop("frequency_pi5_trace", None)
         selection["pi5_trace"] = copy.deepcopy(st.session_state.get("frequency_pi5_trace"))
+        trace = selection["pi5_trace"]
+        if trace is not None and trace["schema"] == latency.ROW_SCHEMA:
+            trace["repeat_observed"] = st.checkbox(
+                "Repeat observed sequence for this finite experiment",
+                value=old_trace.get("repeat_observed", trace["repeat_observed"]),
+                key="frequency_repeat",
+            )
+            st.caption(
+                "Repeated cycles are a synthetic extension of short recorded windows, "
+                "not additional Pi observations or a measured full-lap latency distribution."
+            )
         if selection["pi5_trace"] is None:
             st.warning(
                 (
@@ -58,7 +100,11 @@ def configure(value, previous):
         else:
             st.caption(
                 f"{len(latency.values(selection['pi5_trace']))} source-bound recurring samples · "
-                "finite replay, no repetition. Hardware attribution remains user supplied."
+                + (
+                    "synthetic cyclic extension; original bytes retained."
+                    if selection["pi5_trace"].get("repeat_observed", False)
+                    else "finite replay; exhaustion is retained as failure."
+                )
             )
     else:
         st.caption(

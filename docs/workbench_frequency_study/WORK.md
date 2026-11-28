@@ -6,7 +6,7 @@ Starting source: `cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f`. Branch: `codex/work
 The implementation adds an explicit opt-in experimental entrypoint and results namespace over the
 existing Streamlit/Canvas V2. Four genuine scheduler selections compose only AsyncConfig.planner_dt.
 Controlled latency remains exact; the Pi profile consumes source-bound ordered complete-preparation
-observations with finite exhaustion. Genuine Pi findings are pending; no substitute data is shipped.
+observations with finite exhaustion. Original Pi timing inputs were subsequently supplied and source-audited read-only; see [Pi inputs](PI_INPUTS.md). Separate performance interpretation remains pending.
 
 Frozen NMPC/TVLQR, vehicle/tire, RK4, N=8/dt=0.1, solver/warm-start/predictor/authority semantics
 remain unchanged. 3 Hz is an off-tracker-grid canonical event, not a rounded rate. Native summaries
@@ -39,3 +39,19 @@ real-time claim, SIM-READY modification or Performance promotion.
 Stop: **WORK_COMPLETE_PENDING_REVIEW** after final operational checks. Engineering Review and
 Verification/adoption remain separate stages. Pi source/measurement semantics and representative
 latency applicability await the separate investigation.
+
+## Supplied Pi inputs and correction iteration
+
+The supplied genuine capture has three 2 s observation windows and 8/7/8 recurring calls. All 66
+vendored files match frozen science and the outer preparation timer matches its retained producer.
+Version-2 replay packages retain original JSON bytes, row IDs/startup flags, support hashes and
+explicit synthetic cyclic extension; no additional timings or science were measured. The observation
+window and finite/cyclic choice are visible and captured. Original version-1 finite-array semantics
+remain supported. Source validity is not a Pi viability or frequency-independence claim.
+
+Pi integration: **51 passed / 1 deselected, 12.63 s**, including actual source-isolated composition
+with optimizer/runner execution forbidden, row projection/rejection and selection persistence. The
+deselected earlier canonical chronology check remains applicable: controlled/scheduler code unchanged.
+The unused initial WORK record at `9dd92ffcd35a4492b4675bddfe984c22205e880a` correctly rejected the
+changed producer bytes; its original bytes and invalidation evidence will be retained before the
+new exact source record is installed. No run or historical claim was consumed.
