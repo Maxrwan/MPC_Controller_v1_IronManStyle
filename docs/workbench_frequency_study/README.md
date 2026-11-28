@@ -57,7 +57,7 @@ A package uses these exact fields:
 
 | Field | Meaning |
 |---|---|
-| `schema` | `/1` for numeric arrays; `apex-pi5-preparation-replay/2` for original plan rows |
+| `schema` | `apex-pi5-preparation-replay/1` for numeric arrays; `apex-pi5-preparation-replay/2` for original plan rows |
 | `capture_id`, `source_name` | Capture identity and original filename |
 | `hardware` | `Raspberry Pi 5` (declared capture attribution) |
 | `measurement`, `units` | `complete_preparation_wall`, `s` |
@@ -80,8 +80,8 @@ retains the canonical `diagnostic_trace_exhausted` failure. Codriver availabilit
 Byte/source binding preserves the provided artifact; it does not authenticate hardware, thermal,
 load or capture provenance. The supplied host log records Pi5 hardware; its bytes and configurations are
 hash-retained by the input audit. Launch-order correlation is preserved within each observed cycle,
-not across synthetic cycle boundaries, wall-clock phase or a new
-frequency's measured delay distribution. Replaying a trace at another release rate does not establish
+not across synthetic cycle boundaries, wall-clock phase or a new frequency's measured delay
+distribution. Replaying a trace at another release rate does not establish
 latency independence from load, release frequency, delay estimation or controller state.
 
 ## Fixed science and clocks
@@ -102,8 +102,8 @@ urgent launches/misses are shown separately.
 ## Deferred scientific study
 
 No genuine NMPC experiment or Pi investigation is executed by this implementation task. Controlled
-optimizer-free scheduler checks establish software chronology, not racing viability. The separate Pi performance interpretation and
-matched screening results are still needed before recommending a frequency, Path A/B or hardware plan.
+optimizer-free scheduler checks establish software chronology, not racing viability. The separate
+Pi performance interpretation and matched screening results are still needed before recommending a frequency, Path A/B or hardware plan.
 Use the existing accepted baseline constraints and report raw failures/partial coverage. Do not invent
 new feasibility/stability thresholds. Repeated laps, robustness grids, return maps/Floquet work,
 consequential controller changes and promotion into Performance/SIM-READY require separately reviewed

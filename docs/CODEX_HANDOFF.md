@@ -1,14 +1,23 @@
-# Current handoff — isolated frequency/latency WORK
+# Current handoff — frequency/latency WORK ready for review
 
-Branch `codex/workbench-frequency-study`, base `cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f`.
+**WORK_COMPLETE_PENDING_REVIEW**. Branch `codex/workbench-frequency-study`; exact implementation
+`1510cff1d7a2264ee4b6c01c129c4595640a18ce`, base `cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f`.
 [WORK](workbench_frequency_study/WORK.md), [guide](workbench_frequency_study/README.md),
-[Primary](workbench_frequency_study/PRIMARY_WORK.md), [record](workbench_frequency_study/work_record.json).
-Four scheduler frequencies and controlled/Pi replay intake implemented over V2. Genuine Pi timing
-data remains pending; no fabricated fallback. Source-isolated no-solve chronology/configuration,
-metadata, lifecycle/resource/guard checks passed after retained development corrections.
-No genuine NMPC experiment/Pi investigation or broad Verification. Accepted V2 checkout/policy/history,
-335 canonical files, frozen science and SIM-READY preserved. Exact committed WORK binding and actual
-launcher/UI finalization remain; then stop WORK_COMPLETE_PENDING_REVIEW. No automatic science/adoption.
+[Pi contract/input audit](workbench_frequency_study/PI_INPUTS.md),
+[record](workbench_frequency_study/work_record.json), [Primary](workbench_frequency_study/PRIMARY_WORK.md).
+
+Dedicated launcher `Launch_APEX_Frequency_Study.command` / loopback 8504 is operational with local
+source-bound experimental WORK access. Four actual scheduler frequencies, controlled latency and
+three retained Pi timing windows; explicit synthetic cyclic extension or finite exhaustion.
+Original V2 checkout/policy/history, frozen 333/335 files and SIM-READY remain exact. All 66 Pi
+vendored files match frozen source; 63 original Pi files unchanged. No new genuine NMPC experiment
+or Pi investigation. Actual 3 Hz controlled/Pi browser readiness and saved draft, normal launch/
+reuse/shutdown/missing-env/conflict checked. Latest Pi suite 51 pass/1 deselection; separate existing
+compatibility 20 pass, guard 5 pass, metadata 44 pass/2 deselections. Negatives retained; no combined
+clean-count claim, independent PASS or broad Verification. All owned experimental UI activity ended.
+
+Manual runs remain bounded/unqualified. Next: Engineering Review of exact source and replay contract;
+no automatic adoption, frequency recommendation, scientific campaign or Simulation handoff changes.
 
 ---
 

@@ -1,20 +1,20 @@
 {
   "schema": "apex-frequency-work/1",
-  "stage": "WORK_IMPLEMENTED_PENDING_FINAL_LAUNCH_CHECK",
+  "stage": "WORK_COMPLETE_PENDING_REVIEW",
   "base": "cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f",
   "branch": "codex/workbench-frequency-study",
   "frozen_scientific_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
   "primary_sha256": "7f7f20b41d977c1956d9698fa02077192c8c4554b169e020d814cc99154bd17b",
   "test_invocations": [
     {
-      "name": "pure_1",
-      "junit": "results/apex_workbench_frequency_study/checks/pure_1.xml",
-      "log": "results/apex_workbench_frequency_study/checks/pure_1.log",
-      "tests": 31,
-      "failures": 1,
+      "name": "compatibility",
+      "junit": "results/apex_workbench_frequency_study/checks/compatibility.xml",
+      "log": "results/apex_workbench_frequency_study/checks/compatibility.log",
+      "tests": 20,
+      "failures": 0,
       "errors": 0,
       "skips": 0,
-      "seconds": 0.572
+      "seconds": 12.026
     },
     {
       "name": "focused_1",
@@ -37,24 +37,14 @@
       "seconds": 0.75
     },
     {
-      "name": "compatibility",
-      "junit": "results/apex_workbench_frequency_study/checks/compatibility.xml",
-      "log": "results/apex_workbench_frequency_study/checks/compatibility.log",
-      "tests": 20,
+      "name": "guards",
+      "junit": "results/apex_workbench_frequency_study/checks/guards.xml",
+      "log": "results/apex_workbench_frequency_study/checks/guards.log",
+      "tests": 5,
       "failures": 0,
       "errors": 0,
       "skips": 0,
-      "seconds": 12.026
-    },
-    {
-      "name": "ui_final",
-      "junit": "results/apex_workbench_frequency_study/checks/ui_final.xml",
-      "log": "results/apex_workbench_frequency_study/checks/ui_final.log",
-      "tests": 1,
-      "failures": 0,
-      "errors": 0,
-      "skips": 0,
-      "seconds": 0.59
+      "seconds": 1.541
     },
     {
       "name": "metadata_final",
@@ -67,16 +57,6 @@
       "seconds": 0.813
     },
     {
-      "name": "guards",
-      "junit": "results/apex_workbench_frequency_study/checks/guards.xml",
-      "log": "results/apex_workbench_frequency_study/checks/guards.log",
-      "tests": 5,
-      "failures": 0,
-      "errors": 0,
-      "skips": 0,
-      "seconds": 1.541
-    },
-    {
       "name": "pi_integration",
       "junit": "results/apex_workbench_frequency_study/checks/pi_integration.xml",
       "log": "results/apex_workbench_frequency_study/checks/pi_integration.log",
@@ -84,8 +64,27 @@
       "failures": 0,
       "errors": 0,
       "skips": 0,
-      "seconds": 12.632,
-      "deselected": 1
+      "seconds": 12.632
+    },
+    {
+      "name": "pure_1",
+      "junit": "results/apex_workbench_frequency_study/checks/pure_1.xml",
+      "log": "results/apex_workbench_frequency_study/checks/pure_1.log",
+      "tests": 31,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.572
+    },
+    {
+      "name": "ui_final",
+      "junit": "results/apex_workbench_frequency_study/checks/ui_final.xml",
+      "log": "results/apex_workbench_frequency_study/checks/ui_final.log",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.59
     }
   ],
   "counts_not_combined": true,
@@ -100,6 +99,10 @@
   "formal_verification": "NOT_RUN_NOT_AUTHORIZED",
   "independent_review": "PENDING",
   "artifacts": {
+    "results/apex_workbench_frequency_study/checks/launcher_final.json": {
+      "bytes": 529,
+      "sha256": "ead4b474b767165e5575f826540ec7be323606ea2f5f13e547e5649ef19bfa9c"
+    },
     "results/apex_workbench_frequency_study/checks/lint_development.log": {
       "bytes": 1184,
       "sha256": "1b19b7c3f2eb1480aaf1247a600d9f2c129c755455eec4a3c34f3a8d1ed4053f"
@@ -107,6 +110,10 @@
     "results/apex_workbench_frequency_study/checks/focused_closure.xml": {
       "bytes": 6122,
       "sha256": "877595f1603be5f718babd20fa94a5cbe86e1b7cf099b1a17a5c0c4fa45a1a09"
+    },
+    "results/apex_workbench_frequency_study/checks/admission_final.json": {
+      "bytes": 2828,
+      "sha256": "5a955c991120e214b69466c2b1fdbbe8b09d0232e8672651ecb8e647ad4df492"
     },
     "results/apex_workbench_frequency_study/checks/compatibility.log": {
       "bytes": 100,
@@ -152,9 +159,21 @@
       "bytes": 354,
       "sha256": "fc49aa4253287cda34d202917bca26a1c478ca6e96a125a83867ac5443ebb728"
     },
+    "results/apex_workbench_frequency_study/checks/pi_controls.jpg": {
+      "bytes": 33410,
+      "sha256": "bc692e6d00cc80e02920a8da279f0e4cd19f1328a787923eff7a4699bd5e6043"
+    },
+    "results/apex_workbench_frequency_study/checks/configure.jpg": {
+      "bytes": 55276,
+      "sha256": "b05bf07793feccc921d92d91a3eb40c6fd6c10de6820eabce94815820048eaae"
+    },
     "results/apex_workbench_frequency_study/checks/lint_final.log": {
       "bytes": 19,
       "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/apex_workbench_frequency_study/checks/work_access_transition.json": {
+      "bytes": 703,
+      "sha256": "1f549657407704fcf344212f6065ab4fadfbfc6c7bbede259bcfda587e67884f"
     },
     "results/apex_workbench_frequency_study/checks/work_access_install.json": {
       "bytes": 45479,
@@ -168,13 +187,25 @@
       "bytes": 5946,
       "sha256": "f03bd42bcf30e5b2f367df8ff887a5cdddf8bdb32d40f99f74d7df5371f017de"
     },
+    "results/apex_workbench_frequency_study/checks/launcher_reuse.log": {
+      "bytes": 44,
+      "sha256": "61a2b7f05bd2fd235c343fa887a8277b60fdab38eb40fc9fcc15bd52076f4fe7"
+    },
     "results/apex_workbench_frequency_study/checks/source_invalidation.json": {
       "bytes": 317,
       "sha256": "b5f08986619e4ae9bba12d7c19f7cc8a8d9a0f53900f5e14bffa49f4d1f7671c"
     },
+    "results/apex_workbench_frequency_study/checks/launcher.log": {
+      "bytes": 370,
+      "sha256": "81c0c35c1619a5822f583436029c74e39cdff11a1de32c2242ed0e0076773a3e"
+    },
     "results/apex_workbench_frequency_study/checks/focused_closure.log": {
       "bytes": 113,
       "sha256": "12fba689692e52725f16cf514a8b5d6b78e88d680924d33cf92a012700d86b7b"
+    },
+    "results/apex_workbench_frequency_study/checks/browser.json": {
+      "bytes": 4160,
+      "sha256": "5ea2936e9d8350708e1185878b1bab8c8cf064990b98bd53c1c4ffb3fbff5929"
     },
     "results/apex_workbench_frequency_study/checks/compatibility.xml": {
       "bytes": 3427,
@@ -192,6 +223,10 @@
       "bytes": 7751,
       "sha256": "44a3769478308b05375c9c3dadb1d9b3f71d843f29ca72d1642fc198af44dfa3"
     },
+    "results/apex_workbench_frequency_study/checks/preservation_final.json": {
+      "bytes": 1583,
+      "sha256": "c8b3979359d6c814893f1ac7a3db22288bba2878957129a9f89985959be12924"
+    },
     "results/apex_workbench_frequency_study/checks/ui_final.xml": {
       "bytes": 403,
       "sha256": "f05008d5cf21f281e586a331a81a0345c0d5a78b82bda52d489345ede894e225"
@@ -199,6 +234,26 @@
     "results/apex_workbench_frequency_study/checks/preservation_before_ui.json": {
       "bytes": 255832,
       "sha256": "ceb78be2224ada08c4305372018429895b9cbd8a6ffc02134095ab000de355b1"
+    },
+    "results/apex_workbench_frequency_study/latency_profiles/01_straight.json": {
+      "bytes": 78449,
+      "sha256": "9f6444b95c3f4c7d64cc41ed4d79a9d711601d38af56903a4e70c85abce384ec"
+    },
+    "results/apex_workbench_frequency_study/latency_profiles/02_high_curvature.json": {
+      "bytes": 63808,
+      "sha256": "98db890a36e30eb7e532a17d3425a11621c78f41ae09eda063c372bac3d66fca"
+    },
+    "results/apex_workbench_frequency_study/latency_profiles/03_curvature_transition.json": {
+      "bytes": 70749,
+      "sha256": "5a1721b7c712507907c8162a37fbeece979ef35349518fd8975c3c9e43bf3252"
+    },
+    "results/apex_workbench_frequency_study/access_history/9dd92ffcd35a4492b4675bddfe984c22205e880a.json": {
+      "bytes": 45479,
+      "sha256": "bc437f8c660dc8c729cc6fcb301a0de327f4f4df4597d9a19b1bbd8eaddadab1"
+    },
+    "results/apex_workbench_frequency_study/access.json": {
+      "bytes": 45479,
+      "sha256": "f3119908464c720748ec453e4202b2c46e38bdd5dd43e840b8411a0c94c09e9c"
     }
   },
   "pi_input_audit": {
@@ -239,5 +294,210 @@
     "all_vendor_files_match_frozen": 66,
     "source_originals_unchanged": true,
     "repeat_semantics": "Explicit synthetic cyclic extension of ordered source samples; finite 8001-entry availability budget, not new measurements"
-  }
+  },
+  "implementation_revision": "1510cff1d7a2264ee4b6c01c129c4595640a18ce",
+  "review_status": "PENDING_ENGINEERING_REVIEW",
+  "activation": {
+    "installed_source": "1510cff1d7a2264ee4b6c01c129c4595640a18ce",
+    "stage": "experimental-work",
+    "policy_sha256": "f3119908464c720748ec453e4202b2c46e38bdd5dd43e840b8411a0c94c09e9c",
+    "previous_unused_work_source": "9dd92ffcd35a4492b4675bddfe984c22205e880a",
+    "previous_path": "/Users/marwansaber/.codex/worktrees/workbench-frequency-study/MPC_Controller_v1_IronManStyle/results/apex_workbench_frequency_study/access_history/9dd92ffcd35a4492b4675bddfe984c22205e880a.json",
+    "previous_sha256": "bc437f8c660dc8c729cc6fcb301a0de327f4f4df4597d9a19b1bbd8eaddadab1",
+    "previous_bytes_preserved": true,
+    "no_runs_at_transition": true,
+    "accepted_policy_untouched": true,
+    "automatic_retry": false
+  },
+  "admission": {
+    "outcome": "PASS",
+    "source": "1510cff1d7a2264ee4b6c01c129c4595640a18ce",
+    "policy_sha256": "f3119908464c720748ec453e4202b2c46e38bdd5dd43e840b8411a0c94c09e9c",
+    "admissions": [
+      {
+        "frequency_hz": 10,
+        "latency": "controlled",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 10,
+        "latency": "01_straight",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 10,
+        "latency": "02_high_curvature",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 10,
+        "latency": "03_curvature_transition",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 5,
+        "latency": "controlled",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 5,
+        "latency": "01_straight",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 5,
+        "latency": "02_high_curvature",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 5,
+        "latency": "03_curvature_transition",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 4,
+        "latency": "controlled",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 4,
+        "latency": "01_straight",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 4,
+        "latency": "02_high_curvature",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 4,
+        "latency": "03_curvature_transition",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 3,
+        "latency": "controlled",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 3,
+        "latency": "01_straight",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 3,
+        "latency": "02_high_curvature",
+        "admitted": true,
+        "retained_binding": true
+      },
+      {
+        "frequency_hz": 3,
+        "latency": "03_curvature_transition",
+        "admitted": true,
+        "retained_binding": true
+      }
+    ],
+    "negative_authority_cases_rejected": [
+      "stage",
+      "primary_brief_sha256",
+      "producer_sha256",
+      "scientific_sha256",
+      "shared_lease_root"
+    ],
+    "original_and_experimental_share_actual_lease": true,
+    "policy_unchanged": true,
+    "scientific_executions": 0,
+    "draft": "/Users/marwansaber/.codex/worktrees/workbench-frequency-study/MPC_Controller_v1_IronManStyle/results/apex_workbench_frequency_study/configurations/frequency_ui_demo_extended_10s_v1_3Hz_pi5.json",
+    "draft_sha256": "c6a2d7bdf8012f263c32334747cc0c3de2a14fe430b8ed0e015d89b2b04daf50"
+  },
+  "launcher": {
+    "startup_from_unrelated_cwd": true,
+    "loopback_port": 8504,
+    "browser_source_bound_readiness": true,
+    "reuse_exit": 0,
+    "owned_shutdown_exit": 0,
+    "missing_environment": {
+      "exit": 1,
+      "message": "Workbench environment missing. See docs/workbench_frequency_study/README.md."
+    },
+    "unrelated_port_conflict": {
+      "exit": 1,
+      "message": "Port8504 is occupied. V2 did not stop or replace its owner.",
+      "unrelated_socket_preserved": true
+    },
+    "listener_after_cleanup": false,
+    "scientific_executions": 0
+  },
+  "preservation": {
+    "outcome": "PASS",
+    "implementation_revision": "1510cff1d7a2264ee4b6c01c129c4595640a18ce",
+    "policy_sha256": "f3119908464c720748ec453e4202b2c46e38bdd5dd43e840b8411a0c94c09e9c",
+    "policy_stage": "experimental-work",
+    "current_producers": 56,
+    "frozen_runtime_files": 333,
+    "canonical_dependency_files": 335,
+    "accepted_checkout_unchanged": true,
+    "accepted_policy_sha256": "4738fe6d5d19eeddf432e4a6c5513510be5ce93994464280fb6ddca1a8fa6d39",
+    "historical_files_unchanged": 1267,
+    "historical_links_unchanged": 65,
+    "protected_refs_unchanged": {
+      "codex/workbench-v2-ui": "cbd2ae11a2f19cc0a26d0a8c613ae959c0f7b79f",
+      "codex/sim-ready-v1": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
+      "48adbdf64d492592d15e23c917aca71fa58aa8a5": "48adbdf64d492592d15e23c917aca71fa58aa8a5"
+    },
+    "canvas_and_accepted_launchers_unchanged": true,
+    "pi_original_files_unchanged": 63,
+    "new_scientific_executions": 0,
+    "environment": {
+      "python": "3.12.14 (main, Sep  1 2026, 14:09:38) [Clang 22.1.3 ]",
+      "executable": "/Users/marwansaber/.codex/worktrees/workbench-frequency-study/MPC_Controller_v1_IronManStyle/tools/apex_workbench/.venv/bin/python",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "casadi": "3.8.1",
+        "streamlit": "1.66.1",
+        "plotly": "6.9.0",
+        "psutil": "7.2.2",
+        "pytest": "9.1.1"
+      },
+      "native_control": "Actual Accelerate SINGLE enforced and asserted inside source-isolated mechanics/composition checks; environment flags alone are not the proof"
+    }
+  },
+  "browser": {
+    "controlledThreeHzReady": true,
+    "genuineRunClicked": false,
+    "finiteToggleWorked": true,
+    "piThreeHzReady": true,
+    "selectionPersisted": true,
+    "draftSaved": true
+  },
+  "source_qualifications": {
+    "genuine_NMPC_solves": 0,
+    "new_scientific_experiments": 0,
+    "canonical_plant_steps": "Bounded optimizer-free chronology unit tests only",
+    "Pi_performance_investigation": "NOT_PERFORMED",
+    "cyclic_replay": "Explicit synthetic extension; not measured full-lap availability or a frequency-independent delay model",
+    "new_genuine_replay_acceptance": "NOT_EXECUTED; existing V2 presentation reused"
+  },
+  "remaining_limits": [
+    "Independent Engineering Review and later adoption/Verification remain separate",
+    "No scientific frequency/Path A/B/physical/hardware/stability recommendation",
+    "Full Lap host capacity checked only at explicit launch; not guaranteed",
+    "Strict finite Pi traces exhaust after their genuine observed samples; cyclic extension is explicitly synthetic"
+  ]
 }
