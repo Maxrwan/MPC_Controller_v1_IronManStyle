@@ -1,3 +1,38 @@
+# Current handoff — PI5-LOAD-01 continuous computational load
+
+**WORK_COMPLETE_PENDING_REVIEW.** 2 December 2026. Bounded implementation and focused
+software testing, based on `74fc2d7b381c27eece52de9005ece92133a600ab`; separate branch
+`codex/pi-compute-load-test`. [WORK/limits](../exports/pi_compute_benchmark_v0/PI5_LOAD_01_WORK.md),
+[team instructions](../exports/pi_compute_benchmark_v0/LOAD_TEST.md).
+
+Added `./run.sh --duration 1800 --summary-only`, using elapsed monotonic wall time
+including numerical setup. A separate `apex-pi-compute:pi5-load-01-v1` image contains
+the revised code; its package label/hash must match the launcher. This is saturated,
+serial offline compute in resettable 2-s synthetic windows, not real-time onboard
+execution. The numerical backend is reused; control, buffer, estimator, urgent and
+fallback state reset between windows. Nominal 10 Hz NMPC, 100 Hz TVLQR and frozen
+mathematics/configuration remain unchanged. No 5 Hz candidate was selected.
+
+Summary retention uses bounded log histograms, fixed failure/window rings, atomic
+checkpoints and a 16 KiB output tail. Quantiles are approximate with retained bucket
+bounds; sums/counts/maxima are exact sample aggregates. Process/available hardware
+telemetry is lightweight and bounded. Graceful signals/deadline, a 5 s drain/kill
+bound and a 120 s heartbeat watchdog preserve partial summaries. Partial final-window
+native outcomes are explicitly censored, and failed/fallback cases are not retried.
+
+Final versioned ARM64 image: 18 optimizer-free focused checks passed. Eight original
+software checks passed separately. Earlier failed ARM64 fixture/initialization cases
+and build-admission errors remain in task logs. All 66 frozen members, original
+runtime/configuration files and the launcher's legacy body are preserved. SIM-READY
+ref `840df0c0d31173791c7f22ded70e2763ef8dcf34`, Performance/main refs and all historical
+results remain unchanged. The old v0 image was not rebuilt or overwritten.
+
+No new genuine numerical workload, 30-minute local run, Pi test, Perception workload,
+optimization, formal Verification, hardware IO or physical actuation occurred. The
+actual simultaneous 30-minute Pi test belongs to the Perception team. Stop for review.
+
+---
+
 # Current handoff — submitted Pi 5 computational results review
 
 **WORK_COMPLETE_PENDING_REVIEW.** 28 November 2026. Read-only analysis of submitted

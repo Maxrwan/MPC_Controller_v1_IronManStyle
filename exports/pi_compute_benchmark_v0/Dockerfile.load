@@ -1,0 +1,10 @@
+# Build only through build-load.sh, which verifies the preserved base image identity.
+FROM apex-pi-compute:v0
+ARG LOAD_IDENTITY_SHA256
+LABEL org.opencontainers.image.version="PI5-LOAD-01-v1" \
+      apex.load.identity="${LOAD_IDENTITY_SHA256}"
+COPY load.py load_stats.py load_worker.py load_telemetry.py load_identity.json \
+     run.sh run-load.sh load-host-telemetry.sh build-load.sh Dockerfile.load LOAD_TEST.md \
+     test_load.py /opt/benchmark/
+RUN python load.py --check-package --expected-identity "${LOAD_IDENTITY_SHA256}"
+ENTRYPOINT ["python", "load.py"]

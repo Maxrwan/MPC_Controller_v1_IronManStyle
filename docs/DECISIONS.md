@@ -1470,3 +1470,21 @@ The structural profile is contemporary parsing metadata, never a historical prod
 Focused software tests and independent exact-candidate Engineering Review precede the separately
 authorized formal Verification gate. No contract/scientific change, simulation, qualification,
 RBT, frozen campaign or hardware work follows. Draft PR #1 remains unmerged.
+
+## ADR-182 — Separate PI5-LOAD-01 computational load harness
+
+2 December 2026. Primary authorizes bounded implementation and focused software testing
+for the Perception team's simultaneous Pi 5 workload test. Use one persistent numerical
+worker with unchanged 2-s synthetic windows and explicit control/schedule resets, rather
+than a growing 1800-s native history. Preserve the existing 10 Hz NMPC, 100 Hz TVLQR,
+controller mathematics and original benchmark path. Duration is elapsed wall time including
+worker setup; the worker is saturated and serial, not a real-time onboard execution model.
+
+Use a separately versioned ARM64 image, package-hash admission, bounded streaming evidence,
+lightweight telemetry, cooperative stop plus hard watchdog and explicit partial-window
+censoring. A completion report requires successful worker exit. The original v0 image and
+SIM-READY-V1 identities remain unchanged. Codex does not perform the team's actual Pi
+run here. Optimization, a 5 Hz candidate, formal qualification, ROS and physical actuation
+remain outside this assignment.
+See [WORK](../exports/pi_compute_benchmark_v0/PI5_LOAD_01_WORK.md) and
+[team instructions](../exports/pi_compute_benchmark_v0/LOAD_TEST.md).

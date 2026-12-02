@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+for ARG in "$@"; do
+    case "$ARG" in
+        --duration|--duration=*) exec "$ROOT/run-load.sh" "$@" ;;
+    esac
+done
 IMAGE=apex-pi-compute:v0
 mkdir -p "$ROOT/results"
 RUN_DIR=$(mktemp -d "$ROOT/results/run-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
