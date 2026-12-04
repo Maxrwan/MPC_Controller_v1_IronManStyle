@@ -216,7 +216,7 @@ def analysis(folder, p, tire):
 def racing(args, folder, p, tire, track, source):
     from physics_refinement_v2.execution_plan import require_case_execution
 
-    require_case_execution()
+    require_case_execution(case_id=getattr(args, "case_id", None), output=folder, phase="worker")
     import numpy as np
     from threadpoolctl import threadpool_info
 
@@ -423,7 +423,7 @@ def main():
     if args.action == "case":
         from physics_refinement_v2.execution_plan import require_case_execution
 
-        require_case_execution()
+        require_case_execution(case_id=args.case_id, output=args.output, phase="worker")
     native = configure_accelerate(1)
     import shutil
 

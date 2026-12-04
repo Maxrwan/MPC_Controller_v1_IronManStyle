@@ -94,16 +94,14 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.timeout <= 600 or not args.worker_arguments:
         parser.error("Require worker arguments and timeout in 1..600 seconds")
-    if args.worker_arguments[0] == "case":
-        from physics_refinement_v2.execution_plan import require_case_execution
-
-        require_case_execution()  # Before output, guard, environment or child creation.
     output_parser = argparse.ArgumentParser(add_help=False)
     output_parser.add_argument("--output", type=Path, required=True)
     output_parser.add_argument("--case-id")
     selected, _ = output_parser.parse_known_args(args.worker_arguments)
     if args.worker_arguments[0] == "case":
-        from physics_refinement_v2.execution_plan import prepared_case
+        from physics_refinement_v2.execution_plan import prepared_case, require_case_execution
+
+        require_case_execution(case_id=selected.case_id, output=selected.output, phase="supervisor")
 
         case = prepared_case(selected.case_id)
         limit = 180 if case["completion"]["kind"] == "window" else 600

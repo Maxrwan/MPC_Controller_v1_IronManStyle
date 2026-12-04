@@ -1,0 +1,137 @@
+# PRIMARY APEX — PHYSICS-REFINEMENT-V2 NUMERICAL EXECUTION
+
+**Decision: ACCEPT INDEPENDENT ENGINEERING REVIEW PASS AND AUTHORIZE BOUNDED NUMERICAL EXECUTION**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Branch: `codex/physics-refinement-v2`
+
+Independently reviewed candidate:
+
+`94d339ab277e32355bb88546f683a64813c71f6a`
+
+Primary accepts the fresh-context independent PASS, including resolution of all three previous blocking findings.
+
+No further preparatory development or broad mathematical review is required.
+
+## 1. Execution authorization
+
+Authorize the prepared conservative numerical validation program defined in:
+
+- `docs/physics_refinement_v2/corrective/EXECUTION_PROTOCOL.md`
+- `configs/physics_refinement_v2/corrective_execution_plan.json`
+
+Perform the minimum necessary execution-gate activation.
+
+Bind the authorization to the exact reviewed source, approved case identities, cache identity, configuration, resource budgets and independent review record.
+
+Preserve the reviewed candidate immutably. If activation requires a new revision, explicitly identify the activation-only diff and verify that the reviewed scientific implementation and acceptance checks remain unchanged.
+
+Do not introduce another general-purpose execution framework.
+
+## 2. Execute the approved cases
+
+Execute sequentially:
+
+1. G5 — geometric reference, 5 Hz, one complete lap.
+2. E5 — enriched reference, 5 Hz, one complete lap.
+3. G10 — geometric reference, 10 Hz, one complete lap.
+4. D5 — specified disturbance recovery, six seconds.
+5. M5 — specified stiffness mismatch, six seconds.
+
+Preserve the common physical initial condition at s_abs=0, controlled 60 ms preparation availability, existing tracker timing and all approved mathematical parameters.
+
+Use the admitted `reference_final` cache for E5. Do not regenerate it.
+
+Use fresh output identities and preserve the original failed full-lap attempt.
+
+Retain the existing scientific stopping conditions, case-specific completion requirements, evidence reconciliation and resource limits.
+
+Do not automatically retry, retune or relocate the launch point following a failure.
+
+## 3. Reference-enrichment decision
+
+Apply the approved adoption criteria without modification.
+
+Require at least 10% improvement in one of:
+
+- Lap lateral tracking RMS.
+- Accepted-packet original fourth-step lateral prediction RMS.
+- Mean solver iteration count.
+
+Allow no greater than 10% degradation in either remaining metric.
+
+Preserve the approved zero-denominator and insufficient-coverage policies.
+
+Report all six prediction-error channels, actual coverage, eligible and excluded predictions, and unfavorable observations.
+
+Recommend adoption only if the mathematical prerequisite, closed-loop performance criteria and scientific validity requirements are satisfied.
+
+If the criteria are not met, retain the simpler geometric reference.
+
+## 4. Scientific and computational reporting
+
+Report:
+
+- Actual completed laps and physical coverage.
+- Lateral, heading and velocity tracking errors.
+- Prediction errors.
+- Solver convergence and iterations.
+- Tire utilization and force consistency.
+- Constraint compliance and slack.
+- Steering and acceleration behavior.
+- Disturbance recovery and stiffness-mismatch response.
+- Trajectory reserve and handoff behavior.
+- Complete preparation and tracker timing.
+- Evidence-writing and instrumentation overhead separately.
+
+Distinguish imposed simulated availability from measured host computation.
+
+These experiments do not qualify Raspberry Pi timing or physical deployment.
+
+## 5. Representative racing validation
+
+After completing the authorized conservative cases, provide the scientific recommendation and exact readiness disposition for the previously proposed gamma-2 comparison:
+
+- P1 — legacy V1 physics, 10 Hz.
+- P2 — revised V2 physics, 10 Hz.
+- P3 — revised V2 physics, 5 Hz.
+- Conditional P4 — revised V2 physics, enriched reference, 5 Hz.
+
+Do not execute gamma-2 cases under this authorization. Their execution remains a separate bounded decision informed by the conservative results.
+
+Do not expand the proposed experiment matrix without a concrete scientific reason.
+
+## 6. Preserve scope
+
+No changes are authorized to:
+
+- Vehicle dynamics or tire formulation.
+- NMPC horizon, integration fidelity, objective or constraints.
+- IPOPT configuration.
+- TVLQR formulation.
+- Nonlinear delay predictor.
+- Reviewed optimizer admission mechanism.
+- Approved scientific acceptance thresholds.
+
+Do not initiate Computational Track A1, solver migration, hardware experiments or external Simulation deployment.
+
+## 7. Deliverables and stopping conditions
+
+Deliver:
+
+- Complete retained numerical evidence.
+- Case-by-case PASS, FAIL or CENSORED disposition.
+- Matched reference comparison.
+- Reference-enrichment adoption recommendation.
+- 5 Hz versus 10 Hz performance comparison.
+- Robustness observations.
+- Exact executable source and configuration identities.
+- Updated scientific evidence index.
+- Recommendation for representative gamma-2 execution.
+
+Stop at `WORK_COMPLETE_PENDING_REVIEW`.
+
+The objective is to complete the actual scientific experiments, not undertake another infrastructure development cycle.
+
+No automatic scientific freeze or deployment acceptance is granted.

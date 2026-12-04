@@ -1,0 +1,24 @@
+{
+  "checked": {
+    "docs/physics_refinement_v2/retained_evidence.tar.gz": 76,
+    "docs/physics_refinement_v2/retained_evidence.tar.gz_same_as_previous": true,
+    "docs/physics_refinement_v2/corrective/evidence.tar.gz": 8,
+    "docs/physics_refinement_v2/corrective/evidence.tar.gz_same_as_previous": true,
+    "docs/physics_refinement_v2/final_contract/evidence.tar.gz": 105,
+    "cache": {
+      "file_digest": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+      "stored_payload_digest": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+      "computed_payload_digest": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+      "mathematical_gate_pass": true
+    },
+    "reproduction_hashes": {
+      "focused-tests.log": true,
+      "source.json": true,
+      "default-recovery-parity.log": true,
+      "identity-audit.json": true,
+      "default_recovery_parity.py": true,
+      "gui-test.log": true
+    }
+  },
+  "mismatches": []
+}

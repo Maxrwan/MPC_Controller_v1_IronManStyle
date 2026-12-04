@@ -1,3 +1,24 @@
+# PHYSICS-REFINEMENT-V2 — authorized conservative execution
+
+Primary accepted the fresh-context independent PASS on
+`94d339ab277e32355bb88546f683a64813c71f6a` and authorized only G5→E5→G10→D5→M5.
+Status: AUTHORIZED_PENDING_SEQUENTIAL_EXECUTION. The containing activation-only
+revision is pinned in execution provenance before the first case. Scientific source,
+acceptance checks, approved configuration and thresholds remain unchanged.
+
+[Activation and retained authority](physics_refinement_v2/execution_20261204/ACTIVATION.md)
+binds exact source/cache/review, fresh single-use output identities, predecessor
+success, monitored output root, bounded supervisor and resource limits. Gate/AST
+checks pass and six focused preparation tests pass. No case has run at this commit.
+The existing full independent test evidence remains applicable to unchanged code.
+
+Next: execute the authorized conservative sequence, retain any stop without retry,
+report adoption/frequency/robustness and gamma-2 readiness, then stop at
+WORK_COMPLETE_PENDING_REVIEW. No gamma-2 execution, optimization or deployment is
+included. Main SIRL checkout and preexisting exports are not changed by this work.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — final execution-contract corrective WORK
 
 **WORK_COMPLETE_PENDING_REVIEW.** Based on independently reviewed

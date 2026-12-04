@@ -1,11 +1,13 @@
-"""Prepared cases and common state; this corrective revision authorizes no case."""
+"""Prepared scientific plan and one pinned Primary conservative execution authorization."""
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = "configs/physics_refinement_v2/corrective_execution_plan.json"
+AUTHORIZATION = "configs/physics_refinement_v2/conservative_execution_authorization.json"
 
 
 def load_plan(root=ROOT):
@@ -37,8 +39,67 @@ def load_plan(root=ROOT):
     return plan
 
 
-def require_case_execution(root=ROOT):
-    raise PermissionError(load_plan(root)["execution_gate"])
+def require_case_execution(root=ROOT, *, case_id=None, output=None, phase=None):
+    """One fixed Primary authorization; all scientific implementation remains pinned."""
+    denial = "Independent Engineering Review / Primary replacement-execution authorization"
+    root = Path(root)
+    try:
+        plan = load_plan(root)
+        authorization = json.loads((root / AUTHORIZATION).read_text())
+        if (
+            authorization["reviewed_revision"] != "94d339ab277e32355bb88546f683a64813c71f6a"
+            or authorization["execution_authorized"] is not True
+            or list(authorization["outputs"]) != ["G5", "E5", "G10", "D5", "M5"]
+            or case_id not in authorization["outputs"]
+            or output is None
+            or phase not in ("supervisor", "worker")
+        ):
+            raise ValueError(
+                "case or execution context is outside the approved conservative program"
+            )
+        expected = (root / authorization["outputs"][case_id]).resolve()
+        if Path(output).resolve() != expected or not expected.is_relative_to(
+            (root / "results/physics_refinement_v2").resolve()
+        ):
+            raise ValueError("output identity is outside the monitored, authorized results tree")
+        for name, digest in authorization["source_sha256"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+                raise ValueError("authorized source/configuration/review changed: " + name)
+        cache = plan["enriched_cache"]
+        if hashlib.sha256((root / cache["path"]).read_bytes()).hexdigest() != cache["file_sha256"]:
+            raise ValueError("the admitted reference_final cache is unavailable or changed")
+        preceding = list(authorization["outputs"])
+        for predecessor in preceding[: preceding.index(case_id)]:
+            folder = root / authorization["outputs"][predecessor]
+            summary = json.loads((folder / "summary.json").read_text())
+            completed = json.loads((folder / "completed.json").read_text())
+            reconciled = json.loads((folder / "evidence_reconciliation.json").read_text())
+            supervised = json.loads(folder.with_name(folder.name + ".supervisor.json").read_text())
+            if not (
+                summary["pass_gate"] is True
+                and completed["summary"]["pass_gate"] is True
+                and reconciled["passed"] is True
+                and supervised["returncode"] == 0
+                and supervised["reason"] == "worker_exit"
+            ):
+                raise ValueError("scientific predecessor did not pass: " + predecessor)
+        if phase == "supervisor":
+            if expected.exists() or any(
+                expected.with_name(expected.name + suffix).exists()
+                for suffix in (".worker.log", ".supervisor.json")
+            ):
+                raise ValueError("authorized case identity is already consumed; no retry")
+        else:
+            owner = str(os.getppid())
+            guard = root / "results/physics_refinement_v2/MEASURED_ACTIVE"
+            if (
+                os.environ.get("APEX_PHYSICS_V2_GUARD_OWNER") != owner
+                or guard.read_text() != f"owner_pid={owner}\n"
+            ):
+                raise ValueError("worker requires the original bounded supervisor and owned guard")
+        return authorization
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        raise PermissionError(denial + " does not cover this invocation: " + str(error)) from error
 
 
 def prepared_case(case_id, *, root=ROOT):

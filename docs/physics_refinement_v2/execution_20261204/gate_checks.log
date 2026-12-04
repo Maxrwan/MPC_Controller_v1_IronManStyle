@@ -1,0 +1,7 @@
+{
+  "activation_diff": "PASS: only gate calls/context and gate implementation change",
+  "scientific_functions_unchanged": true,
+  "source_bindings_verified": 466,
+  "gate_checks": "G5 supervisor context allowed read-only; absent/wrong-path/gamma2/unsupervised/out-of-order denied",
+  "no_case_dispatched": true
+}

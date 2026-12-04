@@ -1,0 +1,416 @@
+[
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_model_invalid_handoff_sto0/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 25,
+      "controls": 13,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 25,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.125,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_model_invalid_handoff_sto1/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 24,
+      "controls": 12,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 24,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.117,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_model_invalid_handoff_sto2/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 34,
+      "controls": 17,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 34,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.17,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_runtime_model_failure_ret0/raw.json",
+    "records": 7,
+    "collections": {
+      "states": 21,
+      "controls": 11,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 0,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 21,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.1,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_startup_model_invalid_pac0/raw.json",
+    "records": 6,
+    "collections": {
+      "states": 0,
+      "controls": 0,
+      "plans": 1,
+      "packets": 1,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 0,
+      "misses": 0,
+      "reserves": 0,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.0,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_startup_optimizer_rejecti0/raw.json",
+    "records": 6,
+    "collections": {
+      "states": 0,
+      "controls": 0,
+      "plans": 1,
+      "packets": 0,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 0,
+      "releases": 0,
+      "misses": 0,
+      "reserves": 0,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.0,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence/test_successful_result_reconci0/raw.json",
+    "records": 18,
+    "collections": {
+      "states": 121,
+      "controls": 60,
+      "plans": 6,
+      "packets": 6,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 5,
+      "releases": 5,
+      "misses": 0,
+      "reserves": 121,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.6,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_model_invalid_handoff_sto0/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 25,
+      "controls": 13,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 25,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.125,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_model_invalid_handoff_sto1/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 24,
+      "controls": 12,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 24,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.117,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_model_invalid_handoff_sto2/raw.json",
+    "records": 9,
+    "collections": {
+      "states": 34,
+      "controls": 17,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 34,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.17,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_runtime_model_failure_ret0/raw.json",
+    "records": 7,
+    "collections": {
+      "states": 21,
+      "controls": 11,
+      "plans": 2,
+      "packets": 2,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 0,
+      "releases": 1,
+      "misses": 0,
+      "reserves": 21,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.1,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_startup_model_invalid_pac0/raw.json",
+    "records": 6,
+    "collections": {
+      "states": 0,
+      "controls": 0,
+      "plans": 1,
+      "packets": 1,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 1,
+      "releases": 0,
+      "misses": 0,
+      "reserves": 0,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.0,
+    "model_invalid_stops": 1,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_startup_optimizer_rejecti0/raw.json",
+    "records": 6,
+    "collections": {
+      "states": 0,
+      "controls": 0,
+      "plans": 1,
+      "packets": 0,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 0,
+      "releases": 0,
+      "misses": 0,
+      "reserves": 0,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.0,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "artifact": "physics_v2_final_contract/injected_evidence_final/test_successful_result_reconci0/raw.json",
+    "records": 18,
+    "collections": {
+      "states": 121,
+      "controls": 60,
+      "plans": 6,
+      "packets": 6,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 5,
+      "releases": 5,
+      "misses": 0,
+      "reserves": 121,
+      "codriver_misses": 0
+    },
+    "physical_endpoint": 0.6,
+    "model_invalid_stops": 0,
+    "reconciled": true
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_gain_interruption_keeps_a0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output",
+      "worker_exit"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_optimizer_diagnostics_sur0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_optimizer_diagnostics_sur1/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_prediction_failure_cannot0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_supervisor_retains_normal0/child_exit/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_supervisor_retains_normal1/child_exit/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_supervisor_timeout_retain0/child/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_torn_tail_is_not_claimed_0/execution.jsonl",
+    "record_kinds": [
+      "identity"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence/test_v2_startup_stop_flushes_a0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint",
+      "preparation_started",
+      "optimizer_output",
+      "preparation",
+      "worker_exit"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_gain_interruption_keeps_a0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output",
+      "worker_exit"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_optimizer_diagnostics_sur0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_optimizer_diagnostics_sur1/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_prediction_failure_cannot0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "optimizer_output"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_supervisor_retains_normal0/child_exit/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_supervisor_retains_normal1/child_exit/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_supervisor_timeout_retain0/child/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_torn_tail_is_not_claimed_0/execution.jsonl",
+    "record_kinds": [
+      "identity"
+    ]
+  },
+  {
+    "partial_artifact": "physics_v2_final_contract/injected_evidence_final/test_v2_startup_stop_flushes_a0/execution.jsonl",
+    "record_kinds": [
+      "identity",
+      "checkpoint",
+      "preparation_started",
+      "optimizer_output",
+      "preparation",
+      "worker_exit"
+    ]
+  }
+]

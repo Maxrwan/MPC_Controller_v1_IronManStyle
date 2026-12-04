@@ -1,0 +1,152 @@
+{
+  "candidate": "94d339ab277e32355bb88546f683a64813c71f6a",
+  "tracked_blobs_checked": 996,
+  "tracked_blob_mismatches": [],
+  "frozen": [
+    {
+      "path": "configs/vehicles/physics_refinement_v2.json",
+      "sha256": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "configs/planning/synthetic_grand_prix_v1/planning_manifest.json",
+      "sha256": "6da4a33f8e05f48e0044379f9f367a159e1aff3d72fba2efea6c028150bb6cc3",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "configs/planning/synthetic_grand_prix_v1/planning_reference.csv",
+      "sha256": "f1c582bb0667ae7aa8393c66eb0b811ad45ae9cdd9e496634f7c06015fdd27c4",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "configs/planning/synthetic_grand_prix_v1/track_source.json",
+      "sha256": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/physics_v2/plant.py",
+      "sha256": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/physics_v2/symbolic.py",
+      "sha256": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/physics_v2/tire.py",
+      "sha256": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/physics_v2/reference.py",
+      "sha256": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/mpc/problem.py",
+      "sha256": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/mpc/cost.py",
+      "sha256": "1b8367af3a41c72fc24573a92d9dba526100e53985e33d2626084b1222c5623b",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/trajectory/tracker.py",
+      "sha256": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/trajectory/prediction.py",
+      "sha256": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/trajectory/packet.py",
+      "sha256": "00830d2ced67321547add91a4e241664689cdeed57d57f0b9b2d95552b9fd704",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/mpc/admission.py",
+      "sha256": "20de01da04042cd61800b575da029dc306582aa058ca6a13fa32c186f549cb6b",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "src/apex/control/mpc/controller.py",
+      "sha256": "006f37294199f7cf699b35e0382726bb859ffdc11fe7b15097e10bdd65790560",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "docs/physics_refinement_v2/VALIDATION_PROTOCOL.md",
+      "sha256": "055b2a5323edd947176b1cb8be6aa5c501e38b2c969cdb1f7a42374fb8dfb0ff",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    },
+    {
+      "path": "tests/fixtures/physics_v2/retained_startup_boundary.json",
+      "sha256": "ec0e893bd7e3e998ec47c279dac57f340859678669321b60edfd56aaa0ddb191",
+      "matches_pinned_previous": true,
+      "matches_declared": true
+    }
+  ],
+  "archives": [
+    {
+      "path": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+      "sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+      "members": 176,
+      "first_names": [
+        "._physics_refinement_v2",
+        "physics_refinement_v2",
+        "physics_refinement_v2/._lap_geometric_5hz",
+        "physics_refinement_v2/lap_geometric_5hz"
+      ]
+    },
+    {
+      "path": "docs/physics_refinement_v2/corrective/evidence.tar.gz",
+      "sha256": "6344a4dc55d6bb89feecddbd5a6bc7ca6bc3105c24e3e36f38b304cc34778f22",
+      "members": 8,
+      "first_names": [
+        "physics_refinement_v2_corrective/admission-01.log",
+        "physics_refinement_v2_corrective/admission-focused-02.log",
+        "physics_refinement_v2_corrective/execution-gate-final.log",
+        "physics_refinement_v2_corrective/focused-final-02.log"
+      ]
+    },
+    {
+      "path": "docs/physics_refinement_v2/final_contract/evidence.tar.gz",
+      "sha256": "d881f129eb8183ab28fcf4f912a4441a9df601e6d049117bf809492b9d7e9f22",
+      "members": 105,
+      "first_names": [
+        "physics_v2_final_contract/affected-regression-01-source.json",
+        "physics_v2_final_contract/affected-regression-01.log",
+        "physics_v2_final_contract/affected-regression-final.log",
+        "physics_v2_final_contract/environment.json"
+      ]
+    }
+  ],
+  "reproduction_receipt_hash_checks": {
+    "focused-tests.log": true,
+    "source.json": true,
+    "default-recovery-parity.log": true,
+    "identity-audit.json": true,
+    "default_recovery_parity.py": true,
+    "gui-test.log": true
+  }
+}
