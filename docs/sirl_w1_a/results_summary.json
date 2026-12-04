@@ -1,0 +1,217 @@
+{
+  "schema": "apex-sirl-w1-a-delivery/1",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "scientific_outcome": "STOPPED_AT_UNCHANGED_HEALTH_GATE",
+  "reviewed_delivery": "900290cc76f7aa5985b990cf07b832804bc56da3",
+  "numerical_producer": "11b1c676eeb1ea581c3277e2a127e9cdc35c203a",
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "protocol": {
+    "pilot_start_m": 8.0,
+    "pilot_window_m": [
+      18.0,
+      31.0
+    ],
+    "pilot_exit_m": 35.0,
+    "pilot_duration_s": 18.0,
+    "full_duration_s": 160.0,
+    "mismatch_levels": [
+      0.15
+    ],
+    "headroom_rms_m": 0.002,
+    "mismatch_increase_m": 0.001,
+    "measurement_floor_m": 0.0001,
+    "seam_limit_m": 0.001,
+    "maximum_slack_m": 1e-06,
+    "improvement_fraction": 0.2,
+    "peak_fraction": 0.05,
+    "clearance_loss_m": 0.005,
+    "activity_fraction": 0.1,
+    "timing_fraction": 0.25,
+    "numerical_wall_s": 7200.0,
+    "trial_wall_s": 900.0,
+    "trial_cpu_s": 720,
+    "rss_bytes": 805306368,
+    "trial_output_bytes": 268435456,
+    "total_output_bytes": 4294967296,
+    "maximum_trials": 23,
+    "maximum_updates": 6,
+    "headroom_policy": "repeatable_target_error"
+  },
+  "learning": {
+    "knot_spacing_m": 0.5,
+    "evaluation_spacing_m": 0.1,
+    "gain": 0.25,
+    "eta": 0.01,
+    "correction_m": 0.05,
+    "increment_m": 0.01,
+    "coefficient_increment_m": 0.01,
+    "slope": 0.05,
+    "second_derivative_1pm": 0.1,
+    "curvature_change_1pm": 0.1,
+    "export_error_m": 1e-05
+  },
+  "tests": {
+    "passed": 14,
+    "failed": 0,
+    "seconds": 0.58,
+    "optimizer_construction": "denied",
+    "log": "stage_a_attempts/2/pytest.log",
+    "inherited_prerequisites": {
+      "review": "900290cc76f7aa5985b990cf07b832804bc56da3",
+      "prior_gate_sha256": "79ce100e919cbf8faff64a91f12f87144c1324e95cea5e61df714b60940e82e6",
+      "unchanged_sha256": {
+        "experiments/sirl/alignment.py": "03c76a6b31c073a2c275fac2189cde670938fe8dd9840739309965d0c18caa80",
+        "experiments/sirl/basis.py": "e1a0d75570bcc7212448245b15ff75b91814314c4789453ed52e4cdab971f258",
+        "experiments/sirl/reference.py": "4be38d4d31554970ba051ddc8a43c5accb33773f5c0cd231e7e030d7787cb184",
+        "experiments/sirl/metrics.py": "0c2335c9680499f3d08ce4c90cd0259fee22a22bc0823679d5c00d435a204607",
+        "experiments/sirl/worker.py": "3e17f623d568bbe9d958bd87a6a229a193444a9a6e18b3913e753ab2036cc4ab",
+        "experiments/sirl/source.py": "af610cc3b273def25b500e6f9489817c30cb47e24ae39717c2468b196bb0d929",
+        "experiments/sirl/history.py": "e5b19652a321daec5c2f39b07e66a94609a3ca2d188e2401caa200e9c2aa8eba",
+        "experiments/sirl/tests/test_math.py": "12bb99a01dc483a56addae257ab0005dde17193309ec4e8a3ebca82bfa59f5ab",
+        "experiments/sirl/tests/test_contracts.py": "636002c43282cbd0b57f5bf14637d8caa423b32c0ebbca4f6c0dad5050d33051",
+        "experiments/sirl/tests/test_metrics.py": "86727f703d25f7f64997487daed737e0d7c7613f4474943bb16a9bd793f90bfe"
+      },
+      "inherited_passes": 85,
+      "inherited_deselected": 1
+    }
+  },
+  "selected_discrepancy": {
+    "nominal_front_stiffness_Nprad": 45.0,
+    "plant_front_stiffness_Nprad": 38.25
+  },
+  "observed_baseline_repeatability": {
+    "scatter_rms_m": 0.0,
+    "spatial_arrays_bit_identical": true,
+    "states_and_applied_inputs_bit_identical": true,
+    "eligible_for_progression": false
+  },
+  "repeated_baseline_report": {
+    "eligible": false,
+    "reasons": [
+      "host_codriver_deadline_exceeded"
+    ],
+    "stop_reason": "duration",
+    "failure": null,
+    "solver_count": 180,
+    "solver_failures": 0,
+    "host_codriver_deadline_exceedances": 1,
+    "boundary_violations": 0,
+    "completed_lap": false,
+    "planner_misses": 0,
+    "codriver_misses": 0,
+    "fallback_count": 0,
+    "maximum_slack_m": 9.091766964394972e-11,
+    "chronology_issues": [],
+    "progress_start_m": 8.0,
+    "progress_end_m": 51.02936155712529,
+    "target_error": {
+      "rms": 0.015922194773047668,
+      "peak": 0.044570220908464686,
+      "p95": 0.03606314453632416
+    },
+    "commanded_error": {
+      "rms": 0.015922194773047668,
+      "peak": 0.044570220908464686,
+      "p95": 0.03606314453632416
+    },
+    "lap_time_s": null,
+    "minimum_center_clearance_m": 0.3276445855355592,
+    "steering_rms_rad": 0.15170698922979933,
+    "error_spatial_total_variation_m": 0.16745818313679867,
+    "front_utilization_peak": 0.3648222762259209,
+    "rear_utilization_peak": 0.2976036855105421,
+    "near_saturation_s": 0.0,
+    "solve_time_s": {
+      "rms": 0.025965698589160743,
+      "peak": 0.041305708000436425,
+      "p95": 0.03585245979593309
+    },
+    "preparation_time_s": {
+      "rms": 0.046721564036780454,
+      "peak": 0.09426579200226115,
+      "p95": 0.05679888395243322
+    },
+    "gain_preparation_time_s": {
+      "rms": 0.006479145294575947,
+      "peak": 0.008423459003097378,
+      "p95": 0.007192396146274404
+    },
+    "tracker_time_s": {
+      "rms": 0.0010231060802928442,
+      "peak": 0.01992900000186637,
+      "p95": 0.0009953565506293672
+    },
+    "simulated_seconds": 17.999999999999602,
+    "steering_total_variation_rad": 1.396236507797451,
+    "steering_rate_rms_radps": 0.37548346394847537,
+    "steering_rate_peak_radps": 1.0,
+    "basis_fit_residual_rms_m": 0.0003369790720687818,
+    "measurement": {
+      "wall_s": 32.69524658300361,
+      "cpu_s": 32.264698,
+      "native_thread_counts": [
+        1
+      ],
+      "threadpools": [],
+      "peak_rss_bytes": 204488704,
+      "rss_after_run_bytes": 161497088
+    },
+    "throughput_sim_s_per_wall_s": 0.5505387443493628
+  },
+  "deadline_events": [
+    {
+      "time": 13.3,
+      "plan_id": 132,
+      "mode": "trajectory",
+      "requested_delta": 0.055170058740987,
+      "requested_a_cmd": 0.3368381790226179,
+      "reserve": 0.745000000000001,
+      "interpolation_time": 0.00010166599531657994,
+      "feedback_time": 0.00010304199531674385,
+      "command_validation_time": 0.019659666002553422,
+      "kernel_time": 0.000207958000828512,
+      "cpu_time": 0.002347000000000321,
+      "total_time": 0.01992900000186637,
+      "error_vx": -0.00019012410419216863,
+      "error_vy": -0.00043251630697189666,
+      "error_r": -0.011630889454926019,
+      "error_e_psi": -0.00044076229931588884,
+      "error_s_abs": -0.0004098754009334016,
+      "error_e_y": -0.0006814664843731721,
+      "reference_vx": 2.448574857636861,
+      "reference_vy": 0.008289046142466968,
+      "reference_r": 0.4270746229695064,
+      "reference_e_psi": -0.04620727037966552,
+      "reference_s_abs": 37.48402934397889,
+      "reference_e_y": -0.052171050617065416,
+      "nominal_delta": 0.05186950359450024,
+      "nominal_a_cmd": 0.33664805491842575,
+      "delta_correction": 0.003300555146486767,
+      "acceleration_correction": 0.00019012410419216863,
+      "computational_deadline_exceeded": true,
+      "physical_latency": 0.005,
+      "application_time": 13.305000000000001,
+      "delta": 0.055170058740987,
+      "a_cmd": 0.3368381790226179
+    }
+  ],
+  "proposed_nonzero_corrections": [],
+  "admitted_nonzero_corrections": [],
+  "learning_iterations": [],
+  "signed_response": "NOT_RUN_HEALTH_GATE",
+  "full_lap_learning": "NOT_RUN_HEALTH_GATE",
+  "budget": {
+    "previous_s": 191.04590575000475,
+    "new_s": 48.99810900000011,
+    "total_s": 240.04401475000486,
+    "ceiling_s": 7200
+  },
+  "original_evidence_preservation": "PASS",
+  "numerical_retries": 0,
+  "recommendation": "Defer Workbench integration; Engineering Review required before any further numerical continuation",
+  "limitations": [
+    "Controlled 5 ms modeled application latency; host-path overrun is separate",
+    "No learned reference evaluated; no learning viability or global convergence conclusion",
+    "No independent scientific Verification or physical deployment qualification"
+  ]
+}

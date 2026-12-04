@@ -1055,3 +1055,19 @@ establish failure of reference learning; numerical viability remains unestablish
 native evidence and stop for Engineering Review. No threshold relaxation or alternate discrepancy
 is authorized by this record. Independent frozen-reference validation and Workbench integration
 remain separately authorized stages. See [SIRL-W1 delivery](sirl_w1/WORK.md).
+
+### ADR-165 addendum — prospective SIRL-W1-A question and retained health stop
+
+Primary accepted reviewed `900290c`'s original scientific stop and authorized a separate W1-A
+continuation using the already executed 15% plant-only front-stiffness reduction. The prospective
+question requires repeatable target-relative error, not an increase over matched RMS. It does
+not isolate nominal-error compensation from mismatch compensation. All learner/controller,
+reference-speed, geometry, independent health and shared-budget restrictions remain unchanged;
+old evidence/protocol/disposition are preserved.
+
+One selected-baseline repeat reproduced the native trajectory/applied inputs exactly, with
+0 m observed spatial RMS scatter, but one 19.929 ms host codriver-path duration exceeded the
+unchanged 10 ms eligibility gate. Modeled 5 ms application timing produced no modeled miss.
+The ineligible trial stopped progression before signed probes/full laps; no retry, alternate
+discrepancy or gate relaxation followed. Review the [W1-A delivery](sirl_w1_a/WORK.md) before
+additional numerical work. Workbench integration and independent Verification remain deferred.

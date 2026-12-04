@@ -1,3 +1,37 @@
+# SIRL-W1-A — prospective amendment, stopped at unchanged health gate
+
+**WORK_COMPLETE_PENDING_REVIEW. Learning viability remains UNTESTED.** Branch `codex/sirl-w1`;
+reviewed W1 `900290cc76f7aa5985b990cf07b832804bc56da3`; exact new numerical producer
+`11b1c676eeb1ea581c3277e2a127e9cdc35c203a`; accepted controller source `48adbdf` unchanged.
+Final containing evidence/docs delivery SHA/URL follows after push. No frozen, Workbench,
+integration, safety or supplied Simulation changes; preexisting `exports/` preserved.
+
+New independent record `results/sirl_w1_a/` prospectively drops the +1mm matched-RMS-increase
+criterion and fixes the retained 15%Cf discrepancy (nominal 45/plant 38.25 N/rad). Learner, basis,
+gain/regularization, velocity interpolant and all other gates unchanged. Original stopped W1
+protocol and all indexed evidence bytes verified unchanged before/after; no mismatch search.
+
+14 focused amendment tests pass with optimizer construction denied; reviewed 85-pass prerequisites
+inherited for unchanged mathematical/worker leaves. Lint/format pass. One actual 18 s baseline
+repeat gives identical native states/applied history/spatial arrays and 0 m descriptive scatter;
+RMS 15.922194773 mm, peak 44.570220908 mm. The pair is NOT health-eligible: one host codriver path
+wall duration 19.929 ms exceeds 10 ms at native 13.3 s (CPU 2.347 ms, kernel 0.208 ms, validation 19.660 ms).
+Modeled 5 ms application latency remains, with no modeled planner/codriver miss. Do not conflate
+host timing and modeled misses or retrospectively ignore the whole-trial health gate.
+
+180 successful preparations / 3600 states / 1800 applications / 3600 physics segments; no solver/fallback/
+boundary/chronology defect. New wall 48.998109 s, shared total 240.044015 s of 7200 s, original 191.045906 s
+preserved. No numerical retry. Signed probes, nonzero corrections, full laps and learning updates
+NOT_RUN. All weights remain zero and original reference retained. Same-agent retained-data audit
+passed with optimizer/stepping denied; no independent Verification or physical qualification.
+
+[Delivery](sirl_w1_a/WORK.md), [prospective protocol/commands](sirl_w1_a/PROTOCOL.md),
+[machine results](sirl_w1_a/results_summary.json), [archive index](sirl_w1_a/evidence.json).
+Defer Workbench integration. Engineering Review must disposition this health-gate stop before
+any further numerical continuation; no automatic retry or threshold/learner changes.
+
+---
+
 # SIRL-W1 — implementation and bounded pilot, stopped at headroom gate
 
 **WORK_COMPLETE_PENDING_REVIEW. Scientific learning viability NOT ESTABLISHED.**
