@@ -11,7 +11,7 @@ from experiments.sirl.history import write  # noqa: E402
 from experiments.sirl.source import bootstrap, sha  # noqa: E402
 
 
-def main(output, gate_path):
+def main(output, gate_path, amendment=False):
     output = Path(output).resolve()
     guard, native = bootstrap(output / "runtime")
     import casadi as ca
@@ -28,6 +28,15 @@ def main(output, gate_path):
         "tests/unit/test_latency.py",
         "tests/unit/test_diagnostic_timing.py",
     ]
+    inherited = None
+    if amendment:
+        from experiments.sirl.amendment import inherited_contracts
+
+        inherited = inherited_contracts()
+        selection = [
+            "experiments/sirl/tests/test_amendment.py",
+            "experiments/sirl/tests/test_metrics.py",
+        ]
     status = pytest.main(
         [
             "-q",
@@ -46,10 +55,11 @@ def main(output, gate_path):
         producer_sha256=producer_hashes(),
         runtime_manifest_sha256=sha(output / "runtime/source.json"),
         loaded_source=guard.audit(),
+        inherited_prerequisites=inherited,
     )
     write(gate_path, gate)
     return status
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1], sys.argv[2]))
+    raise SystemExit(main(sys.argv[1], sys.argv[2], "--amendment-w1-a" in sys.argv[3:]))

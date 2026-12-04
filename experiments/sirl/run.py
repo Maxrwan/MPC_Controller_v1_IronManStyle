@@ -28,22 +28,25 @@ def context(execution):
     return folder, track_id, target, PeriodicBasis(track.length, execution.learning)
 
 
-def software(execution):
+def software(execution, amendment=False):
     env = dict(os.environ, VECLIB_MAXIMUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
     attempts = execution.output / "stage_a_attempts"
     attempts.mkdir(exist_ok=True)
     attempt = attempts / str(len(list(attempts.iterdir())) + 1)
     attempt.mkdir()
     with (attempt / "pytest.log").open("x") as log:
+        command = [
+            sys.executable,
+            "-I",
+            "-B",
+            str(ROOT / "experiments/sirl/stage_a.py"),
+            str(execution.output),
+            str(attempt / "gate.json"),
+        ]
+        if amendment:
+            command.append("--amendment-w1-a")
         result = subprocess.run(
-            [
-                sys.executable,
-                "-I",
-                "-B",
-                str(ROOT / "experiments/sirl/stage_a.py"),
-                str(execution.output),
-                str(attempt / "gate.json"),
-            ],
+            command,
             stdout=log,
             stderr=log,
             env=env,
@@ -55,10 +58,11 @@ def software(execution):
     print("Stage A passed with optimizer construction denied", flush=True)
 
 
-def campaign(execution):
+def campaign(execution, amendment=False):
     target_folder, track_id, target, basis = context(execution)
     import numpy as np
 
+    from .amendment import pilot_eligibility, reuse_selected, signed_response, verify_original
     from .metrics import compare
     from .reference import build_reference
 
@@ -75,7 +79,10 @@ def campaign(execution):
         learning=asdict(execution.learning),
         protocol=asdict(protocol),
         independent_frozen_validation="DEFERRED_REQUIRES_ENGINEERING_REVIEW",
+        amendment="SIRL-W1-A" if amendment else None,
     )
+    reused = {}
+    preservation = None
 
     def trial(name, kind, reduction, weights, require_eligible=True):
         print("Dispatch", name, flush=True)
@@ -96,10 +103,15 @@ def campaign(execution):
         return result
 
     def spatial(name):
-        return np.load(output / "trials" / name / "spatial.npz")
+        folder = reused.get(name, output / "trials" / name)
+        return np.load(folder / "spatial.npz")
 
     def admit(name, weights):
         errors = []
+        write(
+            output / "proposals" / name / "proposed.json",
+            dict(weights_m=weights, parent_reference=history.current, basis_id=basis.id),
+        )
         for index, (candidate, bounds) in enumerate(
             basis.bounded_steps(current, weights - current)
         ):
@@ -124,29 +136,46 @@ def campaign(execution):
         raise ValueError("Candidate reference admission exhausted: " + repr(errors))
 
     try:
-        matched = trial("B00_nominal_pilot", "pilot", 0.0, current)
-        selected, mismatch = None, None
-        for reduction in protocol.mismatch_levels:
-            name = f"B{int(reduction * 100):02d}_stiffness_pilot"
-            candidate = trial(name, "pilot", reduction, current)
-            if (
-                candidate["target_error"]["rms"] >= protocol.headroom_rms_m
-                and candidate["target_error"]["rms"] - matched["target_error"]["rms"]
-                >= protocol.mismatch_increase_m
-            ):
-                selected, mismatch = reduction, name
-                break
-        if selected is None:
-            raise ValueError("Insufficient mismatch-induced headroom within the approved range")
+        if amendment:
+            folder, first, preservation, reuse_record = reuse_selected(execution, target, basis)
+            write(
+                output / "amendment.json",
+                dict(
+                    **reuse_record,
+                    protocol=asdict(protocol),
+                    prospective_question=(
+                        "Reduce repeatable target-relative error under fixed discrepancy"
+                    ),
+                    superseded_for_this_record_only="1 mm RMS increase over matched baseline",
+                ),
+            )
+            selected, mismatch = 0.15, "reused_W1_B15"
+            reused[mismatch] = folder
+            summary["reused_baseline"] = dict(name=mismatch, **reuse_record)
+        else:
+            matched = trial("B00_nominal_pilot", "pilot", 0.0, current)
+            selected, mismatch = None, None
+            for reduction in protocol.mismatch_levels:
+                name = f"B{int(reduction * 100):02d}_stiffness_pilot"
+                candidate = trial(name, "pilot", reduction, current)
+                if (
+                    candidate["target_error"]["rms"] >= protocol.headroom_rms_m
+                    and candidate["target_error"]["rms"] - matched["target_error"]["rms"]
+                    >= protocol.mismatch_increase_m
+                ):
+                    selected, mismatch = reduction, name
+                    break
+            if selected is None:
+                raise ValueError("Insufficient mismatch-induced headroom within the approved range")
+            first = next(v["report"] for v in summary["trials"] if v["name"] == mismatch)
         repeated = trial("B_repeat", "pilot", selected, current)
-        first = next(v["report"] for v in summary["trials"] if v["name"] == mismatch)
         e = spatial(mismatch)["target_error_m"]
         repeatability = float(np.sqrt(np.mean((e - spatial("B_repeat")["target_error_m"]) ** 2)))
         summary.update(selected_reduction=selected, pilot_repeatability_m=repeatability)
-        if first["target_error"]["rms"] < 5 * repeatability:
-            raise ValueError("Mismatch error is not sufficiently repeatable")
-        if first["basis_fit_residual_rms_m"] > 0.3 * first["target_error"]["rms"]:
-            raise ValueError("Observed discrepancy is insufficiently represented by the basis")
+        eligibility = pilot_eligibility(repeated, repeatability, protocol)
+        summary["pilot_eligibility"] = eligibility
+        if not eligibility["eligible"]:
+            raise ValueError("Pilot eligibility: " + repr(eligibility["reasons"]))
         # Diagnostic restricted fit: only fully observed compact supports, no missing-data padding.
         stations = spatial(mismatch)["stations_m"]
         centers = np.arange(basis.count) * basis.h
@@ -158,6 +187,7 @@ def campaign(execution):
         lam = basis.config.eta * np.trace(gram) / sum(active)
         direction = np.zeros(basis.count)
         direction[active] = -np.linalg.solve(gram + lam * np.eye(sum(active)), phi.T @ e / len(e))
+        unscaled_direction = direction.copy()
         direction *= min(
             1,
             0.005 / max(basis.extrema(direction)["correction_m"], 1e-30),
@@ -167,19 +197,23 @@ def campaign(execution):
         minus = admit("direction_minus", -plus)
         if not np.allclose(minus, -plus, rtol=0, atol=1e-15):
             raise ValueError("Signed response probes require equal and opposite admitted weights")
+        np.savez_compressed(
+            output / "direction_curves.npz",
+            stations_m=basis.grid,
+            raw_projection_weights_m=unscaled_direction,
+            proposed_weights_m=direction,
+            positive_weights_m=plus,
+            negative_weights_m=minus,
+            raw_projection_correction_m=basis.phi @ unscaled_direction,
+            proposed_correction_m=basis.phi @ direction,
+            admitted_positive_correction_m=basis.phi @ plus,
+            admitted_negative_correction_m=basis.phi @ minus,
+        )
         positive = trial("B_direction_plus", "pilot", selected, plus)
         negative = trial("B_direction_minus", "pilot", selected, minus)
-        resolution = max(protocol.measurement_floor_m, 2 * repeatability)
-        summary["directional_response"] = dict(
-            positive_rms_m=positive["target_error"]["rms"],
-            negative_rms_m=negative["target_error"]["rms"],
-            baseline_rms_m=repeated["target_error"]["rms"],
-            active_coefficients=int(sum(active)),
-        )
-        if (
-            repeated["target_error"]["rms"] - positive["target_error"]["rms"] <= resolution
-            or negative["target_error"]["rms"] - positive["target_error"]["rms"] <= resolution
-        ):
+        response = signed_response(repeated, positive, negative, repeatability, protocol)
+        summary["directional_response"] = dict(**response, active_coefficients=int(sum(active)))
+        if not response["eligible"]:
             raise ValueError("Unfavorable or unresolved signed learning-direction response")
         projected = protocol.full_duration_s / first["throughput_sim_s_per_wall_s"] * 1.5
         remaining = protocol.numerical_wall_s - sum(v["wall_s"] for v in execution.ledger())
@@ -274,6 +308,9 @@ def campaign(execution):
         from .report import plots
 
         summary["budget"] = execution.ledger()
+        if preservation is not None:
+            verify_original(preservation)
+            summary["original_evidence_preservation"] = "PASS"
         summary["plots"] = plots(output, target, basis)
         write(output / "campaign.json", summary)
         print(
@@ -286,7 +323,12 @@ def campaign(execution):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "results/sirl_w1")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--amendment-w1-a",
+        action="store_true",
+        help="Apply the prospective reviewed amendment; preserve the original stop",
+    )
     parser.add_argument("--stage", choices=("software", "campaign"), required=True)
     parser.add_argument(
         "--config", type=Path, help="JSON LearningConfig fields; a new basis resets weights"
@@ -302,18 +344,29 @@ def main():
     learning = (
         LearningConfig(**json.loads(args.config.read_text())) if args.config else LearningConfig()
     )
-    protocol = Protocol(
-        mismatch_levels=tuple(v for v in (0.05, 0.10, 0.15) if v <= args.max_stiffness_reduction)
-    )
-    execution = Execution(args.output, learning, protocol)
+    if args.amendment_w1_a:
+        if learning != LearningConfig() or args.max_stiffness_reduction != 0.15:
+            raise ValueError("W1-A requires unchanged learner settings and fixed 15% discrepancy")
+        protocol = Protocol(mismatch_levels=(0.15,), headroom_policy="repeatable_target_error")
+        output = args.output or ROOT / "results/sirl_w1_a"
+        if output.resolve() == (ROOT / "results/sirl_w1").resolve():
+            raise ValueError("The original stopped campaign must remain unchanged")
+    else:
+        protocol = Protocol(
+            mismatch_levels=tuple(
+                v for v in (0.05, 0.10, 0.15) if v <= args.max_stiffness_reduction
+            )
+        )
+        output = args.output or ROOT / "results/sirl_w1"
+    execution = Execution(output, learning, protocol)
     if args.stage == "software":
-        software(execution)
+        software(execution, args.amendment_w1_a)
     else:
         if (execution.output / "campaign.json").exists():
             raise ValueError("Preserve the completed/stopped campaign; no automatic restart")
         # Control the parent's offline numerical algebra before NumPy initialization too.
         os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-        campaign(execution)
+        campaign(execution, args.amendment_w1_a)
 
 
 if __name__ == "__main__":

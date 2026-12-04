@@ -76,6 +76,7 @@ class Protocol:
     total_output_bytes: int = 4 * 2**30
     maximum_trials: int = 23
     maximum_updates: int = 6
+    headroom_policy: str = "mismatch_increase"
 
     def __post_init__(self):
         values = asdict(self)
@@ -97,3 +98,9 @@ class Protocol:
             v not in (0.05, 0.10, 0.15) for v in self.mismatch_levels
         ):
             raise ValueError("Only the approved stiffness discrepancy is admitted")
+        if self.headroom_policy not in ("mismatch_increase", "repeatable_target_error"):
+            raise ValueError("Unknown scientific headroom policy")
+        if self.headroom_policy == "repeatable_target_error" and tuple(self.mismatch_levels) != (
+            0.15,
+        ):
+            raise ValueError("SIRL-W1-A permits only the selected 15% discrepancy")
