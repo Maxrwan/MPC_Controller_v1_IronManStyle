@@ -98,6 +98,11 @@ def build_reference(target_folder, output, target, track_identity, basis, weight
         delivered -= target.splines["e_y_ref_m"](dense, order)
         if max(abs(delivered)) > limit + 1e-8:
             raise ValueError("Delivered reconstructed correction bound failed")
+    if np.any(weights):
+        # A changed package must not carry the original geometry's validation sidecar.
+        (output / "planning_validation.json").write_text(
+            json.dumps(ref.validation, indent=2) + "\n"
+        )
     return ref, dict(
         validation=ref.validation,
         export_error_m=error,

@@ -192,7 +192,8 @@ def main(request_path):
             cpu_s=process_time() - cpu,
             native_thread_counts=sorted(set(observations)),
             threadpools=threadpool_info(),
-            peak_rss_bytes=process.memory_info().rss,
+            peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            rss_after_run_bytes=process.memory_info().rss,
         )
         # Persist native evidence before deriving a scientific outcome.
         with gzip.open(folder / "native.json.gz", "wt") as stream:

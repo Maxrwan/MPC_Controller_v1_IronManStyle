@@ -16,6 +16,29 @@ def distribution(values):
     )
 
 
+def applied_rate_activity(raw, start, end):
+    """Finite applied increments / actual latch intervals, not physics sample spacing."""
+    initial = raw["plans"][0]["prepositioned_control"][0]
+    applications = [(0.0, initial)] + [(v["application_time"], v["delta"]) for v in raw["controls"]]
+    times, delta = np.array(applications).T
+    dt = np.diff(times)
+    if not np.isfinite(applications).all() or np.any(dt <= 0):
+        raise ValueError("Invalid actual application history")
+    change = np.diff(delta)
+    overlap = np.maximum(0, np.minimum(times[1:], end) - np.maximum(times[:-1], start))
+    valid = overlap > 0
+    if not valid.any():
+        raise ValueError("No applied-rate support")
+    rate = change / dt
+    return dict(
+        steering_total_variation_rad=float(
+            sum(abs(change[(times[1:] >= start) & (times[1:] < end)]))
+        ),
+        steering_rate_rms_radps=float(np.sqrt(overlap @ rate**2 / overlap.sum())),
+        steering_rate_peak_radps=float(max(abs(rate[valid]))),
+    )
+
+
 def analyze(raw, segments, target, commanded, basis, protocol, full):
     from task007d.metrics import chronology
 
@@ -51,6 +74,12 @@ def analyze(raw, segments, target, commanded, basis, protocol, full):
         stop_reason=raw.get("stop_reason"),
         failure=raw.get("failure"),
         solver_count=len(plans),
+        solver_failures=sum(not p.get("success", False) for p in plans),
+        host_codriver_deadline_exceedances=sum(
+            bool(c.get("computational_deadline_exceeded")) for c in controls
+        ),
+        boundary_violations=sum(bool(r.get("boundary_violation")) for r in states),
+        completed_lap=full and raw.get("stop_reason") == "target_laps",
         planner_misses=len(raw.get("misses", [])),
         codriver_misses=len(raw.get("codriver_misses", [])),
         fallback_count=len(raw.get("fallbacks", [])),
@@ -60,6 +89,9 @@ def analyze(raw, segments, target, commanded, basis, protocol, full):
     if not segments:
         return report, None
     t, x = native_samples(segments)
+    final_s, final_y = x[-1, 4] % target.length, x[-1, 5]
+    if not -target.track.right_width(final_s) <= final_y <= target.track.left_width(final_s):
+        reasons.append("terminal_boundary_violation")
     report.update(progress_start_m=float(x[0, 4]), progress_end_m=float(x[-1, 4]))
     if not full and x[-1, 4] < protocol.pilot_exit_m:
         reasons.append("inadequate_pilot_exit")
@@ -94,7 +126,7 @@ def analyze(raw, segments, target, commanded, basis, protocol, full):
         report["seam_discrepancy_m"] = float(abs(seam[1] - seam[0]))
         if report["seam_discrepancy_m"] > protocol.seam_limit_m:
             reasons.append("nonperiodic_realized_seam")
-    chosen = [v for v in segments if start <= v["start"] < end]
+    chosen = [v for v in segments if v["end"] > start and v["start"] < end]
     durations = np.array([min(v["end"], end) - max(v["start"], start) for v in chosen])
     commands = np.array([v["control"] for v in chosen])
     utilization = np.array([[v["front_utilization"], v["rear_utilization"]] for v in chosen])
@@ -107,15 +139,9 @@ def analyze(raw, segments, target, commanded, basis, protocol, full):
         for r in native
     ]
     delta = commands[:, 0]
-    differences = np.diff(delta)
-    change_dt = np.diff([v["start"] for v in chosen])
-    rates = differences / change_dt
     report.update(
         minimum_center_clearance_m=float(min(clearance)),
         steering_rms_rad=float(np.sqrt(durations @ delta**2 / durations.sum())),
-        steering_total_variation_rad=float(sum(abs(differences))),
-        steering_rate_rms_radps=float(np.sqrt(change_dt @ rates**2 / change_dt.sum())),
-        steering_rate_peak_radps=float(max(abs(rates))),
         error_spatial_total_variation_m=float(sum(abs(np.diff(error)))),
         front_utilization_peak=float(max(utilization[:, 0])),
         rear_utilization_peak=float(max(utilization[:, 1])),
@@ -126,6 +152,9 @@ def analyze(raw, segments, target, commanded, basis, protocol, full):
         tracker_time_s=distribution([v["total_time"] for v in controls]),
         simulated_seconds=float(t[-1]),
     )
+    report.update(applied_rate_activity(raw, start, end))
+    if report["steering_rate_peak_radps"] > 1.0 + 1e-9:
+        reasons.append("actual_application_steering_rate_limit")
     # Representation is a diagnostic, never a claim that G=I.
     phi = basis.evaluate(s % target.length)
     fitted = np.linalg.lstsq(phi, error, rcond=1e-12)[0]

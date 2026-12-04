@@ -104,7 +104,12 @@ def plots(output, target, basis):
     axes[1, 0].set(title="Applied steering [rad]", xlabel="Native time [s]")
     axes[1, 1].set(title="Maximum axle combined utilization", xlabel="Native time [s]")
     axes[0, 0].legend(fontsize=7)
-    axes[0, 1].legend(fontsize=6)
+    if axes[0, 1].lines:
+        axes[0, 1].legend(fontsize=6)
+    else:
+        axes[0, 1].text(
+            0.5, 0.5, "No nonzero correction tested", ha="center", transform=axes[0, 1].transAxes
+        )
     for ax in axes.flat:
         ax.grid(alpha=0.25)
     fig.tight_layout()

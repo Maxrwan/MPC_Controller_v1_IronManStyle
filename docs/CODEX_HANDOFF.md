@@ -1,3 +1,41 @@
+# SIRL-W1 — implementation and bounded pilot, stopped at headroom gate
+
+**WORK_COMPLETE_PENDING_REVIEW. Scientific learning viability NOT ESTABLISHED.**
+Branch `codex/sirl-w1`; accepted controller source
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`; exact numerical producer
+`a9c84655ee2d8325a3fbf0e9d734ff02274e0f52`. Final containing delivery SHA/URL is
+reported after push. Additive `experiments/sirl/`; no frozen/controller/model/safety,
+Workbench, integration or Simulation changes. Preexisting `exports/` preserved.
+
+Approved periodic cubic basis M310, h0.49924m, gain0.25, eta0.01; independent pinned
+real NMPC/TVLQR worker and nominal predictor/TVLQR/backup composition. Original gamma-1
+target and velocity interpolant remain immutable. Math, reconstruction, bounds, native
+alignment, source isolation, lineage/rollback and minimal future interface implemented.
+Pre-numerical software83pass/1deselected; final85pass/1deselected, optimizer construction
+denied. Lint/format pass. Original software negatives retained. No broad Verification.
+
+Four genuine18s section pilots, nominal then5/10/15%plant-only Cf reduction. All eligible;
+RMS16.5654/16.3590/16.1445/15.9222mm. Required >=1mm RMS increase over nominal was absent;
+stop preserved without threshold relaxation. At15%, error-pattern contrast1.46656mm RMS
+is visible despite lower total RMS. No repeatability/directional gate, full lap, learning
+iteration or protocol freeze. Original reference retained; no numerical rerun.
+
+720successful preparations,14400states,7200actual applications,14400physics segments;
+no solver/fallback/boundary/chronology or planner/codriver miss. Throughput~0.568sim s/wall s;
+191.045906s charged of7200s. Native SINGLE/one observed thread; sampled peak RSS216203264B.
+Corrected rate metric uses actual latch intervals (peak1rad/s); original reports preserved.
+Same-agent native-data reconciliation passed with optimizer/physical stepping denied.
+Nonzero validation-sidecar correction is software-tested and affects no executed zero-weight pilot.
+
+[Delivery](sirl_w1/WORK.md), [commands/interface](sirl_w1/README.md),
+[machine summary](sirl_w1/results_summary.json), [retained archive index](sirl_w1/evidence.json).
+Numerical candidate retention/full-lap learning remain unexercised. Independent frozen-reference
+validation, Engineering Review/formal Verification and Workbench integration require later authority.
+Recommend review of the pilot/headroom criterion before any additional numerical work; no automatic
+retry, alternate discrepancy or scope expansion. No physical, real-time or convergence guarantee.
+
+---
+
 # Current handoff — Task007E-4 Primary acceptance record
 
 **WORK_COMPLETE_PENDING_REVIEW — documentation/status delivery.** Primary APEX already accepted

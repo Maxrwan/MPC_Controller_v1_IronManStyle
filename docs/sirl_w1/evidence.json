@@ -1,0 +1,15 @@
+{
+  "schema": "apex-sirl-evidence/1",
+  "archive": "retained_evidence.tar.gz",
+  "bytes": 9885340,
+  "sha256": "5dbb01dc55fc11e5ded1cc0d6763c429196e74423fb5e45b98835bb828b02520",
+  "members": 81,
+  "numerical_producer": "a9c84655ee2d8325a3fbf0e9d734ff02274e0f52",
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "native_records_included": 4,
+  "inventory": "delivery_inventory.json",
+  "validation": "All member names, sizes and SHA256 values reconciled after archive creation",
+  "source_recovery": "git archive 48adbdf64d492592d15e23c917aca71fa58aa8a5 src scripts configs pyproject.toml uv.lock",
+  "numerical_reruns": 0,
+  "independent_verification": false
+}

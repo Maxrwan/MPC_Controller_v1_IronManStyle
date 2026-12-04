@@ -1,5 +1,6 @@
 """Reference, native-data, parameter-isolation and lineage contracts."""
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -50,6 +51,10 @@ def test_nonzero_reference_geometry_and_exact_speed(tmp_path, loaded):
     )
     assert admission["export_error_m"] < 1e-5
     assert result.validation["accepted"]
+    assert (
+        json.loads((tmp_path / "candidate/planning_validation.json").read_text())
+        == result.validation
+    )
     assert np.array_equal(result.splines["v_ref_mps"].c, target.splines["v_ref_mps"].c)
     s = np.linspace(0, basis.length, 111)
     assert max(abs(result.splines["e_y_ref_m"](s) - target.splines["e_y_ref_m"](s))) > 0.002

@@ -125,3 +125,14 @@ completed trials. No browser-side controller approximation or frontend implement
 
 Raw ignored artifacts are local evidence, not an independently durable off-host archive. The
 delivery report distinguishes software completion, scientific viability and unexecuted gates.
+
+The W1 delivery also includes a hash-indexed retained-evidence archive with all four pilot native
+records. See [WORK.md](WORK.md) for its exact contents and the stopped scientific outcome.
+Original per-trial reports are historical: use `audit_report.json` for corrected steering-rate
+activity based on actual application intervals. Original RSS labelled `peak_rss_bytes` was an
+end-of-run reading; the audit exposes the supervisor's actual sampled peak separately. Future
+workers use the OS process high-water value. These corrections do not change target errors,
+pilot eligibility or the headroom stop. Reconciliation denies optimization and physical stepping.
+
+Nonzero generated reference packages refresh their validation sidecar; zero-weight packages
+remain exact copies. This post-pilot correction affects no executed pilot (all weights were zero).

@@ -1032,3 +1032,26 @@ Efficiency specification is next only under separate authorization; shared Safet
 Workbench and VIS-2 remain deferred. See [acceptance report](TASK007E4_PERFORMANCE_ACCEPTANCE.md).
 This resolves Primary acceptance for Synthetic v1 without accepting broader VIS package completeness
 or authorizing a new execution stage.
+
+## ADR-165 — Isolate approved basis-function SIRL research at the reference boundary
+
+Primary approved SIRL-P0 plus its mathematical amendment and authorized bounded SIRL-W1 WORK.
+The independent `experiments/sirl/` package uses accepted controller source
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`, gamma-1 as a separate conservative scenario,
+uniform periodic cubic B-splines and one regularized coefficient-increment law. Original target
+and velocity interpolation are immutable. No controller law, optimization, physical model,
+safety implementation, Workbench producer, accepted configuration or integration branch changes.
+
+The plant-only front-stiffness perturbation is isolated from nominal NMPC, predictor, TVLQR
+and backup composition. Updates occur only between trials, through regenerated/admitted reference
+packages and explicit lineage/rollback. Basis changes reset weights; coefficient transfer and
+additional learning mechanisms are absent. Native telemetry owns measurements; resampling is
+derived data with strict coverage checks. All limits are synthetic experimental restrictions.
+
+The bounded four-pilot execution stopped at its predeclared mismatch-headroom gate: 5–15%
+stiffness reductions decreased target RMS rather than increasing it by the required 1 mm over
+nominal. No directional probe, retained learning update or full lap was executed. This does not
+establish failure of reference learning; numerical viability remains unestablished. Preserve the
+native evidence and stop for Engineering Review. No threshold relaxation or alternate discrepancy
+is authorized by this record. Independent frozen-reference validation and Workbench integration
+remain separately authorized stages. See [SIRL-W1 delivery](sirl_w1/WORK.md).

@@ -1,0 +1,147 @@
+{
+  "schema": "apex-sirl-w1-delivery/1",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "scope": "Implementation and staged numerical pilot; scientific progression stopped at headroom gate",
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "numerical_producer": "a9c84655ee2d8325a3fbf0e9d734ff02274e0f52",
+  "learner": {
+    "knot_spacing_m": 0.5,
+    "evaluation_spacing_m": 0.1,
+    "gain": 0.25,
+    "eta": 0.01,
+    "correction_m": 0.05,
+    "increment_m": 0.01,
+    "coefficient_increment_m": 0.01,
+    "slope": 0.05,
+    "second_derivative_1pm": 0.1,
+    "curvature_change_1pm": 0.1,
+    "export_error_m": 1e-05
+  },
+  "basis": {
+    "family": "uniform_periodic_cardinal_cubic",
+    "degree": 3,
+    "length_m": 154.76345492731022,
+    "count": 310,
+    "spacing_m": 0.49923695137842006,
+    "origin_m": 0.0,
+    "ordering": "increasing_centerline_station",
+    "normalization": "partition_of_unity",
+    "coefficient_units": "m",
+    "config": {
+      "knot_spacing_m": 0.5,
+      "evaluation_spacing_m": 0.1,
+      "gain": 0.25,
+      "eta": 0.01,
+      "correction_m": 0.05,
+      "increment_m": 0.01,
+      "coefficient_increment_m": 0.01,
+      "slope": 0.05,
+      "second_derivative_1pm": 0.1,
+      "curvature_change_1pm": 0.1,
+      "export_error_m": 1e-05
+    },
+    "reset": "zero_weights_no_transfer"
+  },
+  "basis_diagnostics": {
+    "rank": 310,
+    "gram_eigenvalue_min": 0.0001740869287899383,
+    "gram_eigenvalue_max": 0.0032258064516129037,
+    "weighted_design_condition": 4.304632410707637,
+    "regularization": 1.546338965693871e-05
+  },
+  "target_sha256": {
+    "planning_manifest.json": "a809397d3c9f89a588bf4ef1f054197ade4820222d22d91550145fb619e688ee",
+    "planning_reference.csv": "f1c582bb0667ae7aa8393c66eb0b811ad45ae9cdd9e496634f7c06015fdd27c4",
+    "planning_validation.json": "224d7d3d10609ba0c6b35df54b3eadda7d70099e87ed0aebd745db0f7c585bb3",
+    "track_source.json": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55"
+  },
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "casadi": "3.8.1",
+    "pandas": "3.0.6",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "outcome": "STOPPED_AT_GATE",
+  "stop_reason": "Insufficient mismatch-induced headroom within the approved range",
+  "numerical_wall_s": 191.04590575000475,
+  "successful_preparations": 720,
+  "numerical_reruns": 0,
+  "learning_updates": 0,
+  "full_laps": 0,
+  "trials": [
+    {
+      "name": "B00_nominal_pilot",
+      "reduction": 0.0,
+      "rms_m": 0.016565353808728252,
+      "peak_m": 0.04689191891418486,
+      "error_contrast_rms_m": 0.0,
+      "eligible": true,
+      "throughput": 0.5681886866467781
+    },
+    {
+      "name": "B05_stiffness_pilot",
+      "reduction": 0.05,
+      "rms_m": 0.016358999072503988,
+      "peak_m": 0.04616084854460606,
+      "error_contrast_rms_m": 0.00043995961204635145,
+      "eligible": true,
+      "throughput": 0.5667303713961949
+    },
+    {
+      "name": "B10_stiffness_pilot",
+      "reduction": 0.1,
+      "rms_m": 0.016144501099942688,
+      "peak_m": 0.045362931738265444,
+      "error_contrast_rms_m": 0.0009260685810571188,
+      "eligible": true,
+      "throughput": 0.5680231449505377
+    },
+    {
+      "name": "B15_stiffness_pilot",
+      "reduction": 0.15,
+      "rms_m": 0.015922194773047668,
+      "peak_m": 0.044570220908464686,
+      "error_contrast_rms_m": 0.0014665593474895743,
+      "eligible": true,
+      "throughput": 0.5679131611602237
+    }
+  ],
+  "limitations": [
+    "No numerical repeatability or directional-response gate reached",
+    "No full-lap learning or frozen-reference validation",
+    "No independent Engineering Review or formal Verification",
+    "Synthetic/unidentified parameters; no physical or real-time qualification"
+  ],
+  "final_software_gate": {
+    "passed": 85,
+    "deselected": 1,
+    "seconds": 48.16,
+    "log": "stage_a_attempts/5/pytest.log",
+    "optimizer_construction": "denied",
+    "producer_sha256": {
+      "experiments/sirl/__init__.py": "a0e4fff5492f9208121d8a12d26000ee53f14bc24e31a536e8cd0d80e5c9ee16",
+      "experiments/sirl/alignment.py": "03c76a6b31c073a2c275fac2189cde670938fe8dd9840739309965d0c18caa80",
+      "experiments/sirl/audit.py": "1b57cdc1f35be8d69a72b5aa14decde7637c2d8d1dfdf983baf584be9df0d229",
+      "experiments/sirl/basis.py": "e1a0d75570bcc7212448245b15ff75b91814314c4789453ed52e4cdab971f258",
+      "experiments/sirl/config.py": "d6bf08db2234c21d47f8c31e96b6381acccbe1df1eebb8030367890bcdadad27",
+      "experiments/sirl/execution.py": "df15ebc470239604d1dc7715b664d6dba6e5eba8b2300a6a3de7c333f7e5eee0",
+      "experiments/sirl/history.py": "e5b19652a321daec5c2f39b07e66a94609a3ca2d188e2401caa200e9c2aa8eba",
+      "experiments/sirl/metrics.py": "0c2335c9680499f3d08ce4c90cd0259fee22a22bc0823679d5c00d435a204607",
+      "experiments/sirl/reference.py": "4be38d4d31554970ba051ddc8a43c5accb33773f5c0cd231e7e030d7787cb184",
+      "experiments/sirl/report.py": "f053d105ce81302e7979558476b16dc83a8e3773ef2de1263820862a0d5c38c4",
+      "experiments/sirl/run.py": "76c187b288ca52cec3619ff3435ef876e8019709962fab16ce2312f1eda5c607",
+      "experiments/sirl/source.py": "af610cc3b273def25b500e6f9489817c30cb47e24ae39717c2468b196bb0d929",
+      "experiments/sirl/stage_a.py": "a332913b80b46d27958216fed7f7f11922fb617f9169c70cce533bea43ca8e12",
+      "experiments/sirl/tests/test_contracts.py": "636002c43282cbd0b57f5bf14637d8caa423b32c0ebbca4f6c0dad5050d33051",
+      "experiments/sirl/tests/test_math.py": "12bb99a01dc483a56addae257ab0005dde17193309ec4e8a3ebca82bfa59f5ab",
+      "experiments/sirl/tests/test_metrics.py": "86727f703d25f7f64997487daed737e0d7c7613f4474943bb16a9bd793f90bfe",
+      "experiments/sirl/worker.py": "3e17f623d568bbe9d958bd87a6a229a193444a9a6e18b3913e753ab2036cc4ab"
+    }
+  },
+  "source_preservation": {
+    "frozen_diff": "",
+    "untracked_exports": "preserved_unstaged"
+  }
+}
