@@ -1,0 +1,203 @@
+{
+  "schema": "apex.vehicle.v2.1",
+  "model_version": "physics-refinement-v2.1",
+  "name": "synthetic_dynamic_v2",
+  "coordinates": "CG; body x forward/y left; yaw CCW; SI; vx,vy,r,e_psi,s_abs,e_y",
+  "parameters": {
+    "mass": {
+      "value": 2.0,
+      "unit": "kg",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "yaw_inertia": {
+      "value": 0.025,
+      "unit": "kg m^2",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "wheelbase": {
+      "value": 0.3,
+      "unit": "m",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "lf": {
+      "value": 0.15,
+      "unit": "m",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "lr": {
+      "value": 0.15,
+      "unit": "m",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "cg_height": {
+      "value": 0.04,
+      "unit": "m",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "vehicle_width": {
+      "value": null,
+      "unit": "m",
+      "category": "unknown",
+      "source": "Unknown physical APEX quantity",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "vehicle_length": {
+      "value": null,
+      "unit": "m",
+      "category": "unknown",
+      "source": "Unknown physical APEX quantity",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "front_cornering_stiffness": {
+      "value": 45.0,
+      "unit": "N/rad",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "rear_cornering_stiffness": {
+      "value": 45.0,
+      "unit": "N/rad",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "tire_road_friction_coefficient": {
+      "value": 1.0,
+      "unit": "1",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        0.01,
+        3
+      ]
+    },
+    "maximum_steering_angle": {
+      "value": 0.4,
+      "unit": "rad",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1.570796326794
+      ]
+    },
+    "maximum_steering_rate": {
+      "value": 1.0,
+      "unit": "rad/s",
+      "category": "synthetic",
+      "source": "SIM-READY-V1 TrackerConfig steering_rate; synthetic actuator bound",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_acceleration": {
+      "value": 2.0,
+      "unit": "m/s^2",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_braking_deceleration": {
+      "value": 3.0,
+      "unit": "m/s^2",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_speed": {
+      "value": 6.0,
+      "unit": "m/s",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    }
+  },
+  "tire": {
+    "model": "reduced_pacejka_circle_v2",
+    "longitudinal_allocation": "normal_load_proportional_body_x",
+    "front_shape": 1.3,
+    "rear_shape": 1.3,
+    "demand_margin": 0.0001
+  },
+  "assumptions": {
+    "measured": [],
+    "literature": [
+      "reduced lateral Magic Formula: Liniger et al. Eq. (2a,b)"
+    ],
+    "synthetic": [
+      "front_shape=rear_shape=1.3; sensitivity 1.0,1.3,1.6",
+      "constant mu; stiffness proportional to axle normal load",
+      "ideal net-body-x allocation proportional to normal loads",
+      "instantaneous force and rate-limited steering"
+    ],
+    "derived": [
+      "B_i=C_alpha_i/(C_shape_i*mu*Fz0_i)",
+      "Fz0_i from level-road mg and geometry",
+      "wheelbase=lf+lr (validated)"
+    ],
+    "unknown": [
+      "physical torque distribution",
+      "motor coefficients",
+      "resistance/aerodynamics",
+      "actuator time constants/delay",
+      "tire load sensitivity and measured shape",
+      "eventual physical mass/inertia/geometry/friction"
+    ],
+    "admission_ranges": [
+      "Broad software admission intervals, not measured physical ranges or joint numerical qualification. Vehicle/model consistency and studied-domain checks also apply."
+    ]
+  }
+}

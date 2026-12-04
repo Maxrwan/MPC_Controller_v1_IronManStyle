@@ -59,7 +59,7 @@ class MPCConfig:
 
 
 class MPCProblem:
-    def __init__(self, parameters, config=MPCConfig()):
+    def __init__(self, parameters, config=MPCConfig(), *, prediction_model=None):
         construction_start = perf_counter()
         self.parameters, self.config = parameters, config
         for field in (
@@ -70,7 +70,16 @@ class MPCProblem:
         ):
             if getattr(parameters, field) is None:
                 raise ValueError(f"MPC requires configured {field}")
-        self.model = SymbolicBicycle(parameters, config.tire_physics)
+        if prediction_model is None and not isinstance(config.tire_physics, TirePhysics):
+            raise ValueError("Experimental tires require an explicit independent prediction model")
+        self.model = (
+            SymbolicBicycle(parameters, config.tire_physics)
+            if prediction_model is None
+            else prediction_model
+        )
+        if self.model.parameters != parameters or self.model.tire_physics != config.tire_physics:
+            raise ValueError("Injected prediction model/configuration mismatch")
+        longitudinal_margin = getattr(self.model, "longitudinal_margin", LONGITUDINAL_MARGIN)
         self.transition = self.model.rk4(config.dt, config.substeps)
         n = config.horizon
         x = ca.MX.sym("X", 6, n + 1)
@@ -144,8 +153,8 @@ class MPCProblem:
             if self.model.longitudinal_domain is not None:
                 bounded(
                     self.model.longitudinal_domain(u[:, k]),
-                    -(1 - LONGITUDINAL_MARGIN),
-                    1 - LONGITUDINAL_MARGIN,
+                    -(1 - longitudinal_margin),
+                    1 - longitudinal_margin,
                 )
             next_state, stages = self.transition(x[:, k], u[:, k], preview[0, k])
             equalities.append(x[:, k + 1] - next_state)
@@ -183,7 +192,8 @@ class MPCProblem:
             limit = (
                 parameters.tire_road_friction_coefficient
                 * STANDARD_GRAVITY
-                * (1 - LONGITUDINAL_MARGIN)
+                * (1 - longitudinal_margin)
+                * getattr(self.model, "longitudinal_box_scale", 1.0)
             )
             ul[1, :] = np.maximum(ul[1, :], -limit)
             uu[1, :] = np.minimum(uu[1, :], limit)

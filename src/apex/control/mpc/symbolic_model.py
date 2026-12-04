@@ -11,6 +11,8 @@ from apex.state import StateIndex as S
 
 class SymbolicBicycle:
     def __init__(self, parameters: VehicleParameters, tire_physics=TirePhysics()):
+        if not isinstance(tire_physics, TirePhysics):
+            raise ValueError("Legacy prediction requires legacy TirePhysics; inject the V2 model")
         parameters.validate_for_dynamic()
         self.parameters = p = parameters
         self.tire_physics = tire_physics

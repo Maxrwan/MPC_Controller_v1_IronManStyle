@@ -1,3 +1,48 @@
+# PHYSICS-REFINEMENT-V2 — mathematical candidate and bounded WORK evidence
+
+**WORK_COMPLETE_PENDING_REVIEW. Candidate adoption/freeze blocked by retained
+full-lap startup validity stop.** Branch `codex/physics-refinement-v2`, based on
+SIM-READY-V1 `840df0c0d31173791c7f22ded70e2763ef8dcf34`, descendant of frozen
+science `48adbdf64d492592d15e23c917aca71fa58aa8a5`. Containing delivery SHA/URL
+are supplied in the final GitHub handoff; precommit source/test/run hashes are
+retained. Existing releases, GUI worktrees, exports and Simulation originals
+are preserved; unrelated preexisting `exports/` is not staged.
+
+Implemented independent NumPy/CasADi full front-force rotation and reduced
+MF/circle hybrid with exact external a_cmd semantics through analytic body-x
+allocation. Added strict V2/legacy admission, explicit NMPC model injection,
+consistent delay/TVLQR composition, SID/provenance registry and optional offline
+quasi-steady reference/cache. N8,dt0.1s,RK4x4,IPOPT/options/weights,100Hz TVLQR,
+packet authority and external50Hz contract remain as specified.5Hz is experimental.
+
+Focused mechanics/implementation checks pass (187-test selection plus95
+admission/reference/preview checks; overlapping selections). Bounded zero,
+60ms injected and measured windows pass;250ms case preserves4 skipped planner
+releases with no tracker miss/fallback. Reference nominal defect RMS improves
+85.54%, but yaw transitions remain approximate; an enriched2s window passes.
+No completed-lap improvement, physical accuracy, stability or real-time claim.
+
+Full-lap startup returned one successful solve with progress-5.4479325e-55m at
+s=0; strict state validation rejected it before any physical coverage. Failed
+raw packet/events/log are retained, no clamp/launch shift/retry. Matched laps
+and dependent recovery/mismatch checks are NOT_RUN_NOT_PASS pending the reviewed
+numerical-bound/admission correction and separately authorized continuation.
+
+[WORK/disposition](physics_refinement_v2/WORK.md),
+[authoritative formulation](physics_refinement_v2/FORMULATION.md),
+[historical index](physics_refinement_v2/EVIDENCE_INDEX.md),
+[modeling register](physics_refinement_v2/DEFERRED_MODELS.md),
+[Simulation/pipeline handoff](physics_refinement_v2/INTEGRATION.md),
+[results/hashes](physics_refinement_v2/validation_record.json) and
+[delivery checks](physics_refinement_v2/delivery_checks.json).
+Raw evidence: `results/physics_refinement_v2/`; retained archive accompanies docs.
+Broad regression/exact-revision formal Verification, GUI preset migration, new
+SIM admission/export and Pi packaging are deferred explicitly. Review the
+mathematics/allocation and startup issue before advancing; no computational
+follow-on track or accepted scientific freeze is authorized by this delivery.
+
+---
+
 # SIM-READY-V1 — final standalone Control handoff
 
 **SIM_READY_V1_CONTROL_HANDOFF_COMPLETE**

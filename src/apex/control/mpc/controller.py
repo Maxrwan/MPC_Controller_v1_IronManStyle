@@ -206,7 +206,8 @@ class MPCController:
         if self.problem.model.longitudinal_domain is not None:
             utilization = np.asarray(self.problem.model.longitudinal_domain(command))
             if not np.isfinite(utilization).all() or np.any(
-                abs(utilization) > 1 - LONGITUDINAL_MARGIN
+                abs(utilization)
+                > 1 - getattr(self.problem.model, "longitudinal_margin", LONGITUDINAL_MARGIN)
             ):
                 raise ControllerApplicationError(
                     "Application longitudinal force violates grip domain"

@@ -1150,3 +1150,48 @@ evidence, caps and cleanup passed both programmatic and independent read-only re
 The new claim is consumed without retry; no historical or external allowance was changed.
 Standalone Control handoff is complete; external Simulation and physical/clearance acceptance
 remain separate. See [closure report](sim_ready/CLOSURE_VERIFICATION.md).
+
+## 2026-12-04 — PHYSICS-REFINEMENT-V2 experimental formulation
+
+Status: WORK_COMPLETE_PENDING_REVIEW; candidate adoption/freeze blocked by the
+retained full-lap startup validity stop. This does not replace any accepted
+release or authorize another experiment, verification stage or compute track.
+
+Preserve the external a_cmd=net body-longitudinal tire force/m contract while
+implementing complete front-wheel force rotation. Define the synthetic ideal
+allocator for normal-load-proportional **body x projections**; eliminate its
+coupling to reduced MF/circle lateral forces analytically on a strict positive-
+capacity domain. Retain independent NumPy plant and CasADi model and inject the
+latter explicitly into NMPC, delay prediction and100Hz TVLQR. Reject V2 configs
+passed to legacy plant/prediction constructors. Keep legacy laws/configurations
+available for historical reproduction; no wheel-sum input is silently redefined.
+
+Use reduced Magic Formula with independently configurable synthetic axle shape
+C=1.3 (studied1..1.6), BCD anchored to existing stiffness, and a friction-circle
+force-demand hybrid. It is not identified combined-slip Pacejka. Tire/load/
+drivetrain limitations and required SID measurements are explicit. Keep horizon,
+RK4, solver/options, weights, packet authority and feedback separation unchanged.
+5Hz is an experimental release preference,10Hz historical comparison; neither
+V2 nor5Hz is qualified on Pi or the external50Hz endpoint.
+
+Implement offline quasi-steady reference enrichment with fixed Planning body-vx
+and fixed path, correct course/body/beta transformation, residual/feasibility
+checks and a source/config/dependency-bound periodic cache. Its nominal defect
+improvement and bounded smoke do not establish sustained tracking benefit;
+matched full-lap comparison is NOT_RUN_NOT_PASS after the startup stop. Retain
+existing terminal P as a documented heuristic; no stabilizing set, recursive
+feasibility or full asynchronous stability proof is claimed.
+
+The failed full-lap attempt solved startup but returned s_abs=-5.4479e-55 at
+s=0, admitted by optimizer tolerances and rejected by the strict state validator
+before motion. Preserve it and obtain an explicit reviewed bound/admission
+policy before a separately authorized repeat; do not clamp or shift launch to
+bypass the gate. Independent remaining review work does not alter that stop.
+
+The separate Workbench GUI and frozen Pi/vendor/Simulation releases remain
+preserved. A separately named experimental runner/report and precise GUI/
+Simulation/Pi integration specification accompany the candidate. See
+[work disposition](physics_refinement_v2/WORK.md),
+[mathematical reference](physics_refinement_v2/FORMULATION.md) and
+[evidence index](physics_refinement_v2/EVIDENCE_INDEX.md). No computational
+Track A or Track B implementation is included or authorized next.

@@ -1,0 +1,96 @@
+{
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "scope": "Scoped WORK checks, not formal Verification",
+  "base_sha": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
+  "branch": "codex/physics-refinement-v2",
+  "remote": "https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle.git",
+  "tests": [
+    {
+      "log": "math-tests-01.log",
+      "summary": "1 failed,79 passed; reserved CasADi test-name error corrected"
+    },
+    {
+      "log": "math-tests-02.log",
+      "summary": "80 passed"
+    },
+    {
+      "log": "reference-tests-01.log",
+      "summary": "25 passed"
+    },
+    {
+      "log": "reference-tests-02.log",
+      "summary": "2 passed"
+    },
+    {
+      "log": "focused-final-01.log",
+      "summary": "187 passed"
+    },
+    {
+      "log": "admission-final.log",
+      "summary": "4 passed"
+    },
+    {
+      "log": "admission-preview-final.log",
+      "summary": "95 passed"
+    },
+    {
+      "log": "friction-guard-final.log",
+      "summary": "4 passed"
+    }
+  ],
+  "counts_overlap": true,
+  "python_lint": "PASS:20 files",
+  "python_format": "PASS:20 files",
+  "markdown_links_checked": 48,
+  "artifact_hashes_and_archive_members_checked": 76,
+  "figures_visually_inspected": [
+    "model_comparison.png",
+    "bounded_windows.png"
+  ],
+  "source_sha256": {
+    "configs/vehicles/physics_refinement_v2.json": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5",
+    "scripts/physics_refinement_v2/__init__.py": "2a79c8789ebe0ffca8aa571c217b9beca4389ee58ebafded6f3aaaf9c2a22a17",
+    "scripts/physics_refinement_v2/audit.py": "5d3cf443d93f5235401115710eecbd2837ee0aee3ea48ce4975a3e5fd3c7a221",
+    "scripts/physics_refinement_v2/report.py": "4034a04dd329298981ac37b4a600262942129f9041fb9e0205b16489b0d8bf06",
+    "scripts/physics_refinement_v2/run.py": "27f07f33a5d91645f3fad069b39554dda810bc28f3c295f8db604c28dce7a17a",
+    "scripts/physics_refinement_v2/worker.py": "805ac40d64fc49d897916e21ced50ef5a92e2ca5ce1933c9cba4a5304ca5e45e",
+    "src/apex/control/mpc/controller.py": "d238525fbde0eb86b0ab8ac5fbf2d7cb8369572388618b9a0df85713685f1d31",
+    "src/apex/control/mpc/preview.py": "9f16c3318576c0a15bc9a84a964c13696f201c83dd439cb5a09f0bd35b8e7c3d",
+    "src/apex/control/mpc/problem.py": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6",
+    "src/apex/control/mpc/symbolic_model.py": "0ecd8514a786dd4ba96cafffd9893ba61c6fecd1d188b4af0cbc39cbe5433894",
+    "src/apex/models/vehicle/dynamic_bicycle.py": "f98fb65312bab4594110eb0a950b0f045b5bea6d18cc081a57bce6978b90762d",
+    "src/apex/physics_v2/__init__.py": "663490cbd9e4c13b73b28a1f7326f6558234bb13def0f48ffdeccc6f1639b4ed",
+    "src/apex/physics_v2/composition.py": "ad2eaf249ff837bbc085b6e066c8db980bf00560b2d0a6abc943c1ff2679d360",
+    "src/apex/physics_v2/config.py": "6b67da04d5b2f7e55048d0490dbbede6122ab0b186b576b9528556bdb0a3c084",
+    "src/apex/physics_v2/plant.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+    "src/apex/physics_v2/reference.py": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2",
+    "src/apex/physics_v2/symbolic.py": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1",
+    "src/apex/physics_v2/tire.py": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1",
+    "tests/unit/test_physics_v2.py": "5031ee3b2dda97b25d493e475188cc0adf247223d65c0d1bea41210462ae944f",
+    "tests/unit/test_physics_v2_launch.py": "715974d491c72c22ca061717a765aa369d305c6bcf5c5ab1b2d114dbb0581154",
+    "tests/unit/test_physics_v2_reference.py": "d379c5c7aaed520bc7ffc77ce31fb597a89942673e0bef2860161de7af7d1d34"
+  },
+  "latest_10hz_case_matches_all_final_src_modules": true,
+  "src_modules_compared": 104,
+  "reference_caches_have_identical_numerical_channels": {
+    "reference_final": true,
+    "reference_bound": true,
+    "reference": true
+  },
+  "evidence_archive": {
+    "path": "retained_evidence.tar.gz",
+    "sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+    "bytes": 2163614
+  },
+  "validation_record_sha256": "364803f207dc03b6d64b2f176ff13a52c607924348ca84ba08df507ed19dd5b7",
+  "unexecuted": [
+    "complete formal regression",
+    "matched full laps",
+    "disturbance and mismatch windows dependent on full-lap gate",
+    "GUI preset migration",
+    "external Simulation execution/admission",
+    "new Pi package execution",
+    "independent review/acceptance"
+  ],
+  "failed_full_lap": "preserved; zero physical coverage; no retry"
+}

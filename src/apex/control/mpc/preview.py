@@ -51,9 +51,9 @@ def make_preview(
                     g.left_width,
                     g.right_width,
                     speed,
-                    0.0,
-                    speed * kr,
-                    np.arctan(parameters.wheelbase * kr),
+                    ref.get("vy_ref_mps", 0.0),
+                    ref.get("r_ref_radps", speed * kr),
+                    ref.get("delta_ref_rad", np.arctan(parameters.wheelbase * kr)),
                     ey,
                     epsi,
                     kr,
@@ -61,7 +61,15 @@ def make_preview(
                 ]
             )
             reference_seconds += perf_counter() - start
-            s += dt * speed * np.cos(epsi) / (1 - g.curvature * ey)
+            if "vy_ref_mps" in ref:
+                s += (
+                    dt
+                    * (speed * np.cos(epsi) - ref["vy_ref_mps"] * np.sin(epsi))
+                    / (1 - g.curvature * ey)
+                )
+            else:
+                # Preserve historical arithmetic as well as the geometric semantics.
+                s += dt * speed * np.cos(epsi) / (1 - g.curvature * ey)
             continue
         speed = validate_reference_speed(speed_reference(g.track_s))
         ref = cornering_reference(parameters, speed, g.curvature)

@@ -86,6 +86,8 @@ class DynamicBicycle:
         tire_physics: TirePhysics = TirePhysics(),
         force_allocation=None,
     ) -> None:
+        if not isinstance(tire_physics, TirePhysics):
+            raise ValueError("Legacy plant requires legacy TirePhysics; use an explicit V2 plant")
         parameters.validate_for_dynamic()
         if not isfinite(default_dt) or default_dt <= 0:
             raise ModelValidationError("default_dt must be finite and positive")
