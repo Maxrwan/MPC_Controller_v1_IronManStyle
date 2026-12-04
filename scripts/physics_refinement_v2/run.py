@@ -1,16 +1,90 @@
-"""Serialize one fresh experimental worker with a bounded wall/output budget.
-
-No automatic matrix or retry: use a fresh named output for each authorized case.
-The stopped full-lap branch requires Engineering Review before another attempt.
-"""
+"""Serialize a fresh bounded worker; preserve durable evidence on interruption/timeout."""
 
 import argparse
 import os
 import shutil
 import subprocess
 import sys
+from pathlib import Path
+from time import monotonic
 
 from threading_study.config import ROOT, environment
+
+from physics_refinement_v2.evidence import MAX_OUTPUT_BYTES, atomic_json, inspect_journal
+
+
+def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None):
+    """Testable with a nonnumerical child. This function does not authorize a case."""
+    folder = Path(folder)
+    marker = folder.with_name(folder.name + ".supervisor.json")
+    log = folder.with_name(folder.name + ".worker.log")
+    if marker.exists() or log.exists():
+        raise ValueError("Supervisor evidence identity already consumed")
+    start = monotonic()
+    grace = min(1.0, timeout / 10)
+    process, reason, killed = None, "worker_exit", False
+    error = None
+    with log.open("xb") as stream:
+        try:
+            process = subprocess.Popen(
+                command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT
+            )
+            while process.poll() is None:
+                remaining = start + timeout - monotonic()
+                if remaining <= grace:
+                    reason = "supervisor_timeout"
+                    break
+                if (
+                    output_root is not None
+                    and sum(p.stat().st_size for p in Path(output_root).rglob("*") if p.is_file())
+                    > MAX_OUTPUT_BYTES
+                ):
+                    reason = "output_budget_exceeded"
+                    break
+                try:
+                    process.wait(timeout=min(0.25, remaining - grace))
+                except subprocess.TimeoutExpired:
+                    pass
+        except BaseException as exception:
+            reason, error = "supervisor_interrupted_or_failed", repr(exception)
+        finally:
+            if process is not None and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=max(0, start + timeout - monotonic()))
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                    killed = True
+            stream.flush()
+            os.fsync(stream.fileno())
+    if (
+        output_root is not None
+        and sum(p.stat().st_size for p in Path(output_root).rglob("*") if p.is_file())
+        > MAX_OUTPUT_BYTES
+    ):
+        reason = "output_budget_exceeded"
+    try:
+        persisted = inspect_journal(folder)
+        persisted.pop("records")
+    except (ValueError, OSError) as exception:
+        persisted = dict(journal_error=repr(exception), unavailable_in_flight_data=True)
+    result = dict(
+        reason=reason,
+        error=error,
+        command=command,
+        returncode=None if process is None else process.returncode,
+        forced_kill=killed,
+        wall_s=monotonic() - start,
+        wall_limit_s=timeout,
+        shutdown_reserve_s=grace,
+        persisted_evidence=persisted,
+        # Parent cannot assert that unpersisted/in-flight observations survived.
+        scientific_pass=False,
+        evidence_log=str(log),
+    )
+    atomic_json(marker, result)
+    return result
 
 
 def main():
@@ -19,7 +93,24 @@ def main():
     parser.add_argument("worker_arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if not 1 <= args.timeout <= 600 or not args.worker_arguments:
-        parser.error("Require worker arguments and timeout in1..600 seconds")
+        parser.error("Require worker arguments and timeout in 1..600 seconds")
+    if args.worker_arguments[0] == "case":
+        from physics_refinement_v2.execution_plan import require_case_execution
+
+        require_case_execution()  # Before output, guard, environment or child creation.
+    output_parser = argparse.ArgumentParser(add_help=False)
+    output_parser.add_argument("--output", type=Path, required=True)
+    output_parser.add_argument("--case-id")
+    selected, _ = output_parser.parse_known_args(args.worker_arguments)
+    if args.worker_arguments[0] == "case":
+        from physics_refinement_v2.execution_plan import prepared_case
+
+        case = prepared_case(selected.case_id)
+        limit = 180 if case["completion"]["kind"] == "window" else 600
+        if args.timeout > limit:
+            raise ValueError("Prepared case wall budget exceeded")
+    if selected.output.exists():
+        raise ValueError("A fresh output identity is required")
     if shutil.disk_usage(ROOT).free < 2**30:
         raise ValueError("1GiB disk floor")
     guard = ROOT / "results/physics_refinement_v2/MEASURED_ACTIVE"
@@ -30,19 +121,19 @@ def main():
     with guard.open("x") as stream:
         stream.write(f"owner_pid={os.getpid()}\n")
     try:
-        completed = subprocess.run(
+        outcome = supervise(
             [sys.executable, "-m", "physics_refinement_v2.worker", *args.worker_arguments],
+            folder=selected.output,
+            timeout=args.timeout,
             cwd=ROOT,
+            output_root=guard.parent,
             env={
                 **environment(1),
                 "PYTHONPATH": os.pathsep.join([str(ROOT / "scripts"), str(ROOT / "src")]),
                 "APEX_PHYSICS_V2_GUARD_OWNER": str(os.getpid()),
             },
-            timeout=args.timeout,
         )
-        if sum(p.stat().st_size for p in guard.parent.rglob("*") if p.is_file()) > 512 * 2**20:
-            raise RuntimeError("512MiB task output budget exceeded; preserve evidence")
-        raise SystemExit(completed.returncode)
+        raise SystemExit(outcome["returncode"] if outcome["reason"] == "worker_exit" else 124)
     finally:
         guard.unlink()
 

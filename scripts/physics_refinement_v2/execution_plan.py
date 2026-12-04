@@ -41,6 +41,32 @@ def require_case_execution(root=ROOT):
     raise PermissionError(load_plan(root)["execution_gate"])
 
 
+def prepared_case(case_id, *, root=ROOT):
+    for case in load_plan(root)["cases"]:
+        if case["id"] == case_id:
+            return case
+    raise ValueError("An explicit prepared G5/E5/G10/D5/M5 identity is required")
+
+
+def admitted_cache(source, parameters, tire, *, root=ROOT, selected_path=None):
+    """Select the retained admitted cache explicitly, never regenerate it here."""
+    from apex.physics_v2.reference import load_cache
+
+    spec = load_plan(root)["enriched_cache"]
+    path = Path(root) / spec["path"]
+    if selected_path is not None and Path(selected_path).resolve() != path.resolve():
+        raise ValueError("Cache selection differs from the identity-bound prepared cache")
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != spec["file_sha256"]:
+        raise ValueError("Missing, stale or changed prepared enriched cache")
+    reference = load_cache(path, source, parameters, tire)
+    if (
+        reference.payload["sha256"] != spec["payload_sha256"]
+        or not reference.payload["mathematical_gate_pass"]
+    ):
+        raise ValueError("Prepared cache identity or mathematical prerequisite failed")
+    return reference
+
+
 def common_initial_state(source, parameters, *, root=ROOT):
     """Resolve from Planning only, independent of the chosen tracking reference."""
     import numpy as np

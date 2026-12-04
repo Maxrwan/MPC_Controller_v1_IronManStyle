@@ -119,3 +119,23 @@ uses one common physical initial state at 0 and identifies the minimum subsequen
 Performance Synthetic V1/V2 gamma2 comparison. Conservative unit/window evidence
 does not establish near-limit behavior, physical accuracy, Pi feasibility or
 formal stability. Independent review and separately authorized execution remain.
+
+
+## Final execution-contract correction after independent review
+
+Primary accepted the CHANGES REQUIRED review of d0bfe9b and authorized bounded
+corrective WORK only. [Resolution and evidence](final_contract/WORK.md) covers
+case-specific physical completion, V2-only immediate model-invalid handoff stops,
+early original-output retention, durable partial/timeout records and explicit
+identity-bound retained reference_final selection. The reviewed admission and
+13 scientific source/config bindings are unchanged. The Primary-selected original
+accepted fourth-step lateral RMS and zero/missing denominator policy are explicit.
+
+250 affected focused tests and one GUI AppTest passed. Earlier new injected-fixture
+interpolation assertion failures are retained. The new archive also retains labeled
+injected failure/timeout and short-unit reconciliation artifacts, not replacement
+racing observations. Original archives and all 76 indexed raw artifacts remain
+preserved. See [targeted review handoff](final_contract/REVIEW_HANDOFF.md) and
+[identity record](final_contract/validation_record.json). No replacement case,
+reference regeneration, gamma2 campaign or formal/scientific acceptance occurred;
+case entry remains closed pending separate review and Primary authorization.

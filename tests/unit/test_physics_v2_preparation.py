@@ -92,3 +92,51 @@ def test_additive_gui_snapshot_is_preparation_only():
     assert not plan["execution_authorized"]
     assert vehicle["model_version"] == "physics-refinement-v2.1"
     json.dumps(plan, allow_nan=False)
+
+
+def test_supervisor_gate_blocks_before_child_or_output(monkeypatch, tmp_path):
+    from physics_refinement_v2 import run
+
+    def denied(*args, **kwargs):
+        pytest.fail("Closed case gate must prevent child launch")
+
+    monkeypatch.setattr(run, "supervise", denied)
+    output = tmp_path / "closed_case"
+    monkeypatch.setattr(sys, "argv", ["run", "case", "--case-id", "G5", "--output", str(output)])
+    with pytest.raises(PermissionError, match="replacement-execution"):
+        run.main()
+    assert not output.exists()
+
+
+def test_exact_retained_cache_binding_rejects_missing_stale_and_overrides(monkeypatch, tmp_path):
+    import hashlib
+    import tarfile
+    from dataclasses import replace
+
+    from physics_refinement_v2 import execution_plan
+    from physics_refinement_v2.worker import load
+
+    plan = execution_plan.load_plan()
+    p, tire, _, _, _, source = load()
+    monkeypatch.setattr(execution_plan, "load_plan", lambda root: plan)
+    with pytest.raises(ValueError, match="Missing, stale"):
+        execution_plan.admitted_cache(source, p, tire, root=tmp_path)
+    spec = plan["enriched_cache"]
+    path = tmp_path / spec["path"]
+    path.parent.mkdir(parents=True)
+    archive = ROOT / spec["archive"]
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == spec["archive_sha256"]
+    with tarfile.open(archive) as bundled:
+        original = bundled.extractfile(spec["archive_member"]).read()
+    path.write_bytes(original)
+    admitted = execution_plan.admitted_cache(source, p, tire, root=tmp_path)
+    assert admitted.payload["sha256"] == spec["payload_sha256"]
+    with pytest.raises(ValueError, match="selection differs"):
+        execution_plan.admitted_cache(
+            source, p, tire, root=tmp_path, selected_path=tmp_path / "reference/cache.json"
+        )
+    with pytest.raises(ValueError, match="Stale"):
+        execution_plan.admitted_cache(source, replace(p, mass=p.mass + 0.1), tire, root=tmp_path)
+    path.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="Missing, stale"):
+        execution_plan.admitted_cache(source, p, tire, root=tmp_path)

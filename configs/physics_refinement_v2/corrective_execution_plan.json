@@ -55,7 +55,11 @@
       "disturbance_ey_m": 0.0,
       "disturbance_heading_rad": 0.0,
       "plant_front_stiffness_factor": 1.0,
-      "plant_rear_stiffness_factor": 1.0
+      "plant_rear_stiffness_factor": 1.0,
+      "completion": {
+        "kind": "laps",
+        "required_crossings": 1
+      }
     },
     {
       "id": "E5",
@@ -73,7 +77,11 @@
       "disturbance_ey_m": 0.0,
       "disturbance_heading_rad": 0.0,
       "plant_front_stiffness_factor": 1.0,
-      "plant_rear_stiffness_factor": 1.0
+      "plant_rear_stiffness_factor": 1.0,
+      "completion": {
+        "kind": "laps",
+        "required_crossings": 1
+      }
     },
     {
       "id": "G10",
@@ -91,7 +99,11 @@
       "disturbance_ey_m": 0.0,
       "disturbance_heading_rad": 0.0,
       "plant_front_stiffness_factor": 1.0,
-      "plant_rear_stiffness_factor": 1.0
+      "plant_rear_stiffness_factor": 1.0,
+      "completion": {
+        "kind": "laps",
+        "required_crossings": 1
+      }
     },
     {
       "id": "D5",
@@ -109,7 +121,12 @@
       "disturbance_ey_m": 0.04,
       "disturbance_heading_rad": -0.02,
       "plant_front_stiffness_factor": 1.0,
-      "plant_rear_stiffness_factor": 1.0
+      "plant_rear_stiffness_factor": 1.0,
+      "completion": {
+        "kind": "window",
+        "duration_s": 6.0,
+        "post_disturbance_s": 5.0
+      }
     },
     {
       "id": "M5",
@@ -127,7 +144,11 @@
       "disturbance_ey_m": 0.0,
       "disturbance_heading_rad": 0.0,
       "plant_front_stiffness_factor": 1.1,
-      "plant_rear_stiffness_factor": 0.9
+      "plant_rear_stiffness_factor": 0.9,
+      "completion": {
+        "kind": "window",
+        "duration_s": 6.0
+      }
     }
   ],
   "controller": {
@@ -163,9 +184,28 @@
     "maximum_degradation_other_two": 0.1,
     "metrics": [
       "lap lateral RMS",
-      "prediction RMS (operational definition requires review before execution)",
+      "Task007C accepted original fourth-step e_y RMS at nominal origin +0.4 s [m]",
       "solver iteration mean"
-    ]
+    ],
+    "prediction_reporting": {
+      "startup": "include gated accepted startup plan 0",
+      "nominal_origin": "original untrimmed timestamps[0]; original node 4",
+      "truth": "historical interpolation of recorded states only; no extrapolation or terminal-node substitution",
+      "channels": [
+        "vx",
+        "vy",
+        "r",
+        "e_psi",
+        "s_abs",
+        "e_y"
+      ],
+      "coverage": "report accepted/eligible/excluded counts, individual six-channel errors and 8 equal spatial-bin counts; incomplete laps, any missing bin or materially different coverage make adoption inconclusive",
+      "denominators": {
+        "zero_zero": "no change",
+        "zero_positive": "degradation fails",
+        "missing_or_incomparable": "inconclusive"
+      }
+    }
   },
   "foundations": [
     {
@@ -188,5 +228,36 @@
       "component": "Projected longitudinal allocation",
       "basis": "Provisional idealized synthetic drivetrain"
     }
-  ]
+  ],
+  "future_gamma2_completion": {
+    "status": "PROPOSAL_ONLY_NOT_EXECUTABLE",
+    "case_ids": [
+      "P1",
+      "P2",
+      "P3",
+      "P4 (conditional)"
+    ],
+    "completion": {
+      "kind": "laps",
+      "required_crossings": 2
+    },
+    "duration_limit_s": 80
+  },
+  "enriched_cache": {
+    "path": "results/physics_refinement_v2/reference_final/cache.json",
+    "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+    "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+    "archive": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+    "archive_sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+    "archive_member": "physics_refinement_v2/reference_final/cache.json"
+  },
+  "execution_evidence": {
+    "checkpoint_interval_physical_s": 0.25,
+    "structural_records": "fsync on optimizer output, preparation, handoff and termination",
+    "forced_termination": "last complete persisted checkpoint only; in-flight and torn final record unavailable",
+    "output_budget_bytes": 536870912,
+    "wall_limit_lap_s": 600,
+    "wall_limit_window_s": 180,
+    "disk_floor_bytes": 1073741824
+  }
 }

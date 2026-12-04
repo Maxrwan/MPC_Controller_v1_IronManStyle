@@ -1,10 +1,15 @@
 # Remaining V2 numerical execution — prepared, not authorized
 
-**NOT_RUN_NOT_PASS.** The corrective source needs independent Engineering Review
+**NOT_RUN_NOT_PASS.** Final execution-contract correction is WORK_COMPLETE_PENDING_REVIEW
+against reviewed d0bfe9b60ca687ca62db72639204b9eda5040821; see
+[resolution and evidence](../final_contract/WORK.md). The corrective source needs independent Engineering Review
 and explicit Primary authorization of replacement execution on the exact reviewed
 revision. `worker case` and direct `racing` entry are disabled before numerical
 bootstrap/output creation in this corrective revision. The GUI has no run handler.
 No local checkbox, plan edit, old review receipt or test pass grants execution.
+The supervisor also rejects case entry before output, guard or child creation.
+Future execution must specify the prepared case ID explicitly; contradictory CLI
+overrides are rejected. The future gamma-2 proposal remains non-executable.
 
 The original [validation protocol](../VALIDATION_PROTOCOL.md) remains the source
 of acceptance thresholds. The versioned
@@ -84,16 +89,103 @@ Retain all failures, censored targets and unfavorable channels; no combined scor
 If the criteria fail, retain the simpler geometric reference and report the
 negative result. The earlier nominal-start 2 s smokes are not an adoption comparison.
 
-**Review item before execution:** the original protocol names “prediction RMS”
-without fixing a scalar channel/horizon reduction. The existing Task007C metric
-is accepted-packet step 4 e_y RMS in metres, computed by
-`scripts/task007c_resume/physics.py::prediction_errors` and acceptance filtering
-in `export`. It compares actual recorded future state with nominal packet nodes,
-uses no extrapolated post-termination truth, and includes later replanning and
-feedback. It is therefore a realized architecture metric, not pure model error.
-Recommend explicitly confirming this historical definition, plus channel/coverage
-reporting, in the replacement authorization. No metric or threshold is silently
-chosen after seeing new results. Adoption remains blocked until it is confirmed.
+Primary has selected **Task007C accepted-packet original fourth-step e_y RMS**
+in metres. Use `scripts/task007c_resume/physics.py::prediction_errors` with its
+acceptance filtering methodology; do not invoke legacy `export`'s old-physics
+telemetry construction for V2. The new offline adapter preserves all six errors.
+
+- Original nominal node 4 is at original `timestamps[0] + 0.4 s`, irrespective of
+  actual acceptance. Never renumber trimmed nodes or replace the nominal origin.
+  Use retained original packets, not `buffer.active` after trimming.
+- Include gated accepted startup plan 0 consistently. A rejected startup is not
+  gated acceptance. Rejected and pending packets stay in companion evidence.
+- Truth is historical interpolation of actual recorded state rows, with unwrapped
+  heading and wrapped heading error. Do not extrapolate or insert the confirmed
+  terminal endpoint into prediction truth; it is used only for completion audit.
+- Report accepted packet and eligible original fourth-step counts, every excluded
+  target/reason, all individual six-channel errors and their RMS, original times,
+  observed progress range and eight equal spatial-bin counts per lap. These bins
+  describe coverage; they do not create a new racing experiment or change quality
+  thresholds. Missing bins, incomplete comparable laps, lost node identity or
+  materially different coverage make adoption inconclusive. Never select a
+  favorable matched subset. Other material distribution differences must be
+  reported explicitly; comparability is not automatically inferred from bin counts.
+- For positive baseline B and candidate C, improvement is `(B-C)/B`; test the
+  unchanged 10% boundaries directly as C<=0.9B and C<=1.1B. B=C=0 is no change,
+  not a qualifying improvement. B=0,C>0 fails degradation. No epsilon denominator.
+  Any unavailable/nonfinite metric or inadequate comparable coverage makes the
+  adoption decision inconclusive; do not drop a metric.
+- Solver-iteration mean uses available successful optimizer-stage records,
+  including startup and work pending at termination, with those populations
+  identified. Missing counts remain unavailable, not zero. Preparation failure
+  and optimizer-stage success are distinct.
+
+This is realized closed-loop prediction error including subsequent replanning
+and feedback, not pure open-loop model accuracy. The offline comparator defaults
+to inconclusive until comparable coverage is explicitly established. A metric
+pass alone never overrides physical/scientific stop gates.
+
+## Reviewed completion, handoff and evidence corrections
+
+`completion.py` requires actual case-specific coverage, with physical timestamps
+and progress bracketing every reported seam crossing. G5/E5/G10 require one
+completed full lap from the exact shared zero-progress state and `target_laps`
+termination. D5/M5 require a complete six-second window and `duration` termination;
+the V2 window runner does not stop at a seam. D5 additionally requires the recorded
+1 s perturbation's exact specified increments, before/after state, matching
+physical row and five seconds of post-disturbance observation. The future P
+proposal requires two completed crossings, never one. Serialization/interpolation
+reconciliation allows 1e-8 s; this is not a wall-time performance assertion.
+Missing endpoints, empty/zero-duration histories, physical-record gaps exceeding
+the original 5 ms step, inconsistent laps or ceilings without required coverage
+are retained censored/nonpassing. Unavailable tracking/iteration observations
+are null and cannot supply a scientific pass. Prediction/adoption may separately
+remain inconclusive even when a case completes scientifically.
+
+The V2 runner opts into strict model-invalid handoff stops. Direct, waiting, fixed
+and startup paths preserve the rejected original candidate and rejection reason,
+physical/nominal states, command, timestamp and active authority where available.
+It terminates before subsequent application or motion. Ordinary timing/reserve/
+continuity rejections retain their distinct existing recovery semantics. Default
+operational/historical runner policy is unchanged; no physical or authority bound
+is weakened. Packet-sampling failures also retain rejection evidence and stop.
+
+Optimizer-stage diagnostics are copied and fsynced before packet construction or
+gain preparation. A later failure retains original status/statistics/admission,
+sets preparation success false and records a separate failure. Each attempt
+starts with local diagnostics. The V2 preparation journal records started and
+completed/failed attempts even if startup never returns from the runner.
+
+`execution.jsonl` is append-only, with fsynced identities, optimizer outputs,
+preparation and handoff events. Physical state/control/event deltas checkpoint
+approximately every 0.25 s of confirmed physical time (bounded by the next 5 ms
+step), and at ordinary terminal returns. Records include pending work and active
+authority. On normal/caught termination, `raw.json` and the final checkpoint are
+reconciled, including terminal physical state and all persisted state/control/
+packet/event records. `evidence_status.json` reports the durable boundary.
+
+On interruption, partial data remain inspectable. The supervisor retains stdout,
+exit reason, return code, wall observations and the last complete checkpoint; a
+torn final line and in-flight observations are explicitly unavailable. It never
+repairs missing data or grants scientific pass. Within the original 180/600 s
+wall ceiling it reserves up to 1 s for terminate/kill/reap; no retry is performed.
+The 512 MiB aggregate output budget is monitored while the child runs as well as
+after exit. Append serialization/fsync cost is recorded separately; complete
+preparation and worker wall cost still include instrumentation. Snapshot copying
+and final atomic-file overhead are not claimed to be pure NMPC mathematics or
+fully removed by the append-cost subtraction. Resource values unavailable after
+a hard kill remain unavailable.
+
+E5 selects only the identity-bound retained cache:
+`results/physics_refinement_v2/reference_final/cache.json`, file SHA-256
+`c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8`,
+payload SHA-256 `062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f`.
+It is preserved in the original archive at
+`physics_refinement_v2/reference_final/cache.json`. A clean checkout may extract
+that exact member into a fresh ignored results path before the separately
+authorized run; no reference generation is needed. Missing, changed, stale,
+incompatible or differently selected caches reject before motion. The old CLI
+default is removed. Archive and member identities are versioned in the plan.
 
 ## Minimum subsequent representative gamma-2 comparison
 

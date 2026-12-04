@@ -1222,3 +1222,32 @@ specified Primary authorization. No computational follow-on or release promotion
 See [contract](physics_refinement_v2/corrective/ADMISSION_CONTRACT.md),
 [WORK](physics_refinement_v2/corrective/WORK.md) and
 [independent review handoff](physics_refinement_v2/corrective/REVIEW_HANDOFF.md).
+
+
+## 2026-12-04 — V2 case completion, scientific stop and durable evidence
+
+WORK_COMPLETE_PENDING_REVIEW, correcting independently reviewed d0bfe9b. Keep
+accepted admission restoration and all vehicle/tire/reference/controller math
+unchanged. Gate success by case-specific physically reconciled lap/window coverage,
+not merely absence of fallback/solver failure. Expose confirmed terminal state for
+completion audit without inserting it into historical prediction truth.
+
+Add opt-in model-invalid handoff stopping to the V2 scientific environment and
+retain operational recovery defaults and authority checks. Detach observational
+callbacks from runtime-owned data. Distinguish original optimizer-stage success
+from failed packet/gain preparation and preserve early output before those stages.
+
+Use simple fsynced append-only structural evidence and bounded physical delta
+checkpoints. Reconcile ordinary returns; forced termination reports only the last
+persisted boundary and unavailable in-flight/torn data. Supervisor retains logs and
+exit/resources, reserves bounded cleanup inside the existing wall budget and never
+grants scientific pass. Separate append overhead from complete preparation cost;
+no computational-performance claim follows.
+
+Bind the existing original reference_final cache by file/payload/model identities;
+reject ambiguous/stale selection without regenerating numerical reference data.
+Reuse Primary's Task007C original accepted fourth-step lateral RMS with all six
+errors, startup inclusion, original timestamps and coverage/censoring. Retain exact
+10%/10% criteria and explicit zero/missing denominator policy. Gate remains closed.
+See [corrective WORK](physics_refinement_v2/final_contract/WORK.md) and the
+[targeted review handoff](physics_refinement_v2/final_contract/REVIEW_HANDOFF.md).

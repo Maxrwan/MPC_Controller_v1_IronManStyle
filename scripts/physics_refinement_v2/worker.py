@@ -218,49 +218,61 @@ def racing(args, folder, p, tire, track, source):
 
     require_case_execution()
     import numpy as np
-    import psutil
     from threadpoolctl import threadpool_info
 
-    from apex.control.trajectory.planner import TrajectoryPlanner
     from apex.models.errors import ModelValidationError
     from apex.physics_v2.composition import compose
     from apex.physics_v2.plant import DynamicBicycleV2
-    from apex.physics_v2.reference import load_cache
     from apex.simulation.asynchronous import AsyncConfig, AsyncRunner
-    from physics_refinement_v2.execution_plan import common_initial_state
+    from physics_refinement_v2.completion import assess_completion, scientific_gate
+    from physics_refinement_v2.evidence import ExecutionEvidence, run_recorded
+    from physics_refinement_v2.execution_plan import (
+        admitted_cache,
+        common_initial_state,
+        load_plan,
+        prepared_case,
+    )
+    from physics_refinement_v2.metrics import iteration_mean, prediction_report, tracking_rms
 
+    case = prepared_case(args.case_id)
+    expected = dict(
+        hz=case["planner_hz"],
+        duration=case["duration_limit_s"],
+        mode=case["latency_mode"],
+        delay=case["preparation_delay_s"],
+        enriched=case["reference"] == "enriched",
+        disturbance=case["disturbance_time_s"] is not None,
+        mismatch=case["id"] == "M5",
+    )
+    if any(
+        getattr(args, key, None) is not None and getattr(args, key) != value
+        for key, value in expected.items()
+    ):
+        raise ValueError("CLI overrides differ from the identity-bound prepared case")
     reference = source
-    if args.enriched:
-        reference = load_cache(args.cache, source, p, tire)
-        if not reference.payload["mathematical_gate_pass"]:
-            raise ValueError("Reference enrichment prerequisite did not pass")
+    if expected["enriched"]:
+        reference = admitted_cache(source, p, tire, selected_path=args.cache)
+    evidence = ExecutionEvidence(
+        folder,
+        dict(
+            case=case,
+            common_initial=load_plan()["common_initial"],
+            provenance=json.loads((folder / "provenance.json").read_text()),
+            cache_identity=(reference.payload["sha256"] if expected["enriched"] else None),
+        ),
+    )
     plant_p = (
         replace(
             p,
             front_cornering_stiffness=p.front_cornering_stiffness * 1.1,
             rear_cornering_stiffness=p.rear_cornering_stiffness * 0.9,
         )
-        if args.mismatch
+        if expected["mismatch"]
         else p
     )
     controller, planner, tracker, plant = compose(
         p, tire, track, reference, plant_parameters=plant_p
     )
-    observations = []
-    journal = []
-
-    class CheckedPlanner(TrajectoryPlanner):
-        def prepare(self, *a, **kw):
-            call_start = perf_counter()
-            packet, event = super().prepare(*a, **kw)
-            journal.append(event)
-            observations.append(psutil.Process().num_threads())
-            if packet is None or event.get("max_slack", 0) > 1e-5:
-                raise ValueError("V2 planner/slack scientific stop: " + str(event.get("status")))
-            event["native_preparation_s"] = event["planner_total_time"]
-            event["planner_total_time"] = perf_counter() - call_start
-            packet = replace(packet, total_computation_duration=event["planner_total_time"])
-            return packet, event
 
     class CheckedPlant(DynamicBicycleV2):
         def diagnostics(self, state, control):
@@ -277,39 +289,37 @@ def racing(args, folder, p, tire, track, source):
         def compute_control(self, *a, **kw):
             raise ValueError("V2 unexpected fallback scientific stop")
 
-    planner = CheckedPlanner(controller, track)
+    from physics_refinement_v2.scientific_planner import ScientificPlanner
+
+    planner = ScientificPlanner(controller, track, evidence)
     plant = CheckedPlant(plant_p, track, tire_physics=tire)
     sim = AsyncConfig(
-        planner_dt=1 / args.hz,
-        duration=args.duration,
+        planner_dt=1 / case["planner_hz"],
+        duration=case["duration_limit_s"],
         laps=1,
-        latency_mode=args.mode,
-        injected_delay=args.delay,
-        codriver_delay=None if args.mode == "measured" else 0.0,
-        disturbance_time=1.0 if args.disturbance else None,
-        disturbance_ey=0.04,
-        disturbance_heading=-0.02,
+        latency_mode=case["latency_mode"],
+        injected_delay=case["preparation_delay_s"],
+        codriver_delay=case["tracker_delay_s"],
+        disturbance_time=case["disturbance_time_s"],
+        disturbance_ey=case["disturbance_ey_m"],
+        disturbance_heading=case["disturbance_heading_rad"],
     )
     initial = common_initial_state(source, p)
-    runner = AsyncRunner(plant, planner, tracker, track, sim)
+    runner = AsyncRunner(
+        plant,
+        planner,
+        tracker,
+        track,
+        sim,
+        strict_model_handoffs=True,
+        stop_after_laps=case["completion"]["kind"] == "laps",
+    )
     runner.fallback = RefuseFallback()
-    result = runner.run(initial)
-    write(folder / "preparation_journal.json", journal)
-    write(folder / "raw.json", result)
-    if not result["states"]:
-        raise ValueError("No completed physical coverage")
+    result = run_recorded(runner, initial, evidence)
+    write(folder / "preparation_journal.json", planner.journal)
     rows = result["states"]
-    errors = []
     telemetry = []
     for row in rows:
-        ref = reference.sample(row["s_abs"])
-        errors.append(
-            [
-                row["e_y"] - ref["e_y_ref_m"],
-                row["e_psi"] - ref["e_psi_ref_rad"],
-                row["vx"] - ref["v_ref_mps"],
-            ]
-        )
         x = np.array([row[k] for k in ("vx", "vy", "r", "e_psi", "s_abs", "e_y")])
         u = np.array([row["delta"], row["a_cmd"]])
         d = plant.diagnostics(x, u)
@@ -324,11 +334,11 @@ def racing(args, folder, p, tire, track, source):
             )
         )
     write(folder / "physics_telemetry.json", telemetry)
-    times = np.array([r["time"] for r in rows])
-    weights = np.diff(np.r_[times, result["end_time"]])
-    errors = np.array(errors)
-    rms = np.sqrt(np.average(errors**2, axis=0, weights=weights))
-    successful = [e for e in result["plans"] if e.get("success")]
+    rms = tracking_rms(rows, reference, result["end_time"])
+    completion = assess_completion(result, case, track.length, expected_initial=initial)
+    prediction = prediction_report(result, track.length)
+    write(folder / "prediction_metrics.json", prediction)
+    successful = [e for e in planner.journal if e.get("optimizer_stage_success")]
     timing = {}
     for key, values in [
         ("preparation_s", [e["planner_total_time"] for e in result["plans"]]),
@@ -345,38 +355,50 @@ def racing(args, folder, p, tire, track, source):
         )
     summary = dict(
         classification="RETAINED_UNREVIEWED",
+        case_id=case["id"],
+        completion=completion,
         simulation=asdict(sim),
         nmpc=asdict(controller.config),
-        reference="enriched" if args.enriched else "geometric",
-        mismatch=args.mismatch,
+        reference=case["reference"],
+        mismatch=expected["mismatch"],
         stop_reason=result["stop_reason"],
         failure=result["failure"],
         end_time_s=result["end_time"],
         lap_times=result["lap_times"],
         rms_ey_epsi_vx=rms,
         solver_successes=len(successful),
-        solver_failures=sum(not e.get("success") for e in result["plans"]),
-        iterations_mean=float(np.mean([e["iterations"] for e in successful])),
-        max_slack_m=max(e.get("max_slack", 0) for e in successful),
+        solver_failures=sum(
+            e.get("solver_attempted") and not e.get("optimizer_stage_success")
+            for e in planner.journal
+        ),
+        preparation_attempts=len(planner.journal),
+        preparation_failures=sum(not e.get("success") for e in planner.journal),
+        iterations_mean=iteration_mean(planner.journal),
+        prediction_rms_m=prediction["selected_prediction_rms_m"],
+        max_slack_m=max(
+            (e["max_slack"] for e in successful if e.get("max_slack") is not None), default=None
+        ),
         planner_misses=len(result["misses"]),
         codriver_misses=len(result["codriver_misses"]),
         fallback_events=len(result["fallbacks"]),
-        min_reserve_s=min(r["reserve"] for r in result["reserves"]),
-        max_utilization=max(max(r["front_utilization"], r["rear_utilization"]) for r in rows),
-        max_abs_steering_rad=max(abs(r["delta"]) for r in rows),
+        min_reserve_s=min((r["reserve"] for r in result["reserves"]), default=None),
+        max_utilization=max(
+            (max(r["front_utilization"], r["rear_utilization"]) for r in rows), default=None
+        ),
+        max_abs_steering_rad=max((abs(r["delta"]) for r in rows), default=None),
         max_body_x_balance_residual_N=max(
-            abs(r["longitudinal_balance_residual"]) for r in telemetry
+            (abs(r["longitudinal_balance_residual"]) for r in telemetry), default=None
         ),
         timing=timing,
-        observed_process_threads=sorted(set(observations)),
+        observed_process_threads=sorted(set(planner.observed_threads)),
         threadpools=threadpool_info(),
         physical_motion_during_latency=True,
         external_50Hz_qualification=False,
+        evidence_write_wall_s=evidence.write_wall_s,
+        adoption_status="NOT_EVALUATED_REQUIRES_MATCHED_PAIR_AND_COMPARABLE_COVERAGE",
     )
-    summary["pass_gate"] = (
-        not summary["failure"]
-        and summary["fallback_events"] == 0
-        and summary["solver_failures"] == 0
+    summary["pass_gate"] = scientific_gate(
+        result, completion, rms is not None and summary["iterations_mean"] is not None
     )
     write(folder / "summary.json", summary)
     if not summary["pass_gate"]:
@@ -388,16 +410,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["analysis", "reference", "case"])
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument(
-        "--cache", type=Path, default=Path("results/physics_refinement_v2/reference/cache.json")
-    )
-    parser.add_argument("--duration", type=float, default=2.0)
-    parser.add_argument("--hz", type=float, choices=[5.0, 10.0], default=5.0)
-    parser.add_argument("--mode", choices=["zero", "injected", "measured"], default="zero")
-    parser.add_argument("--delay", type=float, default=0.06)
-    parser.add_argument("--enriched", action="store_true")
-    parser.add_argument("--disturbance", action="store_true")
-    parser.add_argument("--mismatch", action="store_true")
+    parser.add_argument("--case-id", choices=["G5", "E5", "G10", "D5", "M5"])
+    parser.add_argument("--cache", type=Path, help="Must match the identity-bound prepared cache")
+    parser.add_argument("--duration", type=float)
+    parser.add_argument("--hz", type=float, choices=[5.0, 10.0])
+    parser.add_argument("--mode", choices=["zero", "injected", "measured"])
+    parser.add_argument("--delay", type=float)
+    parser.add_argument("--enriched", action="store_true", default=None)
+    parser.add_argument("--disturbance", action="store_true", default=None)
+    parser.add_argument("--mismatch", action="store_true", default=None)
     args = parser.parse_args()
     if args.action == "case":
         from physics_refinement_v2.execution_plan import require_case_execution
@@ -452,14 +473,16 @@ def main():
             ),
         )
         print(json.dumps(dict(output=str(folder), status="completed")), flush=True)
-    except Exception as error:
+    except BaseException as error:
         write(
             folder / "failure.json",
             dict(
                 status="STOPPED_PRESERVED",
                 error=str(error),
+                error_type=type(error).__name__,
                 wall_s=perf_counter() - start,
                 cpu_s=process_time() - cpu,
+                peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             ),
         )
         raise

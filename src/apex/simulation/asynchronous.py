@@ -1,5 +1,6 @@
 """Deterministic asynchronous chronology: codriver events continue during planner work."""
 
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from inspect import signature
 from time import perf_counter, process_time
@@ -16,6 +17,10 @@ from apex.simulation.fixed_handoff import FixedHandoffs, on_grid
 from apex.simulation.prediction_capture import PredictionRelease
 from apex.state import STATE_NAMES
 from apex.state import StateIndex as S
+
+
+class ScientificHandoffStop(ModelValidationError):
+    """Opt-in experimental stop; operational packet recovery remains the default."""
 
 
 @dataclass(frozen=True)
@@ -104,11 +109,17 @@ class AsyncRunner:
         *,
         timing=None,
         release_observer=None,
+        strict_model_handoffs=False,
+        execution_observer=None,
+        stop_after_laps=True,
     ):
         self.plant, self.planner, self.tracker, self.track = plant, planner, tracker, track
         self.config = config
         self.timing = timing
         self.release_observer = release_observer
+        self.strict_model_handoffs = strict_model_handoffs
+        self.execution_observer = execution_observer
+        self.stop_after_laps = stop_after_laps
         if config.committed_prefix_prediction:
             try:
                 signature(planner.prepare).bind(
@@ -142,7 +153,116 @@ class AsyncRunner:
         codriver_misses = []
         fixed = None if c.fixed_handoff_offset is None else FixedHandoffs(c.fixed_handoff_offset)
         lap_times, last_lap_time = [], 0.0
+        startup_accepted = False
         next_lap = (int(x[S.S_ABS] / self.track.length) + 1) * self.track.length
+        collections = dict(
+            states=states,
+            controls=controls,
+            plans=events,
+            packets=packets,
+            triggers=triggers,
+            fallbacks=fallbacks,
+            handoffs=handoffs,
+            releases=releases,
+            misses=misses,
+            reserves=reserves,
+            codriver_misses=codriver_misses,
+        )
+        persisted = dict.fromkeys(collections, 0)
+        last_checkpoint = -np.inf
+
+        def notify(kind, value):
+            if self.execution_observer is not None:
+                self.execution_observer(kind, deepcopy(value))
+
+        def checkpoint(force=False):
+            nonlocal last_checkpoint
+            if self.execution_observer is None or (
+                not force and t - last_checkpoint < 0.25 - 1e-10
+            ):
+                return
+            notify(
+                "checkpoint",
+                dict(
+                    physical_time=t,
+                    physical_state=x.tolist(),
+                    applied_control=command.tolist(),
+                    active_plan_id=buffer.active_plan_id,
+                    lap_times=lap_times.copy(),
+                    pending_preparation=(
+                        None
+                        if pending is None
+                        else dict(completion_time=pending[0], event=pending[2])
+                    ),
+                    pending_actuator=(
+                        None
+                        if actuator_pending is None
+                        else dict(
+                            application_time=actuator_pending[0],
+                            requested_control=actuator_pending[1],
+                            request=actuator_pending[2],
+                        )
+                    ),
+                    records={name: rows[persisted[name] :] for name, rows in collections.items()},
+                    fixed_handoff_cycles=None if fixed is None else fixed.cycles,
+                ),
+            )
+            persisted.update({name: len(rows) for name, rows in collections.items()})
+            last_checkpoint = t
+
+        def finish():
+            checkpoint(force=True)
+            notify(
+                "termination",
+                dict(
+                    stop_reason=stop,
+                    failure=failure,
+                    physical_time=t,
+                    pending_at_end=pending is not None,
+                ),
+            )
+            return dict(
+                **collections,
+                **(
+                    {}
+                    if fixed is None
+                    else dict(fixed_handoffs=fixed.cycles, urgent_demands=fixed.demands)
+                ),
+                failure=failure,
+                stop_reason=stop,
+                lap_times=lap_times,
+                end_time=t,
+                pending_at_end=pending is not None,
+                initial_state=np.asarray(initial).tolist(),
+                terminal_state=dict(time=t, state=x.tolist()),
+                startup_packet_accepted=startup_accepted,
+                pending_actuator_at_end=(
+                    None
+                    if actuator_pending is None
+                    else dict(
+                        application_time=actuator_pending[0],
+                        requested_control=actuator_pending[1],
+                        request=actuator_pending[2],
+                    )
+                ),
+            )
+
+        def rejected_model(packet, ref, nominal, reason):
+            return dict(
+                time=t,
+                plan_id=packet.plan_id,
+                accepted=False,
+                reason=reason,
+                rejection_kind="model_invalid",
+                active_plan_id=buffer.active_plan_id,
+                physical_state=x.tolist(),
+                nominal_state=np.asarray(ref).tolist(),
+                nominal_command=np.asarray(nominal).tolist(),
+                applied_control=command.tolist(),
+                reserve=packet.horizon_end_time - t,
+            )
+
+        checkpoint(force=True)  # Even startup exceptions leave a confirmed physical origin.
         startup, startup_event = self.planner.prepare(0, x, 0, 0, buffer, tracker, startup=True)
         startup_event.update(
             completion_time=0.0,
@@ -152,25 +272,25 @@ class AsyncRunner:
             pending_application_time=None,
         )
         if startup is None:
-            return dict(
-                states=[],
-                controls=[],
-                plans=[startup_event],
-                packets=[],
-                triggers=[],
-                fallbacks=[],
-                handoffs=[],
-                releases=[],
-                misses=[],
-                reserves=[],
-                failure="startup_planning_failed",
-                stop_reason="startup_failed",
-                lap_times=[],
-            )
+            events.append(startup_event)
+            failure, stop = "startup_planning_failed", "startup_failed"
+            return finish()
         startup = replace(startup, actual_completion_time=0.0)
+        if self.strict_model_handoffs:
+            try:
+                self.plant.diagnostics(startup.states[0], startup.controls[0])
+            except ModelValidationError as error:
+                row = rejected_model(startup, startup.states[0], startup.controls[0], str(error))
+                handoffs.append(row)
+                packets.append(startup.as_dict())
+                events.append(startup_event)
+                notify("handoff", dict(event=row, candidate=startup.as_dict()))
+                failure, stop = str(error), "scientific_model_invalid_handoff"
+                return finish()
         accepted, reason = buffer.insert(startup, 0)
         if not accepted:
             raise ValueError(f"Startup packet rejected: {reason}")
+        startup_accepted = True
         # Steering/longitudinal command is prepositioned while launch is gated.
         # This takes unmodelled prelaunch time, never a rate jump during vehicle motion.
         command = startup.controls[0].copy()
@@ -178,22 +298,33 @@ class AsyncRunner:
         startup_event["prepositioned_control"] = command.tolist()
         packets.append(startup.as_dict())
         events.append(startup_event)
+        checkpoint(force=True)
 
         def handoff(packet):
             nonlocal waiting
-            ref, nominal, _ = packet.sample(t)
+            try:
+                ref, nominal, _ = packet.sample(t)
+            except ValueError as exception:
+                row = dict(time=t, plan_id=packet.plan_id, accepted=False, reason=str(exception))
+                handoffs.append(row)
+                observe_handoff(packet, "packet_invalid")
+                raise
             error = x - ref
             error[S.E_PSI] = wrap_angle(error[S.E_PSI])
             # Explicit synthetic continuity envelope; reject rather than hide mismatch.
             limits = np.array([0.5, 0.5, 1.0, 0.20, 0.75, 0.15])
+            model_invalid = False
+            rejection_kind = "continuity"
             if np.any(abs(error) > limits):
                 ok, why = False, "handoff_mismatch"
             else:
                 try:
                     self.plant.diagnostics(ref, nominal)
                     ok, why = buffer.insert(packet, t)
+                    rejection_kind = "accepted" if ok else "timing_reserve_or_packet"
                 except ModelValidationError as exception:
                     ok, why = False, str(exception)
+                    model_invalid, rejection_kind = True, "model_invalid"
             handoffs.append(
                 {
                     "time": t,
@@ -206,8 +337,29 @@ class AsyncRunner:
                     "nominal_acceleration_jump": float(nominal[1] - command[1]),
                 }
             )
+            observe_handoff(packet, rejection_kind, ref, nominal)
             waiting = None
+            if model_invalid and self.strict_model_handoffs:
+                checkpoint(force=True)
+                raise ScientificHandoffStop(why)
             return ok, why
+
+        def observe_handoff(packet, kind, ref=None, nominal=None):
+            if self.strict_model_handoffs or self.execution_observer is not None:
+                handoffs[-1].update(
+                    rejection_kind=kind,
+                    active_plan_id=buffer.active_plan_id,
+                    physical_state=x.tolist(),
+                    applied_control=command.tolist(),
+                    nominal_state=None if ref is None else ref.tolist(),
+                    nominal_command=None if nominal is None else nominal.tolist(),
+                )
+                notify(
+                    "handoff",
+                    dict(
+                        event=handoffs[-1], candidate=None if packet is None else packet.as_dict()
+                    ),
+                )
 
         def release(urgent=False):
             nonlocal plan_id, pending
@@ -313,6 +465,7 @@ class AsyncRunner:
                         ),
                     )
                     event["completed"] = True
+                    notify("preparation_completion", event)
                     self.estimator.observe(event["physical_delay"])
                     if fixed is not None:
                         fixed.complete(event["plan_id"], t, packet)
@@ -326,6 +479,7 @@ class AsyncRunner:
                                 "reason": "fallback_latched",
                             }
                         )
+                        observe_handoff(packet, "timing_or_reserve")
                         packet = None
                     if packet is not None:
                         if packet.horizon_end_time - t < buffer.minimum_handoff_reserve:
@@ -337,6 +491,7 @@ class AsyncRunner:
                                     "reason": "insufficient_reserve",
                                 }
                             )
+                            observe_handoff(packet, "timing_or_reserve")
                         elif t < packet.timestamps[0] - 1e-10:
                             waiting = packet
                         else:
@@ -355,6 +510,7 @@ class AsyncRunner:
                             handoffs.append(
                                 dict(time=t, plan_id=packet_id, accepted=False, reason=why)
                             )
+                            observe_handoff(packet, "preparation_or_authority")
                             fixed.resolve(cycle, t, "rejected")
                         else:
                             ok, _ = handoff(packet)
@@ -366,10 +522,18 @@ class AsyncRunner:
                     and not disturbed
                     and t >= c.disturbance_time - 1e-10
                 ):
+                    before_disturbance = x.copy()
                     x[S.E_Y] += c.disturbance_ey
                     x[S.E_PSI] = wrap_angle(x[S.E_PSI] + c.disturbance_heading)
                     disturbed = True
                     triggers.append({"time": t, "kind": "approved_state_perturbation"})
+                    if self.strict_model_handoffs or self.execution_observer is not None:
+                        triggers[-1].update(
+                            delta_ey=c.disturbance_ey,
+                            delta_heading=c.disturbance_heading,
+                            before=before_disturbance.tolist(),
+                            after=x.tolist(),
+                        )
                 if buffer.category(t) == "exhausted" and mode == "trajectory":
                     geometry = self.track.sample(x[S.S_ABS] % self.track.length)
                     valid = (
@@ -549,34 +713,15 @@ class AsyncRunner:
                     lap_times.append(cross - last_lap_time)
                     last_lap_time = cross
                     next_lap += self.track.length
-                    if len(lap_times) >= c.laps:
+                    if self.stop_after_laps and len(lap_times) >= c.laps:
                         stop, t = "target_laps", next_time
                         break
                 t = next_time
+                checkpoint()
+        except ScientificHandoffStop as exception:
+            failure, stop = str(exception), "scientific_model_invalid_handoff"
         except ReplayExhausted as exception:
             failure, stop = str(exception), "diagnostic_trace_exhausted"
         except (ModelValidationError, ValueError) as exception:
             failure, stop = str(exception), "model_or_control_validity_failure"
-        return dict(
-            **(
-                {}
-                if fixed is None
-                else dict(fixed_handoffs=fixed.cycles, urgent_demands=fixed.demands)
-            ),
-            states=states,
-            controls=controls,
-            plans=events,
-            packets=packets,
-            triggers=triggers,
-            fallbacks=fallbacks,
-            handoffs=handoffs,
-            releases=releases,
-            misses=misses,
-            reserves=reserves,
-            failure=failure,
-            stop_reason=stop,
-            lap_times=lap_times,
-            end_time=t,
-            pending_at_end=pending is not None,
-            codriver_misses=codriver_misses,
-        )
+        return finish()

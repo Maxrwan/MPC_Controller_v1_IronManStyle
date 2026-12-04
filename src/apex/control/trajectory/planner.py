@@ -1,5 +1,6 @@
 """Planner adapter: nominal optimization, time prediction and gain preparation."""
 
+from copy import deepcopy
 from dataclasses import replace
 from time import perf_counter, process_time
 
@@ -11,8 +12,9 @@ from apex.control.trajectory.tracker import TVLQR
 
 
 class TrajectoryPlanner:
-    def __init__(self, controller, track, tracker_dt=0.01):
+    def __init__(self, controller, track, tracker_dt=0.01, *, optimizer_observer=None):
         self.controller = controller
+        self.optimizer_observer = optimizer_observer
         self.predictor = ActuationPredictor(controller.problem.model, track)
         self.gain_builder = TVLQR(controller.problem.model, track, tracker_dt)
 
@@ -29,8 +31,11 @@ class TrajectoryPlanner:
         committed_prefix=None,
     ):
         wall, cpu = perf_counter(), process_time()
-        prediction_time, gain_time = 0.0, 0.0
+        prediction_time, gain_time, evidence_time = 0.0, 0.0, 0.0
         solver_attempted = False
+        # Local to this attempt: prediction failure must never inherit older diagnostics.
+        diagnostics = {"success": False, "status": "preparation_not_completed", "solve_time": None}
+        preparation_failure = None
         packet, reason = None, "planner_failure"
         predicted = np.array(state, copy=True)
         previous = None
@@ -50,6 +55,15 @@ class TrajectoryPlanner:
                 predicted, {"dt": self.controller.config.dt, "previous_control": previous}
             )
             diagnostics = self.controller.diagnostics()
+            diagnostics["optimizer_stage_success"] = bool(diagnostics["success"])
+            prediction = self.controller.last_prediction or {}
+            diagnostics["original_solver_statistics"] = deepcopy(
+                prediction.get("solver_statistics", {})
+            )
+            if self.optimizer_observer is not None:
+                phase = perf_counter()
+                self.optimizer_observer(plan_id, time, diagnostics)
+                evidence_time = perf_counter() - phase
             if diagnostics["success"]:
                 x, u, _ = self.controller.solution
                 start = time + estimate
@@ -79,7 +93,8 @@ class TrajectoryPlanner:
         except (ValueError, np.linalg.LinAlgError) as error:
             # A nominal solve alone is insufficient if packet/gain preparation failed.
             packet = None
-            diagnostics = {"success": False, "status": str(error), "solve_time": 0.0}
+            diagnostics["success"] = False
+            preparation_failure = {"type": type(error).__name__, "reason": str(error)}
             reason = "prediction_or_gain_validation_failed"
         total = perf_counter() - wall
         cpu_time = process_time() - cpu
@@ -94,6 +109,8 @@ class TrajectoryPlanner:
             "predicted_completion_time": time + estimate,
             "prediction_time": prediction_time,
             "gain_time": gain_time,
+            "evidence_write_time": evidence_time,
+            "preparation_failure": preparation_failure,
             "planner_total_time": total,
             "planner_cpu_time": cpu_time,
             "preparation": reason,

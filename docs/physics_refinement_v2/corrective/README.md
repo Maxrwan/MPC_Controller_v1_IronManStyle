@@ -1,3 +1,7 @@
+Current successor: [final execution-contract correction](../final_contract/WORK.md)
+against d0bfe9b, still WORK_COMPLETE_PENDING_REVIEW and execution-disabled.
+The original corrective admission/evidence below remains preserved.
+
 # V2 corrective review package
 
 **WORK_COMPLETE_PENDING_REVIEW.** The numerical boundary-restoration contract is

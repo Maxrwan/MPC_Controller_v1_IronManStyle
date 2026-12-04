@@ -1,3 +1,33 @@
+# PHYSICS-REFINEMENT-V2 — final execution-contract corrective WORK
+
+**WORK_COMPLETE_PENDING_REVIEW.** Based on independently reviewed
+`d0bfe9b60ca687ca62db72639204b9eda5040821`, branch `codex/physics-refinement-v2`.
+The containing delivery commit is the new exact candidate; final delivery supplies
+SHA/URL. Main SIRL checkout and preexisting exports were preserved using an isolated
+checkout of the requested branch.
+
+Resolved case-specific completion, opt-in V2 model-invalid handoff termination,
+early optimizer diagnostics and durable partial execution evidence, plus explicit
+identity-bound selection of retained `reference_final`. Primary's original fourth-
+step accepted-packet prediction RMS, startup/coverage/six-channel reporting and
+zero/unavailable denominator policy are operationalized with unchanged thresholds.
+Physics, controller mathematics and accepted admission restoration remain unchanged.
+
+250 affected focused tests passed; one headless GUI test passed. Two earlier new
+fixture-only interpolation assertion failures are preserved. No replacement case,
+reference regeneration, gamma2 campaign, GUI server/deployment, Simulation/Pi change
+or computational optimization ran. Worker/direct/supervisor case gates stay closed.
+Broad formal Verification and scientific acceptance remain deferred.
+
+[Resolution table and WORK](physics_refinement_v2/final_contract/WORK.md),
+[validation and preservation identities](physics_refinement_v2/final_contract/validation_record.json),
+[targeted independent review handoff](physics_refinement_v2/final_contract/REVIEW_HANDOFF.md),
+[updated execution contract](physics_refinement_v2/corrective/EXECUTION_PROTOCOL.md).
+Next: separate targeted independent Engineering Review, then explicit Primary
+numerical authorization if approved. This delivery authorizes no subsequent work.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — bounded corrective WORK
 
 **WORK_COMPLETE_PENDING_REVIEW.** Primary accepts 88ddfe3's mathematical direction
