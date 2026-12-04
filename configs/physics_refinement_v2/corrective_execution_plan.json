@@ -1,0 +1,192 @@
+{
+  "schema": "apex.physics-v2.corrective-execution-plan/1",
+  "preset_id": "physics_refinement_v2_experimental",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "reviewed_mathematical_direction": "88ddfe3483fdc5c8a5096c4c1f666f687ac318cc",
+  "execution_authorized": false,
+  "execution_gate": "Independent Engineering Review of the corrective revision and explicit Primary replacement-execution authorization are required. This corrective revision cannot launch cases.",
+  "common_initial": {
+    "state_order": [
+      "vx",
+      "vy",
+      "r",
+      "e_psi",
+      "s_abs",
+      "e_y"
+    ],
+    "state_units": [
+      "m/s",
+      "m/s",
+      "rad/s",
+      "rad",
+      "m",
+      "m"
+    ],
+    "state": [
+      2.63476525459,
+      0.0,
+      0.5565047719611866,
+      -0.09678921322589984,
+      0.0,
+      -0.0815680079953
+    ],
+    "previous_control": [
+      0.0,
+      0.0
+    ],
+    "progress_m": 0.0,
+    "source": "unchanged conservative Planning geometric reference sampled at s_abs=0; shared across all prepared cases",
+    "id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf"
+  },
+  "cases": [
+    {
+      "id": "G5",
+      "label": "Geometric reference \u00b7 5 Hz",
+      "status": "NOT_RUN_NOT_PASS",
+      "reference": "geometric",
+      "planner_hz": 5,
+      "duration_limit_s": 90,
+      "laps": 1,
+      "common_initial_id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf",
+      "latency_mode": "injected",
+      "preparation_delay_s": 0.06,
+      "tracker_delay_s": 0.0,
+      "disturbance_time_s": null,
+      "disturbance_ey_m": 0.0,
+      "disturbance_heading_rad": 0.0,
+      "plant_front_stiffness_factor": 1.0,
+      "plant_rear_stiffness_factor": 1.0
+    },
+    {
+      "id": "E5",
+      "label": "Enriched reference \u00b7 5 Hz",
+      "status": "NOT_RUN_NOT_PASS",
+      "reference": "enriched",
+      "planner_hz": 5,
+      "duration_limit_s": 90,
+      "laps": 1,
+      "common_initial_id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf",
+      "latency_mode": "injected",
+      "preparation_delay_s": 0.06,
+      "tracker_delay_s": 0.0,
+      "disturbance_time_s": null,
+      "disturbance_ey_m": 0.0,
+      "disturbance_heading_rad": 0.0,
+      "plant_front_stiffness_factor": 1.0,
+      "plant_rear_stiffness_factor": 1.0
+    },
+    {
+      "id": "G10",
+      "label": "Geometric reference \u00b7 10 Hz",
+      "status": "NOT_RUN_NOT_PASS",
+      "reference": "geometric",
+      "planner_hz": 10,
+      "duration_limit_s": 90,
+      "laps": 1,
+      "common_initial_id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf",
+      "latency_mode": "injected",
+      "preparation_delay_s": 0.06,
+      "tracker_delay_s": 0.0,
+      "disturbance_time_s": null,
+      "disturbance_ey_m": 0.0,
+      "disturbance_heading_rad": 0.0,
+      "plant_front_stiffness_factor": 1.0,
+      "plant_rear_stiffness_factor": 1.0
+    },
+    {
+      "id": "D5",
+      "label": "Bounded disturbance \u00b7 5 Hz",
+      "status": "NOT_RUN_NOT_PASS",
+      "reference": "geometric",
+      "planner_hz": 5,
+      "duration_limit_s": 6,
+      "laps": 1,
+      "common_initial_id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf",
+      "latency_mode": "injected",
+      "preparation_delay_s": 0.06,
+      "tracker_delay_s": 0.0,
+      "disturbance_time_s": 1.0,
+      "disturbance_ey_m": 0.04,
+      "disturbance_heading_rad": -0.02,
+      "plant_front_stiffness_factor": 1.0,
+      "plant_rear_stiffness_factor": 1.0
+    },
+    {
+      "id": "M5",
+      "label": "Stiffness mismatch \u00b7 5 Hz",
+      "status": "NOT_RUN_NOT_PASS",
+      "reference": "geometric",
+      "planner_hz": 5,
+      "duration_limit_s": 6,
+      "laps": 1,
+      "common_initial_id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf",
+      "latency_mode": "injected",
+      "preparation_delay_s": 0.06,
+      "tracker_delay_s": 0.0,
+      "disturbance_time_s": null,
+      "disturbance_ey_m": 0.0,
+      "disturbance_heading_rad": 0.0,
+      "plant_front_stiffness_factor": 1.1,
+      "plant_rear_stiffness_factor": 0.9
+    }
+  ],
+  "controller": {
+    "horizon": 8,
+    "prediction_dt_s": 0.1,
+    "rk4_substeps": 4,
+    "tracker_hz": 100,
+    "external_feedback_application_hz": 50,
+    "solver": "original IPOPT/options",
+    "weights": "unchanged CostScales(lateral=2), other multipliers1",
+    "terminal": "unchanged historical schedule",
+    "predictor": "unchanged nonlinear Architecture A"
+  },
+  "preserved_sources_sha256": {
+    "configs/vehicles/physics_refinement_v2.json": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5",
+    "configs/planning/synthetic_grand_prix_v1/planning_manifest.json": "6da4a33f8e05f48e0044379f9f367a159e1aff3d72fba2efea6c028150bb6cc3",
+    "configs/planning/synthetic_grand_prix_v1/planning_reference.csv": "f1c582bb0667ae7aa8393c66eb0b811ad45ae9cdd9e496634f7c06015fdd27c4",
+    "configs/planning/synthetic_grand_prix_v1/track_source.json": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55",
+    "src/apex/physics_v2/plant.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+    "src/apex/physics_v2/symbolic.py": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1",
+    "src/apex/physics_v2/tire.py": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1",
+    "src/apex/physics_v2/reference.py": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2",
+    "src/apex/control/mpc/problem.py": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6",
+    "src/apex/control/mpc/cost.py": "1b8367af3a41c72fc24573a92d9dba526100e53985e33d2626084b1222c5623b",
+    "src/apex/control/trajectory/tracker.py": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27",
+    "src/apex/control/trajectory/prediction.py": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+    "src/apex/control/trajectory/packet.py": "00830d2ced67321547add91a4e241664689cdeed57d57f0b9b2d95552b9fd704"
+  },
+  "adoption_criteria": {
+    "minimum_reference_defect_reduction": 0.3,
+    "maximum_reference_steering_rate_radps": 1.0,
+    "minimum_improvement_one_of_three": 0.1,
+    "maximum_degradation_other_two": 0.1,
+    "metrics": [
+      "lap lateral RMS",
+      "prediction RMS (operational definition requires review before execution)",
+      "solver iteration mean"
+    ]
+  },
+  "foundations": [
+    {
+      "component": "Newton\u2013Euler force rotation",
+      "basis": "Established mechanics"
+    },
+    {
+      "component": "Reduced Magic Formula shape",
+      "basis": "Literature-supported functional form"
+    },
+    {
+      "component": "Friction-circle coupling",
+      "basis": "Hybrid engineering approximation"
+    },
+    {
+      "component": "Shape, stiffness and friction coefficients",
+      "basis": "Synthetic assumptions; not measured"
+    },
+    {
+      "component": "Projected longitudinal allocation",
+      "basis": "Provisional idealized synthetic drivetrain"
+    }
+  ]
+}

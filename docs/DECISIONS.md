@@ -1195,3 +1195,30 @@ Simulation/Pi integration specification accompany the candidate. See
 [mathematical reference](physics_refinement_v2/FORMULATION.md) and
 [evidence index](physics_refinement_v2/EVIDENCE_INDEX.md). No computational
 Track A or Track B implementation is included or authorized next.
+
+## 2026-12-04 — V2 optimizer-output initial-progress restoration
+
+WORK_COMPLETE_PENDING_REVIEW, based on reviewed 88ddfe3. Primary accepts the V2
+mathematical direction as provisional synthetic development, not scientific freeze.
+
+Resolve the mismatch between tolerant optimizer admission and strict canonical
+progress without relaxing either contract: raw output must satisfy original full
+NLP/bounds checks, then only its first progress may be restored to the exact
+supplied NLP initial value. Preserve original output in owned diagnostics and
+independently re-evaluate the copied decision against original NLP, bounds and
+initial equality. Reject any post-restoration or downstream domain failure.
+Measured state, canonical validation, solver tolerances/options and all vehicle/
+tire/controller equations remain unchanged. This is numerical boundary restoration,
+not a general state clamp or repair of infeasible optimization results.
+
+The retained failure is regression-tested without replacing its evidence or
+launching another lap. Prepare common-state G5/E5/G10/D5/M5 and retain the original
+criteria; explicitly resolve prediction-RMS operational definition before adoption.
+Provide an additive execution-disabled GUI preset and prepared owning-GUI hook,
+leaving V1 presets and external Simulation/Pi packages unchanged. Block numerical
+case entry in this corrective revision until independent review and separately
+specified Primary authorization. No computational follow-on or release promotion.
+
+See [contract](physics_refinement_v2/corrective/ADMISSION_CONTRACT.md),
+[WORK](physics_refinement_v2/corrective/WORK.md) and
+[independent review handoff](physics_refinement_v2/corrective/REVIEW_HANDOFF.md).

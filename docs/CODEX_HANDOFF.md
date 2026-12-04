@@ -1,3 +1,47 @@
+# PHYSICS-REFINEMENT-V2 — bounded corrective WORK
+
+**WORK_COMPLETE_PENDING_REVIEW.** Primary accepts 88ddfe3's mathematical direction
+for continued development, not scientific freeze. Branch `codex/physics-refinement-v2`,
+reviewed base `88ddfe3483fdc5c8a5096c4c1f666f687ac318cc`. The containing delivery
+commit is the exact corrective candidate; final handoff supplies its SHA/URL.
+Precommit source/test/configuration hashes and logs are retained.
+
+Implemented a narrow optimizer-output contract: raw decision passes the original
+NLP/bounds tolerances first; only first progress is copied from exact known NLP
+x0; full original NLP/bounds/initial equality are evaluated again; canonical,
+packet and physical domains remain strict. Original numeric output is owned and
+preserved in diagnostics. Measured state, launch at 0, canonical state validation,
+solver/options/tolerances, force/tire equations and controller mathematics are
+unchanged. The retained failure is covered through packet/gains/tracker and one
+5 ms NumPy regression step with an injected solver, not a replacement case.
+
+Focused correctness: 203 passed/1 upstream warning; 4 overlapping gate tests after
+blocking direct entry; 1 headless GUI test selects all five cases with execution
+disabled and all numerical APEX imports forbidden. Initial test-fixture failure
+is preserved and explained. No replacement lap, disturbance/mismatch window,
+gamma2 case or reference regeneration ran. Broad formal Verification remains deferred.
+
+Prepared G5/E5/G10/D5/M5 use one exact Planning-derived physical state at s_abs=0.
+The original adoption/stop thresholds remain; prediction-RMS scalar definition
+is an explicit pre-execution review item. The remaining protocol proposes the
+minimum later gamma2 Performance Synthetic V1/V2 comparison without authorizing it.
+
+Additive GUI: `Launch_APEX_Physics_V2.command`, execution-disabled experimental
+preset on 127.0.0.1:8505; no server launched. Bound main-GUI hook patch passes
+`git apply --check` and is not applied to the other worktree. Historical V1 presets,
+old failed/unfavorable evidence and external Simulation/Pi packages are preserved.
+
+[Corrective WORK](physics_refinement_v2/corrective/WORK.md),
+[admission contract](physics_refinement_v2/corrective/ADMISSION_CONTRACT.md),
+[remaining protocol](physics_refinement_v2/corrective/EXECUTION_PROTOCOL.md),
+[independent review handoff](physics_refinement_v2/corrective/REVIEW_HANDOFF.md),
+[validation/source hashes](physics_refinement_v2/corrective/validation_record.json).
+Next: separate independent Engineering Review of exact corrective source, then
+explicit Primary replacement-execution authorization. No accepted release or
+computational Track A/B work is started by this delivery.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — mathematical candidate and bounded WORK evidence
 
 **WORK_COMPLETE_PENDING_REVIEW. Candidate adoption/freeze blocked by retained

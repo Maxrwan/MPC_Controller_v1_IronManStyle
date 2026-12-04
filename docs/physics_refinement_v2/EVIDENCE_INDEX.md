@@ -93,3 +93,29 @@ actual cases, negative results, tests and source bindings. Raw V2 data live only
 under `results/physics_refinement_v2/`; compact retained evidence is bundled with
 this delivery. The archived legacy studies above are design provenance;
 only these newly executed records support candidate numerical conclusions.
+
+## Corrective implementation evidence after 88ddfe3
+
+Primary accepts the mathematical direction for continued synthetic development,
+not scientific freeze. [Corrective WORK](corrective/WORK.md) and the
+[admission contract](corrective/ADMISSION_CONTRACT.md) describe the narrow
+initial-progress restoration with original raw-output preservation and a second
+full NLP/bounds validation. The mathematical source/configuration members remain
+byte-identical to 88ddfe3; see [corrective validation](corrective/validation_record.json).
+
+Fresh focused checks: 203 passed (one upstream warning), plus 4 overlapping
+execution-gate tests after direct-entry blocking. One headless GUI test covers
+all five prepared cases with numerical APEX imports forbidden. The preserved
+first test attempt had 17 passes/1 test-fixture failure, corrected without changing
+mathematics or tolerances. The retained negative-progress packet is replayed with
+explicit zero admissible slacks because original solver slacks were not saved;
+new diagnostics preserve the full numeric solver output. This is a regression
+fixture, not a replayed genuine optimization or replacement lap.
+
+The corrected worker and additive GUI remain execution-disabled. No G5/E5/G10/D5/
+M5 replacement case, new reference generation or gamma2 run was launched.
+[Remaining protocol](corrective/EXECUTION_PROTOCOL.md) retains original thresholds,
+uses one common physical initial state at 0 and identifies the minimum subsequent
+Performance Synthetic V1/V2 gamma2 comparison. Conservative unit/window evidence
+does not establish near-limit behavior, physical accuracy, Pi feasibility or
+formal stability. Independent review and separately authorized execution remain.

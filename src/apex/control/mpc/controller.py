@@ -1,11 +1,13 @@
 """Tracking NMPC orchestration; no physical plant object is owned or called."""
 
+from copy import deepcopy
 from dataclasses import replace
 from time import perf_counter
 
 import numpy as np
 
 from apex.control.baseline import BaselineController, ConstantSpeed
+from apex.control.mpc.admission import admit_optimizer_output
 from apex.control.mpc.cost import TerminalSchedule
 from apex.control.mpc.preview import make_preview
 from apex.control.mpc.problem import MPCConfig, MPCProblem
@@ -125,42 +127,31 @@ class MPCController:
             "solver_statistics": stats,
         }
         if result.success and result.solution is not None:
-            try:
-                z = np.asarray(result.solution, dtype=float).ravel()
-            except (TypeError, ValueError):
-                z = np.array([])
-            # Independently validate injected solver output; don't trust success alone.
-            if z.shape == self.problem.lbx.shape and np.isfinite(z).all():
-                _, g = self.problem.evaluate(z, request.parameters)
-                g = np.asarray(g).ravel()
-                valid = (
-                    np.isfinite(g).all()
-                    and np.all(g >= self.problem.lbg - 1e-6)
-                    and np.all(g <= self.problem.ubg + 1e-6)
-                    and np.all(z >= self.problem.lbx - 1e-8)
-                    and np.all(z <= self.problem.ubx + 1e-8)
+            z, admission = admit_optimizer_output(
+                self.problem, result.solution, request.parameters, x, preview
+            )
+            self.last_diagnostics["optimizer_output_admission"] = admission
+            if z is not None:
+                self.solution = tuple(a.copy() for a in self.problem.unpack(z))
+                states, controls, slacks = self.solution
+                self.last_prediction.update(
+                    states=states.tolist(), controls=controls.tolist(), slacks=slacks.tolist()
                 )
-                if valid:
-                    self.solution = tuple(a.copy() for a in self.problem.unpack(z))
-                    states, controls, slacks = self.solution
-                    self.last_prediction.update(
-                        states=states.tolist(), controls=controls.tolist(), slacks=slacks.tolist()
-                    )
-                    self.last_diagnostics.update(
-                        objective_components=dict(
-                            zip(
-                                self.problem.component_names,
-                                np.asarray(self.problem.evaluate_components(z, request.parameters))
-                                .ravel()
-                                .tolist(),
-                            )
-                        ),
-                        max_slack=float(slacks.max()),
-                        slack_sum=float(slacks.sum()),
-                        nonzero_slack=bool(np.any(slacks > 0)),
-                    )
-                    self._finish_timing(compute_start, post_start)
-                    return controls[:, 0].copy()
+                self.last_diagnostics.update(
+                    objective_components=dict(
+                        zip(
+                            self.problem.component_names,
+                            np.asarray(self.problem.evaluate_components(z, request.parameters))
+                            .ravel()
+                            .tolist(),
+                        )
+                    ),
+                    max_slack=float(slacks.max()),
+                    slack_sum=float(slacks.sum()),
+                    nonzero_slack=bool(np.any(slacks > 0)),
+                )
+                self._finish_timing(compute_start, post_start)
+                return controls[:, 0].copy()
         if result.success:
             self.last_diagnostics.update(success=False, status="Rejected_invalid_optimizer_result")
         self.solution = None
@@ -216,7 +207,10 @@ class MPCController:
         return command
 
     def diagnostics(self):
-        return dict(self.last_diagnostics)
+        result = dict(self.last_diagnostics)
+        if "optimizer_output_admission" in result:
+            result["optimizer_output_admission"] = deepcopy(result["optimizer_output_admission"])
+        return result
 
 
 def make_mpc(

@@ -1,5 +1,12 @@
 # V2 propagation and external Simulation change contract
 
+Corrective update: an additive execution-disabled GUI preset and standalone
+launcher now expose the revised model, planned cases, common initial state and
+retained diagnostics. The [main-GUI hook patch](corrective/workbench_gui.patch)
+is prepared and applies cleanly to its bound owning checkout; it has not been
+applied there. See [corrective WORK](corrective/WORK.md). All external Simulation
+and Pi packaging obligations below remain specifications, not completed integrations.
+
 This branch supplies a new experimental composition. SIM-READY-V1, its source
 manifests, archived exports, accepted packet semantics and external 50Hz facade
 are preserved. No external engine, board or existing Workbench worktree has been

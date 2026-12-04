@@ -1,6 +1,12 @@
 # APEX PHYSICS-REFINEMENT-V2 mathematical reference
 
-Version `physics-refinement-v2.1`. **Experimental synthetic formulation, pending review.**
+Version `physics-refinement-v2.1`. **Experimental synthetic formulation.**
+Primary accepts this mathematical direction for continued development; scientific
+freeze remains pending. The [corrective admission contract](corrective/ADMISSION_CONTRACT.md)
+restores only the first optimized progress coordinate to the known NLP initial
+progress after raw feasibility checks, then independently revalidates the complete
+decision. It changes no equation, measured state, canonical validation or solver
+tolerance. Replacement experiments remain gated pending corrective review.
 This document owns the V2 mathematics; historical specifications continue to own
 legacy reproduction. The mission authorization is implemented on a branch from
 SIM-READY-V1 `840df0c0d31173791c7f22ded70e2763ef8dcf34`, whose ancestor is the

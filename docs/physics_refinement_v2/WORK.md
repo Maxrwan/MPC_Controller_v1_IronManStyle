@@ -1,5 +1,10 @@
 # PHYSICS-REFINEMENT-V2 WORK handoff
 
+Current status is in [corrective WORK](corrective/WORK.md): the admission correction
+is implemented with focused regression evidence; independent review and explicit
+replacement authorization remain pending. The report below is the preserved
+initial88ddfe3 WORK delivery, not a claim that a replacement lap has run.
+
 **WORK_COMPLETE_PENDING_REVIEW — candidate adoption blocked by the retained
 full-lap validity stop.** This is a reviewable mathematical/implementation
 candidate with bounded evidence, not a completed acceptance campaign or accepted

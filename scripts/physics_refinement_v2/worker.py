@@ -214,6 +214,9 @@ def analysis(folder, p, tire):
 
 
 def racing(args, folder, p, tire, track, source):
+    from physics_refinement_v2.execution_plan import require_case_execution
+
+    require_case_execution()
     import numpy as np
     import psutil
     from threadpoolctl import threadpool_info
@@ -222,8 +225,9 @@ def racing(args, folder, p, tire, track, source):
     from apex.models.errors import ModelValidationError
     from apex.physics_v2.composition import compose
     from apex.physics_v2.plant import DynamicBicycleV2
-    from apex.physics_v2.reference import load_cache, reference_state
+    from apex.physics_v2.reference import load_cache
     from apex.simulation.asynchronous import AsyncConfig, AsyncRunner
+    from physics_refinement_v2.execution_plan import common_initial_state
 
     reference = source
     if args.enriched:
@@ -286,7 +290,7 @@ def racing(args, folder, p, tire, track, source):
         disturbance_ey=0.04,
         disturbance_heading=-0.02,
     )
-    initial, _ = reference_state(reference, p, 0.0 if args.duration > 2 else 1.0)
+    initial = common_initial_state(source, p)
     runner = AsyncRunner(plant, planner, tracker, track, sim)
     runner.fallback = RefuseFallback()
     result = runner.run(initial)
@@ -395,6 +399,10 @@ def main():
     parser.add_argument("--disturbance", action="store_true")
     parser.add_argument("--mismatch", action="store_true")
     args = parser.parse_args()
+    if args.action == "case":
+        from physics_refinement_v2.execution_plan import require_case_execution
+
+        require_case_execution()
     native = configure_accelerate(1)
     import shutil
 

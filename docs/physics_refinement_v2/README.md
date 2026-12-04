@@ -1,5 +1,11 @@
 # PHYSICS-REFINEMENT-V2
 
+Current corrective delivery: [bounded corrective WORK](corrective/WORK.md) and
+[independent review handoff](corrective/REVIEW_HANDOFF.md). Primary accepts the
+mathematical direction; initial-progress restoration is implemented/tested, with
+replacement execution explicitly disabled pending independent review and Primary
+authorization. The historical88ddfe3 delivery and failed evidence below are retained.
+
 **WORK_COMPLETE_PENDING_REVIEW.** The revised mathematical/implementation
 candidate is delivered with bounded synthetic evidence. A retained zero-progress
 startup validity stop blocks full-lap adoption/qualification; it was not retried.

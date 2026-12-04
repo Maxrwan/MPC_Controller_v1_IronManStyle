@@ -1,0 +1,25 @@
+--- a/tools/apex_workbench/lap/app.py
++++ b/tools/apex_workbench/lap/app.py
+@@ -6,6 +6,7 @@
+ import streamlit as st
+
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
++from tools.apex_workbench import physics_v2_panel
+ from tools.apex_workbench.lap import ui_data, ui_theme, ui_views
+
+ st.set_page_config(
+@@ -20,7 +21,7 @@
+     st.session_state["ui_page"] = st.session_state.pop("ui_next")
+ page = st.radio(
+     "Engineering workflow",
+-    ui_views.PAGES,
++    [*ui_views.PAGES, physics_v2_panel.PAGE],
+     index=2 if ui_data.recordings() else 0,
+     horizontal=True,
+     label_visibility="collapsed",
+@@ -32,4 +33,5 @@
+     "Replay": ui_views.replay,
+     "Analyze": ui_views.analyze,
+     "Compare": ui_views.compare,
++    physics_v2_panel.PAGE: physics_v2_panel.render,
+ }[page]()
