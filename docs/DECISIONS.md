@@ -1071,3 +1071,30 @@ unchanged 10 ms eligibility gate. Modeled 5 ms application timing produced no mo
 The ineligible trial stopped progression before signed probes/full laps; no retry, alternate
 discrepancy or gate relaxation followed. Review the [W1-A delivery](sirl_w1_a/WORK.md) before
 additional numerical work. Workbench integration and independent Verification remain deferred.
+
+### ADR-165 addendum — SIRL-W1-B separates controlled offline and real-time assessments
+
+Primary accepted reviewed `7430708`'s W1-A stop and prospectively authorized separate offline
+scientific eligibility, host timing observations and real-time deadline compliance. The
+10 ms requirement and actual runtime authority are unchanged. Only the approved controlled
+replay permits separating a host overrun from scientific eligibility, after checking pinned
+modeled availability, valid/fresh actual applications and every native physics hold. Other
+physical, numerical, modeled-timing, coverage and candidate-admission failures remain binding.
+No automatic exception applies to measured latency or physical execution. Original reports,
+flags, stopped protocols, dispositions and evidence remain immutable.
+
+Both retained selected pilots were reused without a new short baseline repeat. Favorable
+equal/opposite signed probes admitted the unchanged full-lap protocol. Two full fixed-mismatch
+baselines were bit-identical; three retained learning updates reduced target-relative RMS from
+6.369325 to 3.403597 mm (46.5627%), with all scientific/nondegradation gates passing. The
+existing smooth half-step admitted update 3 within the derivative bound. The campaign ended
+normally after three updates; no learner change, new discrepancy or rescue retry occurred.
+
+All 44 new host deadline events remain recorded. Real-time compliance failed and computational
+promotion remains ineligible despite no 25% relative P95 deterioration trigger. Shared numerical
+consumption is 1807.435470/7200 s across 13/23 attempts, retaining prior 240.044015 s. This is
+controlled synthetic offline viability pending Engineering Review, not isolated mismatch
+compensation, a convergence guarantee or physical qualification. Frozen-reference independent
+validation/Verification and Workbench integration remain deferred. Conservative squared-velocity
+SIRL is recorded as the intended next development only; it is not authorized by this task.
+See the [W1-B delivery](sirl_w1_b/WORK.md).

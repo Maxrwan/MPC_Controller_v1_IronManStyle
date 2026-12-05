@@ -1,3 +1,46 @@
+# SIRL-W1-B — controlled offline viability met; real-time compliance failed
+
+**WORK_COMPLETE_PENDING_REVIEW.** Branch `codex/sirl-w1`; reviewed predecessor
+`74307082e3ad35f8113c9629cd645a73d0e1f3ce`; exact numerical producer
+`86b6ff5f1a0b3bc1342f193b1b29dc7be313c57f`; frozen controller
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`. Final containing delivery commit/URL follows
+after push. Frozen controller/model/safety, Workbench, integration and supplied Simulation
+sources are unchanged; preexisting `exports/` preserved.
+
+Prospective W1-B assessment separates controlled offline scientific eligibility from host
+observations and real-time compliance. Original worker reports, raw flags, W1/W1-A stops,
+protocols and all indexed evidence bytes remain unchanged. Reused both retained 15% pilots,
+zero observed scatter, no new short baseline repeat. The old W1-A host rejection remains.
+The exception requires verified controlled planner availability, actual valid/fresh 5 ms
+applications and correct physics holds; no measured-latency/physical exception or deployment
+authority. Learner, gain/regularization, basis, velocity profile, discrepancy and other gates fixed.
+
+27 focused tests pass (8.22 s), optimizer denied; unchanged 85-pass prerequisites inherited
+separately. Signed response passes: RMS 15.922195 mm baseline, positive 14.475830 mm,
+negative 17.396259 mm. Full matched RMS 6.223698 mm; two bit-identical mismatch baselines
+RMS 6.369325 mm. Three retained full-lap updates RMS 5.017672/3.799980/3.403597 mm:
+**46.5627% final reduction**, peak44.513297→23.131162 mm. All independent scientific
+and nondegradation gates pass. Final correction maximum 19.848659 mm; existing half-step
+admission for update 3 preserves derivative bound. No rejected tested learning candidate,
+rescue rerun, retuning or further update. Normal stop after prescribed three and target met.
+
+Sixteen new host codriver-path >10 ms and 28 planner-preparation >100 ms events remain visible.
+Observed real-time compliance FAILED and computational promotion ineligible; no 25% P95
+relative deterioration trigger. Controlled chronology/actual holds unaffected. New numerical
+wall 1567.391455 s; shared total 1807.435470/7200 s and 13/23 attempts, prior 240.044015 s
+preserved. No budget reset or resource stop. Same-agent optimizer/stepping-denied reconciliation
+passes for 149515 states/74756 applications/7479 preparations, fixed speed and immutable evidence.
+
+[Delivery](sirl_w1_b/WORK.md), [protocol](sirl_w1_b/PROTOCOL.md),
+[machine results](sirl_w1_b/results_summary.json), [evidence index](sirl_w1_b/evidence.json),
+[correction/error curves](sirl_w1_b/learning_results.png),
+[trajectory overlays](sirl_w1_b/retained_trajectory.png).
+Offline viability is pending Engineering Review, not asymptotic/global convergence or isolated
+mismatch compensation. Frozen-reference independent validation/Verification and Workbench
+integration remain deferred. Squared-velocity SIRL is intended next only, not authorized here.
+
+---
+
 # SIRL-W1-A — prospective amendment, stopped at unchanged health gate
 
 **WORK_COMPLETE_PENDING_REVIEW. Learning viability remains UNTESTED.** Branch `codex/sirl-w1`;

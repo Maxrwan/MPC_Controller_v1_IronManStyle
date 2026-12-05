@@ -1,0 +1,51 @@
+{
+  "schema": "apex-sirl-w1-b-evidence/1",
+  "archive": "retained_evidence.tar.gz",
+  "bytes": 94541666,
+  "sha256": "67a7d535680de50dc865ca162e0440e8ee91e7b8aee1d1813beeeb0dc527c456",
+  "parts": [
+    {
+      "file": "retained_evidence.tar.gz.part01",
+      "bytes": 50331648,
+      "sha256": "f5895c368c318d6e959c7bef4eaf70ab73099d09ddc73da8c4d904a939fa06db"
+    },
+    {
+      "file": "retained_evidence.tar.gz.part02",
+      "bytes": 44210018,
+      "sha256": "8024461cff7e1797d0184131b9fd38305b80c3da7042a011c1eaa72915ce7811"
+    }
+  ],
+  "reassembly": "Concatenate parts in listed order, then verify logical SHA256 before opening the gzip tar",
+  "members": 181,
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "numerical_producer": "86b6ff5f1a0b3bc1342f193b1b29dc7be313c57f",
+  "reviewed_predecessor": "74307082e3ad35f8113c9629cd645a73d0e1f3ce",
+  "original_archives": [
+    {
+      "path": "../sirl_w1/retained_evidence.tar.gz",
+      "sha256": "5dbb01dc55fc11e5ded1cc0d6763c429196e74423fb5e45b98835bb828b02520"
+    },
+    {
+      "path": "../sirl_w1_a/retained_evidence.tar.gz",
+      "sha256": "9d6745e1a46450bc2362161131e63637473bcec672d1627c228b854f186e59ee"
+    }
+  ],
+  "validation": "Every member name, size and SHA256 reconciled after writing; parts and concatenated SHA256 verified",
+  "native_recordings": 8,
+  "additional_short_baseline_repeats": 0,
+  "numerical_retries": 0,
+  "original_stopped_records_preserved": true,
+  "original_legacy_reports_and_flags_preserved": true,
+  "budget": {
+    "prior_s": 240.04401475000486,
+    "new_s": 1567.3914553759969,
+    "total_s": 1807.4354701260017,
+    "attempts": 13,
+    "limit_s": 7200,
+    "limit_attempts": 23
+  },
+  "same_agent_audit_sha256": "421e8ac96f823a9aae409cfbfa061af35b2097aa1fcfd3a9faf53362fadb2509",
+  "independent_verification": false,
+  "runtime": "Only source.json included; runtime files are recoverable from pinned Git controller revision",
+  "local_evidence_root": "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w1_b"
+}
