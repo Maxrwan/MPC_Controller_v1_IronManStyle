@@ -6,6 +6,17 @@ unrotated/tanh physics. Numerical results are reported under their original
 conditions; failed and censored cases remain with their studies. No historical
 campaign is rerun to populate this index.
 
+Latest V2 numerical delivery (2026-12-05):
+[bounded conservative execution results](execution_20261204/RESULTS.md),
+[complete retained evidence](execution_20261204/numerical_evidence.tar.gz),
+[exact identities](execution_20261204/validation_record.json).
+G5 completed a physical lap but failed during prediction export; its overall
+disposition is FAIL_EXPORT. E5/G10/D5/M5 were not run and remain censored. Available
+G5 metrics were assessed offline without altering production source or fabricating
+pass receipts. Adoption/frequency comparisons are inconclusive, robustness is
+untested, gamma-2 is not ready. Status: WORK_COMPLETE_PENDING_REVIEW. Earlier
+execution-disabled statements below describe the respective historical deliveries.
+
 ## Source and applicability rules
 
 Frozen science: `48adbdf64d492592d15e23c917aca71fa58aa8a5`. V2 branch parent:

@@ -1,4 +1,38 @@
-# PHYSICS-REFINEMENT-V2 — authorized conservative execution
+# PHYSICS-REFINEMENT-V2 — bounded numerical execution delivery
+
+**WORK_COMPLETE_PENDING_REVIEW.** Reviewed candidate
+`94d339ab277e32355bb88546f683a64813c71f6a`; activation-only executable
+`223c32efc81289791639df33e0c5caf3c4a7aa29`, branch `codex/physics-refinement-v2`.
+Only G5 ran, once. It completed one physical lap in 59.43552728324454 s, then
+failed exporting prediction errors because the historical helper wrote into a
+read-only pandas array. Overall G5 is FAIL_EXPORT. E5/G10/D5/M5 are CENSORED_NOT_RUN;
+the original predecessor gate remains closed. No retry or production fix was made.
+
+Complete raw/optimizer/packet/checkpoint/telemetry evidence and the traceback are
+retained. An offline owned-copy adapter recovered all requested G5 metrics using
+the unchanged historical prediction helper: 297 accepted packets, 295 eligible
+fourth-step targets, all six channels and all exclusions. Independent scalar
+interpolation and full journal/raw reconciliation passed. No original pass receipt
+was created. All 466 authorization bindings, 17 protected members and three old
+archives are unchanged; the final delivery adds documentation/evidence only.
+
+Reference adoption and 5/10 Hz comparison are inconclusive; retain geometric.
+Disturbance/mismatch remain untested; gamma-2 is not ready. Host timing includes
+64 preparations over imposed 60 ms and one tracker computation over 10 ms,
+distinct from zero recorded imposed-schedule misses. Native process-thread samples
+were unavailable after export failure. An extra broad guard scan's orchestration
+error and subsequent inactive-fixture audit are explicitly retained.
+
+[Results, limitations and review disposition](physics_refinement_v2/execution_20261204/RESULTS.md),
+[complete evidence archive](physics_refinement_v2/execution_20261204/numerical_evidence.tar.gz),
+[identities and member hashes](physics_refinement_v2/execution_20261204/validation_record.json).
+Stop for Engineering Review and Primary decision on the bounded export correction
+and remaining cases. No scientific freeze, gamma-2 run, Track A1, hardware or GUI
+deployment is authorized. Main SIRL checkout and unrelated exports were not edited.
+
+---
+
+# PHYSICS-REFINEMENT-V2 — authorized conservative execution (activation record)
 
 Primary accepted the fresh-context independent PASS on
 `94d339ab277e32355bb88546f683a64813c71f6a` and authorized only G5→E5→G10→D5→M5.
