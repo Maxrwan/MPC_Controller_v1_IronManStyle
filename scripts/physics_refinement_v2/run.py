@@ -55,7 +55,10 @@ def preflight(root=ROOT):
         try:
             if process.pid == os.getpid():
                 continue
-            name = (process.info["name"] or "").lower()
+            observed_name = process.info["name"]
+            if not observed_name:
+                raise ValueError("Process inventory unavailable: " + str(process.pid))
+            name = observed_name.lower()
             if any(tag in name for tag in ("python", "pytest", "streamlit", "ipopt", "benchmark")):
                 raise ValueError("Competing numerical-capable process: " + str(process.pid))
         except psutil.NoSuchProcess:

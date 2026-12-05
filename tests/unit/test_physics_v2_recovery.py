@@ -38,6 +38,10 @@ def test_live_process_and_failed_inventory_block(idle, monkeypatch):
     monkeypatch.setattr(psutil, "process_iter", lambda *a: [Process()])
     with pytest.raises(ValueError, match="Competing"):
         run.preflight(idle)
+    for unavailable in [None, ""]:
+        Process.info = dict(name=unavailable)
+        with pytest.raises(ValueError, match="Process inventory unavailable"):
+            run.preflight(idle)
 
     def denied(*args, **kwargs):
         raise psutil.AccessDenied()

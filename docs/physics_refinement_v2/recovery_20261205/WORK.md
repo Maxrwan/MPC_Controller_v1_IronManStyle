@@ -3,6 +3,13 @@
 Status: WORK_COMPLETE_PENDING_TARGETED_INDEPENDENT_REVIEW. The containing commit
 is the exact corrective candidate; no continuation is enabled yet.
 
+Targeted independent review of initial recovery candidate
+`d1bbb262f37fdc64c396e474807a6da4e04220e1` identified that psutil's attribute
+inventory may encode AccessDenied as an unavailable process name. The successor
+adds a fail-closed check for missing/empty names and a focused regression. That
+new regression is deferred until the active SIRL guard clears; no concurrent pytest
+is being launched. The reviewer will inspect this exact successor before PASS.
+
 Primary's [authorization](PRIMARY_AUTHORIZATION.txt) forbids another G5 simulation.
 The original numerical executable remains 223c32efc81289791639df33e0c5caf3c4a7aa29;
 original failed delivery is 74623201a56aa3292f88c371996ff7221ff8c20b. The sole
