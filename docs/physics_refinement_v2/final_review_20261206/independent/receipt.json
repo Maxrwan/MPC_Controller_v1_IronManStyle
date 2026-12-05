@@ -1,0 +1,117 @@
+{
+  "schema": "apex.physics-v2.final-engineering-review/1",
+  "disposition": "CHANGES_REQUIRED",
+  "reviewed_delivery": "48897b200e7218253b6cdd30527b9bcc4751844b",
+  "reviewed_scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "frozen_historical_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "branch": "codex/physics-refinement-v2",
+  "repository": "Maxrwan/MPC_Controller_v1_IronManStyle",
+  "reviewer": "/root/final_v2_engineering_review",
+  "producer_implementation_participation": false,
+  "recorded_at_utc": "2026-12-05T22:38:24.965247+00:00",
+  "authorization": {
+    "path": "/Users/marwansaber/.codex/attachments/2655488c-a0b0-40a0-a6d6-d763c8524acb/Pasted text.txt",
+    "sha256": "96990971cccf659a0387e9b005e0a29b02780e6944547dc2fde3cdddf0d9962d"
+  },
+  "blockers": [
+    {
+      "id": "ER-01",
+      "severity": "P2",
+      "title": "Correct six urgent releases in P3 timing-history reporting",
+      "references": [
+        "docs/physics_refinement_v2/gamma2_20261205/RESULTS.md:203",
+        "docs/physics_refinement_v2/FORMULATION.md:41",
+        "docs/CODEX_HANDOFF.md:15"
+      ],
+      "observed_urgent_releases": 6,
+      "reported_urgent_releases": 2,
+      "immediate_releases": 2,
+      "deferred_releases": 4,
+      "raw_evidence_preserved": true
+    }
+  ],
+  "verified_source_identity": {
+    "source_bindings": 467,
+    "actual_git_blobs_checked_at_source_and_delivery": true,
+    "current_files_match": true,
+    "p1_p2_p3_provenance_maps_match": true
+  },
+  "verified_evidence_identities": {
+    "docs/physics_refinement_v2/gamma2_20261205/RESULTS.md": {
+      "bytes": 17694,
+      "sha256": "b0f1af2dcf8824c179abbc928101a41cb37a16ca9d57f4e4d808248d82bde6a6"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/analysis.json": {
+      "bytes": 166521,
+      "sha256": "ee158199824106cd4a5718c8644a91ab8a834bd3180045ead5ee3f7c67606201"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json": {
+      "bytes": 56290,
+      "sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/VERIFICATION_PLAN.md": {
+      "bytes": 3758,
+      "sha256": "c6269788650da0f20f8c4dce687095c8146c1043b4f7426e00fe3180390da541"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/validation_record.json": {
+      "bytes": 21265,
+      "sha256": "5390d8ea0cb0a020686e47cc1adf30f836a7e82e86c43abf5065e0b01cddb93e"
+    },
+    "docs/physics_refinement_v2/FORMULATION.md": {
+      "bytes": 28118,
+      "sha256": "a027b1086df1af8d8216e321e3df45ec32a88e758c493969ccc46951aa444334"
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "bytes": 92788,
+      "sha256": "a5229b31f9ddc3942b905ecb9b78c81d1b8c5afc44ad928ec60574a5e1fbf02f"
+    },
+    "src/apex/simulation/asynchronous.py": {
+      "bytes": 34340,
+      "sha256": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/raw.json": {
+      "bytes": 26749725,
+      "sha256": "0fe2a164f59cd0048876b57ea9e3438e20a88afde18481b90dca917a738fe016"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/preparation_journal.json": {
+      "bytes": 4014366,
+      "sha256": "dd96b9b10cb0b9c2a36ecf5dde60f843e00eb463b311c8e0f0f34a573d136bf5"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/execution.jsonl": {
+      "bytes": 38014296,
+      "sha256": "80f0f8a3fa6da87f419a11a893d93c6e74b6af4380c98c0fb99fa08c9e631a03"
+    }
+  },
+  "partial_audit": {
+    "p3_complete_journal_records": 2154,
+    "p3_raw_history_arrays_reconciled": 11,
+    "p3_trigger_release_pairs": 6
+  },
+  "remaining_review_uncompleted": [
+    "archive/member integrity",
+    "all P1/P2/P3 scientific/domain/optimizer/completion gates and common reset",
+    "six-channel prediction reconstructions, coverage and censoring",
+    "whole-run, lap and named-sector metrics",
+    "complete authority and timing observations",
+    "historical and conservative preservation/applicability",
+    "aggregate resource ceiling",
+    "scoped final selection disposition"
+  ],
+  "formal_verification_performed": false,
+  "formal_verification_gate_open": false,
+  "no_scientific_execution": true,
+  "no_numerical_imports": true,
+  "no_tracked_edits": true,
+  "no_commit_or_push": true,
+  "all_reviewer_subprocesses_exited": true,
+  "limitations": [
+    "Partial Engineering Review stopped at genuine blocker under Primary instruction.",
+    "No full review PASS or formal Verification result is asserted.",
+    "Correcting the narrative requires no replacement scientific execution."
+  ],
+  "artifact_sha256": {
+    "REVIEW.md": "b8cc8d051dde0af2325904739f0e3d099b8176b584d845387c1d428af536f02b",
+    "audit.json": "0d3b0f6d9456e09d35991839da9279d20f3622d5ae9e70930bb499a953a4cf75",
+    "audit_review.py": "8a77f88f36599f823ae2fd481b0be8634f7cb90eb3715c8fdfe8d0b91405c180"
+  }
+}

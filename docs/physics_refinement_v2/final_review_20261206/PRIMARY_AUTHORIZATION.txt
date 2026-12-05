@@ -1,0 +1,158 @@
+# PRIMARY APEX — PHYSICS-REFINEMENT-V2 FINAL ENGINEERING REVIEW AND CONDITIONAL VERIFICATION
+
+**Decision: SUPPORT SCOPED FORMULATION SELECTION AND AUTHORIZE FINAL ENGINEERING REVIEW WITH CONDITIONAL FORMAL VERIFICATION**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Branch: `codex/physics-refinement-v2`
+
+Delivery:
+`48897b200e7218253b6cdd30527b9bcc4751844b`
+
+Proposed scientific source:
+`2d8697ed5ccb0decc8ec02979328808ae48e1c74`
+
+Historical frozen baseline:
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`
+
+## 1. Primary disposition
+
+Primary has reviewed the pushed gamma-2 results, freeze proposal, Verification plan and independent CACHE disposition.
+
+Support the following scientific selection:
+
+- Corrected front-force rotation.
+- Reduced Pacejka/circle tire formulation.
+- Unified SID-ready parameter interface.
+- Existing NMPC horizon, integration, weights and terminal penalty.
+- Existing nonlinear Architecture A delay predictor.
+- Existing 100 Hz TVLQR and packet authority.
+- Conservative 5 Hz enriched-reference configuration.
+- Representative gamma-2 10 Hz geometric-reference configuration.
+- Retained gamma-2 5 Hz geometric configuration as a feasible lower-computation alternative.
+
+The frequency selection is scoped to the tested operating conditions and does not constitute a physical deployment decision.
+
+No adaptive frequency or reference-selection architecture is authorized.
+
+## 2. Final independent Engineering Review
+
+Use a fresh-context reviewer who did not produce the racing results.
+
+Review:
+
+- `docs/physics_refinement_v2/gamma2_20261205/RESULTS.md`
+- `docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json`
+- `docs/physics_refinement_v2/gamma2_20261205/VERIFICATION_PLAN.md`
+- Exact executable identities, validation record and retained numerical evidence.
+
+Audit the approved P1/P2/P3 experiments and their complete retained histories.
+
+Confirm:
+
+- Common physical initialization and controller reset.
+- Two completed seam crossings per moving case.
+- Scientific, physical-domain, optimizer and completion gates.
+- Preservation of original numerical and physical observations.
+- Whole-run, individual-lap and sector-specific assessments.
+- Correct prediction metrics and coverage.
+- Proper separation of imposed availability and measured computation.
+- Original handoff authority and scheduling observations, including P3's urgent releases and skipped opportunity.
+- Preservation of all previous conservative and historical evidence.
+- Compliance with the approved 1 GiB aggregate resource ceiling.
+
+Assess whether the proposed scoped configuration is scientifically supported.
+
+Do not interpret the improved synthetic P2 performance as empirical tire-model accuracy on a common physical vehicle.
+
+Do not reopen previously accepted mathematical decisions without concrete evidence of a consequential inconsistency.
+
+## 3. Gamma-2 reference-generation disposition
+
+Retain the P4 prerequisite failure.
+
+The observed failure is an inadmissible nonlinear root-finding trial at approximately s=0.599858 m, with a_cmd approximately 2.389763 m/s² exceeding the 2 m/s² bound.
+
+This demonstrates failure of the current reference-generation method in this attempt. It does not establish nonexistence of an admissible solution.
+
+The accepted P4 disposition remains blocked/not run, with reference adoption inconclusive.
+
+Document constrained offline reconstruction as a possible future investigation.
+
+Do not retry CACHE, change its initial guess, redesign the generator, alter Planning speeds or execute P4.
+
+This unresolved optional capability does not prevent acceptance of the independently supported geometric-reference configuration.
+
+## 4. Conditional formal Verification
+
+If independent Engineering Review returns PASS, Primary authorizes immediate execution of the existing minimal formal Verification plan.
+
+No additional Primary approval round trip is required between Engineering Review PASS and the authorized Verification.
+
+Maintain distinct review and Verification dispositions.
+
+Use the exact proposed source and its bound configuration/test identities.
+
+Reuse previously reviewed and applicable evidence wherever its integrity and source binding are independently established.
+
+In particular, retain:
+
+- V2 mathematical consistency and independent NumPy/CasADi checks.
+- Numerical integration fidelity.
+- Optimizer admission and invalid-output checks.
+- Completion and scientific stopping contracts.
+- Conservative G5 recovery and E5/G10/D5/M5 results.
+- P1/P2/P3 representative racing evidence.
+- Parameter and reference-cache identities.
+- Gamma-2 CACHE failure evidence.
+
+Repeat only correctness checks whose applicability, integrity or affected behavior cannot be established.
+
+Document the reason for any repeated check before executing it.
+
+No replacement racing campaign is authorized.
+
+## 5. Final scientific release definition
+
+Confirm that the proposed frozen source can be independently identified and reconstructed using the existing source/configuration manifest.
+
+Distinguish the exact scientific executable from subsequent documentation/evidence delivery commits.
+
+Preserve both selected operating points without changing operational defaults or silently introducing adaptive selection.
+
+Confirm that the parameter interface provides explicit synthetic assumptions and future SID substitution requirements.
+
+Retain the existing deferred-modeling register, including drivetrain, actuator dynamics, load-transfer limitations and tire identification.
+
+The frozen candidate must not imply:
+
+- Physical parameter identification.
+- Measured real-time Raspberry Pi readiness.
+- Full operating-domain robustness.
+- Swept-body safety.
+- Recursive feasibility or formal closed-loop stability.
+- External Simulation or hardware integration completion.
+
+## 6. Stopping conditions
+
+If Engineering Review identifies a genuine blocker, stop with CHANGES_REQUIRED.
+
+If Engineering Review passes but Verification identifies a blocker, stop with the exact Verification finding.
+
+If both pass, deliver:
+
+1. Independent Engineering Review PASS.
+2. Formal Verification PASS.
+3. Exact verified scientific source and configuration identities.
+4. Final evidence manifest.
+5. Accepted scope and remaining limitations.
+6. Minimal freeze/promotion proposal.
+7. Exact recommended base for Computational Track A1.
+
+Stop at `VERIFIED_AWAITING_ACCEPTANCE`.
+
+Do not apply the scientific freeze or merge into the historical frozen release before Primary's final acceptance.
+
+Do not begin A1, solver optimization, physical-model redesign, additional numerical campaigns or external deployment.
+
+**The objective is to close Physics Refinement V2 using the scientific evidence already obtained, not generate another round of redundant experiments.**

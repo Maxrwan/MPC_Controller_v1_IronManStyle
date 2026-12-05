@@ -1,0 +1,177 @@
+{
+  "classification": "INDEPENDENT_ENGINEERING_REVIEW_OFFLINE_ONLY",
+  "recorded_at_utc": "2026-12-05T22:38:24.889540+00:00",
+  "reviewed_delivery": "48897b200e7218253b6cdd30527b9bcc4751844b",
+  "reviewed_scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "frozen_historical_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "source_bindings_verified_at_both_git_objects_and_current_files": 467,
+  "moving_provenance_bindings_match": true,
+  "p3_recurring_releases": 316,
+  "p3_urgent_releases": 6,
+  "p3_urgent_triggers": 6,
+  "p3_busy_triggers": 4,
+  "p3_immediate_urgent_releases": 2,
+  "trigger_release_pairs": [
+    {
+      "trigger": {
+        "time": 21.639999999998878,
+        "kind": "urgent_replan",
+        "busy": false
+      },
+      "release": {
+        "time": 21.639999999998878,
+        "plan_id": 109,
+        "urgent": true
+      },
+      "deferred_s": 0.0
+    },
+    {
+      "trigger": {
+        "time": 35.629999999998255,
+        "kind": "urgent_replan",
+        "busy": true
+      },
+      "release": {
+        "time": 35.64499999999824,
+        "plan_id": 180,
+        "urgent": true
+      },
+      "deferred_s": 0.014999999999986358
+    },
+    {
+      "trigger": {
+        "time": 52.82,
+        "kind": "urgent_replan",
+        "busy": true
+      },
+      "release": {
+        "time": 52.855000000000004,
+        "plan_id": 267,
+        "urgent": true
+      },
+      "deferred_s": 0.035000000000003695
+    },
+    {
+      "trigger": {
+        "time": 53.01,
+        "kind": "urgent_replan",
+        "busy": true
+      },
+      "release": {
+        "time": 53.025,
+        "plan_id": 269,
+        "urgent": true
+      },
+      "deferred_s": 0.015000000000000568
+    },
+    {
+      "trigger": {
+        "time": 53.21,
+        "kind": "urgent_replan",
+        "busy": true
+      },
+      "release": {
+        "time": 53.255,
+        "plan_id": 271,
+        "urgent": true
+      },
+      "deferred_s": 0.045000000000001705
+    },
+    {
+      "trigger": {
+        "time": 53.99,
+        "kind": "urgent_replan",
+        "busy": false
+      },
+      "release": {
+        "time": 53.99,
+        "plan_id": 275,
+        "urgent": true
+      },
+      "deferred_s": 0.0
+    }
+  ],
+  "p3_skipped_opportunities": [
+    {
+      "time": 54.0,
+      "reason": "planner_busy"
+    }
+  ],
+  "p3_complete_journal_records": 2154,
+  "p3_journal_record_kinds": {
+    "identity": 1,
+    "checkpoint": 252,
+    "preparation_started": 317,
+    "optimizer_output": 317,
+    "preparation": 317,
+    "legacy_A_release_context": 316,
+    "preparation_completion": 316,
+    "handoff": 316,
+    "termination": 1,
+    "worker_exit": 1
+  },
+  "p3_all_raw_arrays_reconcile": {
+    "states": 12477,
+    "controls": 6238,
+    "plans": 317,
+    "packets": 317,
+    "triggers": 6,
+    "fallbacks": 0,
+    "handoffs": 316,
+    "releases": 316,
+    "misses": 1,
+    "reserves": 12477,
+    "codriver_misses": 0
+  },
+  "verified_evidence_sha256": {
+    "docs/physics_refinement_v2/gamma2_20261205/RESULTS.md": {
+      "bytes": 17694,
+      "sha256": "b0f1af2dcf8824c179abbc928101a41cb37a16ca9d57f4e4d808248d82bde6a6"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/analysis.json": {
+      "bytes": 166521,
+      "sha256": "ee158199824106cd4a5718c8644a91ab8a834bd3180045ead5ee3f7c67606201"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json": {
+      "bytes": 56290,
+      "sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/VERIFICATION_PLAN.md": {
+      "bytes": 3758,
+      "sha256": "c6269788650da0f20f8c4dce687095c8146c1043b4f7426e00fe3180390da541"
+    },
+    "docs/physics_refinement_v2/gamma2_20261205/validation_record.json": {
+      "bytes": 21265,
+      "sha256": "5390d8ea0cb0a020686e47cc1adf30f836a7e82e86c43abf5065e0b01cddb93e"
+    },
+    "docs/physics_refinement_v2/FORMULATION.md": {
+      "bytes": 28118,
+      "sha256": "a027b1086df1af8d8216e321e3df45ec32a88e758c493969ccc46951aa444334"
+    },
+    "docs/CODEX_HANDOFF.md": {
+      "bytes": 92788,
+      "sha256": "a5229b31f9ddc3942b905ecb9b78c81d1b8c5afc44ad928ec60574a5e1fbf02f"
+    },
+    "src/apex/simulation/asynchronous.py": {
+      "bytes": 34340,
+      "sha256": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/raw.json": {
+      "bytes": 26749725,
+      "sha256": "0fe2a164f59cd0048876b57ea9e3438e20a88afde18481b90dca917a738fe016"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/preparation_journal.json": {
+      "bytes": 4014366,
+      "sha256": "dd96b9b10cb0b9c2a36ecf5dde60f843e00eb463b311c8e0f0f34a573d136bf5"
+    },
+    "results/physics_refinement_v2/gamma2_20261205/P3/execution.jsonl": {
+      "bytes": 38014296,
+      "sha256": "80f0f8a3fa6da87f419a11a893d93c6e74b6af4380c98c0fb99fa08c9e631a03"
+    }
+  },
+  "blocker": "RESULTS.md:203 reports two urgent releases; retained P3 history proves six (two immediate, four deferred).",
+  "disposition": "CHANGES_REQUIRED",
+  "formal_verification_performed": false,
+  "mathematical_or_scientific_execution_performed": false,
+  "remaining_review": "Stopped at genuine blocker per Primary instruction; full metric/archive/domain/preservation/resource assessment remains pending, with no PASS claimed."
+}

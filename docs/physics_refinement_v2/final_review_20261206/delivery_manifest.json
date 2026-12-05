@@ -1,0 +1,37 @@
+{
+  "disposition": "CHANGES_REQUIRED",
+  "reviewed_delivery": "48897b200e7218253b6cdd30527b9bcc4751844b",
+  "reviewed_scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "independent_review_receipt_sha256": "183c93a91ee71a9347bba929bc2183e1197a094751ac9349a8329025b13013bb",
+  "formal_verification_executed": false,
+  "conditional_verification_gate_open": false,
+  "source_bindings_unchanged": 467,
+  "original_reports_and_raw_evidence_unchanged_except_handoff_status": true,
+  "review_delivery_changes": "Independent review records, Primary authorization copy and top handoff status only; no candidate correction",
+  "artifacts": {
+    "docs/physics_refinement_v2/final_review_20261206/PRIMARY_AUTHORIZATION.txt": {
+      "bytes": 6786,
+      "sha256": "96990971cccf659a0387e9b005e0a29b02780e6944547dc2fde3cdddf0d9962d"
+    },
+    "docs/physics_refinement_v2/final_review_20261206/README.md": {
+      "bytes": 2277,
+      "sha256": "bf65cbe4be1c208f74f9d769330c993e66ec3c8fef7b4c0acd31027ffcf66057"
+    },
+    "docs/physics_refinement_v2/final_review_20261206/independent/REVIEW.md": {
+      "bytes": 5847,
+      "sha256": "b8cc8d051dde0af2325904739f0e3d099b8176b584d845387c1d428af536f02b"
+    },
+    "docs/physics_refinement_v2/final_review_20261206/independent/audit.json": {
+      "bytes": 5338,
+      "sha256": "0d3b0f6d9456e09d35991839da9279d20f3622d5ae9e70930bb499a953a4cf75"
+    },
+    "docs/physics_refinement_v2/final_review_20261206/independent/audit_review.py": {
+      "bytes": 7394,
+      "sha256": "8a77f88f36599f823ae2fd481b0be8634f7cb90eb3715c8fdfe8d0b91405c180"
+    },
+    "docs/physics_refinement_v2/final_review_20261206/independent/receipt.json": {
+      "bytes": 4894,
+      "sha256": "183c93a91ee71a9347bba929bc2183e1197a094751ac9349a8329025b13013bb"
+    }
+  }
+}

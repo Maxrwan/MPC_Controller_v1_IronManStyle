@@ -1,3 +1,27 @@
+# PHYSICS-REFINEMENT-V2 — final Engineering Review CHANGES_REQUIRED
+
+Fresh-context independent review of delivery48897b200e7218253b6cdd30527b9bcc4751844b
+and scientific source2d8697ed5ccb0decc8ec02979328808ae48e1c74 stopped at ER-01.
+The P3 narrative understates urgent releases: **six actual releases**, comprising
+**two immediate and four deferred** after busy triggers; original raw data and
+analysis.json retain six correctly. The count is misstated in original RESULTS:203,
+FORMULATION:41 and this handoff at line15 of the reviewed48897b2 revision.
+
+[Independent finding and exact identities](physics_refinement_v2/final_review_20261206/README.md).
+Minimum correction is consistent narrative reporting, preserving all source,
+metrics, raw histories and exits. No numerical rerun or generator redesign is needed.
+The remainder of independent review is explicitly incomplete; 467 identity checks
+and P3 reconciliation do not constitute full review PASS. Primary requires stopping
+on a genuine blocker. Formal Verification therefore **did not start** and its
+conditional gate remains closed. No freeze, promotion, A1 or deployment occurred.
+Stop at **CHANGES_REQUIRED**. Candidate source/scientific reports remain unchanged;
+this delivery retains the independent review and updates handoff status only.
+
+---
+
+Historical producer handoff below is retained verbatim. Its two-urgent-release
+statement is the reporting finding above, not the current review disposition.
+
 # PHYSICS-REFINEMENT-V2 — representative validation and closure proposal
 
 **WORK_COMPLETE_PENDING_REVIEW.** Fresh independent conservative PASS covers exact
