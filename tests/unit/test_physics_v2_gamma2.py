@@ -169,3 +169,116 @@ def test_actual_approved_composition_constructs_without_optimization_or_motion(
     folder.mkdir()
     with pytest.raises(ConstructionFinished):
         gamma2.moving(action, folder, plan)
+
+
+def test_reference_observation_distinguishes_completed_roots_and_dense_failure(tmp_path):
+    """Pure phase/location protocol fixture; no numerical model or generator executes."""
+    from physics_refinement_v2.gamma2 import _ReferenceObservation
+
+    observation = _ReferenceObservation(tmp_path, 2)
+    for point in [0.0, 0.1]:
+        observation.generation_start(point)
+        observation.generation_end(True)
+    reference, parameters, tire = object(), object(), object()
+    seen = []
+
+    def original(ref, p, t, points):
+        assert (ref, p, t) == (reference, parameters, tire)
+        for point in points:
+            seen.append(point)
+            if point == 0.05:
+                raise ValueError("injected diagnostic domain failure")
+
+    with pytest.raises(ValueError, match="injected diagnostic domain failure"):
+        observation.defects(
+            original, reference, parameters, tire, [0.0, 0.05, 0.1, 0.15], "enriched_defects"
+        )
+    snapshot = observation.summary()
+    assert seen == [0.0, 0.05]
+    assert snapshot["unattempted_grid_locations_censored"] is False
+    assert snapshot["unattempted_diagnostic_locations_censored"] is True
+    assert snapshot["location_coverage"]["generation"] == dict(
+        expected=2, started=2, completed=2, admissible=2
+    )
+    assert snapshot["location_coverage"]["enriched_defects"] == dict(
+        expected=4, started=2, completed=1
+    )
+    assert (
+        observation.failures[0]["phase"] == "enriched_defects"
+        and observation.failures[0]["s_m"] == 0.05
+    )
+    durable = json.loads((tmp_path / "reference_coverage.json").read_text())
+    assert durable["failures"] == observation.failures
+
+
+def test_reference_observer_preserves_return_and_identifies_geometric_phase(tmp_path):
+    from physics_refinement_v2.gamma2 import _ReferenceObservation
+
+    observation = _ReferenceObservation(tmp_path, 1)
+    result = object()
+    values = [0.0, 0.05]
+
+    def original(ref, p, t, points):
+        assert list(points) == values
+        return result
+
+    assert observation.defects(original, None, None, None, values, "geometric_defects") is result
+    assert observation.coverage["geometric_defects"] == dict(expected=2, started=2, completed=2)
+    observation.generation_start(0.0)
+    observation.failure(ValueError("injected root domain"), dict(s_m=0.0, trial_state=[1.0]))
+    assert observation.failures[-1]["phase"] == "generation"
+    assert observation.summary()["unattempted_grid_locations_censored"] is False
+
+
+def test_cache_assessment_retains_internal_dense_failure_without_mislabeling_roots(
+    tmp_path, monkeypatch
+):
+    """End-to-end metadata fixture; all root and diagnostic functions are protocol stubs."""
+    import numpy as np
+    from physics_refinement_v2 import gamma2
+
+    from apex.physics_v2 import reference as refmod
+
+    source = SimpleNamespace(length=0.8)
+    monkeypatch.setattr(gamma2, "require", lambda *a, **k: None)
+    monkeypatch.setattr(
+        gamma2, "inputs", lambda: (object(), object(), None, None, object(), source, None)
+    )
+
+    def root(fun, x0, **kwargs):
+        return SimpleNamespace(
+            success=True,
+            fun=np.zeros(2),
+            x=np.zeros(2),
+            message="protocol stub; no numerical solve",
+        )
+
+    def dense(ref, p, t, progress):
+        for point in progress:
+            if point == 0.05:
+                raise ValueError("injected post-root dense domain failure")
+
+    def preprocess(ref, p, t):
+        for s in [i * 0.1 for i in range(8)]:
+
+            def candidate(z):
+                return s
+
+            def residual(z):
+                return candidate(z)
+
+            refmod.least_squares(residual, np.zeros(2))
+        return refmod.defects(object(), p, t, np.array([0.0, 0.05, 0.1, 0.15]))
+
+    monkeypatch.setattr(refmod, "least_squares", root)
+    monkeypatch.setattr(refmod, "defects", dense)
+    monkeypatch.setattr(refmod, "preprocess", preprocess)
+    result = gamma2.cache_attempt(tmp_path, {})
+    assert result["pass_gate"] is False
+    assert result["attempted_locations"] == 8
+    assert result["unattempted_grid_locations_censored"] is False
+    assert result["unattempted_diagnostic_locations_censored"] is True
+    assert result["infeasible_locations"][0]["phase"] == "enriched_defects"
+    assert result["infeasible_locations"][0]["s_m"] == 0.05
+    assert result["location_coverage"]["generation"]["admissible"] == 8
+    assert refmod.least_squares is root and refmod.defects is dense

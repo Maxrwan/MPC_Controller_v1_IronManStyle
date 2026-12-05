@@ -51,10 +51,26 @@ Correctness evidence: initial44 passed, then30 affected checks after the final
 resource-monitor changes (counts overlap). The current8-test module adds actual
 P1/P2/P3 construction probes with solve, preprocess, plant step and runner.run
 explicitly forbidden; all8 pass under pre-import native SINGLE. Pre-recorded
-source/invocation manifests and live exclusion records are retained. Actual closed
+source/invocation manifests and live exclusion records are retained. The subsequent
+11-test module passed in 21.01 s after the independent readiness finding below;
+it includes the same construction probes and three diagnostic-observation checks.
+Actual closed
 CACHE entry was also checked with NumPy/SciPy/CasADi/pandas imports forbidden and
 denied before any worker, guard, cache or numerical bootstrap. Ruff/diff checks pass.
 No racing, reference-generation or physical experiment is represented by these tests.
+
+The initial readiness review of `45dbee00193436cbe048500494e79970b26fbfd5`
+identified a blocking evidence defect: an internal dense-diagnostic failure after
+completed roots lost its phase/location and incorrectly censored the generation
+grid. The [original finding](readiness_independent/initial_45dbee_finding.json)
+is preserved. The successor adds a cache-only phase/location observer around the
+unchanged root and defect functions. Generation and each diagnostic phase have
+separate started/completed counts; encountered failures are durable immediately.
+Dense diagnostic progress is checkpointed every 32 locations, so abrupt termination
+can leave at most that interval unconfirmed. No numerical source, scalar order,
+solver call, root acceptance criterion or diagnostic value is changed. The exact
+successor still requires independent readiness PASS; the initial finding is not
+itself resolved by producer checks.
 
 Readiness sequence: reviewer inspects this exact source/conditions first. Upon PASS,
 only CACHE is activated, once. Then reviewer independently dispositions its actual

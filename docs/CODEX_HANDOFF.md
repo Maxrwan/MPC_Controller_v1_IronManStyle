@@ -11,6 +11,10 @@ journal cap512 MiB, free floor1 GiB and wall limits remain. The common Planning-
 s_abs=0 state, exact Performance V1 source, SID V2 parameters, old admission wrapper,
 timing/quality/completion and whole-run plus individual-lap metrics are bound.
 Focused checks pass, including optimizer-free actual construction of P1/P2/P3.
+The initial readiness candidate 45dbee had an independently reproduced cache evidence
+blocker; its finding is retained. A targeted phase/location and true coverage observer
+corrects it without changing numerical methods; all 11 affected checks pass. The
+successor remains pending independent readiness PASS.
 All cache/motion entries remain closed until targeted independent readiness.
 No gamma-2 cache or moving case has begun. No math, solver, predictor, horizon,
 controller tuning, hardware or deployment change is authorized.

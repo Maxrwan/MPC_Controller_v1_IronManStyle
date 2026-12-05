@@ -98,8 +98,15 @@ against those fixed physical/feasibility gates rather than a retrospective score
 After independent readiness of this source, run **one** gamma-2 CACHE attempt in a
 fresh bounded worker. Call the unchanged existing V2 `preprocess` method, with its
 original grid, root solver, bounds/tolerances, continuation guesses and defect scales.
-The only wrapper records each attempted location/solver result without changing its
-inputs/returns. No speed/path/tire tuning or second generation attempt is authorized.
+The wrapper records each attempted root location/solver result and observes the
+unchanged internal enriched/geometric dense diagnostic iterators without changing
+their inputs/returns, scalar order or numerical values. It distinguishes generation,
+internal enriched/geometric defects, post-return feasibility and seam consistency.
+Each phase retains started/completed coverage; generation also retains admissible
+roots. Failures are persisted immediately. Dense progress checkpoints every 32
+locations bound unconfirmed progress after abrupt termination; no unconfirmed point
+is credited as completed. No speed/path/tire tuning or second generation attempt is
+authorized.
 
 Require >=30% normalized full-channel defect reduction, physical feasibility,
 steering rate<=1 rad/s and periodic value/derivative seam consistency. The existing

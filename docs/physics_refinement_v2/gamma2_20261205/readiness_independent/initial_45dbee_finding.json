@@ -1,0 +1,20 @@
+{
+  "reviewed_revision": "45dbee00193436cbe048500494e79970b26fbfd5",
+  "disposition": "CORRECTION_REQUIRED",
+  "classification": "STANDARD_LIBRARY_EXTRACTED_PROTOCOL_FIXTURE_NO_NUMERICAL_EXECUTION",
+  "source_function": "cache_attempt",
+  "synthetic_generator_roots_completed": 2,
+  "synthetic_failure_phase": "post-root internal dense defects",
+  "observed_assessment": {
+    "pass_gate": false,
+    "status": "NOT_RUN_INFEASIBLE",
+    "error_type": "ValueError",
+    "error": "synthetic post-root dense diagnostic domain failure",
+    "infeasible_locations": [],
+    "attempted_locations": 2,
+    "unattempted_grid_locations_censored": true,
+    "limitation": "Unchanged generator fails fast; no retry or invented diagnostics for untested locations."
+  },
+  "actual_defect": "Encountered diagnostic location/phase absent; completed generation grid inaccurately marked unattempted",
+  "needed_correction": "Nonmutating phase/location observer preserving dense failure and true attempted/unattempted generation and diagnostic coverage"
+}

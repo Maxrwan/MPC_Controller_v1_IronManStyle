@@ -30,6 +30,101 @@ def inputs():
     return p, tire, data, key, track, source, initial
 
 
+class _ReferenceObservation:
+    """Gamma-2 cache-only location/phase evidence; never changes diagnostic values."""
+
+    def __init__(self, folder, generation_points):
+        self.folder, self.phase, self.s = folder, "generation", None
+        self.failures = []
+        self.coverage = {
+            phase: dict(expected=count, started=0, completed=0)
+            for phase, count in [
+                ("generation", generation_points),
+                ("enriched_defects", 2 * generation_points),
+                ("geometric_defects", 2 * generation_points),
+                ("post_return_feasibility", 2 * generation_points),
+            ]
+        }
+        self.coverage["generation"]["admissible"] = 0
+        self.persist()
+
+    def persist(self):
+        atomic_json(
+            self.folder / "reference_coverage.json",
+            dict(
+                phase=self.phase,
+                s_m=self.s,
+                coverage=self.coverage,
+                failures=self.failures,
+                diagnostic_checkpoint_stride_locations=32,
+            ),
+        )
+
+    def generation_start(self, s):
+        self.phase, self.s = "generation", float(s)
+        self.coverage["generation"]["started"] += 1
+        self.persist()
+
+    def generation_end(self, admissible):
+        row = self.coverage["generation"]
+        row["completed"] += 1
+        row["admissible"] += bool(admissible)
+        if row["admissible"] == row["expected"]:
+            self.phase, self.s = "cache_construction", None
+
+    def violation(self, details):
+        self.failures.append({**details, "phase": self.phase, "s_m": self.s})
+        self.persist()
+
+    def failure(self, error, details=None):
+        details = dict(details or {})
+        details.update(error_type=type(error).__name__, reason=str(error))
+        if (
+            self.failures
+            and self.failures[-1]["phase"] == self.phase
+            and self.failures[-1]["s_m"] == self.s
+        ):
+            self.failures[-1].update(details)
+            self.persist()
+        else:
+            self.violation(details)
+
+    def locations(self, phase, progress):
+        self.phase, self.s = phase, None
+        row = self.coverage[phase]
+        row["expected"] = len(progress)
+        self.persist()
+        for s in progress:
+            self.s = float(s)
+            row["started"] += 1
+            if row["started"] % 32 == 1:
+                self.persist()
+            yield s  # Preserve the original scalar, order and diagnostic call count.
+            row["completed"] += 1
+        self.phase, self.s = phase + "_aggregation", None
+        self.persist()
+
+    def defects(self, original, reference, parameters, tire, progress, phase):
+        try:
+            return original(reference, parameters, tire, self.locations(phase, progress))
+        except ValueError as error:
+            self.failure(error)
+            raise
+
+    def summary(self):
+        generation = self.coverage["generation"]
+        return dict(
+            location_coverage=self.coverage,
+            unattempted_grid_locations_censored=generation["started"] < generation["expected"],
+            unattempted_diagnostic_locations_censored=any(
+                row["started"] < row["expected"]
+                for phase, row in self.coverage.items()
+                if phase != "generation"
+            ),
+            terminal_observation_phase=self.phase,
+        )
+
+
 def cache_attempt(folder, contract):
     require("CACHE", folder, worker=True)
     import numpy as np
@@ -38,12 +133,14 @@ def cache_attempt(folder, contract):
 
     p, tire, _, _, track, source, _ = inputs()
     log = []
-    failed = []
+    observation = _ReferenceObservation(folder, max(8, int(np.ceil(source.length / 0.1))))
     original = refmod.least_squares
+    original_defects = refmod.defects
 
     def observed(fun, x0, **kwargs):
         candidate = inspect.getclosurevars(fun).nonlocals["candidate"]
         progress = float(inspect.getclosurevars(candidate).nonlocals["s"])
+        observation.generation_start(progress)
         row = dict(s_m=progress, initial_guess=np.asarray(x0).tolist())
         log.append(row)
 
@@ -58,7 +155,7 @@ def cache_attempt(folder, contract):
                     trial_state=x.tolist(),
                     trial_control=u.tolist(),
                 )
-                failed.append(dict(row))
+                observation.failure(error, dict(row))
                 raise
 
         try:
@@ -69,21 +166,32 @@ def cache_attempt(folder, contract):
                 solution=answer.x.tolist(),
                 message=str(answer.message),
             )
-            if not answer.success or max(abs(answer.fun)) > 1e-7:
-                failed.append(dict(row))
+            admissible = bool(answer.success and max(abs(answer.fun)) <= 1e-7)
+            if not admissible:
+                observation.violation(
+                    dict(kind="quasi_steady_root_criterion", root_result=dict(row))
+                )
+            observation.generation_end(admissible)
             return answer
         finally:
             atomic_json(folder / "location_attempts.json", log)
 
     refmod.least_squares = observed
+
+    def observed_defects(reference, parameters, tire_config, progress):
+        phase = "geometric_defects" if reference is source else "enriched_defects"
+        return observation.defects(
+            original_defects, reference, parameters, tire_config, progress, phase
+        )
+
+    refmod.defects = observed_defects
     try:
         enriched = refmod.preprocess(source, p, tire)
         enriched.save(folder / "cache.json")
-        violations = []
         grid = np.asarray(enriched.payload["s_m"])
         dense = np.sort(np.r_[grid[:-1], (grid[:-1] + grid[1:]) / 2])
         plant = refmod.DynamicBicycleV2(p, track, tire_physics=tire)
-        for s in dense:
+        for s in observation.locations("post_return_feasibility", dense):
             try:
                 x, u = refmod.reference_state(enriched, p, float(s))
                 dx = plant.derivative(x, u)
@@ -96,9 +204,9 @@ def cache_attempt(folder, contract):
                     or max(diag.front_combined_utilization, diag.rear_combined_utilization)
                     > 1 + 1e-12
                 ):
-                    violations.append(
+                    observation.violation(
                         dict(
-                            s_m=float(s),
+                            kind="steering_rate_or_utilization_constraint",
                             steering_rate_radps=float(rate),
                             utilization=max(
                                 diag.front_combined_utilization, diag.rear_combined_utilization
@@ -106,7 +214,8 @@ def cache_attempt(folder, contract):
                         )
                     )
             except ValueError as error:
-                violations.append(dict(s_m=float(s), reason=str(error)))
+                observation.failure(error)
+        observation.phase, observation.s = "seam_consistency", None
         seam = dict(
             value=float(np.max(abs(enriched.spline(0) - enriched.spline(track.length)))),
             derivative=float(np.max(abs(enriched.spline(0, 1) - enriched.spline(track.length, 1)))),
@@ -115,7 +224,7 @@ def cache_attempt(folder, contract):
         passed = bool(
             enriched.payload["mathematical_gate_pass"]
             and geometric_defect > 0
-            and not violations
+            and not observation.failures
             and seam["value"] <= 1e-12
             and seam["derivative"] <= 1e-12
         )
@@ -128,19 +237,20 @@ def cache_attempt(folder, contract):
             geometric_diagnostics=enriched.payload["geometric_diagnostics"],
             defect_ratio=enriched.payload["defect_ratio"],
             seam=seam,
-            infeasible_locations=violations,
+            infeasible_locations=observation.failures,
             attempted_locations=len(log),
-            unattempted_grid_locations_censored=False,
+            **observation.summary(),
         )
     except ValueError as error:
+        observation.failure(error)
         result = dict(
             pass_gate=False,
             status="NOT_RUN_INFEASIBLE",
             error_type=type(error).__name__,
             error=str(error),
-            infeasible_locations=failed,
+            infeasible_locations=observation.failures,
             attempted_locations=len(log),
-            unattempted_grid_locations_censored=True,
+            **observation.summary(),
             limitation=(
                 "Unchanged generator fails fast; no retry or invented "
                 "diagnostics for untested locations."
@@ -148,6 +258,8 @@ def cache_attempt(folder, contract):
         )
     finally:
         refmod.least_squares = original
+        refmod.defects = original_defects
+        observation.persist()
     atomic_json(folder / "assessment.json", result)
     return result
 
