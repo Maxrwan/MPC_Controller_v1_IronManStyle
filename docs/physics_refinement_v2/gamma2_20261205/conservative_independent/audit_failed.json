@@ -1,0 +1,8 @@
+{
+  "error_type": "ValueError",
+  "error": "could not convert string to float: 'long_straight'",
+  "prior_checks": 2188,
+  "disposition": "SUPERSEDED_AUDIT_DEVELOPMENT_ERROR_NOT_SCIENTIFIC_FAILURE",
+  "accepted_result": "audit.json",
+  "prior_development_assumption": "Original frozen tree comparison initially omitted already-reviewed shared orchestration extensions; fixed by explicit path inventory."
+}

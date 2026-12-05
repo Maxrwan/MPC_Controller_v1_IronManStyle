@@ -1,0 +1,486 @@
+{
+  "reviewed_revision": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+  "executable_revision": "35437a4203d73251535816253bbb42fb04e8c75c",
+  "original_G5_executable": "223c32efc81289791639df33e0c5caf3c4a7aa29",
+  "disposition": "PASS",
+  "checked_at_utc": "2026-12-05T11:32:03.318373+00:00",
+  "execution": "NONE; standard library retained-data and source-identity audit only",
+  "sources_verified": 475,
+  "legacy_frozen_source_count": 167,
+  "explicit_changed_frozen_paths": [
+    "src/apex/control/mpc/controller.py",
+    "src/apex/control/mpc/preview.py",
+    "src/apex/control/mpc/problem.py",
+    "src/apex/control/mpc/symbolic_model.py",
+    "src/apex/control/trajectory/planner.py",
+    "src/apex/models/vehicle/dynamic_bicycle.py",
+    "src/apex/simulation/asynchronous.py"
+  ],
+  "protected_members_verified": 17,
+  "historical_archives_verified": 3,
+  "archives": [
+    {
+      "path": "docs/physics_refinement_v2/execution_20261204/numerical_evidence.tar.gz",
+      "sha256": "532598538c3a96469a5751efec2e2cc17edad0a2de04442556e76ebaf33b1c24",
+      "verified_members": 38
+    },
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/continuation_evidence.tar.gz",
+      "sha256": "8821468076226c8f93b78b1a5da08673292bba0b6ea4394a4c3cf75ea44ac9bd",
+      "verified_members": 99
+    }
+  ],
+  "cases": {
+    "G5": {
+      "full_laps": 1,
+      "crossing_times_s": [
+        59.43552728324454
+      ],
+      "end_time_s": 59.44,
+      "recorded_state_count": 11888,
+      "checkpoint_records": 1729,
+      "accepted_packets": 297,
+      "eligible_node4_count": 295,
+      "exclusions": [
+        {
+          "plan_id": 295,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.46
+        },
+        {
+          "plan_id": 296,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.660000000000004
+        },
+        {
+          "plan_id": 297,
+          "packet_status": "pending",
+          "reason": "pending_packet",
+          "target_time": 59.86
+        }
+      ],
+      "coverage": [
+        32,
+        49,
+        33,
+        34,
+        33,
+        44,
+        35,
+        35
+      ],
+      "rms_ey_epsi_vx": [
+        0.007803541611370471,
+        0.017089852078616106,
+        0.08090400639885299
+      ],
+      "six_channel_prediction_rms": {
+        "vx": 0.01144100551049573,
+        "vy": 0.004776847305801635,
+        "r": 0.055677669730385584,
+        "e_psi": 0.005885318477992808,
+        "s_abs": 0.0019465198937180525,
+        "e_y": 0.0018680897898421971
+      },
+      "mean_iterations": 8.348993288590604,
+      "preparation_count": 298,
+      "pending_ids": [
+        297
+      ],
+      "min_clearance_m": 0.3275408912890545,
+      "min_front_load_N": 9.649234728130384,
+      "min_rear_load_N": 9.522521228280919,
+      "min_frenet_denominator": 0.7989591762505281,
+      "front_peak_utilization": 0.3591243870634537,
+      "rear_peak_utilization": 0.2893274633584465,
+      "max_slack_m": 9.091758107187171e-11,
+      "max_primal_violation": 8.467392953459552e-08,
+      "min_reserve_s": 0.545,
+      "max_steering_rate_radps": 1.0000000000000004,
+      "max_prediction_error_reconstruction_difference": 1.3877787807814457e-17,
+      "actual_preparation_mean_s": 0.057264730587499896,
+      "actual_prep_over60ms": 64,
+      "tracker_over10ms": 1,
+      "original_worker_returncode": 1,
+      "max_force_balance_residual_N": 4.440892098500626e-16,
+      "max_front_rotation_residual_N": 0.0,
+      "max_body_acceleration_residual_mps2": 2.220446049250313e-16
+    },
+    "E5": {
+      "full_laps": 1,
+      "crossing_times_s": [
+        59.652337994125446
+      ],
+      "end_time_s": 59.655,
+      "recorded_state_count": 11931,
+      "checkpoint_records": 1735,
+      "accepted_packets": 298,
+      "eligible_node4_count": 296,
+      "exclusions": [
+        {
+          "plan_id": 296,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.660000000000004
+        },
+        {
+          "plan_id": 297,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.86
+        },
+        {
+          "plan_id": 298,
+          "packet_status": "pending",
+          "reason": "pending_packet",
+          "target_time": 60.06
+        }
+      ],
+      "coverage": [
+        32,
+        50,
+        32,
+        35,
+        32,
+        45,
+        35,
+        35
+      ],
+      "rms_ey_epsi_vx": [
+        0.0029477996577205574,
+        0.003343771796541366,
+        0.013106477985622813
+      ],
+      "six_channel_prediction_rms": {
+        "vx": 0.002371345093272987,
+        "vy": 0.00300222047829343,
+        "r": 0.03670347143514537,
+        "e_psi": 0.004828566902585269,
+        "s_abs": 0.001331151507926484,
+        "e_y": 0.001599506498182462
+      },
+      "mean_iterations": 8.478260869565217,
+      "preparation_count": 299,
+      "pending_ids": [
+        298
+      ],
+      "min_clearance_m": 0.3292209458716089,
+      "min_front_load_N": 9.685848238151499,
+      "min_rear_load_N": 9.587597225148363,
+      "min_frenet_denominator": 0.7940902151135212,
+      "front_peak_utilization": 0.2758112911621274,
+      "rear_peak_utilization": 0.20440270711358777,
+      "max_slack_m": 9.091859947165772e-11,
+      "max_primal_violation": 4.45429872986125e-08,
+      "min_reserve_s": 0.545,
+      "max_steering_rate_radps": 1.0000000000000004,
+      "max_prediction_error_reconstruction_difference": 2.168404344971009e-19,
+      "actual_preparation_mean_s": 0.056778020381788884,
+      "actual_prep_over60ms": 72,
+      "tracker_over10ms": 1,
+      "original_worker_returncode": 0,
+      "max_force_balance_residual_N": 4.440892098500626e-16,
+      "max_front_rotation_residual_N": 0.0,
+      "max_body_acceleration_residual_mps2": 2.220446049250313e-16
+    },
+    "G10": {
+      "full_laps": 1,
+      "crossing_times_s": [
+        59.46340046176052
+      ],
+      "end_time_s": 59.465,
+      "recorded_state_count": 11893,
+      "checkpoint_records": 3216,
+      "accepted_packets": 595,
+      "eligible_node4_count": 591,
+      "exclusions": [
+        {
+          "plan_id": 591,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.56
+        },
+        {
+          "plan_id": 592,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.660000000000004
+        },
+        {
+          "plan_id": 593,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.760000000000005
+        },
+        {
+          "plan_id": 594,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 59.86
+        }
+      ],
+      "coverage": [
+        64,
+        98,
+        65,
+        69,
+        65,
+        88,
+        71,
+        71
+      ],
+      "rms_ey_epsi_vx": [
+        0.00757931029869961,
+        0.017011600910909554,
+        0.07929018759973931
+      ],
+      "six_channel_prediction_rms": {
+        "vx": 0.015427320497339463,
+        "vy": 0.005286045644753546,
+        "r": 0.06287598986673497,
+        "e_psi": 0.005433709766786888,
+        "s_abs": 0.0023079370372749786,
+        "e_y": 0.0017741461581221123
+      },
+      "mean_iterations": 8.294117647058824,
+      "preparation_count": 595,
+      "pending_ids": [],
+      "min_clearance_m": 0.32553207175531396,
+      "min_front_load_N": 9.64479790348983,
+      "min_rear_load_N": 9.535805585111797,
+      "min_frenet_denominator": 0.7971865293745433,
+      "front_peak_utilization": 0.3789585053201035,
+      "rear_peak_utilization": 0.29917452309400727,
+      "max_slack_m": 9.091759578695158e-11,
+      "max_primal_violation": 9.273075640692241e-08,
+      "min_reserve_s": 0.645,
+      "max_steering_rate_radps": 1.0000000000000029,
+      "max_prediction_error_reconstruction_difference": 2.168404344971009e-19,
+      "actual_preparation_mean_s": 0.05631603613625938,
+      "actual_prep_over60ms": 104,
+      "tracker_over10ms": 1,
+      "original_worker_returncode": 0,
+      "max_force_balance_residual_N": 4.440892098500626e-16,
+      "max_front_rotation_residual_N": 0.0,
+      "max_body_acceleration_residual_mps2": 2.220446049250313e-16
+    },
+    "D5": {
+      "full_laps": 0,
+      "crossing_times_s": [],
+      "end_time_s": 5.999999999999893,
+      "recorded_state_count": 1200,
+      "checkpoint_records": 178,
+      "accepted_packets": 30,
+      "eligible_node4_count": 28,
+      "exclusions": [
+        {
+          "plan_id": 28,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 6.059999999999902
+        },
+        {
+          "plan_id": 29,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 6.259999999999898
+        }
+      ],
+      "coverage": [
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rms_ey_epsi_vx": [
+        0.007932623202654483,
+        0.006278935656397206,
+        0.04051128241430108
+      ],
+      "six_channel_prediction_rms": {
+        "vx": 0.007631185949102211,
+        "vy": 0.000638424475498828,
+        "r": 0.017359089545333398,
+        "e_psi": 0.006021102485014729,
+        "s_abs": 0.000801102948954942,
+        "e_y": 0.008258054595666689
+      },
+      "mean_iterations": 7.633333333333334,
+      "preparation_count": 30,
+      "pending_ids": [],
+      "min_clearance_m": 0.4328404959272588,
+      "min_front_load_N": 9.73373053000938,
+      "min_rear_load_N": 9.676269456827391,
+      "min_frenet_denominator": 0.9989426665575462,
+      "front_peak_utilization": 0.17281532286702495,
+      "rear_peak_utilization": 0.1629202712552332,
+      "max_slack_m": 9.091537300607918e-11,
+      "max_primal_violation": 7.12075590159067e-09,
+      "min_reserve_s": 0.545,
+      "max_steering_rate_radps": 1.0,
+      "max_prediction_error_reconstruction_difference": 0.0,
+      "actual_preparation_mean_s": 0.052816826400521676,
+      "actual_prep_over60ms": 1,
+      "tracker_over10ms": 0,
+      "original_worker_returncode": 0,
+      "max_force_balance_residual_N": 2.220446049250313e-16,
+      "max_front_rotation_residual_N": 0.0,
+      "max_body_acceleration_residual_mps2": 1.1102230246251565e-16
+    },
+    "M5": {
+      "full_laps": 0,
+      "crossing_times_s": [],
+      "end_time_s": 5.999999999999893,
+      "recorded_state_count": 1200,
+      "checkpoint_records": 178,
+      "accepted_packets": 30,
+      "eligible_node4_count": 28,
+      "exclusions": [
+        {
+          "plan_id": 28,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 6.059999999999902
+        },
+        {
+          "plan_id": 29,
+          "packet_status": "accepted",
+          "reason": "post_termination_or_unrecorded_target",
+          "target_time": 6.259999999999898
+        }
+      ],
+      "coverage": [
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rms_ey_epsi_vx": [
+        0.0005015377113650063,
+        0.002030547739926367,
+        0.04091393684353454
+      ],
+      "six_channel_prediction_rms": {
+        "vx": 0.007477902727405334,
+        "vy": 0.0027015042214299035,
+        "r": 0.012521996752414392,
+        "e_psi": 0.0011444283947302928,
+        "s_abs": 0.0007121599352679804,
+        "e_y": 0.0003881841355569947
+      },
+      "mean_iterations": 7.633333333333334,
+      "preparation_count": 30,
+      "pending_ids": [],
+      "min_clearance_m": 0.4324114223059619,
+      "min_front_load_N": 9.733248895144833,
+      "min_rear_load_N": 9.67637684215595,
+      "min_frenet_denominator": 0.9998987440631575,
+      "front_peak_utilization": 0.18966151203673381,
+      "rear_peak_utilization": 0.1649648632256528,
+      "max_slack_m": 9.09153597895991e-11,
+      "max_primal_violation": 6.961579479547453e-09,
+      "min_reserve_s": 0.545,
+      "max_steering_rate_radps": 1.0,
+      "max_prediction_error_reconstruction_difference": 0.0,
+      "actual_preparation_mean_s": 0.05286520980055987,
+      "actual_prep_over60ms": 1,
+      "tracker_over10ms": 0,
+      "original_worker_returncode": 0,
+      "max_force_balance_residual_N": 2.220446049250313e-16,
+      "max_front_rotation_residual_N": 0.0,
+      "max_body_acceleration_residual_mps2": 1.1102230246251565e-16
+    }
+  },
+  "enrichment_relative_improvements": {
+    "lateral_rms": 0.6222484860687686,
+    "prediction_rms": 0.14377429453346735,
+    "iterations_mean": -0.015483014119949614
+  },
+  "frequency_relative_improvements": {
+    "lateral_rms": 0.028734557184155466,
+    "prediction_rms": 0.05028860616385069,
+    "iterations_mean": 0.006572725553243711
+  },
+  "robustness": {
+    "D5": {
+      "maximum_abs_difference": {
+        "vx": 0.0014576970082216256,
+        "vy": 0.003908463935546699,
+        "r": 0.06718565892492637,
+        "e_psi": 0.025559842536162947,
+        "s_abs": 0.002195914102221863,
+        "e_y": 0.04
+      },
+      "rms_difference": {
+        "vx": 0.0004615062169609586,
+        "vy": 0.0006810381362855227,
+        "r": 0.013674895486999794,
+        "e_psi": 0.006281628445615826,
+        "s_abs": 0.001831678866686097,
+        "e_y": 0.007652360567454937
+      },
+      "terminal_difference": {
+        "vx": -0.0003660947046739693,
+        "vy": 3.344022357648941e-06,
+        "r": 0.00023645088287702065,
+        "e_psi": 5.341571628614261e-05,
+        "s_abs": 0.001958621554166484,
+        "e_y": 2.4575925220702774e-05
+      },
+      "baseline_prefix_tracking_rms": [
+        0.0004960804689384637,
+        0.0010976978731993391,
+        0.040809076939486585
+      ],
+      "recovery_time_s": null,
+      "recovery_disposition": "UNQUANTIFIED_WITHIN_BOUNDED_WINDOW_NO_PREDEFINED_SETTLING_BAND"
+    },
+    "M5": {
+      "maximum_abs_difference": {
+        "vx": 0.0017410779716620084,
+        "vy": 0.010887049968879216,
+        "r": 0.025787668519629436,
+        "e_psi": 0.003816850157654539,
+        "s_abs": 0.001831156178079496,
+        "e_y": 0.0005294153164839693
+      },
+      "rms_difference": {
+        "vx": 0.0005638719020293519,
+        "vy": 0.003011479424821044,
+        "r": 0.0038930425516292607,
+        "e_psi": 0.001059546099652522,
+        "s_abs": 0.0016141100058942928,
+        "e_y": 0.00016432056991263637
+      },
+      "terminal_difference": {
+        "vx": 0.00025106024275567407,
+        "vy": -0.0020769538896916054,
+        "r": 0.0017406657556939265,
+        "e_psi": 0.0006962042391611689,
+        "s_abs": -0.0016498246795038085,
+        "e_y": -8.313545290569626e-05
+      },
+      "baseline_prefix_tracking_rms": [
+        0.0004960804689384637,
+        0.0010976978731993391,
+        0.040809076939486585
+      ],
+      "recovery_time_s": null,
+      "recovery_disposition": "NOT_APPLICABLE_CONTINUOUS_MISMATCH"
+    }
+  },
+  "conservative_cache_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+  "conservative_cache_payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+  "cache_defect_ratio": 0.14459995726642483,
+  "checks_passed": 58813
+}

@@ -1,0 +1,77 @@
+# Representative racing preparation — targeted readiness review
+
+Status: WORK_COMPLETE_PENDING_READINESS_REVIEW. No gamma-2 cache generation or
+moving case has run. The containing commit is the exact readiness candidate.
+
+Primary [authorized](PRIMARY_AUTHORIZATION.txt) targeted conservative confirmation
+and conditional minimum P1/P2/P3/conditional P4 execution. The fresh-context
+[conservative PASS](conservative_independent/REVIEW.md) on exact
+`c19d98c01c90ee5b16cc8e41d2c82b4addd56001` independently confirms 475 bindings,
+137 archive members, 7,036 checkpoint records and 7,428 individual prediction-channel
+errors. No conservative experiment was rerun. Original G5 failure/recovered acceptance
+and earlier procedural issues remain visible.
+
+The original 512 MiB output budget could not retain the planned matrix. Primary's
+[resource-only amendment](RESOURCE_APPROVAL.txt) approves 1 GiB aggregate, retaining
+512 MiB per journal, existing wall limits and the 1 GiB free-disk floor. The parent
+checks disk/output throughout its polling loop and records every disk sample/minimum.
+A 5 GiB pre-dispatch reservation covers future raw, temporary, archive and Git
+packaging plus the unchanged floor; actual free space exceeds this substantially.
+
+[Execution contract](EXECUTION_CONTRACT.md) fixes the exact gamma-2 source, common
+zero-progress state, reset semantics, timing, two-crossing/80 s completion,
+historical quality gates and before-data metric/coverage/adoption policies.
+The exact new initial identity is in [the derivation](initial_state_derivation.json).
+One configuration sampling attempt was preflight-blocked; it performed no numerical
+initialization. It was retained and only attempted again after the competing process
+exited. The successful derivation was pure Planning/configuration sampling.
+
+Implementation is one closed fixed-action gamma-2 wrapper plus a small contract
+and assessment module. It reuses the reviewed supervisor, partial recorder,
+completion checker, strict runner, admission, predictor, models, TVLQR and reference
+generator. No general-purpose experiment framework or mathematical change.
+`run.py` adds only optional aggregate ceiling and continuous-polled disk monitoring;
+default aggregate/journal ceilings remain the old 512 MiB. Gamma-2 alone passes 1 GiB.
+
+P1 uses historical Performance V1 vehicle values and exact historical NMPC options,
+with separately labeled existing admission/type/injection wrappers. P2/P3/P4 use
+the unchanged authoritative SID-ready V2 registry. [Preservation](preservation.json)
+and [compatibility diff](V1_COMPATIBILITY_DIFF.patch) retain baseline48adbdf and all
+17 protected V2 members/three older archives. No physical coefficients, solver,
+controller targets, horizon, weights, integration or terminal policy changed.
+
+The original geometric/body-speed source and all five Planning constituents are
+bound. Data collection retains original optimizer decisions before packet/gain work,
+all physical/authority checkpoints and original packets. Historical A forecast
+reconstruction uses captured actual tracker.previous, without altering the A
+predictor or injecting the committed prefix. All six original fourth-step errors
+and unavailable/censored targets are retained. No pure-model-accuracy inference.
+
+Correctness evidence: initial44 passed, then30 affected checks after the final
+resource-monitor changes (counts overlap). The current8-test module adds actual
+P1/P2/P3 construction probes with solve, preprocess, plant step and runner.run
+explicitly forbidden; all8 pass under pre-import native SINGLE. Pre-recorded
+source/invocation manifests and live exclusion records are retained. Actual closed
+CACHE entry was also checked with NumPy/SciPy/CasADi/pandas imports forbidden and
+denied before any worker, guard, cache or numerical bootstrap. Ruff/diff checks pass.
+No racing, reference-generation or physical experiment is represented by these tests.
+
+Readiness sequence: reviewer inspects this exact source/conditions first. Upon PASS,
+only CACHE is activated, once. Then reviewer independently dispositions its actual
+assessment/cache identities (including any infeasible/censored outcome) before
+moving cases. P4 stays blocked if its prerequisite fails; satisfactory P1/P2/P3
+remain independently useful. Every moving predecessor requires original successful
+summary/completed/reconciliation/worker exit; no failed moving case is retried or
+relocated. Pure export failure must use separately reviewed offline recovery.
+
+Review receipt requirements: disposition, exact reviewed_revision and a nonempty
+`execution_source_sha256` snapshot covering the prepared runtime/code/config/test
+files (exclude only the mutable authorization plan itself). The [snapshot](execution_source_snapshot.json)
+is provided. Numerical motion receipt must additionally bind
+`cache_assessment_sha256` and `cache_observation_accepted=true`. These are specific
+conditional receipts, not blanket authority. Current execution_authorized is false.
+
+After applicable PASS, complete the authorized bounded cases and formulation closure,
+retaining every negative result. Stop at WORK_COMPLETE_PENDING_REVIEW. No automatic
+freeze, A1, solver/predictor optimization, controller retuning, physical ID, hardware
+or external deployment is authorized.

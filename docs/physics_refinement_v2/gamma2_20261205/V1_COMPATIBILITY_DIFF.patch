@@ -1,0 +1,185 @@
+diff --git a/src/apex/control/mpc/controller.py b/src/apex/control/mpc/controller.py
+index 494dec4..f667273 100644
+--- a/src/apex/control/mpc/controller.py
++++ b/src/apex/control/mpc/controller.py
+@@ -1,11 +1,13 @@
+ """Tracking NMPC orchestration; no physical plant object is owned or called."""
+ 
++from copy import deepcopy
+ from dataclasses import replace
+ from time import perf_counter
+ 
+ import numpy as np
+ 
+ from apex.control.baseline import BaselineController, ConstantSpeed
++from apex.control.mpc.admission import admit_optimizer_output
+ from apex.control.mpc.cost import TerminalSchedule
+ from apex.control.mpc.preview import make_preview
+ from apex.control.mpc.problem import MPCConfig, MPCProblem
+@@ -125,42 +127,31 @@ class MPCController:
+             "solver_statistics": stats,
+         }
+         if result.success and result.solution is not None:
+-            try:
+-                z = np.asarray(result.solution, dtype=float).ravel()
+-            except (TypeError, ValueError):
+-                z = np.array([])
+-            # Independently validate injected solver output; don't trust success alone.
+-            if z.shape == self.problem.lbx.shape and np.isfinite(z).all():
+-                _, g = self.problem.evaluate(z, request.parameters)
+-                g = np.asarray(g).ravel()
+-                valid = (
+-                    np.isfinite(g).all()
+-                    and np.all(g >= self.problem.lbg - 1e-6)
+-                    and np.all(g <= self.problem.ubg + 1e-6)
+-                    and np.all(z >= self.problem.lbx - 1e-8)
+-                    and np.all(z <= self.problem.ubx + 1e-8)
++            z, admission = admit_optimizer_output(
++                self.problem, result.solution, request.parameters, x, preview
++            )
++            self.last_diagnostics["optimizer_output_admission"] = admission
++            if z is not None:
++                self.solution = tuple(a.copy() for a in self.problem.unpack(z))
++                states, controls, slacks = self.solution
++                self.last_prediction.update(
++                    states=states.tolist(), controls=controls.tolist(), slacks=slacks.tolist()
++                )
++                self.last_diagnostics.update(
++                    objective_components=dict(
++                        zip(
++                            self.problem.component_names,
++                            np.asarray(self.problem.evaluate_components(z, request.parameters))
++                            .ravel()
++                            .tolist(),
++                        )
++                    ),
++                    max_slack=float(slacks.max()),
++                    slack_sum=float(slacks.sum()),
++                    nonzero_slack=bool(np.any(slacks > 0)),
+                 )
+-                if valid:
+-                    self.solution = tuple(a.copy() for a in self.problem.unpack(z))
+-                    states, controls, slacks = self.solution
+-                    self.last_prediction.update(
+-                        states=states.tolist(), controls=controls.tolist(), slacks=slacks.tolist()
+-                    )
+-                    self.last_diagnostics.update(
+-                        objective_components=dict(
+-                            zip(
+-                                self.problem.component_names,
+-                                np.asarray(self.problem.evaluate_components(z, request.parameters))
+-                                .ravel()
+-                                .tolist(),
+-                            )
+-                        ),
+-                        max_slack=float(slacks.max()),
+-                        slack_sum=float(slacks.sum()),
+-                        nonzero_slack=bool(np.any(slacks > 0)),
+-                    )
+-                    self._finish_timing(compute_start, post_start)
+-                    return controls[:, 0].copy()
++                self._finish_timing(compute_start, post_start)
++                return controls[:, 0].copy()
+         if result.success:
+             self.last_diagnostics.update(success=False, status="Rejected_invalid_optimizer_result")
+         self.solution = None
+@@ -206,7 +197,8 @@ class MPCController:
+         if self.problem.model.longitudinal_domain is not None:
+             utilization = np.asarray(self.problem.model.longitudinal_domain(command))
+             if not np.isfinite(utilization).all() or np.any(
+-                abs(utilization) > 1 - LONGITUDINAL_MARGIN
++                abs(utilization)
++                > 1 - getattr(self.problem.model, "longitudinal_margin", LONGITUDINAL_MARGIN)
+             ):
+                 raise ControllerApplicationError(
+                     "Application longitudinal force violates grip domain"
+@@ -215,7 +207,10 @@ class MPCController:
+         return command
+ 
+     def diagnostics(self):
+-        return dict(self.last_diagnostics)
++        result = dict(self.last_diagnostics)
++        if "optimizer_output_admission" in result:
++            result["optimizer_output_admission"] = deepcopy(result["optimizer_output_admission"])
++        return result
+ 
+ 
+ def make_mpc(
+diff --git a/src/apex/control/mpc/problem.py b/src/apex/control/mpc/problem.py
+index 5d6bd8c..a5fe067 100644
+--- a/src/apex/control/mpc/problem.py
++++ b/src/apex/control/mpc/problem.py
+@@ -59,7 +59,7 @@ class MPCConfig:
+ 
+ 
+ class MPCProblem:
+-    def __init__(self, parameters, config=MPCConfig()):
++    def __init__(self, parameters, config=MPCConfig(), *, prediction_model=None):
+         construction_start = perf_counter()
+         self.parameters, self.config = parameters, config
+         for field in (
+@@ -70,7 +70,16 @@ class MPCProblem:
+         ):
+             if getattr(parameters, field) is None:
+                 raise ValueError(f"MPC requires configured {field}")
+-        self.model = SymbolicBicycle(parameters, config.tire_physics)
++        if prediction_model is None and not isinstance(config.tire_physics, TirePhysics):
++            raise ValueError("Experimental tires require an explicit independent prediction model")
++        self.model = (
++            SymbolicBicycle(parameters, config.tire_physics)
++            if prediction_model is None
++            else prediction_model
++        )
++        if self.model.parameters != parameters or self.model.tire_physics != config.tire_physics:
++            raise ValueError("Injected prediction model/configuration mismatch")
++        longitudinal_margin = getattr(self.model, "longitudinal_margin", LONGITUDINAL_MARGIN)
+         self.transition = self.model.rk4(config.dt, config.substeps)
+         n = config.horizon
+         x = ca.MX.sym("X", 6, n + 1)
+@@ -144,8 +153,8 @@ class MPCProblem:
+             if self.model.longitudinal_domain is not None:
+                 bounded(
+                     self.model.longitudinal_domain(u[:, k]),
+-                    -(1 - LONGITUDINAL_MARGIN),
+-                    1 - LONGITUDINAL_MARGIN,
++                    -(1 - longitudinal_margin),
++                    1 - longitudinal_margin,
+                 )
+             next_state, stages = self.transition(x[:, k], u[:, k], preview[0, k])
+             equalities.append(x[:, k + 1] - next_state)
+@@ -183,7 +192,8 @@ class MPCProblem:
+             limit = (
+                 parameters.tire_road_friction_coefficient
+                 * STANDARD_GRAVITY
+-                * (1 - LONGITUDINAL_MARGIN)
++                * (1 - longitudinal_margin)
++                * getattr(self.model, "longitudinal_box_scale", 1.0)
+             )
+             ul[1, :] = np.maximum(ul[1, :], -limit)
+             uu[1, :] = np.minimum(uu[1, :], limit)
+diff --git a/src/apex/control/mpc/symbolic_model.py b/src/apex/control/mpc/symbolic_model.py
+index d97e9fa..70241bd 100644
+--- a/src/apex/control/mpc/symbolic_model.py
++++ b/src/apex/control/mpc/symbolic_model.py
+@@ -11,6 +11,8 @@ from apex.state import StateIndex as S
+ 
+ class SymbolicBicycle:
+     def __init__(self, parameters: VehicleParameters, tire_physics=TirePhysics()):
++        if not isinstance(tire_physics, TirePhysics):
++            raise ValueError("Legacy prediction requires legacy TirePhysics; inject the V2 model")
+         parameters.validate_for_dynamic()
+         self.parameters = p = parameters
+         self.tire_physics = tire_physics
+diff --git a/src/apex/models/vehicle/dynamic_bicycle.py b/src/apex/models/vehicle/dynamic_bicycle.py
+index 127dab4..fb5725f 100644
+--- a/src/apex/models/vehicle/dynamic_bicycle.py
++++ b/src/apex/models/vehicle/dynamic_bicycle.py
+@@ -86,6 +86,8 @@ class DynamicBicycle:
+         tire_physics: TirePhysics = TirePhysics(),
+         force_allocation=None,
+     ) -> None:
++        if not isinstance(tire_physics, TirePhysics):
++            raise ValueError("Legacy plant requires legacy TirePhysics; use an explicit V2 plant")
+         parameters.validate_for_dynamic()
+         if not isfinite(default_dt) or default_dt <= 0:
+             raise ModelValidationError("default_dt must be finite and positive")

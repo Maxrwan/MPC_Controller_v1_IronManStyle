@@ -1,0 +1,93 @@
+{
+  "schema": "apex.physics-v2.conservative-evidence-independent-review/1",
+  "disposition": "PASS",
+  "reviewed_revision": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+  "reviewed_branch": "codex/physics-refinement-v2",
+  "remaining_case_executable": "35437a4203d73251535816253bbb42fb04e8c75c",
+  "original_G5_executable": "223c32efc81289791639df33e0c5caf3c4a7aa29",
+  "independently_reviewed_recovery_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "frozen_historical_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "reviewer": "/root/conservative_evidence_review",
+  "producer_implementation_participation": false,
+  "recorded_at_utc": "2026-12-05T11:33:56.550473+00:00",
+  "authorization": {
+    "path": "/Users/marwansaber/.codex/attachments/bfb5caed-381f-478f-9203-9cf1caf20ca1/Pasted text.txt",
+    "section": 2,
+    "sha256": "3f9f366d51e90f04119da30f4fd24e491bf6ef9d8cceffc48e0c5fd6c01171fe"
+  },
+  "scope": [
+    "exact executable/configuration and reference identities",
+    "all five conservative completion/physical/evidence gates",
+    "original G5 failed export and independently accepted offline recovery",
+    "common physical initialization and controlled timing",
+    "matched G5/E5 adoption metrics, complete native prediction coverage and censoring",
+    "G5/G10 frequency comparison",
+    "bounded D5/M5 observations and limitations",
+    "historical evidence and protected mathematical source preservation"
+  ],
+  "no_scientific_execution": true,
+  "no_tests_or_heavy_numerical_imports": true,
+  "no_G5_rerun": true,
+  "no_gamma2_execution": true,
+  "blockers": [],
+  "independent_checks": {
+    "activated_bindings": 475,
+    "protected_members": 17,
+    "historical_archives": 3,
+    "original_archive_members": 38,
+    "continuation_archive_members": 99,
+    "journal_records": 7036,
+    "individual_prediction_channel_errors": 7428,
+    "max_prediction_reconstruction_difference": 1.3877787807814457e-17,
+    "tracking_reconstruction": "independent standard-library periodic cubic interpolation and original time quadrature",
+    "original_worker_returncodes": {
+      "G5": 1,
+      "E5": 0,
+      "G10": 0,
+      "D5": 0,
+      "M5": 0
+    },
+    "all_case_completion_physical_evidence_gates": true
+  },
+  "adoption": {
+    "disposition": "PASS_FOR_EXACT_CONSERVATIVE_SYNTHETIC_CONFIGURATION",
+    "relative_improvements": {
+      "lateral_rms": 0.6222484860687686,
+      "prediction_rms": 0.14377429453346735,
+      "iterations_mean": -0.015483014119949614
+    },
+    "cache_file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+    "cache_payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+    "no_gamma2_extension": true
+  },
+  "frequency_relative_improvements": {
+    "lateral_rms": 0.028734557184155466,
+    "prediction_rms": 0.05028860616385069,
+    "iterations_mean": 0.006572725553243711
+  },
+  "report_and_evidence_sha256": {
+    "docs/physics_refinement_v2/recovery_20261205/RESULTS.md": "8f06a6e25ab9f14c272075664e62ac833b245002da22fe69d403444a52f13575",
+    "docs/physics_refinement_v2/recovery_20261205/validation_record.json": "198f4384cb4f9af4da45df3fe5d090e09a75b5a6cc39e40190ffea767c108333",
+    "docs/physics_refinement_v2/execution_20261204/numerical_evidence.tar.gz": "532598538c3a96469a5751efec2e2cc17edad0a2de04442556e76ebaf33b1c24",
+    "docs/physics_refinement_v2/recovery_20261205/continuation_evidence.tar.gz": "8821468076226c8f93b78b1a5da08673292bba0b6ea4394a4c3cf75ea44ac9bd",
+    "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json": "efb75f05309a739cb31c173f50834263bb0d170fa246a57a238bc5fbd3eb0b7c",
+    "docs/physics_refinement_v2/recovery_20261205/independent/REVIEW.md": "28084bbf2627a1953ad3b006188a786d815ea27fd9646a88c90b44a309935b88",
+    "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json": "01aa1cb5542502d02413bcfd81f7152c268522301ad3784be9eaf4eda0ecd6d6"
+  },
+  "artifact_sha256": {
+    "REVIEW.md": "870c77b7a4c4b68097baccbe8a95f9647336b57f0b92b969a3de7e417753fd8a",
+    "audit.json": "27fd352e9d31af78854e8155f4ddd95077935e469e3c3784b7d593e87c12ffd3",
+    "audit_source.py": "915dac4adfc1ab7d251116d387acabd79c57e89d32aeeb27ed20789d1fd4c461",
+    "audit_failed.json": "6656145c8ec60f9f6c647ba0e50694228906a39d12ffc9ffe3cc582a2fbfe679"
+  },
+  "limitations": [
+    "Targeted Engineering Review; formal Verification and scientific freeze remain separate.",
+    "Original G5 export failure and worker exit 1 remain preserved; independent recovery is a separate accepted offline assessment.",
+    "Earlier preflight/test procedural failures and 9.42s overlap remain disclosed, with no timing qualification.",
+    "Single synthetic lap per full-lap condition; realized closed-loop prediction includes feedback and subsequent replans.",
+    "Controlled 60ms availability/zero tracker latency; measured host overruns and instrumentation overhead remain descriptive.",
+    "D5/M5 cover only first-sector six-second windows; D5 settling time unavailable, M5 recovery not applicable.",
+    "No hardware/Pi/WCET/near-limit/physical-vehicle/Track A1 acceptance; gamma2 readiness and its own cache feasibility remain separate."
+  ],
+  "reviewed_runtime_source_edits": false
+}

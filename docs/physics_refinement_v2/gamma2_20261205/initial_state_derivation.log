@@ -1,0 +1,33 @@
+{
+  "state_order": [
+    "vx",
+    "vy",
+    "r",
+    "e_psi",
+    "s_abs",
+    "e_y"
+  ],
+  "state_units": [
+    "m/s",
+    "m/s",
+    "rad/s",
+    "rad",
+    "m",
+    "m"
+  ],
+  "state": [
+    5.26953050918,
+    0.0,
+    1.1130095439223733,
+    -0.09678921322589984,
+    0.0,
+    -0.0815680079953
+  ],
+  "previous_control": [
+    0.0,
+    0.0
+  ],
+  "source": "unchanged Performance Synthetic V1 gamma_2p000 Planning geometric state at s_abs=0; common across all laws/references",
+  "id": "dc47ced1cb8e6b01537b893877c33f89170317dc325b59f654420591a0160659"
+}
+Planning/configuration sampling only; no optimizer, preprocessing or propagation

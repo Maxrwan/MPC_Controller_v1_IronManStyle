@@ -14,17 +14,19 @@ from threading_study.config import ROOT, environment
 from physics_refinement_v2.evidence import MAX_OUTPUT_BYTES, atomic_json, inspect_journal
 
 
-def preflight(root=ROOT):
+def preflight(root=ROOT, *, aggregate_limit=None):
     """Mandatory checks raise before guard acquisition or any worker dispatch."""
     import psutil
 
     root = Path(root)
+    if aggregate_limit is None:
+        aggregate_limit = MAX_OUTPUT_BYTES
     if shutil.disk_usage(root).free < 2**30:
         raise ValueError("1GiB disk floor")
     output_bytes = sum(
         p.stat().st_size for p in (root / "results/physics_refinement_v2").rglob("*") if p.is_file()
     )
-    if output_bytes > MAX_OUTPUT_BYTES:
+    if output_bytes > aggregate_limit:
         raise ValueError("Aggregate output budget exceeded before dispatch")
     inventory = subprocess.check_output(
         ["git", "worktree", "list", "--porcelain"], cwd=root, text=True
@@ -68,14 +70,27 @@ def preflight(root=ROOT):
         worktrees_checked=[str(p) for p in sorted(roots)],
         explicit_inactive_fixtures=inactive,
         task_output_bytes=output_bytes,
+        aggregate_output_limit_bytes=aggregate_limit,
         free_bytes=shutil.disk_usage(root).free,
         competing_processes=[],
     )
 
 
-def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None):
+def supervise(
+    command,
+    *,
+    folder,
+    timeout,
+    cwd=None,
+    env=None,
+    output_root=None,
+    aggregate_limit=None,
+    minimum_free_bytes=2**30,
+):
     """Testable with a nonnumerical child. This function does not authorize a case."""
     folder = Path(folder)
+    if aggregate_limit is None:
+        aggregate_limit = MAX_OUTPUT_BYTES
     marker = folder.with_name(folder.name + ".supervisor.json")
     log = folder.with_name(folder.name + ".worker.log")
     if marker.exists() or log.exists():
@@ -84,6 +99,15 @@ def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None)
     grace = min(1.0, timeout / 10)
     process, reason, killed = None, "worker_exit", False
     error = None
+    free_observations = []
+
+    def disk_available():
+        if output_root is None:
+            return True
+        free = shutil.disk_usage(output_root).free
+        free_observations.append(dict(wall_s=monotonic() - start, free_bytes=free))
+        return free >= minimum_free_bytes
+
     with log.open("xb") as stream:
         try:
             process = subprocess.Popen(
@@ -94,10 +118,13 @@ def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None)
                 if remaining <= grace:
                     reason = "supervisor_timeout"
                     break
+                if not disk_available():
+                    reason = "free_disk_floor_exceeded"
+                    break
                 if (
                     output_root is not None
                     and sum(p.stat().st_size for p in Path(output_root).rglob("*") if p.is_file())
-                    > MAX_OUTPUT_BYTES
+                    > aggregate_limit
                 ):
                     reason = "output_budget_exceeded"
                     break
@@ -121,9 +148,11 @@ def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None)
     if (
         output_root is not None
         and sum(p.stat().st_size for p in Path(output_root).rglob("*") if p.is_file())
-        > MAX_OUTPUT_BYTES
+        > aggregate_limit
     ):
         reason = "output_budget_exceeded"
+    if not disk_available():
+        reason = "free_disk_floor_exceeded"
     try:
         persisted = inspect_journal(folder)
         persisted.pop("records")
@@ -137,6 +166,12 @@ def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None)
         forced_kill=killed,
         wall_s=monotonic() - start,
         wall_limit_s=timeout,
+        aggregate_output_limit_bytes=aggregate_limit,
+        minimum_free_disk_bytes=minimum_free_bytes,
+        disk_free_observations=free_observations,
+        minimum_observed_free_disk_bytes=(
+            min(item["free_bytes"] for item in free_observations) if free_observations else None
+        ),
         shutdown_reserve_s=grace,
         persisted_evidence=persisted,
         # Parent cannot assert that unpersisted/in-flight observations survived.

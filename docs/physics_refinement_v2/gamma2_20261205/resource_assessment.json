@@ -1,0 +1,22 @@
+{
+  "existing_task_bytes": 288573769,
+  "disk_free_bytes": 11883057152,
+  "cases": {
+    "E5": {
+      "bytes": 78307604,
+      "physical_duration_s": 59.655,
+      "preparations": 299
+    },
+    "G10": {
+      "bytes": 111109106,
+      "physical_duration_s": 59.465,
+      "preparations": 595
+    }
+  },
+  "estimate_60s_four_cases_bytes": 381738438.0532804,
+  "estimate_80s_four_cases_bytes": 508984584.0710406,
+  "projected_total_60s_bytes": 670312207.0532804,
+  "projected_total_80s_bytes": 797558353.0710406,
+  "existing_budget_bytes": 536870912,
+  "proposed_aggregate_budget_bytes": 1073741824
+}

@@ -1,0 +1,16 @@
+{
+  "recorded_before_start_utc": "2026-12-05T11:38:34.116904+00:00",
+  "base_revision": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+  "dirty_preparation_snapshot": true,
+  "source_sha256": {
+    "scripts/physics_refinement_v2/run.py": "7f77a11ca8ca1201ae79020f7cb602d038b64b3795c076e5cba90bcc332df06f",
+    "scripts/physics_refinement_v2/gamma2.py": "fcde80165fba4cfc8e88a99eba057e53bbfa87443d59ebe49b32b7ae8226ce4a",
+    "scripts/physics_refinement_v2/gamma2_contract.py": "208b1969badf245c8a80ad4d24c35938023a6855ef577c4378524c8d91e96a04",
+    "scripts/physics_refinement_v2/gamma2_metrics.py": "4236a536c54e746eb3355f20b47402042fcbbf51d210c5a4f1fa8b1d0923cf10",
+    "tests/unit/test_physics_v2_gamma2.py": "661c838c54612aef086750905b001d2773a6378a776fbd9c8b0e4bb5ea0657a9",
+    "tests/unit/test_physics_v2_recovery.py": "0709961c6b26890628e9b8a192123cadd4e34ff18a40dde097f94df57474cd9a",
+    "tests/unit/test_physics_v2_failure_evidence.py": "f26962d446ebb9de9b7066d83b9e4d92e28eb504eaddaefb723794a6dc305bec",
+    "tests/unit/test_physics_v2_completion.py": "e07f12d32d56303078a6abfabf1da6abb2f0ea83c24f90d6a274c70cf357f3e5"
+  },
+  "command": "VECLIB_MAXIMUM_THREADS=1 PYTHONPATH=scripts:src <retained-python> -m pytest -q tests/unit/test_physics_v2_gamma2.py tests/unit/test_physics_v2_recovery.py tests/unit/test_physics_v2_failure_evidence.py tests/unit/test_physics_v2_completion.py"
+}

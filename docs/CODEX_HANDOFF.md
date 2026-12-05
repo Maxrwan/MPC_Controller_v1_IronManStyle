@@ -1,3 +1,22 @@
+# PHYSICS-REFINEMENT-V2 — representative racing readiness pending
+
+Primary authorizes conditional gamma-2 P1/P2/P3 and P4 after independent conservative
+confirmation and targeted readiness. Fresh conservative PASS confirms exact c19d98c,
+all five cases and the reported adoption/coverage calculations, with original G5
+failure and prior limitations preserved. No conservative experiment was repeated.
+
+[Gamma-2 prepared contract and evidence](physics_refinement_v2/gamma2_20261205/WORK.md).
+Primary separately approved aggregate output ceiling 1 GiB for this assignment only;
+journal cap512 MiB, free floor1 GiB and wall limits remain. The common Planning-derived
+s_abs=0 state, exact Performance V1 source, SID V2 parameters, old admission wrapper,
+timing/quality/completion and whole-run plus individual-lap metrics are bound.
+Focused checks pass, including optimizer-free actual construction of P1/P2/P3.
+All cache/motion entries remain closed until targeted independent readiness.
+No gamma-2 cache or moving case has begun. No math, solver, predictor, horizon,
+controller tuning, hardware or deployment change is authorized.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — recovered and completed conservative program
 
 **WORK_COMPLETE_PENDING_REVIEW.** Minimal correction independently accepted at

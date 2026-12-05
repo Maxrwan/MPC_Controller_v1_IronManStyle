@@ -1,0 +1,325 @@
+# PRIMARY APEX — PHYSICS-REFINEMENT-V2 REPRESENTATIVE RACING VALIDATION AND FORMULATION CLOSURE
+
+**Decision: ACCEPT CONSERVATIVE RESULTS AT PRIMARY REPORT-REVIEW LEVEL AND AUTHORIZE TARGETED INDEPENDENT REVIEW WITH CONDITIONAL GAMMA-2 EXECUTION**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Branch: `codex/physics-refinement-v2`
+
+Current delivery:
+
+`c19d98c01c90ee5b16cc8e41d2c82b4addd56001`
+
+Remaining conservative-case executable:
+
+`35437a4203d73251535816253bbb42fb04e8c75c`
+
+Independently reviewed export/preflight correction:
+
+`a21a32541b6cbbe3be6e3cfc4fcac486755b568a`
+
+Frozen historical scientific baseline:
+
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`
+
+## 1. Primary disposition
+
+Primary has reviewed the pushed conservative results.
+
+Accept the following findings at report-review level:
+
+- G5 successfully recovered through independently accepted offline assessment.
+- E5, G10, D5 and M5 completed their prescribed coverage and passed their scientific/evidence gates.
+- Offline reference enrichment satisfies the predeclared conservative adoption criteria.
+- The conservative 5 Hz operating point remains scientifically promising.
+- The bounded disturbance and mismatch observations are favorable within their tested scope.
+
+Support adoption of the exact enriched reference for the validated conservative synthetic configuration, subject to independent evidence confirmation.
+
+Do not automatically extend that adoption to gamma-2, hardware or other Planning trajectories.
+
+No conservative case is to be rerun.
+
+The objective of this assignment is to complete the minimum representative racing investigation required before proposing the Physics Refinement V2 scientific freeze.
+
+## 2. Targeted independent review of conservative evidence
+
+Use a fresh-context reviewer who did not produce the conservative results.
+
+Inspect:
+
+`docs/physics_refinement_v2/recovery_20261205/RESULTS.md`
+
+and its associated validation record, continuation archive, original G5 archive and independent recovery receipt.
+
+Verify:
+
+- Exact executable and configuration identities.
+- Completion, physical-domain and evidence gates for all five cases.
+- Preservation of the original G5 failure and separately accepted recovery.
+- Common physical initialization and controlled timing.
+- Matched G5/E5 adoption calculations and prediction coverage.
+- G5/G10 frequency comparison.
+- D5/M5 diagnostic observations and limitations.
+- Preservation of historical evidence and frozen scientific mathematics.
+
+Audit the existing retained data without rerunning the experiments.
+
+Do not restart the complete mathematical or infrastructure review.
+
+The earlier procedural test/preflight issues must remain visible, but do not repeat valid physical experiments solely because their timing evidence is descriptive.
+
+If the independent assessment identifies a genuine blocking scientific inconsistency, stop and report it.
+
+If PASS is obtained, proceed directly to the bounded gamma-2 program below. No additional Primary round trip is required.
+
+## 3. Representative racing configuration
+
+Use the exact previously prepared gamma-2 protocol in:
+
+`docs/physics_refinement_v2/corrective/EXECUTION_PROTOCOL.md`
+
+Use the original Performance Synthetic V1 Planning package:
+
+`configs/planning/task007b/gamma_2p000`
+
+Bind its manifest, reference CSV, serialized speed polynomial, track source and validation identities.
+
+Retain its advisory feasibility warnings.
+
+Do not substitute another gamma-2 reference package or regenerate Planning's speed profile.
+
+Prepare one common Planning-derived physical initial state at s_abs=0.
+
+Reset controller, tracker, warm-start, buffer, estimator and packet state independently for each case.
+
+Retain the existing gated synthetic startup convention and common preceding command.
+
+Label these experiments as new controlled reconstructions, not exact reproduction of the historical s=1 initialization.
+
+## 4. Authorized comparison matrix
+
+P1 — Legacy Performance Synthetic V1 vehicle/tire mathematics, geometric reference, 10 Hz.
+
+P2 — Revised Physics V2 mathematics, geometric reference, 10 Hz.
+
+P3 — Revised Physics V2 mathematics, geometric reference, 5 Hz.
+
+P4 — Revised Physics V2 mathematics, enriched reference, 5 Hz, conditional on successful offline feasibility and scientific prerequisites.
+
+Use the reviewed optimizer admission mechanism consistently across both scientific versions.
+
+Keep the historical V1 release immutable. Any compatibility wrapper must be separately identified and must not silently change V1 mathematics.
+
+Require two completed seam crossings per moving case, with the existing 80-second physical ceiling.
+
+Retain one startup lap and one subsequent full lap. Report both individually.
+
+Preserve:
+
+- Controlled per-release preparation availability pattern 35/55/45/25 ms.
+- Imposed tracker latency of 5 ms.
+- Existing trajectory reserve and handoff rules.
+- Existing scientific slack gate of 1e-6 m.
+- Existing force, physical-domain, input and solver validity requirements.
+- Independent NumPy plant and CasADi prediction implementations.
+- Existing numerical integration and controller configurations.
+
+P1/P2 must use matched release and availability conditions.
+
+P2/P3 compare distinct release-frequency operating points; do not claim identical physical timing histories.
+
+Do not add further matrix combinations without a consequential scientific reason.
+
+## 5. Gamma-2 offline reference feasibility
+
+Use the already implemented V2 reference-generation method.
+
+Authorize generation of one separately identified enriched gamma-2 cache for the unchanged Planning line and body-speed profile.
+
+Do not reuse the conservative cache.
+
+Bind the exact model, vehicle, tire, Planning and preprocessing identities.
+
+Apply the existing mathematical prerequisite:
+
+- At least 30% reduction in normalized full-channel dynamics-defect RMS.
+- Physical feasibility.
+- Steering-rate limit of 1 rad/s.
+- Required periodic value and derivative seam consistency.
+
+Report every infeasible location and the responsible physical or numerical constraint if generation fails.
+
+If the enriched reference does not satisfy its prerequisites, P4 must remain NOT_RUN_INFEASIBLE or otherwise appropriately blocked.
+
+Do not lower Planning speed, change the racing line, tune tire coefficients or redesign the reference generator to obtain a favorable result.
+
+An unsuccessful P4 prerequisite does not invalidate independently satisfactory P1/P2/P3 evidence.
+
+## 6. Preparation and independent execution readiness
+
+Implement only the minimum composition, configuration and execution bindings necessary for the approved matrix.
+
+Reuse the reviewed conservative execution infrastructure wherever applicable.
+
+Do not create another general-purpose experimental framework.
+
+Before motion:
+
+- Establish case-specific completion and scientific criteria.
+- Preserve strict failure/censoring rules.
+- Confirm exact V1/V2 source and parameter bindings.
+- Confirm the common initialization.
+- Confirm offline cache identity for P4.
+- Define matched full-lap and subsequent-lap comparisons.
+- Identify all historical Performance V1 quality criteria applicable to the reconstructed experiment.
+- Do not invent retrospective numerical acceptance thresholds.
+
+Have the fresh-context reviewer inspect the minimal execution implementation and approved conditions before numerical dispatch.
+
+This targeted readiness review may be included in the same assignment.
+
+Upon PASS, execute without another Primary authorization round trip.
+
+## 7. Execution policy
+
+Use fresh serialized SINGLE workers and mandatory preflight checks.
+
+No overlapping numerical campaign, correctness-test workload or reporting process that could invalidate timing observations.
+
+Preserve the existing per-case wall limits and resource ceilings. Check aggregate storage feasibility before dispatch; if the original budget is insufficient for the required retained evidence, stop for a bounded resource disposition rather than silently deleting evidence.
+
+Use fresh case identities and preserve all previous results.
+
+Proceed P1, P2, P3, then conditional P4, subject to applicable predecessor and scientific gates.
+
+Stop on genuine optimizer/model failure, invalid handoff, unexpected fallback, physical-domain violation, prohibited slack or insufficient required lap coverage.
+
+Do not automatically retry.
+
+If P1 fails, do not present P2 as a valid matched improvement over an incomplete baseline.
+
+If a later case fails, retain every completed earlier case. Do not rerun successful cases.
+
+For a purely postprocessing failure with complete reconciled physical evidence, prefer offline recovery. Do not repeat the physical experiment. Any correction must preserve the approved metrics and receive targeted independent review before continuation.
+
+## 8. Scientific assessment
+
+Report separately:
+
+### P1 versus P2 — Effect of revised physics
+
+Determine whether the revised force rotation and reduced Pacejka/circle formulation support representative racing without unacceptable degradation.
+
+Examine tracking, lap performance, steering activity, sideslip, yaw response, tire utilization, prediction error, feasibility and solver effort.
+
+Note that the respective synthetic plants differ. This comparison evaluates complete controller/model configurations, not empirical tire-model accuracy on a common physical vehicle.
+
+### P2 versus P3 — Effect of planner frequency
+
+Determine whether 5 Hz preserves satisfactory racing performance, trajectory reserve, command continuity and feasibility.
+
+Report actual preparation counts, optimizer effort and descriptive computation.
+
+### P3 versus P4 — Effect of reference enrichment
+
+Apply the existing 10% improvement / maximum 10% degradation rule using:
+
+- Lateral tracking RMS.
+- Accepted original fourth-step lateral prediction RMS.
+- Mean optimizer iterations.
+
+Preserve all original metric definitions, startup inclusion, denominator policy, censoring and coverage requirements.
+
+Report heading and velocity comparisons with explicit acknowledgment of changed nominal dynamic references.
+
+Do not interpret improvement relative to different body-heading references as an identical-target heading comparison.
+
+## 9. Required evidence
+
+Retain:
+
+- Both individual lap times and completed coverage.
+- Full-lap and subsequent-lap tracking metrics.
+- Six-channel prediction errors.
+- Individual and peak tire utilization.
+- Physical and model-domain observations.
+- Constraint/slack compliance.
+- Steering and acceleration limits.
+- Solver iterations and residuals.
+- Handoff events and trajectory reserve.
+- Sector-specific behavior, including cornering and transitions.
+- Actual preparation and tracker computation.
+- Instrumentation and evidence-writing overhead.
+- Complete failure and censoring records.
+
+Do not describe imposed latency experiments as Raspberry Pi timing qualification.
+
+Do not claim near-limit validation beyond the utilization actually observed.
+
+Do not extrapolate the conservative geometric-reference robustness tests to all enriched or gamma-2 conditions.
+
+## 10. Physics formulation closure proposal
+
+After completing the approved program, recommend the exact configuration to carry forward.
+
+The intended selection is:
+
+- Corrected front-force rotation.
+- Reduced Pacejka/circle tire model.
+- SID-ready synthetic parameterization.
+- 5 Hz NMPC if supported by representative evidence.
+- Offline enriched reference where its feasibility and adoption criteria pass.
+- Existing terminal formulation unless a demonstrated incompatibility requires a separate decision.
+- Existing nonlinear delay predictor pending Computational Track A1.
+
+Do not force this selection if experimental evidence contradicts it.
+
+Update the consolidated mathematical formulation and evidence index with:
+
+- Final experimental selection.
+- Quantitative justification.
+- Rejected alternatives.
+- Validity domain.
+- Deferred physical assumptions.
+- Remaining identification obligations.
+- Exact candidate configuration and source identities.
+
+Preserve one authoritative parameter interface for future physical SID.
+
+Provide a minimal formal Verification plan for the selected candidate. Do not repeat already valid numerical evidence without a scientific reason.
+
+## 11. Explicitly prohibited work
+
+Do not begin:
+
+- Lightweight predictor development.
+- C/C++ migration.
+- Solver replacement.
+- NMPC horizon/integration optimization.
+- Controller retuning.
+- Drivetrain redesign.
+- Physical identification.
+- New hardware experiments.
+- External Simulation or GUI deployment.
+
+Those remain subsequent assignments.
+
+## 12. Stopping condition
+
+Deliver:
+
+1. Independent conservative-evidence disposition.
+2. Reviewed gamma-2 execution readiness.
+3. Gamma-2 offline reference feasibility.
+4. P1/P2/P3 and conditional P4 results.
+5. Scientific configuration recommendation.
+6. Consolidated physics formulation and evidence index.
+7. Exact proposed freeze candidate.
+8. Remaining formal Verification obligations.
+
+Stop at `WORK_COMPLETE_PENDING_REVIEW`.
+
+No automatic scientific freeze is authorized.
+
+**The objective is to finish the existing physics-refinement investigation, select the simplest scientifically defensible formulation and prepare it for final Verification. Computational Track A1 follows scientific acceptance, not another mathematical redesign.**
