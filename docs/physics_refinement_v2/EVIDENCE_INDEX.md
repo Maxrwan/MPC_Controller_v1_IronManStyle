@@ -6,7 +6,21 @@ unrotated/tanh physics. Numerical results are reported under their original
 conditions; failed and censored cases remain with their studies. No historical
 campaign is rerun to populate this index.
 
-Latest V2 numerical delivery (2026-12-05):
+Latest completed V2 conservative delivery (2026-12-05):
+[export recovery and completed conservative program](recovery_20261205/RESULTS.md),
+[independent G5 recovery PASS](recovery_20261205/independent/REVIEW.md),
+[complete remaining evidence](recovery_20261205/continuation_evidence.tar.gz),
+[exact identities](recovery_20261205/validation_record.json).
+G5 was independently accepted offline, preserving its original failed export / exit 1;
+it was never rerun. E5/G10/D5/M5 each ran once and passed approved coverage/scientific/
+evidence gates. Conservative enriched-reference adoption criteria pass: 62.2248%
+lateral and 14.3774% prediction RMS improvements, 1.5483% iteration degradation.
+Modest geometric 5/10 Hz differences, bounded diagnostic residuals, unfavorable
+channels, timing overruns and all censored targets remain reported. Recommend
+separate bounded gamma2 P1/P2/P3, conditional P4 with its own feasibility; none ran.
+Status: WORK_COMPLETE_PENDING_REVIEW, without scientific freeze or deployment.
+
+Earlier stopped V2 numerical delivery (2026-12-05):
 [bounded conservative execution results](execution_20261204/RESULTS.md),
 [complete retained evidence](execution_20261204/numerical_evidence.tar.gz),
 [exact identities](execution_20261204/validation_record.json).

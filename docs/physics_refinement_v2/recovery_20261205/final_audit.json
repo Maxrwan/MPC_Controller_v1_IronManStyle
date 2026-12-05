@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "bound_files_unchanged": 475,
+  "runtime_source_config_test_project_members_unchanged": 463,
+  "protected_members_unchanged": 17,
+  "historical_archives_unchanged": 3,
+  "original_G5_archive_and_members_unchanged": true,
+  "original_G5_worker_exit": 1,
+  "independent_G5_recovery": "PASS",
+  "G5_never_rerun": true,
+  "all_case_outputs_now_consumed_and_retry_denied": true,
+  "all_four_new_workers_exit_0": true,
+  "all_case_raw_checkpoint_reconciliations_pass": true,
+  "all_initial_states_and_cache_identities_match": true,
+  "all_new_preflights_passed": true,
+  "adoption_criteria_unchanged_and_pass": true,
+  "gamma2_executed": false,
+  "resources": {
+    "recorded_at_utc": "2026-12-05T01:34:49.940040+00:00",
+    "free_bytes": 12246040576,
+    "task_output_bytes": 288572854,
+    "output_budget_bytes": 536870912,
+    "disk_floor_bytes": 1073741824,
+    "own_guard_absent": true
+  }
+}

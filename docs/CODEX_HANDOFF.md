@@ -1,4 +1,35 @@
-# PHYSICS-REFINEMENT-V2 — independently accepted recovery, continuation activated
+# PHYSICS-REFINEMENT-V2 — recovered and completed conservative program
+
+**WORK_COMPLETE_PENDING_REVIEW.** Minimal correction independently accepted at
+`a21a32541b6cbbe3be6e3cfc4fcac486755b568a`; E5/G10/D5/M5 executed once each at
+`35437a4203d73251535816253bbb42fb04e8c75c`. All case-specific scientific/evidence
+gates passed. G5 was not rerun: its recovered assessment has independent PASS,
+while original executable 223c32e / worker exit 1/export failure remain preserved.
+
+Recommend the exact enriched cache for the validated conservative scope:
+lateral tracking RMS improves 62.2248%, selected original fourth-step prediction
+RMS improves 14.3774%, iterations worsen 1.5483% (within 10%). Complete native lap
+coverage is comparable; no favorable subset. G10 gives modest 2.8735%/5.0289%
+tracking/prediction improvement over geometric G5 with nearly twice the preparations.
+D5/M5 complete 6 s; bounded disturbance decays and continuous mismatch stays feasible.
+No new settling-time criterion or zero-recovery claim was invented.
+
+[Complete results and limits](physics_refinement_v2/recovery_20261205/RESULTS.md),
+[independent recovery PASS](physics_refinement_v2/recovery_20261205/independent/REVIEW.md),
+[new complete evidence](physics_refinement_v2/recovery_20261205/continuation_evidence.tar.gz),
+[source/member identities](physics_refinement_v2/recovery_20261205/validation_record.json).
+All original failed/historical evidence is preserved; procedural test overlap and
+host computation overruns are explicit. No physical-model/solver/predictor/default
+change, reference regeneration, G5 retry, hardware or GUI deployment occurred.
+
+Recommend separate bounded P1/P2/P3 gamma2 authorization; conditional P4 now qualifies
+for consideration but requires its own gamma2 offline feasibility. None executed.
+Stop for Engineering Review/Primary acceptance; no scientific freeze, full formal
+Verification or Computational Track A1 is granted by this WORK delivery.
+
+---
+
+# PHYSICS-REFINEMENT-V2 — independently accepted recovery, continuation activation record
 
 Fresh independent PASS accepts exact correction
 `a21a32541b6cbbe3be6e3cfc4fcac486755b568a` and the offline G5 assessment.

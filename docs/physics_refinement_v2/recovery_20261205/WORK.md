@@ -1,8 +1,14 @@
 # G5 offline recovery and conditional conservative continuation
 
-Status: INDEPENDENT_PASS_CONDITIONAL_CONTINUATION_ACTIVATED. No remaining case
-has run at this activation commit. The exact reviewed corrective source is
+Status: WORK_COMPLETE_PENDING_REVIEW. The recovered G5 assessment and all four
+remaining cases pass their approved gates. [Final results](RESULTS.md) and
+[complete identities](validation_record.json) distinguish original failure,
+independent recovery acceptance and fresh case evidence. G5 was never rerun.
+The exact reviewed corrective source is
 `a21a32541b6cbbe3be6e3cfc4fcac486755b568a`.
+Actual remaining-case executable: `35437a4203d73251535816253bbb42fb04e8c75c`.
+The remainder below preserves the activation-stage record; all subsequent cases
+and stopping conclusions are documented in RESULTS.md. Stop for Engineering Review.
 
 [Fresh-context independent PASS](independent/REVIEW.md) and [receipt](independent/receipt.json)
 accept the separately identified recovered G5 assessment. Independent exact-source
