@@ -6,7 +6,22 @@ unrotated/tanh physics. Numerical results are reported under their original
 conditions; failed and censored cases remain with their studies. No historical
 campaign is rerun to populate this index.
 
-Latest completed V2 conservative delivery (2026-12-05):
+Latest representative validation and closure proposal (2026-12-05):
+[results and limitations](gamma2_20261205/RESULTS.md),
+[conservative evidence PASS](gamma2_20261205/conservative_independent/REVIEW.md),
+[source readiness PASS](gamma2_20261205/readiness_independent/REVIEW.md),
+[actual-cache disposition PASS](gamma2_20261205/motion_independent/REVIEW.md),
+[complete identities/inventory](gamma2_20261205/validation_record.json),
+[exact proposed source/configuration](gamma2_20261205/FREEZE_PROPOSAL.json).
+P1/P2/P3 ran once at 2d8697e and passed two laps each. Gamma-2 cache generation
+failed at an inadmissible trial; P4 remains NOT_RUN_INFEASIBLE with explicit
+censoring and no retry. Prefer V2 10Hz geometric for gamma-2: 5Hz halves preparation
+work but worsens lateral/prediction RMS20.0468%/35.9734%. Preserve conservative
+5Hz enriched selection only within its independently confirmed scope. No universal
+5Hz, empirical tire-accuracy, hardware, Pi/WCET, scientific-freeze or A1 claim.
+Status WORK_COMPLETE_PENDING_REVIEW; formal Verification is separately proposed.
+
+Previously completed V2 conservative delivery (2026-12-05):
 [export recovery and completed conservative program](recovery_20261205/RESULTS.md),
 [independent G5 recovery PASS](recovery_20261205/independent/REVIEW.md),
 [complete remaining evidence](recovery_20261205/continuation_evidence.tar.gz),

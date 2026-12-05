@@ -1,0 +1,18 @@
+{
+  "action": "P3",
+  "revision": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "recorded_at_utc": "2026-12-05T20:12:19.650962+00:00",
+  "command": [
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.venv/bin/python",
+    "-m",
+    "physics_refinement_v2.gamma2",
+    "P3"
+  ],
+  "plan_sha256": "59093f1533ab6ca3e5dcd76d89fa8c7f370d5bf8faa1a6987a6a3ed0dacf8cec",
+  "predecessor_sha256": {
+    "summary.json": "2d04ebe6fa71f40de7e7fcd1906ebe351d9d6aada34c02b385652718e9c75966",
+    "completed.json": "3c23c69744fa2e129241c6e32c9330697f6f6ccdb8bc01b51d4c6a6076df86bf",
+    "evidence_reconciliation.json": "a65c86773b710c8d84241c414f3228a213779017991db78b9590bca6ade121e0"
+  },
+  "scope": "One controlled V2 geometric5Hz two-crossing case; original P1/P2 passed; no retry"
+}

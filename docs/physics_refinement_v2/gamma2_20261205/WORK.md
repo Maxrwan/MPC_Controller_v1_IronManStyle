@@ -1,7 +1,10 @@
 # Representative racing preparation — targeted readiness review
 
-Status: WORK_COMPLETE_PENDING_READINESS_REVIEW. No gamma-2 cache generation or
-moving case has run. The containing commit is the exact readiness candidate.
+Current status: **WORK_COMPLETE_PENDING_REVIEW**. The independently gated gamma-2
+program is complete; see [RESULTS.md](RESULTS.md), [exact proposed source and
+configuration](FREEZE_PROPOSAL.json) and [Verification proposal](VERIFICATION_PLAN.md).
+P1/P2/P3 passed two laps each; the single failed cache attempt blocks P4.
+The preparation/readiness history below is retained with its original chronology.
 
 Primary [authorized](PRIMARY_AUTHORIZATION.txt) targeted conservative confirmation
 and conditional minimum P1/P2/P3/conditional P4 execution. The fresh-context
@@ -112,3 +115,23 @@ the original P1/P2/P3 sequence with unchanged source, scientific and resource ga
 P4 is NOT_RUN_INFEASIBLE; no cache regeneration or favorable substitution. This
 metadata-only activation binds the actual assessment and motion receipt; all467
 execution source hashes remain unchanged. No moving case has yet run.
+
+## Completed authorized program
+
+All three moving cases ran once at `2d8697ed5ccb0decc8ec02979328808ae48e1c74`.
+Original summaries, completion and checkpoint reconciliation pass; each worker
+exited0. P4 did not run. No conservative case, failed cache or successful moving
+case was repeated. Complete retained evidence and original invocation identities
+are inventoried in [validation_record.json](validation_record.json).
+
+Prefer the unchanged V2 formulation with 10Hz geometric gamma-2, retaining the
+separately validated conservative exact enriched cache at5Hz. Gamma-2 5Hz passes
+hard gates but worsens tracking/prediction quality; it is retained as a feasible
+compute tradeoff, not promoted as equivalent. No threshold is altered.
+All 467 reviewed execution source/config/test hashes, 17 protected members, six
+legacy anchors and three historical archives remain unchanged. Final report work
+only reads retained data; both offline exports are byte-identical after lint-only
+cleanup, with the original executed helper/manifest/output retained in the archive.
+
+No formal Verification, scientific freeze, operational default change, A1, tuning,
+hardware or deployment follows. Stop at WORK_COMPLETE_PENDING_REVIEW.

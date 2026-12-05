@@ -1,0 +1,158 @@
+{
+  "cases": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "comparisons": {
+    "P1_vs_P2": {
+      "lateral_rms": {
+        "baseline": 0.029313461081911414,
+        "candidate": 0.02106862206334079,
+        "relative": {
+          "available": true,
+          "improvement": 0.2812646038463982,
+          "improvement_qualifies": true,
+          "degradation_fails": false
+        }
+      },
+      "prediction_rms": {
+        "baseline": 0.02181178137512445,
+        "candidate": 0.01800992763513012,
+        "relative": {
+          "available": true,
+          "improvement": 0.17430276209948664,
+          "improvement_qualifies": true,
+          "degradation_fails": false
+        }
+      },
+      "iterations_mean": {
+        "baseline": 12.231139646869984,
+        "candidate": 12.083333333333334,
+        "relative": {
+          "available": true,
+          "improvement": 0.012084426946631628,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "heading_rms": {
+        "baseline": 0.0707626223662729,
+        "candidate": 0.06528352278320158,
+        "relative": {
+          "available": true,
+          "improvement": 0.07742928964264587,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "speed_rms": {
+        "baseline": 0.34698734347695287,
+        "candidate": 0.35109676411516905,
+        "relative": {
+          "available": true,
+          "improvement": -0.01184314274128309,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "preparation_count": {
+        "baseline": 623,
+        "candidate": 624,
+        "relative": {
+          "available": true,
+          "improvement": -0.0016051364365971107,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "total_iterations": {
+        "baseline": 7620,
+        "candidate": 7540,
+        "relative": {
+          "available": true,
+          "improvement": 0.010498687664041995,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      }
+    },
+    "P2_vs_P3": {
+      "lateral_rms": {
+        "baseline": 0.02106862206334079,
+        "candidate": 0.025292197523900287,
+        "relative": {
+          "available": true,
+          "improvement": -0.20046756963325474,
+          "improvement_qualifies": false,
+          "degradation_fails": true
+        }
+      },
+      "prediction_rms": {
+        "baseline": 0.01800992763513012,
+        "candidate": 0.024488711303351746,
+        "relative": {
+          "available": true,
+          "improvement": -0.35973402000706134,
+          "improvement_qualifies": false,
+          "degradation_fails": true
+        }
+      },
+      "iterations_mean": {
+        "baseline": 12.083333333333334,
+        "candidate": 12.129337539432177,
+        "relative": {
+          "available": true,
+          "improvement": -0.0038072446426628535,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "heading_rms": {
+        "baseline": 0.06528352278320158,
+        "candidate": 0.07254739944019918,
+        "relative": {
+          "available": true,
+          "improvement": -0.11126661594411845,
+          "improvement_qualifies": false,
+          "degradation_fails": true
+        }
+      },
+      "speed_rms": {
+        "baseline": 0.35109676411516905,
+        "candidate": 0.35963518449990656,
+        "relative": {
+          "available": true,
+          "improvement": -0.02431927963294097,
+          "improvement_qualifies": false,
+          "degradation_fails": false
+        }
+      },
+      "preparation_count": {
+        "baseline": 624,
+        "candidate": 317,
+        "relative": {
+          "available": true,
+          "improvement": 0.49198717948717946,
+          "improvement_qualifies": true,
+          "degradation_fails": false
+        }
+      },
+      "total_iterations": {
+        "baseline": 7540,
+        "candidate": 3845,
+        "relative": {
+          "available": true,
+          "improvement": 0.490053050397878,
+          "improvement_qualifies": true,
+          "degradation_fails": false
+        }
+      }
+    }
+  },
+  "P4": {
+    "status": "NOT_RUN_INFEASIBLE",
+    "enrichment_adoption": "INCONCLUSIVE_PREREQUISITE_UNAVAILABLE",
+    "cache_assessment_sha256": "eae2dd48586651ca5d68b76273e20d6357e8bd98f8d70714b05dd8d467daadab"
+  }
+}

@@ -6,7 +6,9 @@ freeze remains pending. The [corrective admission contract](corrective/ADMISSION
 restores only the first optimized progress coordinate to the known NLP initial
 progress after raw feasibility checks, then independently revalidates the complete
 decision. It changes no equation, measured state, canonical validation or solver
-tolerance. Replacement experiments remain gated pending corrective review.
+tolerance. The authorized conservative and representative numerical programs are
+now complete; the [closure proposal](gamma2_20261205/RESULTS.md) is
+WORK_COMPLETE_PENDING_REVIEW, without scientific freeze.
 This document owns the V2 mathematics; historical specifications continue to own
 legacy reproduction. The mission authorization is implemented on a branch from
 SIM-READY-V1 `840df0c0d31173791c7f22ded70e2763ef8dcf34`, whose ancestor is the
@@ -15,6 +17,46 @@ No accepted release is replaced. [Validation protocol](VALIDATION_PROTOCOL.md),
 [results/disposition](WORK.md), [historical index](EVIDENCE_INDEX.md),
 [modeling register](DEFERRED_MODELS.md) and [integration contract](INTEGRATION.md)
 provide the evidence and remaining obligations.
+
+## Experimental selection proposed after representative validation
+
+No mathematical equation or parameter in this reference changes at closure.
+Proposed exact source: `2d8697ed5ccb0decc8ec02979328808ae48e1c74`, with
+[all configuration identities](gamma2_20261205/FREEZE_PROPOSAL.json) and a
+[minimal formal Verification plan](gamma2_20261205/VERIFICATION_PLAN.md).
+Retain corrected front-force rotation, reduced Pacejka/circle, the one authoritative
+SID-ready synthetic registry, N8/dt0.1/RK4x4, current terminal penalty and TVLQR,
+progress disabled, and existing nonlinear A delay predictor pending later A1.
+
+The independently confirmed conservative comparison supports the exact enriched
+reference at 5 Hz in that scope: lateral/prediction RMS improve 62.2248%/14.3774%,
+mean iterations worsen 1.5483%, satisfying the unchanged adoption policy.
+Representative gamma-2 P1/P2/P3 each completed two laps and passed their scientific
+and evidence gates. Revised V2 at 10 Hz improves whole-run lateral/prediction RMS
+28.1265%/17.4303% over the legacy complete configuration, with a 1.1843% speed-RMS
+degradation. This compares different synthetic plants, not measured tire accuracy.
+
+Prefer **10 Hz geometric for this gamma-2 Planning reference**: 5 Hz reduces
+preparations 49.1987% but worsens lateral/prediction RMS 20.0468%/35.9734%, with
+larger subsequent technical-section errors, two urgent releases and one skipped
+planner opportunity. Both frequencies pass hard gates; no retrospective frequency
+threshold or adaptive switching policy is introduced. The intended universal 5 Hz
+preference is therefore narrowed to supported conditions. No operational default
+or external contract is changed.
+
+The single unchanged gamma-2 enriched-cache method failed at an inadmissible
+acceleration trial near s0.599858 m. P4 is NOT_RUN_INFEASIBLE and adoption is
+inconclusive; six roots completed, all later generation/dense diagnostics are
+censored. This is not proof that no admissible root exists. No alternate guess,
+speed, path, tire setting or generator was attempted. The terminal formulation
+showed no demonstrated incompatibility requiring a change in these completed
+cases; this is numerical support, not stability certification.
+
+Maximum observed combined utilization is 0.896671; physical/near-limit claims
+cannot extend beyond observed demand. All results remain synthetic, under the
+declared imposed latency and startup conventions. Physical SID, drivetrain/tire
+assumptions, estimation, robustness transfer, hardware and stability obligations
+remain deferred as recorded below and in the modeling register.
 
 ## Scientific foundation and inspected sources
 
@@ -428,7 +470,9 @@ missed fixed release opportunities are skipped, with no catch-up and no paused
 physics. Urgent replan, packet authority/acceptance/reserve and handoff semantics
 remain unchanged. Planner misses and tracker/application misses stay separate.
 
-Experimental release preference is 5Hz (200ms) with 10Hz retained as comparison.
+The original experimental release preference was 5Hz (200ms). The closure proposal
+retains that frequency for the validated conservative enriched scope, and prefers
+10Hz for the representative gamma-2 geometric reference after the observed tradeoff.
 TVLQR is 100Hz. The SIM-READY external contract stays 50Hz for genuine feedback/
 application, with held intermediate calls as previously documented. Internal
 AsyncRunner cases do not qualify that external contract for V2. Neither 5Hz nor

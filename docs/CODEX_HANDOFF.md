@@ -1,4 +1,32 @@
-# PHYSICS-REFINEMENT-V2 — representative racing readiness pending
+# PHYSICS-REFINEMENT-V2 — representative validation and closure proposal
+
+**WORK_COMPLETE_PENDING_REVIEW.** Fresh independent conservative PASS covers exact
+c19d98c; no conservative rerun. Gamma-2 source readiness independently passed
+1bf5e1a after the retained initial cache-observer finding was corrected. One CACHE
+attempt at5736dfc stopped at an inadmissible acceleration trial near s0.599858m;
+original exit2 and censored locations remain. Independent actual-cache PASS
+accepted that optional failure and gated the original P1/P2/P3 sequence; P4 remains
+NOT_RUN_INFEASIBLE with no retry or substituted reference.
+
+P1/P2/P3 ran once each at **2d8697ed5ccb0decc8ec02979328808ae48e1c74** and passed
+two laps, all scientific gates, reconciliation and original worker exit0. Recommend
+the corrected V2 formulation; prefer gamma-2 geometric10Hz for quality, retaining
+the exact conservative enriched5Hz scope. Gamma-2 5Hz passes hard gates and halves
+preparations, but worsens lateral/prediction RMS20.0468%/35.9734%, with two urgent
+releases and one skipped planner opportunity. No universal5Hz selection is forced.
+
+[Results/evidence](physics_refinement_v2/gamma2_20261205/RESULTS.md),
+[exact proposed source/configuration](physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json),
+[remaining formal Verification](physics_refinement_v2/gamma2_20261205/VERIFICATION_PLAN.md).
+The approved resource-only ceiling1GiB retained all evidence; journal512MiB, free
+floor1GiB and wall limits remain. All467 execution source bindings,17 protected
+members, six legacy anchors and three historical archives are unchanged.
+No operational default change, formal Verification, scientific freeze, A1, tuning,
+hardware or GUI/external deployment is authorized or performed. Stop for review.
+
+---
+
+# Historical preparation — representative racing readiness
 
 Primary authorizes conditional gamma-2 P1/P2/P3 and P4 after independent conservative
 confirmation and targeted readiness. Fresh conservative PASS confirms exact c19d98c,
