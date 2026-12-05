@@ -1,8 +1,8 @@
 {
   "schema": "apex.physics-v2.gamma2/1",
-  "execution_authorized": false,
+  "execution_authorized": true,
   "conservative_review_revision": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
-  "readiness_review_revision": null,
+  "readiness_review_revision": "1bf5e1aa797ddc172fba506b833cdeef611ae51a",
   "motion_review_revision": null,
   "planning_package": "configs/planning/task007b/gamma_2p000",
   "legacy_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
@@ -602,6 +602,10 @@
     "execution_contract": {
       "path": "docs/physics_refinement_v2/gamma2_20261205/EXECUTION_CONTRACT.md",
       "sha256": "4356e4703050b24c55503564e4f675bc8c6c2ec2573af0f70889dbaa027e9293"
+    },
+    "readiness_review": {
+      "path": "docs/physics_refinement_v2/gamma2_20261205/readiness_independent/receipt.json",
+      "sha256": "50fe82e2e06b9fbca0572b259434c92656d9b97677b94c266bf8ddcb3b320313"
     }
   },
   "cache_assessment_path": "results/physics_refinement_v2/gamma2_20261205/CACHE/assessment.json",

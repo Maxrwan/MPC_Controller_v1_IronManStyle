@@ -15,7 +15,9 @@ The initial readiness candidate 45dbee had an independently reproduced cache evi
 blocker; its finding is retained. A targeted phase/location and true coverage observer
 corrects it without changing numerical methods; all 11 affected checks pass. The
 successor remains pending independent readiness PASS.
-All cache/motion entries remain closed until targeted independent readiness.
+Independent readiness PASS on 1bf5e1aa797ddc172fba506b833cdeef611ae51a now
+permits metadata activation of CACHE only. All motion remains closed pending
+independent audit of the actual CACHE outcome.
 No gamma-2 cache or moving case has begun. No math, solver, predictor, horizon,
 controller tuning, hardware or deployment change is authorized.
 

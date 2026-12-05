@@ -91,3 +91,13 @@ After applicable PASS, complete the authorized bounded cases and formulation clo
 retaining every negative result. Stop at WORK_COMPLETE_PENDING_REVIEW. No automatic
 freeze, A1, solver/predictor optimization, controller retuning, physical ID, hardware
 or external deployment is authorized.
+
+## Source-bound CACHE activation
+
+Independent [readiness PASS](readiness_independent/REVIEW.md) covers exact
+`1bf5e1aa797ddc172fba506b833cdeef611ae51a` and all 467 execution sources.
+The initial finding is resolved by that review. This metadata-only activation
+binds the receipt and opens the one prescribed CACHE attempt after fresh mandatory
+preflight. No moving case is admitted: motion_review remains absent pending the
+independent disposition of the actual CACHE assessment. No numerical case has
+run at this activation. Scientific and resource conditions remain unchanged.
