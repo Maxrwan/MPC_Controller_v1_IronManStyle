@@ -1,0 +1,23 @@
+{
+  "classification": "INDEPENDENT_EXACT_SOURCE_TABULAR_OWNERSHIP_REGRESSION",
+  "reviewed_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "original_readonly_failure_reproduced": "assignment destination is read-only",
+  "corrected_exact_regression_passed": true,
+  "exact_input_frame_preservation_verified": true,
+  "six_channel_fourth_step_and_no_extrapolation_assertions_passed": true,
+  "pandas_version": "3.0.6",
+  "numpy_version": "2.5.3",
+  "native": {
+    "requested_ceiling": 1,
+    "set_status": 0,
+    "blas_threading_mode": 1,
+    "mode_name": "single",
+    "exact_active_thread_count_available": false
+  },
+  "source_sha256": {
+    "scripts/task007c_resume/physics.py": "53e6ea8cf0b58a0cf6c6af6a7c8cb7edfa5c36827ea28662e6a24017925f87f8",
+    "tests/unit/test_task007c_physics.py": "698b362591c09a67cd5964a3d9672b8e089bd02c72709e2223ec4f4705168425"
+  },
+  "no_scientific_execution": true,
+  "no_optimizer_reference_preprocessing_plant_or_propagation_imports": true
+}

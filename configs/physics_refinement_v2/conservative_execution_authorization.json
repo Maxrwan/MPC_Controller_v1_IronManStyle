@@ -2,13 +2,13 @@
   "schema": "apex.physics-v2.conservative-execution-authorization/1",
   "reviewed_revision": "94d339ab277e32355bb88546f683a64813c71f6a",
   "execution_authorized": true,
-  "scope": "Primary authorized G5/E5/G10/D5/M5 only, each once in predecessor-gated order; gamma-2 excluded",
+  "scope": "Original G5 consumed; independently accepted offline recovery satisfies only its predecessor slot. E5/G10/D5/M5 once in order under Primary conditional authorization.",
   "outputs": {
     "G5": "results/physics_refinement_v2/authorized_20261204_94d339a/G5",
-    "E5": "results/physics_refinement_v2/authorized_20261204_94d339a/E5",
-    "G10": "results/physics_refinement_v2/authorized_20261204_94d339a/G10",
-    "D5": "results/physics_refinement_v2/authorized_20261204_94d339a/D5",
-    "M5": "results/physics_refinement_v2/authorized_20261204_94d339a/M5"
+    "E5": "results/physics_refinement_v2/continuation_20261205/E5",
+    "G10": "results/physics_refinement_v2/continuation_20261205/G10",
+    "D5": "results/physics_refinement_v2/continuation_20261205/D5",
+    "M5": "results/physics_refinement_v2/continuation_20261205/M5"
   },
   "source_sha256": {
     "configs/controllers/README.md": "56d6b69e8515b8d45203f22fc455d33e73bdf999b7f63673fe0787a189464a96",
@@ -131,10 +131,10 @@
     "scripts/physics_refinement_v2/audit.py": "5d3cf443d93f5235401115710eecbd2837ee0aee3ea48ce4975a3e5fd3c7a221",
     "scripts/physics_refinement_v2/completion.py": "7b9e067e8cca186d29b8f5cb062e60de5a1bf62d29097e72dbcaacb8a6746e0f",
     "scripts/physics_refinement_v2/evidence.py": "3e24a387b0bccc286995f1148782071f5d7f63ed51e06cd0feb7e048df6a8536",
-    "scripts/physics_refinement_v2/execution_plan.py": "a5194b9875a35b4b2224c102cd9ad241a829413f60402047bec2c0c0d838f2aa",
+    "scripts/physics_refinement_v2/execution_plan.py": "fb232b4214a77ea4d4ee499043e06f4d26e217069275093938d6163de3be0841",
     "scripts/physics_refinement_v2/metrics.py": "6f93ec926ffffe545ea779be5934c403c44366765edf09afd39d5612bc75e666",
     "scripts/physics_refinement_v2/report.py": "4034a04dd329298981ac37b4a600262942129f9041fb9e0205b16489b0d8bf06",
-    "scripts/physics_refinement_v2/run.py": "df0a26709a802a7f5cdebfa5817df4ddc276cb2c0d00f2c1e5e8115f83760a1a",
+    "scripts/physics_refinement_v2/run.py": "5d578880869d6bf2df32ec306f7c7b6e5e6ad51ed6962e76bf48a099be6ae477",
     "scripts/physics_refinement_v2/scientific_planner.py": "87d19c928a2cebb907de0604b44355b8648496382f4da243bc79660cd1e9f671",
     "scripts/physics_refinement_v2/worker.py": "15fd99b189b54d1a3d4096bd3faa324d2465d75ecdc3b52ce149bd760657e325",
     "scripts/plot_track_geometry.py": "ac897492b5be1e099733a2adc7456a5adce7dfffbcf442878219af83c4a6b20c",
@@ -216,7 +216,7 @@
     "scripts/task007c_resume/measured_campaign.py": "959a130bfebfffc00b4eb2d63447ae0b2e17347b4aa1259ca78d01f8c8aa0b6b",
     "scripts/task007c_resume/measured_plots.py": "6dc7859d6724ae04c0455cf403d241a73c48754ccb04f51aad9d37699707f6c5",
     "scripts/task007c_resume/measured_report.py": "6993b8d53c2cfe41848c42d6349e58e9be006a932655532438856f59377fd2ae",
-    "scripts/task007c_resume/physics.py": "f5705365fd8462fc0c9cdbef04e39917bb5d190c1aac5e98f3afbddd19c00c1c",
+    "scripts/task007c_resume/physics.py": "53e6ea8cf0b58a0cf6c6af6a7c8cb7edfa5c36827ea28662e6a24017925f87f8",
     "scripts/task007c_resume/physics_plots.py": "a24fb4252e3b863f0f2c01fa36a55a12eabd5971762dfddd6fdaff77ffe5f202",
     "scripts/task007c_resume/prepare.py": "fd53b02922e58e262fdd1c846e57725e6bcc3a1e295f19d9d4146730269f06d9",
     "scripts/task007c_resume/render.py": "6dcdc6f156603d8d8c7fc4d3628304de75f69701104cafbe7c0c1118729f0640",
@@ -462,7 +462,7 @@
     "tests/unit/test_state.py": "d4157b6671a482dd9c1ead423231e52b76adff42a105f88048bbd7fcc1902b6f",
     "tests/unit/test_task007b_export.py": "f507bcb2579cdd83846dace0a246f0e918ef371e474b411c3f135c3e505a7335",
     "tests/unit/test_task007c_metrics.py": "8b685227892e8131f018aa194eb37e0795eff8c99022457ced971d4c165e4a30",
-    "tests/unit/test_task007c_physics.py": "d6650c7aec467b619ef9cbc14756e0ca1d96b0d14fc8043de1cb622a15a3ebe0",
+    "tests/unit/test_task007c_physics.py": "698b362591c09a67cd5964a3d9672b8e089bd02c72709e2223ec4f4705168425",
     "tests/unit/test_threading_study.py": "53280e772b1435cae03d122e945161edd78a82730d16bc85058440d199e0c5e3",
     "tests/unit/test_timing_sensitivity.py": "b4779b19685ee4c877d9fc33d993ad1085fe6d16958f807df7d436f72068e2db",
     "tests/unit/test_track_geometry.py": "13c9a1881151cfd92fa7b4f8d90a0030ee6c522ab19b7245555de27ace7f3f03",
@@ -476,7 +476,16 @@
     "docs/physics_refinement_v2/execution_20261204/PRIMARY_AUTHORIZATION.txt": "888bc39654d5e8340ef2bfd68d5288330b90b103651fb33eb0ec6d73d2541657",
     "docs/physics_refinement_v2/execution_20261204/INDEPENDENT_MANIFEST.json": "72198e7a40171deae6aa3a91e51c45a0ee25bce129774093ad0bf1126afed9d2",
     "docs/physics_refinement_v2/execution_20261204/INDEPENDENT_artifacts.json": "bcca9cccb708065ef37a29c4b0d7abf0f4b5ffacd078de9c53d0e4c6a4f99cb9",
-    "docs/physics_refinement_v2/execution_20261204/INDEPENDENT_injected-record-audit.json": "2fb0daa6c796ec29c2557ec47934ad3a7a9739149f04b68bec616a4fe911dd9d"
+    "docs/physics_refinement_v2/execution_20261204/INDEPENDENT_injected-record-audit.json": "2fb0daa6c796ec29c2557ec47934ad3a7a9739149f04b68bec616a4fe911dd9d",
+    "scripts/physics_refinement_v2/recover_g5.py": "b41b4ef2e1a413094e4df6edf9105613ae0901a3bc55d9a565fdd40ebea5094c",
+    "tests/unit/test_physics_v2_recovery.py": "0709961c6b26890628e9b8a192123cadd4e34ff18a40dde097f94df57474cd9a",
+    "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json": "01aa1cb5542502d02413bcfd81f7152c268522301ad3784be9eaf4eda0ecd6d6",
+    "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json": "efb75f05309a739cb31c173f50834263bb0d170fa246a57a238bc5fbd3eb0b7c",
+    "docs/physics_refinement_v2/recovery_20261205/independent/REVIEW.md": "28084bbf2627a1953ad3b006188a786d815ea27fd9646a88c90b44a309935b88",
+    "docs/physics_refinement_v2/recovery_20261205/PRIMARY_AUTHORIZATION.txt": "95e399dab6c6e29c56a2316e159813f9aa4d37a7fc8ce9498839ea84dcd79c08",
+    "docs/physics_refinement_v2/recovery_20261205/final_gate_test_manifest.json": "e7469317c79a9e4cb80db2502154dbb2eeb723cf1007520d768b232bdd43da89",
+    "docs/physics_refinement_v2/recovery_20261205/final_gate_test.log": "a4ce3c4d2d126cf54794b588fe0568dcf174b80e68913316f73e0da7b9f1c64b",
+    "docs/physics_refinement_v2/recovery_20261205/preflight_clear02.log": "0900643cfa2f9809fafcd3852cf4d47fc541144a8c319b6a38ad3b1df973dde2"
   },
   "independent_review": {
     "path": "docs/physics_refinement_v2/execution_20261204/INDEPENDENT_REVIEW.md",
@@ -514,5 +523,22 @@
   },
   "no_retry": true,
   "no_gamma2_execution": true,
-  "reviewed_unchanged_member_count": 457
+  "reviewed_unchanged_member_count": 457,
+  "recovered_g5": {
+    "assessment": "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json",
+    "independent_review": "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json",
+    "reviewed_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+    "receipts_sha256": {
+      "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json": "01aa1cb5542502d02413bcfd81f7152c268522301ad3784be9eaf4eda0ecd6d6",
+      "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json": "efb75f05309a739cb31c173f50834263bb0d170fa246a57a238bc5fbd3eb0b7c",
+      "docs/physics_refinement_v2/recovery_20261205/independent/REVIEW.md": "28084bbf2627a1953ad3b006188a786d815ea27fd9646a88c90b44a309935b88",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.supervisor.json": "5e4077e58936d0b265faa4d3e9ff7b20d649460bbc4c3623aba60aaa3265137b",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.worker.log": "197ad774b4a56fbecad73e354a479ab341cb3a31d4704753f544e460c2236d5b",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.dispatch.json": "939b07beb8132965eb485ff37e290a9432d5dd6f5027458f8a06dc457c5384cb"
+    }
+  },
+  "continuation_primary_authorization": {
+    "path": "docs/physics_refinement_v2/recovery_20261205/PRIMARY_AUTHORIZATION.txt",
+    "sha256": "95e399dab6c6e29c56a2316e159813f9aa4d37a7fc8ce9498839ea84dcd79c08"
+  }
 }

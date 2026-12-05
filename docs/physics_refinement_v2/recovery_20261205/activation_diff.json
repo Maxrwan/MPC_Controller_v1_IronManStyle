@@ -1,0 +1,42 @@
+{
+  "reviewed_corrective_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "changed_existing_bindings": [
+    "scripts/physics_refinement_v2/execution_plan.py",
+    "scripts/physics_refinement_v2/run.py",
+    "scripts/task007c_resume/physics.py",
+    "tests/unit/test_task007c_physics.py"
+  ],
+  "added_bound_files": [
+    "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json",
+    "docs/physics_refinement_v2/recovery_20261205/PRIMARY_AUTHORIZATION.txt",
+    "docs/physics_refinement_v2/recovery_20261205/final_gate_test.log",
+    "docs/physics_refinement_v2/recovery_20261205/final_gate_test_manifest.json",
+    "docs/physics_refinement_v2/recovery_20261205/independent/REVIEW.md",
+    "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json",
+    "docs/physics_refinement_v2/recovery_20261205/preflight_clear02.log",
+    "scripts/physics_refinement_v2/recover_g5.py",
+    "tests/unit/test_physics_v2_recovery.py"
+  ],
+  "outputs": {
+    "G5": "results/physics_refinement_v2/authorized_20261204_94d339a/G5",
+    "E5": "results/physics_refinement_v2/continuation_20261205/E5",
+    "G10": "results/physics_refinement_v2/continuation_20261205/G10",
+    "D5": "results/physics_refinement_v2/continuation_20261205/D5",
+    "M5": "results/physics_refinement_v2/continuation_20261205/M5"
+  },
+  "recovered_g5": {
+    "assessment": "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json",
+    "independent_review": "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json",
+    "reviewed_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+    "receipts_sha256": {
+      "docs/physics_refinement_v2/recovery_20261205/G5_RECOVERED_ASSESSMENT.json": "01aa1cb5542502d02413bcfd81f7152c268522301ad3784be9eaf4eda0ecd6d6",
+      "docs/physics_refinement_v2/recovery_20261205/independent/receipt.json": "efb75f05309a739cb31c173f50834263bb0d170fa246a57a238bc5fbd3eb0b7c",
+      "docs/physics_refinement_v2/recovery_20261205/independent/REVIEW.md": "28084bbf2627a1953ad3b006188a786d815ea27fd9646a88c90b44a309935b88",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.supervisor.json": "5e4077e58936d0b265faa4d3e9ff7b20d649460bbc4c3623aba60aaa3265137b",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.worker.log": "197ad774b4a56fbecad73e354a479ab341cb3a31d4704753f544e460c2236d5b",
+      "results/physics_refinement_v2/authorized_20261204_94d339a/G5.dispatch.json": "939b07beb8132965eb485ff37e290a9432d5dd6f5027458f8a06dc457c5384cb"
+    }
+  },
+  "no_runtime_source_changed_after_review": true,
+  "mathematical_sources_and_thresholds_unchanged": true
+}

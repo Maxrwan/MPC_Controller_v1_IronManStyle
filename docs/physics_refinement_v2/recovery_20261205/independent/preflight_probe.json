@@ -1,0 +1,35 @@
+{
+  "classification": "PURE_STDLIB_MOCKED_EXACT_GIT_SOURCE_PROBE_NOT_NUMERICAL",
+  "reviewed_revision": "d1bbb262f37fdc64c396e474807a6da4e04220e1",
+  "run_source_sha256": "2b611e0fb243e3a512c65ba227f67743d8772b1d028fdbcb76e5dba6a6a5f8d9",
+  "process_inventory": [
+    {
+      "process_name": null,
+      "observed": "PASS",
+      "passed": true
+    },
+    {
+      "process_name": "",
+      "observed": "PASS",
+      "passed": true
+    },
+    {
+      "process_name": "Python",
+      "observed": "BLOCK",
+      "error": "ValueError('Competing numerical-capable process: 123456789')"
+    },
+    {
+      "process_name": "TextEdit",
+      "observed": "PASS",
+      "passed": true
+    }
+  ],
+  "failed_preflight": {
+    "error": "ValueError('mandatory mock preflight failed')",
+    "dispatches": [],
+    "guard_created": false
+  },
+  "finding": "Unavailable and empty process names are admitted. psutil.process_iter default ad_value maps per-attribute AccessDenied to None.",
+  "excluded_initial_probe": "probe_working_tree_race_not_candidate.json read a concurrent working-tree correction rather than the pinned revision; excluded from candidate assessment",
+  "no_scientific_execution": true
+}

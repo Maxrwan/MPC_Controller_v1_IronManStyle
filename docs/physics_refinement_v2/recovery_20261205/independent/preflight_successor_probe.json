@@ -1,0 +1,84 @@
+{
+  "classification": "INDEPENDENT_EXACT_GIT_SOURCE_MOCKED_PREFLIGHT_AND_PRODUCER_RECEIPT_AUDIT",
+  "reviewed_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "run_source_sha256": "5d578880869d6bf2df32ec306f7c7b6e5e6ad51ed6962e76bf48a099be6ae477",
+  "process_inventory": [
+    {
+      "process_name": null,
+      "observed": "BLOCK",
+      "error": "ValueError('Process inventory unavailable: 123456789')"
+    },
+    {
+      "process_name": "",
+      "observed": "BLOCK",
+      "error": "ValueError('Process inventory unavailable: 123456789')"
+    },
+    {
+      "process_name": "Python",
+      "observed": "BLOCK",
+      "error": "ValueError('Competing numerical-capable process: 123456789')"
+    },
+    {
+      "process_name": "TextEdit",
+      "observed": "PASS",
+      "passed": true
+    }
+  ],
+  "marker_inventory": [
+    {
+      "content": "{\"active\":false}\n",
+      "observed": "PASS",
+      "preserved": true,
+      "fixtures": [
+        "/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE"
+      ]
+    },
+    {
+      "content": "{\"active\":true}",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "owner_pid=1\n",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "{}",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "broken",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    }
+  ],
+  "failed_preflight": {
+    "error": "ValueError('mandatory mock preflight failed')",
+    "dispatches": [],
+    "guard_created": false
+  },
+  "source_bound_producer_6_test_pass_verified": true,
+  "producer_final_receipts": [
+    {
+      "path": "results/physics_refinement_v2/recovery_20261205_checks/final_gate_test_manifest.json",
+      "sha256": "e7469317c79a9e4cb80db2502154dbb2eeb723cf1007520d768b232bdd43da89"
+    },
+    {
+      "path": "results/physics_refinement_v2/recovery_20261205_checks/final_gate_test.log",
+      "sha256": "a4ce3c4d2d126cf54794b588fe0568dcf174b80e68913316f73e0da7b9f1c64b"
+    },
+    {
+      "path": "results/physics_refinement_v2/recovery_20261205_checks/preflight_clear02.log",
+      "sha256": "0900643cfa2f9809fafcd3852cf4d47fc541144a8c319b6a38ad3b1df973dde2"
+    }
+  ],
+  "real_inactive_fixtures_checked": 66,
+  "original_finding_resolved": true,
+  "no_scientific_execution": true
+}

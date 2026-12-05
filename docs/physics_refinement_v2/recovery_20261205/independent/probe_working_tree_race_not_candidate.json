@@ -1,0 +1,67 @@
+{
+  "classification": "PURE_STDLIB_MOCKED_SOURCE_PROBE_NOT_NUMERICAL",
+  "reviewed_revision": "d1bbb262f37fdc64c396e474807a6da4e04220e1",
+  "process_inventory": [
+    {
+      "process_name": null,
+      "observed": "BLOCK",
+      "error": "ValueError('Process inventory unavailable: 123456789')"
+    },
+    {
+      "process_name": "",
+      "observed": "BLOCK",
+      "error": "ValueError('Process inventory unavailable: 123456789')"
+    },
+    {
+      "process_name": "Python",
+      "observed": "BLOCK",
+      "error": "ValueError('Competing numerical-capable process: 123456789')"
+    },
+    {
+      "process_name": "TextEdit",
+      "observed": "PASS",
+      "passed": true
+    }
+  ],
+  "marker_inventory": [
+    {
+      "content": "{\"active\":false}\n",
+      "observed": "PASS",
+      "preserved": true,
+      "fixtures": [
+        "/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE"
+      ]
+    },
+    {
+      "content": "{\"active\":true}",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "owner_pid=1\n",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "{}",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    },
+    {
+      "content": "broken",
+      "observed": "BLOCK",
+      "error": "ValueError('Conflicting experiment guard: /private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/recovery_20261205_independent/results/fixture/MEASURED_ACTIVE')",
+      "preserved": true
+    }
+  ],
+  "failed_preflight": {
+    "error": "ValueError('mandatory mock preflight failed')",
+    "dispatches": [],
+    "guard_created": false
+  },
+  "finding": "Unavailable or empty process names are admitted, including psutil AccessDenied converted to None by default ad_value.",
+  "no_scientific_execution": true
+}

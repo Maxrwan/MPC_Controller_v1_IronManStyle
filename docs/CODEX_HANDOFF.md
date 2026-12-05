@@ -1,4 +1,20 @@
-# PHYSICS-REFINEMENT-V2 — offline export recovery (targeted review pending)
+# PHYSICS-REFINEMENT-V2 — independently accepted recovery, continuation activated
+
+Fresh independent PASS accepts exact correction
+`a21a32541b6cbbe3be6e3cfc4fcac486755b568a` and the offline G5 assessment.
+Original G5 worker exit 1 and full failed evidence remain preserved; G5 cannot rerun.
+Only the exact recovered G5 predecessor is excepted. Other failed workers still block.
+
+[Recovery, independent audit and activation](physics_refinement_v2/recovery_20261205/WORK.md).
+Remaining E5→G10→D5→M5 identities are fresh, bound to 475 source/authority members,
+the original cache and scientific contract. Six affected tests passed after current
+live workload clearance. No remaining case has run at this activation commit.
+Next: bounded serial cases with mandatory preflight, then scientific reporting and
+WORK_COMPLETE_PENDING_REVIEW. No G5 retry, gamma-2, solver/physics change or Track A1.
+
+---
+
+# PHYSICS-REFINEMENT-V2 — offline export recovery (initial targeted review record)
 
 Primary authorizes the owned-array export correction, offline G5 recovery, mandatory
 preflight correction and conditional E5/G10/D5/M5 continuation after fresh independent

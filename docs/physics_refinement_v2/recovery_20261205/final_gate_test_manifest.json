@@ -1,0 +1,11 @@
+{
+  "recorded_before_start_utc": "2026-12-05T01:06:34.877584+00:00",
+  "revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "command": "VECLIB_MAXIMUM_THREADS=1 PYTHONPATH=scripts:src /Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.venv/bin/python -m pytest -q tests/unit/test_physics_v2_recovery.py",
+  "source_sha256": {
+    "tests/unit/test_physics_v2_recovery.py": "0709961c6b26890628e9b8a192123cadd4e34ff18a40dde097f94df57474cd9a",
+    "scripts/physics_refinement_v2/run.py": "5d578880869d6bf2df32ec306f7c7b6e5e6ad51ed6962e76bf48a099be6ae477",
+    "scripts/physics_refinement_v2/execution_plan.py": "fb232b4214a77ea4d4ee499043e06f4d26e217069275093938d6163de3be0841"
+  },
+  "preflight_pass_log": "preflight_clear02.log"
+}

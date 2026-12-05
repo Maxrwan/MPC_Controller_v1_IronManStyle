@@ -1,7 +1,29 @@
 # G5 offline recovery and conditional conservative continuation
 
-Status: WORK_COMPLETE_PENDING_TARGETED_INDEPENDENT_REVIEW. The containing commit
-is the exact corrective candidate; no continuation is enabled yet.
+Status: INDEPENDENT_PASS_CONDITIONAL_CONTINUATION_ACTIVATED. No remaining case
+has run at this activation commit. The exact reviewed corrective source is
+`a21a32541b6cbbe3be6e3cfc4fcac486755b568a`.
+
+[Fresh-context independent PASS](independent/REVIEW.md) and [receipt](independent/receipt.json)
+accept the separately identified recovered G5 assessment. Independent exact-source
+tabular and preflight probes passed; 115 original source identities, 38 archived
+members, 17 protected files, three archives, 1,729 journal records and all 1,770
+prediction errors were audited. The final six affected tests passed after successful
+live exclusion checks; their pre-recorded invocation/source manifest is retained.
+
+[Activation diff](activation_diff.json) binds the independent receipts, original
+supervisor/log/dispatch and recovered assessment, preserving original G5 exit 1.
+Only four necessary existing source bindings changed; nine new code/test/authority/
+assessment/review/provenance members are bound. Outputs E5/G10/D5/M5 are fresh under
+`results/physics_refinement_v2/continuation_20261205/`, in approved order. No runtime
+source changed after review. Read-only [gate checks](activation_checks.log) admit
+only E5 at this point; consumed G5, later predecessors, gamma-2 and an unreviewed
+recovery are rejected. A fresh mandatory preflight still runs before each worker.
+
+The containing commit is the activation-only executable for the remaining cases;
+it will be pinned in the execution manifest before dispatch. The original state,
+cache, controlled 60 ms availability, budgets, stop and adoption rules are unchanged.
+Stop at WORK_COMPLETE_PENDING_REVIEW after the bounded sequence or its first stop.
 
 Targeted independent review of initial recovery candidate
 `d1bbb262f37fdc64c396e474807a6da4e04220e1` identified that psutil's attribute
@@ -47,7 +69,8 @@ by the successful offline assessment using the unchanged SINGLE environment.
 The 17 protected members and three old archives are unchanged; [identity record](preservation.json).
 Ruff passes on changed Python. No broad physics or historical campaign was repeated.
 
-The proposed `require_recovered_g5` gate is deliberately inactive: the existing
+At the initial corrective review, the proposed `require_recovered_g5` gate was
+deliberately inactive: the existing
 authorization still binds pre-correction source and contains no recovered receipt.
 After a fresh-context independent PASS, only necessary bindings and fresh E5/G10/D5/M5
 identities will be activated. The exception requires the exact original G5 raw SHA,

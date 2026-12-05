@@ -1,0 +1,767 @@
+{
+  "classification": "INDEPENDENT_OFFLINE_SOURCE_JSON_HASH_AND_SCALAR_AUDIT",
+  "reviewed_revision": "a21a32541b6cbbe3be6e3cfc4fcac486755b568a",
+  "initial_candidate": "d1bbb262f37fdc64c396e474807a6da4e04220e1",
+  "original_executable": "223c32efc81289791639df33e0c5caf3c4a7aa29",
+  "original_failed_report": "74623201a56aa3292f88c371996ff7221ff8c20b",
+  "assessment_sha256": "01aa1cb5542502d02413bcfd81f7152c268522301ad3784be9eaf4eda0ecd6d6",
+  "original_raw_sha256": "268f3fa9c3d6738fd802bf584a9578edecdb79a968a20db6f976c04149d96fc8",
+  "original_supervisor_path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5.supervisor.json",
+  "original_supervisor_sha256": "5e4077e58936d0b265faa4d3e9ff7b20d649460bbc4c3623aba60aaa3265137b",
+  "original_supervisor_returncode": 1,
+  "source_identity_count": 115,
+  "source_identities": [
+    {
+      "path": "src/apex/config.py",
+      "sha256": "40227b4ed2a38e30ecfb9acc7f308cf9db31b54dc813bb28850b25800877e0ad"
+    },
+    {
+      "path": "src/apex/__init__.py",
+      "sha256": "2dd176027291d40716c8c828e8a9994afbf247d22bea1426fac52c259cbbc33b"
+    },
+    {
+      "path": "src/apex/state.py",
+      "sha256": "b2b16555f8ae83f041ee821906305accc56010b643bb3fa514f90a8a17e66862"
+    },
+    {
+      "path": "src/apex/track/synthetic.py",
+      "sha256": "1e7ed0900af9971d6c68ca810570b9177a97eb830361c580724870752f4744c0"
+    },
+    {
+      "path": "src/apex/track/io.py",
+      "sha256": "ee2f5a27740684ddba2f1907c88e8893c6cf0c59150352d35845914d5fd30b65"
+    },
+    {
+      "path": "src/apex/track/closed_track.py",
+      "sha256": "c14fb27c1a1182dec564a5a679832e67c6480fb382a15c05dd2c998b138a350e"
+    },
+    {
+      "path": "src/apex/track/__init__.py",
+      "sha256": "95dd539a129d605aa979952c68c75d633738d520fa66e06a491b5bfb2ef7907c"
+    },
+    {
+      "path": "src/apex/track/centerline.py",
+      "sha256": "caf28a32f24198fbfd57a7d6a987822f9b4df88ff6b5f1bca5c1f57e2b79429f"
+    },
+    {
+      "path": "src/apex/track/progress.py",
+      "sha256": "fef18ea7fe610cca1ff80f32acdecf5f756b6d26c1a47e47f0eb23b7ae8dc0d8"
+    },
+    {
+      "path": "src/apex/track/base.py",
+      "sha256": "c15e48dfa2a08bfd57040c80b1280a6f56234503361a38cb3cda6cb35e93cca1"
+    },
+    {
+      "path": "src/apex/coordinates/__init__.py",
+      "sha256": "1c443357b2a8e949a157c09b6fb3b50c170d98c908da8c0e8ebbd7e25f919555"
+    },
+    {
+      "path": "src/apex/coordinates/angles.py",
+      "sha256": "2ed31ef5153e42083e727efc10b7875277f7f2641a5e16e9790e3f6073b33d05"
+    },
+    {
+      "path": "src/apex/coordinates/frenet.py",
+      "sha256": "5fd10e1648847071561086f394914f6812422b0ad04f81ef2a517968334e17bd"
+    },
+    {
+      "path": "src/apex/optimization/__init__.py",
+      "sha256": "3af529201789579819dc40831ba819d7651a18d5df5b905928aa3ebf9dc09a55"
+    },
+    {
+      "path": "src/apex/optimization/base.py",
+      "sha256": "f4b2368f5055cc9283ed9eab481a8667f4152a751162a22d72f2ed44e87b942b"
+    },
+    {
+      "path": "src/apex/planning/__init__.py",
+      "sha256": "2d3659e2d00a8107236f801619ef4573ae0da65ebcd5415746cab8853722e018"
+    },
+    {
+      "path": "src/apex/simulation/prediction_capture.py",
+      "sha256": "f8f4d7d840a73744aebbe85dc09d817b79e839022bd7298bbde792ee061d4a29"
+    },
+    {
+      "path": "src/apex/simulation/metrics.py",
+      "sha256": "515f4c4cd3454c353ec8242fece393847fdbcbc37239c0ba08deb306593fecea"
+    },
+    {
+      "path": "src/apex/simulation/runner.py",
+      "sha256": "99dd44020405dd121433637ccf43d53639451a2b7b595bed255555144802cb34"
+    },
+    {
+      "path": "src/apex/simulation/asynchronous.py",
+      "sha256": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+    },
+    {
+      "path": "src/apex/simulation/__init__.py",
+      "sha256": "84069322b2562012fcfd863d27f6fc88a0f2d5eaba3a4040f10e896cffc4a513"
+    },
+    {
+      "path": "src/apex/simulation/diagnostic_timing.py",
+      "sha256": "373c20d762328880c7fa25856f474f49d534b50c176a72f0df97a2f3838bf23f"
+    },
+    {
+      "path": "src/apex/simulation/latency_metrics.py",
+      "sha256": "b91bbbecbeaeae61178d0f544addf048c063b22e0c3e6cec86ed25871fc5cc86"
+    },
+    {
+      "path": "src/apex/simulation/timing.py",
+      "sha256": "1bcd5ac042dc761ff8ed83028d0dde372a1569a9549f84e7f92061e109fa968f"
+    },
+    {
+      "path": "src/apex/simulation/fixed_handoff.py",
+      "sha256": "8f0bc766b6a7c446f36b6a49f6214864906acbb067c57c977469b54e3ff07c12"
+    },
+    {
+      "path": "src/apex/simulation/base.py",
+      "sha256": "1797e513e022eefc1b45b162115de08011d04f82e0fa7e6ce188ab255e0a7b9d"
+    },
+    {
+      "path": "src/apex/utils/__init__.py",
+      "sha256": "ffac589a01b9e73689442a43e9060e85ebc90f34f2c9bd91631256d4e7c86e21"
+    },
+    {
+      "path": "src/apex/models/constants.py",
+      "sha256": "1b485d45ad2d74aaa256c1aab00157d7c610db0bea9f744d75376b8e816534be"
+    },
+    {
+      "path": "src/apex/models/__init__.py",
+      "sha256": "d530a05e192b5d6c8b815c3edb2599a88bc35acac91c83280cd8e22d31a1d0d2"
+    },
+    {
+      "path": "src/apex/models/integration.py",
+      "sha256": "02009193fb2d25e83560a2da37f216048dfa3ededcb3de8616b90e411473ad51"
+    },
+    {
+      "path": "src/apex/models/frenet.py",
+      "sha256": "a8c6190bd6be9f2a284c83b5c31e5d6cb2d8ef1f791b49bbebdd3c110a36ee96"
+    },
+    {
+      "path": "src/apex/models/errors.py",
+      "sha256": "81baff4659f36bb6aea91e6a27327260b4d69e23de22963de6832199e7f1f916"
+    },
+    {
+      "path": "src/apex/models/base.py",
+      "sha256": "3bd8085e89978410bbe8581903b6280bd84f1a1ca956f1bb62f974462df7c525"
+    },
+    {
+      "path": "src/apex/preintegration/local.py",
+      "sha256": "dda7d415a9474c2c47f3e5a58962a3c2e84966dbb06d228709b5626f88e11c6c"
+    },
+    {
+      "path": "src/apex/preintegration/profile.py",
+      "sha256": "b4cb3411e586df225775b08a8bfa5414e6b73741e9bbae594ce5d639e4cdd093"
+    },
+    {
+      "path": "src/apex/preintegration/records.py",
+      "sha256": "3224967ca26d3bc37af14e08a0308e25e59f00dfeb22b4395f3c7c97ac8c5d66"
+    },
+    {
+      "path": "src/apex/preintegration/session.py",
+      "sha256": "c52205678b8cffa67d3a685cb1be5c9fd0aa31922f37cad5444a4b2e4dc6e924"
+    },
+    {
+      "path": "src/apex/preintegration/__init__.py",
+      "sha256": "40ffba17a7cc3ceb051567af7be4aa39c88ae875f629b6ee1c48c295f784897d"
+    },
+    {
+      "path": "src/apex/preintegration/validation.py",
+      "sha256": "5e20e706da76281e499fa0010ccfefb2770796e07c601e8a19c5cad29270c2ef"
+    },
+    {
+      "path": "src/apex/estimation/__init__.py",
+      "sha256": "573850f2b308a7d68c3b18e4ee52976ea90b5b32d0de74f496bf577c6ac3ac56"
+    },
+    {
+      "path": "src/apex/physics_v2/config.py",
+      "sha256": "6b67da04d5b2f7e55048d0490dbbede6122ab0b186b576b9528556bdb0a3c084"
+    },
+    {
+      "path": "src/apex/physics_v2/plant.py",
+      "sha256": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d"
+    },
+    {
+      "path": "src/apex/physics_v2/__init__.py",
+      "sha256": "663490cbd9e4c13b73b28a1f7326f6558234bb13def0f48ffdeccc6f1639b4ed"
+    },
+    {
+      "path": "src/apex/physics_v2/symbolic.py",
+      "sha256": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1"
+    },
+    {
+      "path": "src/apex/physics_v2/reference.py",
+      "sha256": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2"
+    },
+    {
+      "path": "src/apex/physics_v2/tire.py",
+      "sha256": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1"
+    },
+    {
+      "path": "src/apex/physics_v2/composition.py",
+      "sha256": "ad2eaf249ff837bbc085b6e066c8db980bf00560b2d0a6abc943c1ff2679d360"
+    },
+    {
+      "path": "src/apex/identification/__init__.py",
+      "sha256": "ec7b3bcadc6b095509dc3d4bec8c34f46614de839a4f8b1784152c6c328eb573"
+    },
+    {
+      "path": "src/apex/logging/__init__.py",
+      "sha256": "f4fdf259c2599736e46e06188a3a50849a1cc5dac9ade77f083e9534442fe24a"
+    },
+    {
+      "path": "src/apex/control/__init__.py",
+      "sha256": "12878dbd9e38ae415462ea0eccbfc315387856736233a7ea4b2f840b1a53e96a"
+    },
+    {
+      "path": "src/apex/control/base.py",
+      "sha256": "119b6cb4235421b9728838b47e4913158402997957956a473009c43435acb870"
+    },
+    {
+      "path": "src/apex/sim_ready/startup.py",
+      "sha256": "f60297dec0ba0894bbbd9bc5255ca507c04fd756fb34326fda1308e249bf6d7f"
+    },
+    {
+      "path": "src/apex/sim_ready/__init__.py",
+      "sha256": "df5950a5a0b620afa23b8f6a865f70e4968bc55d04b755a9e32d26e772030cec"
+    },
+    {
+      "path": "src/apex/sim_ready/offline.py",
+      "sha256": "899c7cd94d72e1c9679435f96230cb9914f1388fbaf766114499b4c5651b077f"
+    },
+    {
+      "path": "src/apex/sim_ready/runtime.py",
+      "sha256": "9fb4e5500e9ae2a622ce82fe15a4f8c92ecaf1ebdfec7a4a745b9cc3a05a1f20"
+    },
+    {
+      "path": "src/apex/sim_ready/source_export.py",
+      "sha256": "057fd24f701c7f4329075aa7d3f223d6dcae7af06945415ec4f6eb9a20205c7c"
+    },
+    {
+      "path": "src/apex/sim_ready/timing.py",
+      "sha256": "b39ee7edaf3e119644e4154327ef6d2ca9d72a005ec3b903803d24fe6bc4f7a0"
+    },
+    {
+      "path": "src/apex/sim_ready/reference.py",
+      "sha256": "bcb72bcca87d6975c49aaffbbf97df239dc43390a0447cc0be0de43fd70a3ad9"
+    },
+    {
+      "path": "src/apex/sim_ready/composition.py",
+      "sha256": "2f50af5c3be65293a2c9ebd51a4252623df49a87dda497e50ad7863a37669fb5"
+    },
+    {
+      "path": "src/apex/sim_ready/module.py",
+      "sha256": "0392c3610d76b89f2af3bfe7bec1a93f4199c6d6cc4879651ad7ed2efa858730"
+    },
+    {
+      "path": "src/apex/planning_reference/track.py",
+      "sha256": "a80943d00203e83b11557bf254df66394db466969462ec22a3ae370780a6543d"
+    },
+    {
+      "path": "src/apex/planning_reference/__init__.py",
+      "sha256": "a0bd2fea9b52abc64271cd57e2b26857c67b148246b2f6ce1baa988349b0899f"
+    },
+    {
+      "path": "src/apex/planning_reference/speed_polynomial.py",
+      "sha256": "a11d69b8dae53b62b4841ac522843decd7f54f5d78a63f4613c2d29478106ade"
+    },
+    {
+      "path": "src/apex/planning_reference/reference.py",
+      "sha256": "d147a6eb193b37e3c7773261d19550c1383528b7aad6f204818f432325b327e3"
+    },
+    {
+      "path": "src/apex/optimization/solvers/__init__.py",
+      "sha256": "10e2109b93a14616b4c0f083fc40b374c4ad77cd73150e090b8c95f891d3e7a0"
+    },
+    {
+      "path": "src/apex/optimization/solvers/ipopt.py",
+      "sha256": "3897eb4e5c2cf55b33b96e361e0c83e43ce783172e7095f59daf72785473c728"
+    },
+    {
+      "path": "src/apex/planning/defensive/__init__.py",
+      "sha256": "145d70d1913b8e2169b7d4414d8c2ea3fd9cf5a21675e881ffd60124c525cb06"
+    },
+    {
+      "path": "src/apex/planning/racing/__init__.py",
+      "sha256": "99ab7b8a2865a988c1cee93a6d86661f751b7555645488a8bb3a64a3397d3f48"
+    },
+    {
+      "path": "src/apex/models/vehicle/load_transfer.py",
+      "sha256": "e96c74199a7d8147866529cb4ecfffbfce74815cb57accb52ea54b407b873be1"
+    },
+    {
+      "path": "src/apex/models/vehicle/kinematic.py",
+      "sha256": "29eb7cb86d02660e477c95506967d62940a306b95ef3ae76b5162af9370dde55"
+    },
+    {
+      "path": "src/apex/models/vehicle/__init__.py",
+      "sha256": "ab6dddf29c21f198a84b17e28f3dcb8b4b1e6543e0ce5533d4166a062d549a9f"
+    },
+    {
+      "path": "src/apex/models/vehicle/force_allocation.py",
+      "sha256": "e77d8c87efdaa9c008ec45385ad4dad326cfa2e003798c08e29a5fb9a17647f8"
+    },
+    {
+      "path": "src/apex/models/vehicle/dynamic_bicycle.py",
+      "sha256": "f98fb65312bab4594110eb0a950b0f045b5bea6d18cc081a57bce6978b90762d"
+    },
+    {
+      "path": "src/apex/models/vehicle/parameters.py",
+      "sha256": "5cfce45b4a87577b17193b44cfa24f11c8e29c93082564a596f7ddf4e797fbb2"
+    },
+    {
+      "path": "src/apex/models/opponent/__init__.py",
+      "sha256": "530ec276bca389d02a37a451422c8e1c0504f46874a6ff13da3cd058b07b98cb"
+    },
+    {
+      "path": "src/apex/models/battery/__init__.py",
+      "sha256": "87bd243ef11e6df4eff89e2e84d97bfe7a6fd3f59b98b2c70270734f933584b4"
+    },
+    {
+      "path": "src/apex/models/tire/config.py",
+      "sha256": "73f7e47ae5768a6961a8ca65aa40a5da7ecd77e412ac6995a459e969daa83877"
+    },
+    {
+      "path": "src/apex/models/tire/linear.py",
+      "sha256": "6ae5888b0000cd57a88788463977be1a90fa8e1f6a332f131c66623192ce9cf3"
+    },
+    {
+      "path": "src/apex/models/tire/__init__.py",
+      "sha256": "000e7ac305a2f5bb610e6ee9e066a6f8d82a0ac335c2b9253d292a2c3c96907f"
+    },
+    {
+      "path": "src/apex/models/tire/grip.py",
+      "sha256": "e91bab930ee0650578ede2964ef680f77663cfd34d26ab1682c232b34c6d8c90"
+    },
+    {
+      "path": "src/apex/models/tire/base.py",
+      "sha256": "da1b635a6da1de465ac7af61dcf3cad8d23ef406eb6dd7f45dad825bc3f60ccf"
+    },
+    {
+      "path": "src/apex/control/lmpc/__init__.py",
+      "sha256": "4c555b6b894a36c984d88962b1580781f1deac5b13d0825f447fcdc0b569159c"
+    },
+    {
+      "path": "src/apex/control/energy_mpc/__init__.py",
+      "sha256": "cec4f88e8acf04bc142121502f6a42b48282b65721f57de686f9fdcbfeefa373"
+    },
+    {
+      "path": "src/apex/control/baseline/controller.py",
+      "sha256": "1d738265c24e8ff6fc557ff8d4f82669978fe12e212dcd70dc45eb94cf438ec4"
+    },
+    {
+      "path": "src/apex/control/baseline/references.py",
+      "sha256": "9fa0f4c67d8fdd4a535bca5fa43854cf85660d70b6246632ec711f469ad2b081"
+    },
+    {
+      "path": "src/apex/control/baseline/lqr.py",
+      "sha256": "68e191235e03dda744cc9894ca0981a8df8bd9f1bd0e6331f7872148014cf818"
+    },
+    {
+      "path": "src/apex/control/baseline/speed.py",
+      "sha256": "5a41c32eaa491f5bf8fdec49827bac3d9aafd78924f10786fd4000d3a0ec941f"
+    },
+    {
+      "path": "src/apex/control/baseline/__init__.py",
+      "sha256": "2759255fac566e141a1632b0ba734ef840ae4462054f20246ca958c175ea4398"
+    },
+    {
+      "path": "src/apex/control/local_mpc/qp.py",
+      "sha256": "745f0a56e22d92cb9ec0b6bcb63d24cc36269c698426a1fb95b7f5010da051ec"
+    },
+    {
+      "path": "src/apex/control/local_mpc/__init__.py",
+      "sha256": "49bb57475674229e15dc5785b68010bb8f7fc60bb452b70f25b9e727e4e3c6f8"
+    },
+    {
+      "path": "src/apex/control/local_mpc/model.py",
+      "sha256": "5eab52bbedfd5c725a8a11348078e3cd111195b83bb98e4f14ea8ecce37108d2"
+    },
+    {
+      "path": "src/apex/control/local_mpc/tracker.py",
+      "sha256": "96d79fbb62b92dd96b6f69da2c803db96c5cee8a13d1d30a0d9e62174a951761"
+    },
+    {
+      "path": "src/apex/control/mpc/warm_start.py",
+      "sha256": "0faab03574394c3ecebe071a7c5f4e9e01d704a7d9b625fb6d0c122cc4cb34ed"
+    },
+    {
+      "path": "src/apex/control/mpc/preview.py",
+      "sha256": "9f16c3318576c0a15bc9a84a964c13696f201c83dd439cb5a09f0bd35b8e7c3d"
+    },
+    {
+      "path": "src/apex/control/mpc/symbolic_model.py",
+      "sha256": "0ecd8514a786dd4ba96cafffd9893ba61c6fecd1d188b4af0cbc39cbe5433894"
+    },
+    {
+      "path": "src/apex/control/mpc/controller.py",
+      "sha256": "006f37294199f7cf699b35e0382726bb859ffdc11fe7b15097e10bdd65790560"
+    },
+    {
+      "path": "src/apex/control/mpc/__init__.py",
+      "sha256": "d91fd708ea7a53f7a8a23f558b5724832304b8508dd57828e4bfcaa946bac124"
+    },
+    {
+      "path": "src/apex/control/mpc/problem.py",
+      "sha256": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6"
+    },
+    {
+      "path": "src/apex/control/mpc/admission.py",
+      "sha256": "20de01da04042cd61800b575da029dc306582aa058ca6a13fa32c186f549cb6b"
+    },
+    {
+      "path": "src/apex/control/mpc/cost.py",
+      "sha256": "1b8367af3a41c72fc24573a92d9dba526100e53985e33d2626084b1222c5623b"
+    },
+    {
+      "path": "src/apex/control/trajectory/planner.py",
+      "sha256": "7974456599fadbd885937fb9199cc263a65a0f4281378f2bbc1c2c657943de44"
+    },
+    {
+      "path": "src/apex/control/trajectory/__init__.py",
+      "sha256": "cea577e6cbeb9df27efdf9b96497e94b61c6e135717bdbbe2704312072b2a238"
+    },
+    {
+      "path": "src/apex/control/trajectory/prediction.py",
+      "sha256": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab"
+    },
+    {
+      "path": "src/apex/control/trajectory/tracker.py",
+      "sha256": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27"
+    },
+    {
+      "path": "src/apex/control/trajectory/packet.py",
+      "sha256": "00830d2ced67321547add91a4e241664689cdeed57d57f0b9b2d95552b9fd704"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/worker.py",
+      "sha256": "15fd99b189b54d1a3d4096bd3faa324d2465d75ecdc3b52ce149bd760657e325"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/metrics.py",
+      "sha256": "6f93ec926ffffe545ea779be5934c403c44366765edf09afd39d5612bc75e666"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/run.py",
+      "sha256": "df0a26709a802a7f5cdebfa5817df4ddc276cb2c0d00f2c1e5e8115f83760a1a"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/audit.py",
+      "sha256": "5d3cf443d93f5235401115710eecbd2837ee0aee3ea48ce4975a3e5fd3c7a221"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/completion.py",
+      "sha256": "7b9e067e8cca186d29b8f5cb062e60de5a1bf62d29097e72dbcaacb8a6746e0f"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/__init__.py",
+      "sha256": "2a79c8789ebe0ffca8aa571c217b9beca4389ee58ebafded6f3aaaf9c2a22a17"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/scientific_planner.py",
+      "sha256": "87d19c928a2cebb907de0604b44355b8648496382f4da243bc79660cd1e9f671"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/execution_plan.py",
+      "sha256": "a5194b9875a35b4b2224c102cd9ad241a829413f60402047bec2c0c0d838f2aa"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/evidence.py",
+      "sha256": "3e24a387b0bccc286995f1148782071f5d7f63ed51e06cd0feb7e048df6a8536"
+    },
+    {
+      "path": "scripts/physics_refinement_v2/report.py",
+      "sha256": "4034a04dd329298981ac37b4a600262942129f9041fb9e0205b16489b0d8bf06"
+    }
+  ],
+  "original_archive_sha256": "532598538c3a96469a5751efec2e2cc17edad0a2de04442556e76ebaf33b1c24",
+  "archive_members_verified": [
+    {
+      "path": "results/physics_refinement_v2/activation_20261204_checks/check_activation.py",
+      "sha256": "f9c4fc84686468bd970445a8649439eaac101bab861c9a754c97ec7a3a462ec8",
+      "archived_sha256": "f9c4fc84686468bd970445a8649439eaac101bab861c9a754c97ec7a3a462ec8"
+    },
+    {
+      "path": "results/physics_refinement_v2/activation_20261204_checks/cross_worktree_guard_audit.json",
+      "sha256": "68b7c07bc47bce1412ce03e1e2a80716ec2b5d22b3d8d497766ea6024356e0ed",
+      "archived_sha256": "68b7c07bc47bce1412ce03e1e2a80716ec2b5d22b3d8d497766ea6024356e0ed"
+    },
+    {
+      "path": "results/physics_refinement_v2/activation_20261204_checks/gate_checks.log",
+      "sha256": "527899e3d66699c85f80424a7dc4fb071b9c90ed7c6fb4d1b1e11981d65ca08d",
+      "archived_sha256": "527899e3d66699c85f80424a7dc4fb071b9c90ed7c6fb4d1b1e11981d65ca08d"
+    },
+    {
+      "path": "results/physics_refinement_v2/activation_20261204_checks/preparation_tests.log",
+      "sha256": "e9966293602dcb3472876db30b03d748faa214f5700c31a460abdd1f73445f78",
+      "archived_sha256": "e9966293602dcb3472876db30b03d748faa214f5700c31a460abdd1f73445f78"
+    },
+    {
+      "path": "results/physics_refinement_v2/activation_20261204_checks/preservation.json",
+      "sha256": "631078a38574f855676bdfc776650830a81dfc6aea1973d58bdf346bb7dfc7a5",
+      "archived_sha256": "631078a38574f855676bdfc776650830a81dfc6aea1973d58bdf346bb7dfc7a5"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/evidence_reconciliation.json",
+      "sha256": "6ef7f52a1d9c2e4f460ec1a87c65cd891ec3302691a577cbeee5c454fb27639b",
+      "archived_sha256": "6ef7f52a1d9c2e4f460ec1a87c65cd891ec3302691a577cbeee5c454fb27639b"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/evidence_status.json",
+      "sha256": "227ba1e7560dbb13b58d6b4563e211c182ddfd4a1d8cdd80afa7e26b8c7db70a",
+      "archived_sha256": "227ba1e7560dbb13b58d6b4563e211c182ddfd4a1d8cdd80afa7e26b8c7db70a"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/execution.jsonl",
+      "sha256": "ce399786c6226bd48bb0578fd7b763fa60b55c935358ee72d100d46c99bdbbab",
+      "archived_sha256": "ce399786c6226bd48bb0578fd7b763fa60b55c935358ee72d100d46c99bdbbab"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/failure.json",
+      "sha256": "8a9a5aa619296c89b7880059e7aaf7319fb1425e32a5f00946b07b80e82a08a9",
+      "archived_sha256": "8a9a5aa619296c89b7880059e7aaf7319fb1425e32a5f00946b07b80e82a08a9"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/physics_telemetry.json",
+      "sha256": "418ee5ee8b3e2c01c0b47ab05e7da85a3954b1498b4360beec2c61e6dd7483e9",
+      "archived_sha256": "418ee5ee8b3e2c01c0b47ab05e7da85a3954b1498b4360beec2c61e6dd7483e9"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/preparation_journal.json",
+      "sha256": "9de4e1ed2f9f8a22ff4451a53861fa93694fb8136998ce359c782f87cc2bc9ab",
+      "archived_sha256": "9de4e1ed2f9f8a22ff4451a53861fa93694fb8136998ce359c782f87cc2bc9ab"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/provenance.json",
+      "sha256": "ae1a74a2efbfe499a79937fe5b4d6e21e83dc73ef11506953304a1cc7159863b",
+      "archived_sha256": "ae1a74a2efbfe499a79937fe5b4d6e21e83dc73ef11506953304a1cc7159863b"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5/raw.json",
+      "sha256": "268f3fa9c3d6738fd802bf584a9578edecdb79a968a20db6f976c04149d96fc8",
+      "archived_sha256": "268f3fa9c3d6738fd802bf584a9578edecdb79a968a20db6f976c04149d96fc8"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5.dispatch.json",
+      "sha256": "939b07beb8132965eb485ff37e290a9432d5dd6f5027458f8a06dc457c5384cb",
+      "archived_sha256": "939b07beb8132965eb485ff37e290a9432d5dd6f5027458f8a06dc457c5384cb"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5.supervisor.json",
+      "sha256": "5e4077e58936d0b265faa4d3e9ff7b20d649460bbc4c3623aba60aaa3265137b",
+      "archived_sha256": "5e4077e58936d0b265faa4d3e9ff7b20d649460bbc4c3623aba60aaa3265137b"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/G5.worker.log",
+      "sha256": "197ad774b4a56fbecad73e354a479ab341cb3a31d4704753f544e460c2236d5b",
+      "archived_sha256": "197ad774b4a56fbecad73e354a479ab341cb3a31d4704753f544e460c2236d5b"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/branch_stop.json",
+      "sha256": "5317d0afdd010c6482d469d90542478f1f60865dd2eb1eadd665cd69b78a02ec",
+      "archived_sha256": "5317d0afdd010c6482d469d90542478f1f60865dd2eb1eadd665cd69b78a02ec"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/execution_manifest.json",
+      "sha256": "76ae07e6d8757c7d2e0e4086c901b2f0d16e6f97600d784d012e178837befccb",
+      "archived_sha256": "76ae07e6d8757c7d2e0e4086c901b2f0d16e6f97600d784d012e178837befccb"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/execution_manifest_preexecution.json",
+      "sha256": "ee099f0c374496dca45a90a5fd8020e3e8e741c8afad2c1e7a778bbc560c4dab",
+      "archived_sha256": "ee099f0c374496dca45a90a5fd8020e3e8e741c8afad2c1e7a778bbc560c4dab"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/G5_offline_assessment.json",
+      "sha256": "a349fca2e0f70e1928fa3140cc66dc1447fb7c4922501ecf02bc14eb89b43e61",
+      "archived_sha256": "a349fca2e0f70e1928fa3140cc66dc1447fb7c4922501ecf02bc14eb89b43e61"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/accepted_original_fourth_step_errors.csv",
+      "sha256": "b5f242efa03d4f268ca5a2a5e36375f76be756740fb4b462659016fc7a560a6a",
+      "archived_sha256": "b5f242efa03d4f268ca5a2a5e36375f76be756740fb4b462659016fc7a560a6a"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/all_horizon_prediction_errors.csv",
+      "sha256": "668d0fafccaede04da6425b8945dfdf694b085cb10fb45cfeb5959420a9a488b",
+      "archived_sha256": "668d0fafccaede04da6425b8945dfdf694b085cb10fb45cfeb5959420a9a488b"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/excluded_predictions.json",
+      "sha256": "1f7d934ffef7f95199e20950d08644c3e402c8788bd6813613f3de7c9d614773",
+      "archived_sha256": "1f7d934ffef7f95199e20950d08644c3e402c8788bd6813613f3de7c9d614773"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/original_packet_node_identity.json",
+      "sha256": "1c325fe71961223e67f569448e53027f7a3908c84fe9f22a2ace6c60a20f4366",
+      "archived_sha256": "1c325fe71961223e67f569448e53027f7a3908c84fe9f22a2ace6c60a20f4366"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/prediction_errors.png",
+      "sha256": "46107a2855e1a15f5e0f3d439fe576e5f7a2a36f7ae6bb6ed1b5dc2087847e72",
+      "archived_sha256": "46107a2855e1a15f5e0f3d439fe576e5f7a2a36f7ae6bb6ed1b5dc2087847e72"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/tracking_errors.csv",
+      "sha256": "ead96db3626b38109189451dcbf53fd928e4c7536887ebb66c503a180a5f0efc",
+      "archived_sha256": "ead96db3626b38109189451dcbf53fd928e4c7536887ebb66c503a180a5f0efc"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis/tracking_errors.png",
+      "sha256": "056e9489b2a0657d9d958aa69e6111d3c0a6b7a3e4341a1f11cc65285ac0e560",
+      "archived_sha256": "056e9489b2a0657d9d958aa69e6111d3c0a6b7a3e4341a1f11cc65285ac0e560"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis.log",
+      "sha256": "bd16fb7719f037d071d7950ca954382fe85f224ef583299e07b100a43e3ff88c",
+      "archived_sha256": "bd16fb7719f037d071d7950ca954382fe85f224ef583299e07b100a43e3ff88c"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_analysis_source_as_executed.py",
+      "sha256": "a7cb0598576b352fb26d5e6647f16f10d06e12b390e30bfeb02edeae6f93ab22",
+      "archived_sha256": "a7cb0598576b352fb26d5e6647f16f10d06e12b390e30bfeb02edeae6f93ab22"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_assessment_before_thread_metadata_clarification.json",
+      "sha256": "8c62a58d4959a3802b263c86bf5f39aaccfcb8ff6d5183e560004328187c2998",
+      "archived_sha256": "8c62a58d4959a3802b263c86bf5f39aaccfcb8ff6d5183e560004328187c2998"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/offline_metadata_clarification.json",
+      "sha256": "8a33d8d4cac042cbd6cb06d385ba09e2de614e9d50055c712daabfa8c13103dc",
+      "archived_sha256": "8a33d8d4cac042cbd6cb06d385ba09e2de614e9d50055c712daabfa8c13103dc"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/post_execution_resources.json",
+      "sha256": "ac0db02dbe0d6ea6a6e4071ef29219859f72516fb2080832205d220f7420682a",
+      "archived_sha256": "ac0db02dbe0d6ea6a6e4071ef29219859f72516fb2080832205d220f7420682a"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/retained_data_audit.json",
+      "sha256": "9b4956593a36981f0aaa14192165122d9eafc3461f15379bf3cae3a0775492fd",
+      "archived_sha256": "9b4956593a36981f0aaa14192165122d9eafc3461f15379bf3cae3a0775492fd"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/retained_data_audit.log",
+      "sha256": "d39d9662ef514db476435b3f2614d4c4e0a4b46165a041936a601fa1fc26b619",
+      "archived_sha256": "d39d9662ef514db476435b3f2614d4c4e0a4b46165a041936a601fa1fc26b619"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/retained_data_audit_attempt02.log",
+      "sha256": "3f361c854d13bb2b122df04bb14298998e08090302b8f49c0cbd4d5ddfa8b7bb",
+      "archived_sha256": "3f361c854d13bb2b122df04bb14298998e08090302b8f49c0cbd4d5ddfa8b7bb"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/retained_data_audit_initial_error.txt",
+      "sha256": "fbd94ba959ce1df275bd4ca162ec22115f0d6a1837b3b8ad62efc58c1d40f880",
+      "archived_sha256": "fbd94ba959ce1df275bd4ca162ec22115f0d6a1837b3b8ad62efc58c1d40f880"
+    },
+    {
+      "path": "results/physics_refinement_v2/authorized_20261204_94d339a/retained_data_audit_source.py",
+      "sha256": "1e53d0889158e82016901a698fadaca1afaa96b6b9de1b59cb31be66d88a1ff3",
+      "archived_sha256": "1e53d0889158e82016901a698fadaca1afaa96b6b9de1b59cb31be66d88a1ff3"
+    },
+    {
+      "path": "results/physics_refinement_v2/reference_final/cache.json",
+      "sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+      "archived_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8"
+    }
+  ],
+  "original_files_sha256": {
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/evidence_reconciliation.json": "6ef7f52a1d9c2e4f460ec1a87c65cd891ec3302691a577cbeee5c454fb27639b",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/evidence_status.json": "227ba1e7560dbb13b58d6b4563e211c182ddfd4a1d8cdd80afa7e26b8c7db70a",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/execution.jsonl": "ce399786c6226bd48bb0578fd7b763fa60b55c935358ee72d100d46c99bdbbab",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/failure.json": "8a9a5aa619296c89b7880059e7aaf7319fb1425e32a5f00946b07b80e82a08a9",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/physics_telemetry.json": "418ee5ee8b3e2c01c0b47ab05e7da85a3954b1498b4360beec2c61e6dd7483e9",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/preparation_journal.json": "9de4e1ed2f9f8a22ff4451a53861fa93694fb8136998ce359c782f87cc2bc9ab",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/provenance.json": "ae1a74a2efbfe499a79937fe5b4d6e21e83dc73ef11506953304a1cc7159863b",
+    "results/physics_refinement_v2/authorized_20261204_94d339a/G5/raw.json": "268f3fa9c3d6738fd802bf584a9578edecdb79a968a20db6f976c04149d96fc8"
+  },
+  "protected_members_verified": 17,
+  "historical_archives_verified": 3,
+  "checkpoint_records": 1729,
+  "checkpoint_counts": {
+    "states": 11888,
+    "controls": 5944,
+    "plans": 298,
+    "packets": 298,
+    "triggers": 0,
+    "fallbacks": 0,
+    "handoffs": 296,
+    "releases": 297,
+    "misses": 0,
+    "reserves": 11888,
+    "codriver_misses": 0
+  },
+  "completion_crossings_s": [
+    59.43552728324454
+  ],
+  "individual_errors_verified": 1770,
+  "max_independent_scalar_difference": 1.734723475976807e-18,
+  "max_prior_csv_difference": 0.0,
+  "eligible_prediction_count": 295,
+  "accepted_packet_count": 297,
+  "excluded_plan_ids": [
+    295,
+    296,
+    297
+  ],
+  "spatial_bins": [
+    32,
+    49,
+    33,
+    34,
+    33,
+    44,
+    35,
+    35
+  ],
+  "rms_tracking_from_prior_csv": [
+    0.007803541611370471,
+    0.017089852078616106,
+    0.08090400639885298
+  ],
+  "max_recorded_utilization": 0.3591243870634537,
+  "min_center_clearance_m": 0.3275408912890545,
+  "iterations_mean": 8.348993288590604,
+  "mandatory_predecessor_exception_inactive": true,
+  "authorization_source_bindings_currently_mismatched": [
+    "scripts/physics_refinement_v2/execution_plan.py",
+    "scripts/physics_refinement_v2/run.py",
+    "scripts/task007c_resume/physics.py",
+    "tests/unit/test_task007c_physics.py"
+  ],
+  "producer_logs_verified": [
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/focused.log",
+      "sha256": "2202cd6875032ede70259450c8bb642b0b528f7cca5faf9decfab5e0a6be379d",
+      "producer_record": true,
+      "reviewer_reexecuted": false
+    },
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/focused_final.log",
+      "sha256": "6b5c10c09bdb6da3a18eec03f1b797c90e2d185bda004c3fc78e62202d1c3a21",
+      "producer_record": true,
+      "reviewer_reexecuted": false
+    },
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/recovery.log",
+      "sha256": "9069db53092bf712eb7be97629e61a6f0a5367f8af8f78a1d30f196299e27840",
+      "producer_record": true,
+      "reviewer_reexecuted": false
+    },
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/recovery_attempt01.log",
+      "sha256": "e9523fed9faccc8f3214f538b7eef7df80525dc1c68c67d3b7711a36fefad79f",
+      "producer_record": true,
+      "reviewer_reexecuted": false
+    },
+    {
+      "path": "docs/physics_refinement_v2/recovery_20261205/preflight_blocked.json",
+      "sha256": "8c05b0505fe1e5e12dccd05b1d44b96d1c8b78ed7e148fdbd8d200642f8037fb",
+      "producer_record": true,
+      "reviewer_reexecuted": false
+    }
+  ],
+  "no_scientific_execution": true,
+  "no_optimizer_or_reference_preprocessing_or_propagation": true,
+  "limitation": "Tracking CSV and physical diagnostics are reused archived observations/source-audited recovery outputs; no spline rebuilding, model evaluation, numerical campaign or timing claim was performed."
+}
