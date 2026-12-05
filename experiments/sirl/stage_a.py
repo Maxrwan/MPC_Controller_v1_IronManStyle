@@ -11,7 +11,7 @@ from experiments.sirl.history import write  # noqa: E402
 from experiments.sirl.source import bootstrap, sha  # noqa: E402
 
 
-def main(output, gate_path, amendment=False):
+def main(output, gate_path, amendment=False, offline=False):
     output = Path(output).resolve()
     guard, native = bootstrap(output / "runtime")
     import casadi as ca
@@ -29,7 +29,7 @@ def main(output, gate_path, amendment=False):
         "tests/unit/test_diagnostic_timing.py",
     ]
     inherited = None
-    if amendment:
+    if amendment or offline:
         from experiments.sirl.amendment import inherited_contracts
 
         inherited = inherited_contracts()
@@ -37,6 +37,8 @@ def main(output, gate_path, amendment=False):
             "experiments/sirl/tests/test_amendment.py",
             "experiments/sirl/tests/test_metrics.py",
         ]
+        if offline:
+            selection.append("experiments/sirl/tests/test_offline.py")
     status = pytest.main(
         [
             "-q",
@@ -62,4 +64,11 @@ def main(output, gate_path, amendment=False):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1], sys.argv[2], "--amendment-w1-a" in sys.argv[3:]))
+    raise SystemExit(
+        main(
+            sys.argv[1],
+            sys.argv[2],
+            "--amendment-w1-a" in sys.argv[3:],
+            "--amendment-w1-b" in sys.argv[3:],
+        )
+    )

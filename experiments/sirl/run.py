@@ -28,7 +28,7 @@ def context(execution):
     return folder, track_id, target, PeriodicBasis(track.length, execution.learning)
 
 
-def software(execution, amendment=False):
+def software(execution, amendment=False, offline=False):
     env = dict(os.environ, VECLIB_MAXIMUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
     attempts = execution.output / "stage_a_attempts"
     attempts.mkdir(exist_ok=True)
@@ -43,7 +43,9 @@ def software(execution, amendment=False):
             str(execution.output),
             str(attempt / "gate.json"),
         ]
-        if amendment:
+        if offline:
+            command.append("--amendment-w1-b")
+        elif amendment:
             command.append("--amendment-w1-a")
         result = subprocess.run(
             command,
@@ -58,13 +60,18 @@ def software(execution, amendment=False):
     print("Stage A passed with optimizer construction denied", flush=True)
 
 
-def campaign(execution, amendment=False):
+def campaign(execution, amendment=False, offline=False):
     target_folder, track_id, target, basis = context(execution)
     import numpy as np
 
     from .amendment import pilot_eligibility, reuse_selected, signed_response, verify_original
     from .metrics import compare
     from .reference import build_reference
+
+    if offline:
+        from .offline import compare_scientific, reuse_baselines, verify_prior_campaigns
+
+        compare = compare_scientific
 
     output, protocol = execution.output, execution.protocol
     current = np.zeros(basis.count)
@@ -79,10 +86,11 @@ def campaign(execution, amendment=False):
         learning=asdict(execution.learning),
         protocol=asdict(protocol),
         independent_frozen_validation="DEFERRED_REQUIRES_ENGINEERING_REVIEW",
-        amendment="SIRL-W1-A" if amendment else None,
+        amendment="SIRL-W1-B" if offline else ("SIRL-W1-A" if amendment else None),
     )
     reused = {}
     preservation = None
+    preservation_check = verify_original
 
     def trial(name, kind, reduction, weights, require_eligible=True):
         print("Dispatch", name, flush=True)
@@ -136,7 +144,20 @@ def campaign(execution, amendment=False):
         raise ValueError("Candidate reference admission exhausted: " + repr(errors))
 
     try:
-        if amendment:
+        if offline:
+            (folder, first, repeat_folder, repeated, repeatability, preservation, reuse_record) = (
+                reuse_baselines(execution, target, basis)
+            )
+            preservation_check = verify_prior_campaigns
+            write(output / "amendment.json", {**reuse_record, "protocol": asdict(protocol)})
+            selected, mismatch = 0.15, "reused_W1_B15"
+            reused[mismatch], reused["B_repeat"] = folder, repeat_folder
+            summary["reused_baselines"] = reuse_record
+            if not first["eligible"] or not repeated["eligible"]:
+                raise ValueError(
+                    "Retained controlled offline baselines failed scientific admission"
+                )
+        elif amendment:
             folder, first, preservation, reuse_record = reuse_selected(execution, target, basis)
             write(
                 output / "amendment.json",
@@ -168,7 +189,8 @@ def campaign(execution, amendment=False):
             if selected is None:
                 raise ValueError("Insufficient mismatch-induced headroom within the approved range")
             first = next(v["report"] for v in summary["trials"] if v["name"] == mismatch)
-        repeated = trial("B_repeat", "pilot", selected, current)
+        if not offline:
+            repeated = trial("B_repeat", "pilot", selected, current)
         e = spatial(mismatch)["target_error_m"]
         repeatability = float(np.sqrt(np.mean((e - spatial("B_repeat")["target_error_m"]) ** 2)))
         summary.update(selected_reduction=selected, pilot_repeatability_m=repeatability)
@@ -309,7 +331,7 @@ def campaign(execution, amendment=False):
 
         summary["budget"] = execution.ledger()
         if preservation is not None:
-            verify_original(preservation)
+            preservation_check(preservation)
             summary["original_evidence_preservation"] = "PASS"
         summary["plots"] = plots(output, target, basis)
         write(output / "campaign.json", summary)
@@ -329,6 +351,11 @@ def main():
         action="store_true",
         help="Apply the prospective reviewed amendment; preserve the original stop",
     )
+    parser.add_argument(
+        "--amendment-w1-b",
+        action="store_true",
+        help="Separate controlled offline scientific and computational assessment",
+    )
     parser.add_argument("--stage", choices=("software", "campaign"), required=True)
     parser.add_argument(
         "--config", type=Path, help="JSON LearningConfig fields; a new basis resets weights"
@@ -344,13 +371,24 @@ def main():
     learning = (
         LearningConfig(**json.loads(args.config.read_text())) if args.config else LearningConfig()
     )
-    if args.amendment_w1_a:
+    if args.amendment_w1_a and args.amendment_w1_b:
+        raise ValueError("Select one prospective amendment")
+    if args.amendment_w1_a or args.amendment_w1_b:
         if learning != LearningConfig() or args.max_stiffness_reduction != 0.15:
             raise ValueError("W1-A requires unchanged learner settings and fixed 15% discrepancy")
-        protocol = Protocol(mismatch_levels=(0.15,), headroom_policy="repeatable_target_error")
-        output = args.output or ROOT / "results/sirl_w1_a"
-        if output.resolve() == (ROOT / "results/sirl_w1").resolve():
-            raise ValueError("The original stopped campaign must remain unchanged")
+        protocol = Protocol(
+            mismatch_levels=(0.15,),
+            headroom_policy="repeatable_target_error",
+            assessment_mode="controlled_offline_w1_b" if args.amendment_w1_b else "legacy",
+        )
+        output = args.output or ROOT / (
+            "results/sirl_w1_b" if args.amendment_w1_b else "results/sirl_w1_a"
+        )
+        protected = [ROOT / "results/sirl_w1"]
+        if args.amendment_w1_b:
+            protected.append(ROOT / "results/sirl_w1_a")
+        if any(output.resolve() == p.resolve() for p in protected):
+            raise ValueError("The original stopped campaigns must remain unchanged")
     else:
         protocol = Protocol(
             mismatch_levels=tuple(
@@ -360,13 +398,13 @@ def main():
         output = args.output or ROOT / "results/sirl_w1"
     execution = Execution(output, learning, protocol)
     if args.stage == "software":
-        software(execution, args.amendment_w1_a)
+        software(execution, args.amendment_w1_a, args.amendment_w1_b)
     else:
         if (execution.output / "campaign.json").exists():
             raise ValueError("Preserve the completed/stopped campaign; no automatic restart")
         # Control the parent's offline numerical algebra before NumPy initialization too.
         os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-        campaign(execution, args.amendment_w1_a)
+        campaign(execution, args.amendment_w1_a, args.amendment_w1_b)
 
 
 if __name__ == "__main__":

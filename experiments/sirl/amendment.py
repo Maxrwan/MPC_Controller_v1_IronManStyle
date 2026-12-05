@@ -146,7 +146,7 @@ def reuse_selected(execution, target, basis):
     if request["learning"] != asdict(execution.learning) or composition["basis_id"] != basis.id:
         raise ValueError("Retained basis/learner is not comparable")
     for key, value in asdict(Protocol()).items():
-        if key != "headroom_policy" and request["protocol"][key] != (
+        if key not in ("headroom_policy", "assessment_mode") and request["protocol"][key] != (
             list(value) if isinstance(value, tuple) else value
         ):
             raise ValueError("Retained pilot protocol is not comparable: " + key)

@@ -191,4 +191,10 @@ class Execution:
             raise RuntimeError("Numerical worker stopped; preserve " + str(folder))
         if request["producer_sha256"] != producer_hashes():
             raise RuntimeError("Experiment source changed during the worker")
+        if self.protocol.assessment_mode == "controlled_offline_w1_b":
+            from .offline import assess_record
+
+            result = assess_record(folder)
+            write(folder / "offline_assessment.json", result)
+            return result
         return json.loads((folder / "report.json").read_text())

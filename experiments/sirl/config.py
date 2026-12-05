@@ -77,6 +77,7 @@ class Protocol:
     maximum_trials: int = 23
     maximum_updates: int = 6
     headroom_policy: str = "mismatch_increase"
+    assessment_mode: str = "legacy"
 
     def __post_init__(self):
         values = asdict(self)
@@ -104,3 +105,10 @@ class Protocol:
             0.15,
         ):
             raise ValueError("SIRL-W1-A permits only the selected 15% discrepancy")
+        if self.assessment_mode not in ("legacy", "controlled_offline_w1_b"):
+            raise ValueError("Unknown eligibility assessment mode")
+        if self.assessment_mode == "controlled_offline_w1_b" and (
+            self.headroom_policy != "repeatable_target_error"
+            or tuple(self.mismatch_levels) != (0.15,)
+        ):
+            raise ValueError("W1-B is restricted to the selected controlled offline experiment")
