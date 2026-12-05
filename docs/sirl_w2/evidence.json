@@ -1,0 +1,38 @@
+{
+  "schema": "apex-sirl-w2-evidence/1",
+  "archive": "retained_evidence.tar.gz",
+  "bytes": 708060,
+  "sha256": "412f29a2f6beebb9b762423e406fef29308b5634da3eaac1477d61fdfdea3c9b",
+  "members": 37,
+  "implementation": "41aeeb5aca77d84d073fbb83bd800a6ad5b8d21f",
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "validation": "Every archive member name, size and SHA256 reconciled after writing",
+  "new_controller_trials": 0,
+  "scope": "Software WORK and analytic examples; no racing efficacy or real-time evidence",
+  "focused_log": "software_attempts/10/pytest.log",
+  "focused_gate_sha256": "f4aba1c6df8d0b9098109bf67747a5a1cacf977f0be284562c4e8e28349dbc8a",
+  "preserved_development_logs": 10,
+  "prior_evidence": [
+    {
+      "campaign": "sirl_w1",
+      "archive_sha256": "5dbb01dc55fc11e5ded1cc0d6763c429196e74423fb5e45b98835bb828b02520",
+      "indexed_files_unchanged": 80
+    },
+    {
+      "campaign": "sirl_w1_a",
+      "archive_sha256": "9d6745e1a46450bc2362161131e63637473bcec672d1627c228b854f186e59ee",
+      "indexed_files_unchanged": 34
+    },
+    {
+      "campaign": "sirl_w1_b",
+      "archive_sha256": "67a7d535680de50dc865ca162e0440e8ee91e7b8aee1d1813beeeb0dc527c456",
+      "indexed_files_unchanged": 180
+    }
+  ],
+  "W1_budget_changed": false,
+  "W2_budget_allocated": false,
+  "software_fixture_candidate_only": true,
+  "independent_verification": false,
+  "runtime": "source.json only; frozen runtime files recoverable from controller Git revision",
+  "local_evidence_root": "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w2"
+}

@@ -1098,3 +1098,30 @@ compensation, a convergence guarantee or physical qualification. Frozen-referenc
 validation/Verification and Workbench integration remain deferred. Conservative squared-velocity
 SIRL is recorded as the intended next development only; it is not authorized by this task.
 See the [W1-B delivery](sirl_w1_b/WORK.md).
+
+## ADR-166 — Add conservative squared-speed learning at the experimental reference boundary
+
+Primary accepts W1-B's controlled offline WORK result pending independent Verification and
+authorizes W2 software development/protocol preparation only. Preserve all W1 sources and
+evidence. The new isolated velocity backend uses a separate squared-speed coefficient vector,
+the existing periodic cubic basis family and one constrained regularized increment QP.
+Nonnegative increments give a conservative sufficient reconstructed reduction-only condition;
+whole-interval physical-surrogate constraints and actual serialized/reloaded admission remain
+independent. Reuse the accepted speed-polynomial interface rather than change PlanningReference.
+Zero velocity weights preserve the original lateral-only package/interpolant exactly.
+
+Tangential acceleration is `z'/(2q)` under the explicit zero-sideslip geometric convention;
+it does not replace the dynamic `a_cmd=Fx/m` or the existing zero acceleration pseudo-reference.
+The delivered speed is periodic C1, with bounded export error/local refinement. Geometry is
+fixed during velocity updates; separate channel identities, explicit zero reset, sequential
+history and rollback prevent silent coefficient reinterpretation. The utilization/error signal
+uses eligible comparable observations and identifies synthetic force evidence. It produces a
+no-op on retained W1-B baselines. No independent physical telemetry/force estimator is introduced.
+
+71 focused checks pass; no new controller experiment ran. Original and retained lateral
+contours pass static admission for the proposed single lower-grip synthetic case. Actual
+baseline eligibility, causal speed benefit and velocity efficacy remain untested. The proposed
+3600 s/14-attempt ceiling is not allocated and the prior W1 budget/evidence is unchanged.
+Review the [W2 WORK report](sirl_w2/WORK.md) and prospectively authorize a numerical campaign
+before execution. No global convergence, per-axle force feasibility, real-time qualification,
+physical deployment or Workbench promotion follows. Verification and integration remain separate.

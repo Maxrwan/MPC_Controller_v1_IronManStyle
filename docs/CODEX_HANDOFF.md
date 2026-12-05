@@ -1,3 +1,46 @@
+# SIRL-W2 — squared-velocity backend, software WORK only
+
+**WORK_COMPLETE_PENDING_REVIEW. Velocity efficacy UNTESTED; new controller trials 0.**
+Primary accepted W1-B as successful controlled offline WORK pending independent Verification,
+then authorized W2 implementation/software tests and a proposed protocol only. Branch
+`codex/sirl-w1`; reviewed predecessor `baedcdebf4f9ecaa7c959aa0aefb950f6137623c`;
+exact implementation `41aeeb5aca77d84d073fbb83bd800a6ad5b8d21f`; controller/loader/model
+pin `48adbdf64d492592d15e23c917aca71fa58aa8a5`. Final containing delivery SHA/URL follows
+after push. Every W1 SIRL source file, historical protocol, weight/reference package and
+294 indexed evidence files remains unchanged. Preexisting `exports/` preserved.
+
+New isolated `experiments/sirl/velocity/`: one regularized squared-speed QP; separate velocity
+weights (m²/s²), periodic cubic basis M310/h≈0.5m; reduction-only sufficient coefficient
+increments and whole-contour speed/acceleration/braking/geometry-surrogate constraints.
+Fixed lateral geometry per velocity update. Existing serialized-speed loader, actual reload,
+continuous interval admission and C1 seam checks; omitted acceleration pseudo-reference stays
+zero. Disabled/lateral-only/velocity-only/combined modes, explicit reset, sequential lineage,
+rejection/rollback; offline preparation cannot launch or retain a scientific trial.
+
+71 focused checks pass in 244.44 s, with NMPC creation, vehicle stepping and simulator execution
+denied. Mathematical QP examples are not racing results. Development negatives remain archived;
+final code addresses incompatible provisional capabilities, redundant ordering constraints and
+export derivative/knot errors without relaxing physical admission or solved-status gates.
+Exact retained W1-B update 3 package equivalence passes. Its two actual baseline recordings
+produce zero active velocity-learning stations under the utilization/error signal, so no
+unnecessary gamma-1 slowing was manufactured. Physical utilization estimation is absent.
+
+Original and retained lateral contours statically admit the proposed synthetic plant-only
+mu 0.25 case (nominal 1.0, nominal stiffnesses), with prescribed +0.65/−0.85 m/s² planning bounds.
+Actual baseline health/headroom and velocity benefit remain UNTESTED. Proposed controls compare
+all four modes and comparable-reference-time uniform slowing. Proposed 3600 s/14 attempts are
+not allocated. W1 ledger remains byte-identical at 1807.435470 s/13 attempts; no W2 numerical
+ledger/reset. W1-B real-time failures remain; no new timing or physical qualification.
+
+[WORK report](sirl_w2/WORK.md), [mathematics/API](sirl_w2/MATHEMATICS.md),
+[proposed protocol](sirl_w2/PROPOSED_PROTOCOL.md), [machine evidence](sirl_w2/results_summary.json),
+[archive index](sirl_w2/evidence.json), [asymmetric software plots](sirl_w2/asymmetric_profiles.png).
+Primary must review the case, thresholds/capabilities, criteria and separate numerical execution
+authority before any new controller trial. Independent Verification and Workbench integration
+remain separate. No production, model, safety, supervisor, integration or Workbench source changes.
+
+---
+
 # SIRL-W1-B — controlled offline viability met; real-time compliance failed
 
 **WORK_COMPLETE_PENDING_REVIEW.** Branch `codex/sirl-w1`; reviewed predecessor
