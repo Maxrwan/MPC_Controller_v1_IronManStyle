@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/apex-v2-final-contract-20261204/scripts/physics_refinement_v2/recover_g5.py", line 176, in <module>
+    recover()
+  File "/private/tmp/apex-v2-final-contract-20261204/scripts/physics_refinement_v2/recover_g5.py", line 18, in recover
+    configure_accelerate(1)
+  File "/private/tmp/apex-v2-final-contract-20261204/scripts/threading_study/config.py", line 45, in configure_accelerate
+    raise RuntimeError("Thread ceiling must be set by a fresh parent subprocess")
+RuntimeError: Thread ceiling must be set by a fresh parent subprocess

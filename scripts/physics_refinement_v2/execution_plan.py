@@ -71,6 +71,9 @@ def require_case_execution(root=ROOT, *, case_id=None, output=None, phase=None):
         preceding = list(authorization["outputs"])
         for predecessor in preceding[: preceding.index(case_id)]:
             folder = root / authorization["outputs"][predecessor]
+            if predecessor == "G5" and "recovered_g5" in authorization:
+                require_recovered_g5(root, authorization)
+                continue
             summary = json.loads((folder / "summary.json").read_text())
             completed = json.loads((folder / "completed.json").read_text())
             reconciled = json.loads((folder / "evidence_reconciliation.json").read_text())
@@ -100,6 +103,55 @@ def require_case_execution(root=ROOT, *, case_id=None, output=None, phase=None):
         return authorization
     except (OSError, KeyError, TypeError, ValueError) as error:
         raise PermissionError(denial + " does not cover this invocation: " + str(error)) from error
+
+
+def require_recovered_g5(root, authorization):
+    """Only the original, independently accepted offline G5 can replace its failed export."""
+    original = "results/physics_refinement_v2/authorized_20261204_94d339a/G5"
+    raw_sha = "268f3fa9c3d6738fd802bf584a9578edecdb79a968a20db6f976c04149d96fc8"
+    recovery = authorization["recovered_g5"]
+    if authorization["outputs"]["G5"] != original:
+        raise ValueError("G5 recovery exception cannot change the original evidence identity")
+    for path, digest in recovery["receipts_sha256"].items():
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError("G5 recovery receipt changed: " + path)
+    assessment = json.loads((root / recovery["assessment"]).read_text())
+    review = json.loads((root / recovery["independent_review"]).read_text())
+    if not (
+        recovery["assessment"] in recovery["receipts_sha256"]
+        and recovery["independent_review"] in recovery["receipts_sha256"]
+        and assessment["classification"] == "OFFLINE_RECOVERED_G5_ASSESSMENT"
+        and assessment["original_executable"] == "223c32efc81289791639df33e0c5caf3c4a7aa29"
+        and assessment["original_raw_sha256"] == raw_sha
+        and assessment["pass_gate"] is True
+        and {
+            "source_identity_verified",
+            "original_member_hashes_verified",
+            "checkpoint_reconciliation",
+            "completion",
+            "required_metrics_available",
+            "scientific_gate",
+            "optimizer_admission_and_slack",
+            "physical_domain",
+            "matches_previous_1770_errors",
+        }
+        <= assessment["prerequisites"].keys()
+        and all(value is True for value in assessment["prerequisites"].values())
+        and review["disposition"] == "PASS"
+        and review["assessment_sha256"] == recovery["receipts_sha256"][recovery["assessment"]]
+        and review["reviewed_revision"] == recovery["reviewed_revision"]
+    ):
+        raise ValueError("G5 recovered assessment lacks specific independent acceptance")
+    for path, digest in assessment["original_files_sha256"].items():
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError("Original G5 evidence changed: " + path)
+    folder = root / original
+    if (
+        hashlib.sha256((folder / "raw.json").read_bytes()).hexdigest() != raw_sha
+        or json.loads(folder.with_name("G5.supervisor.json").read_text())["returncode"] != 1
+        or json.loads((folder / "evidence_reconciliation.json").read_text())["passed"] is not True
+    ):
+        raise ValueError("Original G5 failed-export/reconciled identity is inconsistent")
 
 
 def prepared_case(case_id, *, root=ROOT):

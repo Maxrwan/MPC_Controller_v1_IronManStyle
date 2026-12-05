@@ -1,6 +1,7 @@
 """Serialize a fresh bounded worker; preserve durable evidence on interruption/timeout."""
 
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -11,6 +12,62 @@ from time import monotonic
 from threading_study.config import ROOT, environment
 
 from physics_refinement_v2.evidence import MAX_OUTPUT_BYTES, atomic_json, inspect_journal
+
+
+def preflight(root=ROOT):
+    """Mandatory checks raise before guard acquisition or any worker dispatch."""
+    import psutil
+
+    root = Path(root)
+    if shutil.disk_usage(root).free < 2**30:
+        raise ValueError("1GiB disk floor")
+    output_bytes = sum(
+        p.stat().st_size for p in (root / "results/physics_refinement_v2").rglob("*") if p.is_file()
+    )
+    if output_bytes > MAX_OUTPUT_BYTES:
+        raise ValueError("Aggregate output budget exceeded before dispatch")
+    inventory = subprocess.check_output(
+        ["git", "worktree", "list", "--porcelain"], cwd=root, text=True
+    )
+    roots = {
+        root.resolve(),
+        *(
+            Path(line[9:]).resolve()
+            for line in inventory.splitlines()
+            if line.startswith("worktree ")
+        ),
+    }
+    inactive = []
+    for tree in sorted(roots):
+        for pattern in ("MEASURED_ACTIVE", "D3_ACTIVE"):
+            for marker in sorted((tree / "results").rglob(pattern)):
+                # Only explicit inactive JSON fixtures are excluded. Unknown, stale,
+                # malformed, unreadable or active markers remain blocking evidence.
+                try:
+                    value = json.loads(marker.read_text())
+                except (ValueError, UnicodeError):
+                    value = None
+                if isinstance(value, dict) and value.get("active") is False:
+                    inactive.append(str(marker))
+                else:
+                    raise ValueError("Conflicting experiment guard: " + str(marker))
+    for process in psutil.process_iter(["pid", "name"]):
+        try:
+            if process.pid == os.getpid():
+                continue
+            name = (process.info["name"] or "").lower()
+            if any(tag in name for tag in ("python", "pytest", "streamlit", "ipopt", "benchmark")):
+                raise ValueError("Competing numerical-capable process: " + str(process.pid))
+        except psutil.NoSuchProcess:
+            continue
+    return dict(
+        passed=True,
+        worktrees_checked=[str(p) for p in sorted(roots)],
+        explicit_inactive_fixtures=inactive,
+        task_output_bytes=output_bytes,
+        free_bytes=shutil.disk_usage(root).free,
+        competing_processes=[],
+    )
 
 
 def supervise(command, *, folder, timeout, cwd=None, env=None, output_root=None):
@@ -109,16 +166,13 @@ def main():
             raise ValueError("Prepared case wall budget exceeded")
     if selected.output.exists():
         raise ValueError("A fresh output identity is required")
-    if shutil.disk_usage(ROOT).free < 2**30:
-        raise ValueError("1GiB disk floor")
+    checked = preflight()
     guard = ROOT / "results/physics_refinement_v2/MEASURED_ACTIVE"
     guard.parent.mkdir(parents=True, exist_ok=True)
-    for pattern in ("MEASURED_ACTIVE", "D3_ACTIVE"):
-        if list((ROOT / "results").rglob(pattern)):
-            raise ValueError("Conflicting experiment guard")
     with guard.open("x") as stream:
         stream.write(f"owner_pid={os.getpid()}\n")
     try:
+        atomic_json(selected.output.with_name(selected.output.name + ".preflight.json"), checked)
         outcome = supervise(
             [sys.executable, "-m", "physics_refinement_v2.worker", *args.worker_arguments],
             folder=selected.output,

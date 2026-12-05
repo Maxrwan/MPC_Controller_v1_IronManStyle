@@ -1,3 +1,20 @@
+# PHYSICS-REFINEMENT-V2 — offline export recovery (targeted review pending)
+
+Primary authorizes the owned-array export correction, offline G5 recovery, mandatory
+preflight correction and conditional E5/G10/D5/M5 continuation after fresh independent
+PASS. G5 must never be rerun. All recovered G5 prerequisites pass and its 1,770
+fourth-step errors exactly reproduce the earlier audit. Original worker exit 1 and
+all failed evidence remain unchanged. 49 focused correctness tests passed.
+
+[Targeted recovery WORK and evidence](physics_refinement_v2/recovery_20261205/WORK.md).
+The proposed narrow recovered-G5 gate is inactive pending independent review and
+binding amendment. The corrected live preflight currently blocks on another task's
+active SIRL guard. A 9.42 s correctness-test overlap with that guard is documented;
+no numerical case or timing qualification resulted. Do not dispatch while active.
+No mathematical/configuration/threshold change, G5 retry or gamma-2 is authorized.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — bounded numerical execution delivery
 
 **WORK_COMPLETE_PENDING_REVIEW.** Reviewed candidate

@@ -1,0 +1,15 @@
+{
+  "status": "PASS_PENDING_INDEPENDENT_REVIEW",
+  "prerequisites": {
+    "source_identity_verified": true,
+    "original_member_hashes_verified": true,
+    "checkpoint_reconciliation": true,
+    "completion": true,
+    "required_metrics_available": true,
+    "scientific_gate": true,
+    "optimizer_admission_and_slack": true,
+    "physical_domain": true,
+    "matches_previous_1770_errors": true
+  },
+  "max_comparison_difference": 0.0
+}

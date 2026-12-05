@@ -1,0 +1,137 @@
+# PRIMARY APEX — PHYSICS-REFINEMENT-V2 EXPORT RECOVERY AND CONDITIONAL CONTINUATION
+
+**Decision: AUTHORIZE BOUNDED CORRECTION, OFFLINE G5 RECOVERY AND CONDITIONAL EXECUTION OF REMAINING CASES**
+
+Branch: `codex/physics-refinement-v2`
+
+Delivery: `74623201a56aa3292f88c371996ff7221ff8c20b`
+
+G5 executable: `223c32efc81289791639df33e0c5caf3c4a7aa29`
+
+Previously independently reviewed candidate: `94d339ab277e32355bb88546f683a64813c71f6a`
+
+## 1. Primary disposition
+
+Primary has reviewed the G5 results report.
+
+The physical simulation completed one full lap in 59.43552728324454 seconds, with successful preparations, valid optimizer admissions and no recorded fallback, handoff rejection or model-invalid stop.
+
+The overall worker failure occurred during postprocessing, after physical execution and raw-evidence reconciliation.
+
+Retain G5 as completed physical evidence pending offline assessment acceptance.
+
+**Do not rerun G5.**
+
+Preserve the original failed export, worker exit status, raw history, supervisor record and all archived evidence.
+
+## 2. Minimal export correction
+
+Correct the writable-array ownership issue in `scripts/task007c_resume/physics.py::prediction_errors`.
+
+The preferred correction is to obtain an owned NumPy copy before heading unwrapping, using `to_numpy(copy=True)`.
+
+Preserve:
+
+- Original state values and timestamps.
+- Heading wrapping and interpolation.
+- Original nominal packet origins.
+- Accepted-packet filtering and startup inclusion.
+- Fourth-step prediction metric.
+- All six state-channel errors.
+- Existing censoring and coverage rules.
+
+Add a focused regression reproducing the homogeneous floating-point DataFrame behavior under the actual pandas environment.
+
+Verify that the input DataFrame remains unchanged.
+
+Do not change the metric definition, controller mathematics or numerical environment merely to resolve this issue.
+
+## 3. Recover G5 assessment offline
+
+Use the original retained physical evidence.
+
+Verify its source identity, hashes and checkpoint reconciliation.
+
+Execute the corrected assessment against the retained observations without launching NMPC, reference preprocessing or vehicle simulation.
+
+Reproduce and independently check the required completion, tracking, prediction, feasibility and scientific-gate assessments.
+
+Compare the recovered results against the existing offline audit, including its 1,770 individual fourth-step channel-error checks.
+
+Create a separately identified offline recovery assessment.
+
+Do not manufacture an original successful worker exit, overwrite the original supervisor record or pretend the initial export succeeded.
+
+If the retained evidence satisfies every approved scientific prerequisite, issue an independently reviewed G5 recovered-assessment PASS, explicitly distinguished from the original export failure.
+
+If evidence is insufficient or a genuine scientific criterion fails, stop.
+
+## 4. Correct the preflight orchestration issue
+
+Ensure that a failed mandatory preflight check prevents worker dispatch.
+
+Distinguish historical inactive fixture markers from actual live experiment locks.
+
+Do not delete historical evidence or weaken active-workload exclusion.
+
+Preserve the recorded G5 preflight procedural error and its subsequent audit.
+
+## 5. Targeted independent review
+
+Use a fresh-context reviewer to inspect:
+
+- The minimal export correction.
+- The focused regression.
+- Recovered G5 assessment and original evidence identities.
+- Preflight correction.
+- Continued preservation of scientific source/configuration.
+
+Do not repeat the entire physics or execution-contract review.
+
+Primary conditionally authorizes continuation only following independent PASS on these specific matters.
+
+If PASS is obtained, no further Primary round trip is required before the remaining conservative cases.
+
+## 6. Resume the remaining program
+
+Following independent acceptance of the recovered G5 assessment, minimally amend the execution authorization to recognize that assessment as the satisfied predecessor.
+
+Do not globally allow failed worker exits to satisfy predecessor gates.
+
+Bind the exception specifically to the original G5 evidence identity and independently accepted offline assessment.
+
+Update the necessary source bindings for the reviewed export correction.
+
+Execute, in the original order:
+
+1. E5 — enriched reference, 5 Hz, full lap.
+2. G10 — geometric reference, 10 Hz, full lap.
+3. D5 — approved disturbance, six seconds.
+4. M5 — approved stiffness mismatch, six seconds.
+
+Preserve all original physical initial conditions, cache identities, timing conditions, resource limits, stopping rules and adoption criteria.
+
+Use fresh, unconsumed case identities inside the authorized results tree.
+
+Stop on any genuine scientific failure, incomplete required coverage or unresolved evidence inconsistency.
+
+No automatic numerical retry is authorized.
+
+## 7. Deliverables
+
+Deliver:
+
+- Minimal correction and exact revision.
+- Focused regression results.
+- Independently accepted G5 recovered assessment.
+- Remaining case results and retained evidence.
+- Reference-enrichment adoption decision.
+- 5 Hz versus 10 Hz comparison.
+- Disturbance and mismatch observations.
+- Gamma-2 readiness recommendation.
+
+Stop at WORK_COMPLETE_PENDING_REVIEW.
+
+Gamma-2 execution, physical-model changes, solver changes, Computational Track A1 and external deployment remain unauthorized.
+
+**The objective is to recover valid existing scientific evidence and complete the remaining experiments without repeating the completed lap or undertaking another infrastructure development cycle.**

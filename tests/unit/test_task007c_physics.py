@@ -39,6 +39,33 @@ def test_packet_errors_no_extrapolation_and_wrapped_heading():
     np.testing.assert_allclose(errors[list(STATE_NAMES)].to_numpy(), 0, atol=1e-12)
 
 
+def test_homogeneous_float_truth_is_owned_before_heading_unwrap():
+    """Actual pandas-3 float tables expose a read-only view, even for selected columns."""
+    state = pd.DataFrame(
+        [[0.0, 1.0, 0.0, 0.0, 3.13, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0, -3.13, 1.0, 0.0]],
+        columns=["time", *STATE_NAMES],
+        dtype=float,
+    )
+    original = state.copy(deep=True)
+    assert not state[list(STATE_NAMES)].to_numpy().flags.writeable
+    packet = dict(
+        plan_id=0,
+        timestamps=[-0.1, 0.0, 0.1, 0.2, 0.4, 1.1],
+        states=[[1.0, 0.0, 0.0, np.pi, t, 0.0] for t in [-0.1, 0.0, 0.1, 0.2, 0.4, 1.1]],
+    )
+    errors = prediction_errors(state, [packet])
+    pd.testing.assert_frame_equal(state, original, check_exact=True)
+    assert errors.step.tolist() == [1, 2, 3, 4]
+    fourth = errors[errors.step == 4].iloc[0]
+    assert fourth.time == 0.4 and fourth.horizon_offset == 0.5
+    expected_heading = 3.13 + 0.4 * (2 * np.pi - 6.26) - np.pi
+    np.testing.assert_allclose(
+        fourth[list(STATE_NAMES)].to_numpy(dtype=float),
+        [0, 0, 0, expected_heading, 0, 0],
+        atol=1e-14,
+    )
+
+
 def test_common_coverage_keeps_native_endpoints_without_forward_tail(tmp_path):
     """Tabular extraction vectors only; no physical dynamics are asserted."""
     import json

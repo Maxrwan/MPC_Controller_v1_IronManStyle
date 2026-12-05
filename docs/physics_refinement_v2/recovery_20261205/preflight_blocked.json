@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "reason": "Conflicting experiment guard",
+  "path": "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w1_b/MEASURED_ACTIVE",
+  "owner_pid": 37830,
+  "observed_owner_running": true,
+  "owner_command": ".venv/bin/python -B -m experiments.sirl.run --stage campaign --amendment-w1-b",
+  "no_worker_dispatched": true,
+  "guard_unchanged": true,
+  "limitation": "A later 49-test correctness-only invocation inadvertently overlapped this active guard for 9.42 s. No numerical case or timing qualification was made. No more numerical tests or case dispatch while guard remains."
+}

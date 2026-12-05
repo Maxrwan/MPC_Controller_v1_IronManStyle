@@ -33,7 +33,7 @@ def variable_step(model):
 def prediction_errors(states, packets):
     """Realized future versus retained nominal packet: includes replans and changed controls."""
     times = states.time.to_numpy()
-    actual = states[list(STATE_NAMES)].to_numpy()
+    actual = states[list(STATE_NAMES)].to_numpy(copy=True)
     actual[:, 3] = np.unwrap(actual[:, 3])
     rows = []
     for packet in packets:
