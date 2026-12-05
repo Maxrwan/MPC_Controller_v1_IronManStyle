@@ -101,3 +101,14 @@ binds the receipt and opens the one prescribed CACHE attempt after fresh mandato
 preflight. No moving case is admitted: motion_review remains absent pending the
 independent disposition of the actual CACHE assessment. No numerical case has
 run at this activation. Scientific and resource conditions remain unchanged.
+
+## Actual-cache disposition and geometric activation
+
+The single [CACHE attempt](CACHE_RESULT.md) failed at an inadmissible acceleration
+trial. Original exit2, all encountered evidence and unattempted coverage are retained.
+Independent [motion-readiness PASS](motion_independent/REVIEW.md) on exact
+`5736dfc605b32c6e628b337b9fbca2186fa31776` accepts that outcome and permits only
+the original P1/P2/P3 sequence with unchanged source, scientific and resource gates.
+P4 is NOT_RUN_INFEASIBLE; no cache regeneration or favorable substitution. This
+metadata-only activation binds the actual assessment and motion receipt; all467
+execution source hashes remain unchanged. No moving case has yet run.

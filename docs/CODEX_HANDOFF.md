@@ -16,9 +16,10 @@ blocker; its finding is retained. A targeted phase/location and true coverage ob
 corrects it without changing numerical methods; all 11 affected checks pass. The
 successor remains pending independent readiness PASS.
 Independent readiness PASS on 1bf5e1aa797ddc172fba506b833cdeef611ae51a now
-permits metadata activation of CACHE only. All motion remains closed pending
-independent audit of the actual CACHE outcome.
-No gamma-2 cache or moving case has begun. No math, solver, predictor, horizon,
+permitted the single CACHE attempt. It stopped at s0.599858m on an inadmissible
+acceleration trial; original exit2 and censoring remain. Independent actual-cache
+PASS on 5736dfc permits original sequential P1/P2/P3; P4 is NOT_RUN_INFEASIBLE.
+No moving case has begun. The consumed failed cache will not be retried. No math, solver, predictor, horizon,
 controller tuning, hardware or deployment change is authorized.
 
 ---

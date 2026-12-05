@@ -1,0 +1,53 @@
+{
+  "phase": "generation",
+  "s_m": 0.5998583524314349,
+  "coverage": {
+    "generation": {
+      "expected": 1548,
+      "started": 7,
+      "completed": 6,
+      "admissible": 6
+    },
+    "enriched_defects": {
+      "expected": 3096,
+      "started": 0,
+      "completed": 0
+    },
+    "geometric_defects": {
+      "expected": 3096,
+      "started": 0,
+      "completed": 0
+    },
+    "post_return_feasibility": {
+      "expected": 3096,
+      "started": 0,
+      "completed": 0
+    }
+  },
+  "failures": [
+    {
+      "s_m": 0.5998583524314349,
+      "initial_guess": [
+        -0.11874081635453783,
+        0.08254139490159684
+      ],
+      "failure_type": "ModelValidationError",
+      "reason": "a_cmd exceeds maximum_acceleration",
+      "trial_state": [
+        5.129263644140142,
+        -0.6119316117233883,
+        1.1771331645212753,
+        0.10209056105909899,
+        0.5998583524314349,
+        -0.11674246447200731
+      ],
+      "trial_control": [
+        0.08254139490159684,
+        2.3897631888914903
+      ],
+      "error_type": "ModelValidationError",
+      "phase": "generation"
+    }
+  ],
+  "diagnostic_checkpoint_stride_locations": 32
+}

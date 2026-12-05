@@ -1,0 +1,14 @@
+{
+  "action": "CACHE",
+  "revision": "5736dfc605b32c6e628b337b9fbca2186fa31776",
+  "recorded_at_utc": "2026-12-05T19:59:39.205181+00:00",
+  "command": [
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.venv/bin/python",
+    "-m",
+    "physics_refinement_v2.gamma2",
+    "CACHE"
+  ],
+  "plan_sha256": "dc0444dc669b7135f333bffd6dc727fca6c36ddeaebb7f5fa81185d116e86708",
+  "readiness_revision": "1bf5e1aa797ddc172fba506b833cdeef611ae51a",
+  "scope": "One original gamma-2 cache attempt; no motion permitted"
+}

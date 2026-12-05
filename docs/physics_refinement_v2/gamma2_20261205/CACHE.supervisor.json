@@ -1,0 +1,154 @@
+{
+  "reason": "worker_exit",
+  "error": null,
+  "command": [
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.venv/bin/python",
+    "-m",
+    "physics_refinement_v2.gamma2",
+    "CACHE",
+    "--worker"
+  ],
+  "returncode": 2,
+  "forced_kill": false,
+  "wall_s": 7.657913750008447,
+  "wall_limit_s": 180,
+  "aggregate_output_limit_bytes": 1073741824,
+  "minimum_free_disk_bytes": 1073741824,
+  "disk_free_observations": [
+    {
+      "wall_s": 0.001235292002093047,
+      "free_bytes": 11047972864
+    },
+    {
+      "wall_s": 0.2654110839939676,
+      "free_bytes": 11047915520
+    },
+    {
+      "wall_s": 0.5297125420183875,
+      "free_bytes": 11047825408
+    },
+    {
+      "wall_s": 0.794023249996826,
+      "free_bytes": 11047809024
+    },
+    {
+      "wall_s": 1.058369375008624,
+      "free_bytes": 11047809024
+    },
+    {
+      "wall_s": 1.3228603750176262,
+      "free_bytes": 11047809024
+    },
+    {
+      "wall_s": 1.5868849590187892,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 1.8425068750220817,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 2.106407500017667,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 2.3703310000128113,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 2.634220667008776,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 2.898300458997255,
+      "free_bytes": 11047796736
+    },
+    {
+      "wall_s": 3.1624767089961097,
+      "free_bytes": 11047792640
+    },
+    {
+      "wall_s": 3.426655084011145,
+      "free_bytes": 11047792640
+    },
+    {
+      "wall_s": 3.690555167006096,
+      "free_bytes": 11047792640
+    },
+    {
+      "wall_s": 3.9503920419956557,
+      "free_bytes": 11047792640
+    },
+    {
+      "wall_s": 4.215726499998709,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 4.481430542015005,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 4.7455362920009065,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 5.009482749999734,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 5.273312792007346,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 5.537406459014164,
+      "free_bytes": 11047981056
+    },
+    {
+      "wall_s": 5.80119895900134,
+      "free_bytes": 11047944192
+    },
+    {
+      "wall_s": 6.065248583996436,
+      "free_bytes": 11047944192
+    },
+    {
+      "wall_s": 6.329105084005278,
+      "free_bytes": 11047751680
+    },
+    {
+      "wall_s": 6.593532458995469,
+      "free_bytes": 11047931904
+    },
+    {
+      "wall_s": 6.857639334019041,
+      "free_bytes": 11047931904
+    },
+    {
+      "wall_s": 7.121531375014456,
+      "free_bytes": 11047927808
+    },
+    {
+      "wall_s": 7.385700125014409,
+      "free_bytes": 11047927808
+    },
+    {
+      "wall_s": 7.64966141700279,
+      "free_bytes": 11047903232
+    },
+    {
+      "wall_s": 7.657865999994101,
+      "free_bytes": 11047903232
+    }
+  ],
+  "minimum_observed_free_disk_bytes": 11047751680,
+  "shutdown_reserve_s": 1.0,
+  "persisted_evidence": {
+    "last_complete_sequence": null,
+    "last_persisted_checkpoint_sequence": null,
+    "last_confirmed_physical_time": null,
+    "torn_final_record": false,
+    "unavailable_in_flight_data": true
+  },
+  "scientific_pass": false,
+  "evidence_log": "/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/gamma2_20261205/CACHE.worker.log"
+}

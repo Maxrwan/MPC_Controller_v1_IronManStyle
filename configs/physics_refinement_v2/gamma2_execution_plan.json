@@ -3,7 +3,7 @@
   "execution_authorized": true,
   "conservative_review_revision": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
   "readiness_review_revision": "1bf5e1aa797ddc172fba506b833cdeef611ae51a",
-  "motion_review_revision": null,
+  "motion_review_revision": "5736dfc605b32c6e628b337b9fbca2186fa31776",
   "planning_package": "configs/planning/task007b/gamma_2p000",
   "legacy_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
   "legacy_vehicle_parameters": {
@@ -606,9 +606,13 @@
     "readiness_review": {
       "path": "docs/physics_refinement_v2/gamma2_20261205/readiness_independent/receipt.json",
       "sha256": "50fe82e2e06b9fbca0572b259434c92656d9b97677b94c266bf8ddcb3b320313"
+    },
+    "motion_review": {
+      "path": "docs/physics_refinement_v2/gamma2_20261205/motion_independent/receipt.json",
+      "sha256": "54d1d3adf45ab2f339f303472fbf99326f4abbcbbfd55a1148d48e2fca712c9e"
     }
   },
   "cache_assessment_path": "results/physics_refinement_v2/gamma2_20261205/CACHE/assessment.json",
-  "cache_assessment_sha256": null,
+  "cache_assessment_sha256": "eae2dd48586651ca5d68b76273e20d6357e8bd98f8d70714b05dd8d467daadab",
   "cache_file_sha256": null
 }
