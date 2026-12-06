@@ -50,7 +50,10 @@
       "const": "actuator_conversion_only"
     },
     "post_buffer_steering_target_rad": {
-      "type": "number"
+      "type": [
+        "number",
+        "null"
+      ]
     }
   },
   "required": [

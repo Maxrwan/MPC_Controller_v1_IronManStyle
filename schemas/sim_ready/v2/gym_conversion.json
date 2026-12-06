@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_conversion:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "qualification",
+    "application_status",
+    "profile_sha256",
+    "parameter_origin",
+    "upstream_revision",
+    "actual_target_verified",
+    "time",
+    "observation_identity",
+    "requested_native",
+    "gym_action",
+    "scalar_mapping",
+    "longitudinal_prediction",
+    "instantaneous_predicted_native_equivalent_mps2",
+    "instantaneous_native_discrepancy_mps2",
+    "steering_target_saturated",
+    "post_buffer_target",
+    "predicted_raw_steering_rate_radps",
+    "predicted_constrained_steering_rate_radps",
+    "physical_steering_observed_rad",
+    "observation_provenance",
+    "observation_role",
+    "meaning"
+  ],
+  "properties": {
+    "schema": {
+      "const": "apex.gym.conversion/1"
+    },
+    "qualification": {
+      "enum": [
+        "UPSTREAM_CANDIDATE_CONVERSION",
+        "UPSTREAM_SOURCE_VERIFIED_CONVERSION"
+      ]
+    },
+    "application_status": {
+      "const": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY"
+    },
+    "profile_sha256": {
+      "type": "string"
+    },
+    "parameter_origin": {
+      "type": "string"
+    },
+    "upstream_revision": {
+      "type": "string"
+    },
+    "actual_target_verified": {
+      "const": false
+    },
+    "time": {
+      "type": "number"
+    },
+    "observation_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clock_id",
+        "sample_id",
+        "frame_id",
+        "origin"
+      ],
+      "properties": {
+        "clock_id": {
+          "type": "string"
+        },
+        "sample_id": {
+          "type": "number"
+        },
+        "frame_id": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        }
+      }
+    },
+    "requested_native": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delta",
+        "a_cmd"
+      ],
+      "properties": {
+        "delta": {
+          "type": "number"
+        },
+        "a_cmd": {
+          "type": "number"
+        }
+      }
+    },
+    "gym_action": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "scalar_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beta_dot_at_zero",
+        "beta_dot_acceleration_slope",
+        "inverse_denominator",
+        "vx",
+        "vy"
+      ],
+      "properties": {
+        "beta_dot_at_zero": {
+          "type": "number"
+        },
+        "beta_dot_acceleration_slope": {
+          "type": "number"
+        },
+        "inverse_denominator": {
+          "type": "number"
+        },
+        "vx": {
+          "type": "number"
+        },
+        "vy": {
+          "type": "number"
+        }
+      }
+    },
+    "longitudinal_prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intended_scalar_acceleration",
+        "inverse_branch_gain",
+        "unbounded_velocity_target",
+        "bounded_velocity_target",
+        "expected_raw_acceleration",
+        "expected_constrained_acceleration",
+        "target_saturated",
+        "acceleration_saturated",
+        "external_speed_cap_mps"
+      ],
+      "properties": {
+        "intended_scalar_acceleration": {
+          "type": "number"
+        },
+        "inverse_branch_gain": {
+          "type": "number"
+        },
+        "unbounded_velocity_target": {
+          "type": "number"
+        },
+        "bounded_velocity_target": {
+          "type": "number"
+        },
+        "expected_raw_acceleration": {
+          "type": "number"
+        },
+        "expected_constrained_acceleration": {
+          "type": "number"
+        },
+        "target_saturated": {
+          "type": "boolean"
+        },
+        "acceleration_saturated": {
+          "type": "boolean"
+        },
+        "external_speed_cap_mps": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "instantaneous_predicted_native_equivalent_mps2": {
+      "type": "number"
+    },
+    "instantaneous_native_discrepancy_mps2": {
+      "type": "number"
+    },
+    "steering_target_saturated": {
+      "type": "boolean"
+    },
+    "post_buffer_target": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "predicted_raw_steering_rate_radps": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "predicted_constrained_steering_rate_radps": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "physical_steering_observed_rad": {
+      "type": "number"
+    },
+    "observation_provenance": {
+      "type": "string"
+    },
+    "observation_role": {
+      "type": "string"
+    },
+    "meaning": {
+      "type": "string"
+    }
+  }
+}

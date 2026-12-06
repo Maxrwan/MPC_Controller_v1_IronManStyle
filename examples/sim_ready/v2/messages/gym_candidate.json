@@ -1,0 +1,171 @@
+{
+  "scope": "SCRIPTED_NONCOMMANDING_NO_PHYSICS",
+  "observation": {
+    "schema": "apex.gym.actuator-observation/1",
+    "time": 0.0,
+    "event_time": 0.0,
+    "clock_id": "example-actuator-clock",
+    "sample_id": 0,
+    "frame_id": "cg_body",
+    "origin": "upstream_high_speed_cg",
+    "scalar_speed_mps": 1.0,
+    "beta_rad": 0.03,
+    "yaw_rate_radps": 0.2,
+    "physical_steering_rad": 0.1,
+    "provenance": "SCRIPTED_NONDRIVING_EXAMPLE",
+    "role": "actuator_conversion_only"
+  },
+  "conversion": {
+    "schema": "apex.gym.conversion/1",
+    "qualification": "UPSTREAM_SOURCE_VERIFIED_CONVERSION",
+    "application_status": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY",
+    "profile_sha256": "22985b4e09a63da8e95ceddad2e2672b0d0584f19ba9f21413a0bd1e3ba75863",
+    "parameter_origin": "CONFIRMED_UPSTREAM_REFERENCE_ONLY_NOT_TARGET_DEFAULTS",
+    "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+    "actual_target_verified": false,
+    "time": 0.0,
+    "observation_identity": {
+      "clock_id": "example-actuator-clock",
+      "sample_id": 0,
+      "frame_id": "cg_body",
+      "origin": "upstream_high_speed_cg"
+    },
+    "requested_native": {
+      "delta": 0.1,
+      "a_cmd": 0.5
+    },
+    "gym_action": [
+      0.1,
+      1.1118915339478794
+    ],
+    "scalar_mapping": {
+      "beta_dot_at_zero": 0.8799627303296647,
+      "beta_dot_acceleration_slope": -0.03691852829884072,
+      "inverse_denominator": 1.0006574234720513,
+      "vx": 0.9995500337489875,
+      "vy": 0.02999550020249566
+    },
+    "longitudinal_prediction": {
+      "intended_scalar_acceleration": 0.532044243922167,
+      "inverse_branch_gain": 4.755,
+      "unbounded_velocity_target": 1.1118915339478794,
+      "bounded_velocity_target": 1.1118915339478794,
+      "expected_raw_acceleration": 0.5320442439221666,
+      "expected_constrained_acceleration": 0.5320442439221666,
+      "target_saturated": false,
+      "acceleration_saturated": false,
+      "external_speed_cap_mps": null
+    },
+    "instantaneous_predicted_native_equivalent_mps2": 0.4999999999999996,
+    "instantaneous_native_discrepancy_mps2": -3.885780586188048e-16,
+    "steering_target_saturated": false,
+    "post_buffer_target": null,
+    "predicted_raw_steering_rate_radps": null,
+    "predicted_constrained_steering_rate_radps": null,
+    "physical_steering_observed_rad": 0.1,
+    "observation_provenance": "SCRIPTED_NONDRIVING_EXAMPLE",
+    "observation_role": "actuator_conversion_only_never_estimator_substitution",
+    "meaning": "instantaneous_prestate_prediction; not measured or held physical force"
+  },
+  "application_incompatibility": {
+    "schema": "apex.gym.adapter-result/1",
+    "status": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY",
+    "qualification": "UPSTREAM_SOURCE_VERIFIED_CONVERSION",
+    "command": null,
+    "candidate": {
+      "schema": "apex.gym.conversion/1",
+      "qualification": "UPSTREAM_SOURCE_VERIFIED_CONVERSION",
+      "application_status": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY",
+      "profile_sha256": "22985b4e09a63da8e95ceddad2e2672b0d0584f19ba9f21413a0bd1e3ba75863",
+      "parameter_origin": "CONFIRMED_UPSTREAM_REFERENCE_ONLY_NOT_TARGET_DEFAULTS",
+      "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+      "actual_target_verified": false,
+      "time": 0.0,
+      "observation_identity": {
+        "clock_id": "example-actuator-clock",
+        "sample_id": 0,
+        "frame_id": "cg_body",
+        "origin": "upstream_high_speed_cg"
+      },
+      "requested_native": {
+        "delta": 0.1,
+        "a_cmd": 0.5
+      },
+      "gym_action": [
+        0.1,
+        1.1118915339478794
+      ],
+      "scalar_mapping": {
+        "beta_dot_at_zero": 0.8799627303296647,
+        "beta_dot_acceleration_slope": -0.03691852829884072,
+        "inverse_denominator": 1.0006574234720513,
+        "vx": 0.9995500337489875,
+        "vy": 0.02999550020249566
+      },
+      "longitudinal_prediction": {
+        "intended_scalar_acceleration": 0.532044243922167,
+        "inverse_branch_gain": 4.755,
+        "unbounded_velocity_target": 1.1118915339478794,
+        "bounded_velocity_target": 1.1118915339478794,
+        "expected_raw_acceleration": 0.5320442439221666,
+        "expected_constrained_acceleration": 0.5320442439221666,
+        "target_saturated": false,
+        "acceleration_saturated": false,
+        "external_speed_cap_mps": null
+      },
+      "instantaneous_predicted_native_equivalent_mps2": 0.4999999999999996,
+      "instantaneous_native_discrepancy_mps2": -3.885780586188048e-16,
+      "steering_target_saturated": false,
+      "post_buffer_target": null,
+      "predicted_raw_steering_rate_radps": null,
+      "predicted_constrained_steering_rate_radps": null,
+      "physical_steering_observed_rad": 0.1,
+      "observation_provenance": "SCRIPTED_NONDRIVING_EXAMPLE",
+      "observation_role": "actuator_conversion_only_never_estimator_substitution",
+      "meaning": "instantaneous_prestate_prediction; not measured or held physical force"
+    },
+    "reasons": [
+      "Delayed steering/scalar-speed target cannot establish exact native latch. Primary input-history decision required."
+    ]
+  },
+  "target_record": {
+    "schema": "apex.gym.application/1",
+    "session": "SCRIPTED_EXAMPLE",
+    "endpoint_id": "no-real-endpoint",
+    "proposal_id": 1,
+    "application_id": 2,
+    "application_time": 0.0,
+    "requested_native": {
+      "delta": 0.1,
+      "a_cmd": 0.5
+    },
+    "translated_action": [
+      0.1,
+      1.1118915339478794
+    ],
+    "accepted_action": [
+      0.1,
+      1.1118915339478794
+    ],
+    "disposition": "TARGET_ACCEPTANCE_ONLY_NOT_NATIVE_ACK",
+    "target_modified": false,
+    "observations": null,
+    "provenance": "SCRIPTED_TARGET_ACCEPTANCE_NO_ENGINE",
+    "source_status": "UNCONFIRMED_TARGET",
+    "input_history_eligible": false
+  },
+  "retrospective_diagnostic": {
+    "schema": "apex.gym.interval-reconstruction/1",
+    "status": "RETROSPECTIVE_DIAGNOSTIC_NOT_ACK",
+    "interval_start": 0.0,
+    "interval_end": 0.01,
+    "interval_duration": 0.01,
+    "a_equiv_mps2": 0.5000000000000093,
+    "integral_r_vy_mps": 0.00020000000000000004,
+    "method": "trapezoidal_recorded_observations",
+    "provenance": "SCRIPTED_INTERVAL_NO_PHYSICS",
+    "measured_tire_force": false,
+    "native_latched": null
+  },
+  "endpoint_calls": 0
+}

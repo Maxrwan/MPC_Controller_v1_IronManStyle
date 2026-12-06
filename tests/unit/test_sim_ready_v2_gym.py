@@ -275,3 +275,44 @@ def test_report_records_actual_accepted_targets_without_changing_native(profile)
     assert report["requested_native"] == output["command"]
     assert report["observations"]["physical_steering_rad"] == 0.03
     assert report["disposition"] == "TARGET_ACCEPTANCE_ONLY_NOT_NATIVE_ACK"
+
+
+def test_singular_body_scalar_inverse_is_rejected(profile):
+    p = profile.parameters
+    speed, beta, angle = 1.0, 0.2, 0.1
+    _, b1_zero = beta_affine(speed, beta, 0.0, angle, p)
+    _, b1_one = beta_affine(speed, beta, 1.0, angle, p)
+    required = math.cos(beta) / (speed * math.sin(beta))
+    singular_yaw = (required - b1_zero) / (b1_one - b1_zero)
+    with pytest.raises(InterfaceError, match="GYM_SCALAR_INVERSE_SINGULAR"):
+        scalar_acceleration_for_native(0.5, speed, beta, singular_yaw, angle, p)
+
+
+@pytest.mark.parametrize(
+    "field", ["conversion_source_sha256", "adapter_source_sha256", "profile_sha256"]
+)
+def test_source_verified_status_rejects_mismatched_identity(profile, field):
+    # Scripted receipt metadata only: the separate real function run supplies numerical evidence.
+    import hashlib
+
+    from apex.sim_ready.v2.gym_adapter import KNOWN_HASHES, UPSTREAM
+
+    receipt = {
+        "status": "PASS_UPSTREAM_FUNCTION_CHARACTERIZATION",
+        "upstream_revision": UPSTREAM,
+        "conversion_source_sha256": hashlib.sha256(
+            (ROOT / "src/apex/sim_ready/v2/gym_conversion.py").read_bytes()
+        ).hexdigest(),
+        "adapter_source_sha256": hashlib.sha256(
+            (ROOT / "src/apex/sim_ready/v2/gym_adapter.py").read_bytes()
+        ).hexdigest(),
+        "source_files": dict(KNOWN_HASHES),
+        "plant_stepped": False,
+        "all_checks_passed": True,
+        "profile_sha256": profile.sha256,
+    }
+    adapter = UpstreamGymAdapter(profile, source_root=SOURCE, characterization=receipt)
+    assert adapter.qualification == "UPSTREAM_SOURCE_VERIFIED_CONVERSION"
+    receipt[field] = "0" * 64
+    with pytest.raises(InterfaceError, match="CHARACTERIZATION_IDENTITY"):
+        UpstreamGymAdapter(profile, source_root=SOURCE, characterization=receipt)

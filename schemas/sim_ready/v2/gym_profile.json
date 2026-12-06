@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_profile:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile_id",
+    "upstream_revision",
+    "file_hashes",
+    "qualification",
+    "target_implementation_confirmed",
+    "origin_semantics",
+    "state_semantics",
+    "parameters",
+    "physics_timestep_seconds",
+    "integrator",
+    "steering_buffer_entries",
+    "external_speed_cap_mps",
+    "parameter_origin"
+  ],
+  "properties": {
+    "schema": {
+      "const": "apex.gym.profile/1"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "upstream_revision": {
+      "const": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f"
+    },
+    "file_hashes": {
+      "const": {
+        "LICENSE": "da1f6b460422b28683c1e3896fc7969c21f0a1cbf0f2f121d3ecc0cdd58ef34f",
+        "gym/f110_gym/envs/dynamic_models.py": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+        "gym/f110_gym/envs/base_classes.py": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+        "gym/f110_gym/envs/f110_env.py": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436"
+      }
+    },
+    "qualification": {
+      "const": "UPSTREAM_CANDIDATE_CONVERSION"
+    },
+    "target_implementation_confirmed": {
+      "const": false
+    },
+    "origin_semantics": {
+      "const": "upstream_high_speed_cg"
+    },
+    "state_semantics": {
+      "const": "signed_scalar_speed_and_sideslip"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mu",
+        "C_Sf",
+        "C_Sr",
+        "lf",
+        "lr",
+        "h",
+        "m",
+        "I",
+        "s_min",
+        "s_max",
+        "sv_min",
+        "sv_max",
+        "v_switch",
+        "a_max",
+        "v_min",
+        "v_max",
+        "width",
+        "length"
+      ],
+      "properties": {
+        "mu": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "C_Sf": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "C_Sr": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lf": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "I": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "s_min": {
+          "type": "number",
+          "exclusiveMaximum": 0
+        },
+        "s_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sv_min": {
+          "type": "number",
+          "exclusiveMaximum": 0
+        },
+        "sv_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "v_switch": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "a_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "v_min": {
+          "type": "number",
+          "exclusiveMaximum": 0
+        },
+        "v_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "physics_timestep_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "integrator": {
+      "enum": [
+        "Euler",
+        "RK4"
+      ]
+    },
+    "steering_buffer_entries": {
+      "const": 2
+    },
+    "external_speed_cap_mps": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.5
+    },
+    "parameter_origin": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  }
+}

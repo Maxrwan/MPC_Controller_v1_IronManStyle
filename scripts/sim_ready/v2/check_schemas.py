@@ -32,3 +32,18 @@ print(
     count + 1,
     "actual configuration/request/response/body messages validated against Draft2020-12 schemas",
 )
+
+profile = json.loads(
+    (ROOT / "configs/sim_ready/v2/corrective/upstream_reference_profile.json").read_text()
+)
+validators["apex:gym_profile:1"].validate(profile)
+gym = json.loads((ROOT / "examples/sim_ready/v2/messages/gym_candidate.json").read_text())
+for field, kind in (
+    ("observation", "gym_observation"),
+    ("conversion", "gym_conversion"),
+    ("application_incompatibility", "gym_adapter_result"),
+    ("target_record", "gym_application"),
+    ("retrospective_diagnostic", "gym_interval"),
+):
+    validators["apex:" + kind + ":1"].validate(gym[field])
+print("PASS: 6 actuator profile/message schemas, separately typed from native application history")
