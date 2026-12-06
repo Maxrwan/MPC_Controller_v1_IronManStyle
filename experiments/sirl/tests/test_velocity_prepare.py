@@ -10,6 +10,7 @@ from experiments.sirl.config import SOURCE, identity
 from experiments.sirl.reference import package_identity
 from experiments.sirl.tests.test_velocity_reference import capability
 from experiments.sirl.tests.test_velocity_reference import loaded as loaded
+from experiments.sirl.velocity.observations import ObservationContext, ObservationProvenance
 from experiments.sirl.velocity.prepare import prepare
 from experiments.sirl.velocity.signal import DemandLap
 
@@ -17,7 +18,7 @@ from experiments.sirl.velocity.signal import DemandLap
 def observations(loaded):
     folder, _, target, _, basis = loaded
     n = len(basis.grid)
-    return DemandLap(
+    lap = DemandLap(
         identity(package_identity(folder)),
         "software_fixture_plant",
         basis.grid,
@@ -27,6 +28,23 @@ def observations(loaded):
         target.splines["kappa_ref_1pm"](basis.grid),
         np.full(n, 0.4),
         dict(source=SOURCE, scope="controlled_offline_w1_b"),
+    )
+    return replace(
+        lap,
+        context=ObservationContext(
+            "fixture-target",
+            lap.reference_id,
+            "fixture-controller",
+            "fixture-nominal",
+            lap.plant_id,
+            "fixture-timing",
+            "fixture-initial",
+            "fixture-geometry",
+            "fixture-grid",
+        ),
+        provenance=ObservationProvenance(
+            "synthetic_native_fixture", "software-fixture", "software-validated", True, True, True
+        ),
     )
 
 

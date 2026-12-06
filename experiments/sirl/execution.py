@@ -82,14 +82,18 @@ class Execution:
         return remaining
 
     def trial(self, name, kind, reduction, weights):
-        import psutil
 
         if kind not in ("pilot", "full") or reduction not in (0.0, 0.05, 0.10, 0.15):
             raise ValueError("Unapproved numerical trial")
         remaining = self.preflight()
         folder = self.output / "trials" / name
         folder.mkdir(parents=True, exist_ok=False)
-        request = dict(
+        request = self.make_request(name, kind, reduction, weights)
+        write(folder / "request.json", request)
+        return self._dispatch(folder, request, remaining)
+
+    def make_request(self, name, kind, reduction, weights):
+        return dict(
             schema="apex-sirl-trial/1",
             name=name,
             kind=kind,
@@ -101,7 +105,14 @@ class Execution:
             protocol=asdict(self.protocol),
             producer_sha256=producer_hashes(),
         )
-        write(folder / "request.json", request)
+
+    def worker_path(self):
+        return ROOT / "experiments/sirl/worker.py"
+
+    def _dispatch(self, folder, request, remaining):
+        import psutil
+
+        name = request["name"]
         env = {k: v for k, v in os.environ.items() if not k.endswith("NUM_THREADS")}
         env.update(
             VECLIB_MAXIMUM_THREADS="1",
@@ -120,7 +131,7 @@ class Execution:
                     sys.executable,
                     "-I",
                     "-B",
-                    str(ROOT / "experiments/sirl/worker.py"),
+                    str(self.worker_path()),
                     str(folder / "request.json"),
                 ],
                 env=env,

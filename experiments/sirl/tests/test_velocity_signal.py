@@ -10,12 +10,13 @@ from apex.planning_reference.reference import PlanningReference
 from apex.planning_reference.track import load_track
 from experiments.sirl.config import SOURCE, TARGET
 from experiments.sirl.velocity.config import VelocityBasis
+from experiments.sirl.velocity.observations import ObservationContext, ObservationProvenance
 from experiments.sirl.velocity.signal import DemandLap, desired_reduction, from_record
 
 
 def observation(basis):
     n = len(basis.grid)
-    return DemandLap(
+    lap = DemandLap(
         "reference",
         "plant",
         basis.grid,
@@ -25,6 +26,23 @@ def observation(basis):
         np.full(n, 0.3),
         np.full(n, 0.9),
         dict(source=SOURCE, scope="controlled_offline_w1_b", synthetic_utilization=True),
+    )
+    return replace(
+        lap,
+        context=ObservationContext(
+            "fixture-target",
+            lap.reference_id,
+            "fixture-controller",
+            "fixture-nominal",
+            lap.plant_id,
+            "fixture-timing",
+            "fixture-initial",
+            "fixture-geometry",
+            "fixture-grid",
+        ),
+        provenance=ObservationProvenance(
+            "synthetic_native_fixture", "software-fixture", "software-validated", True, True, True
+        ),
     )
 
 
@@ -72,7 +90,7 @@ def test_ordinary_deficiency_and_noncomparable_data_cannot_force_slowing(change)
     elif change == "unrepeatable_error":
         b = replace(a, error_m=a.error_m + 0.001)
     else:
-        b = replace(a, diagnostics=dict(source=SOURCE, scope="physical"))
+        b = replace(a, provenance=replace(a.provenance, validated=False))
     if change in ("wrong_reference", "unrepeatable_error", "unsupported_scope"):
         with pytest.raises(ValueError):
             desired_reduction(a, b, basis)

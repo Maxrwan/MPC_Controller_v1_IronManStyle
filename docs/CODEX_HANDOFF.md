@@ -1,3 +1,26 @@
+# SIRL-W2-A — implementation gate ready; numerical WORK in progress
+
+Primary SIRL-W2-A authorizes one fixed lower-friction scenario and conditional numerical
+progression from reviewed `4b5d057c9c791a1d617eaeeeef64c5b6311f4571`. Scientific runtime
+remains `48adbdf64d492592d15e23c917aca71fa58aa8a5`; branch `codex/sirl-w1`, isolated
+worktree `sirl-w2-a`. The independently active `codex/sim-ready-v2` checkout is preserved.
+
+Implemented source-independent validated complete-lap observations, strict synthetic authority,
+admitted-reference execution through the actual controller, independent per-geometry progression
+and separate repository-shared W2 accounting. Lateral learning and the velocity QP are unchanged.
+80 focused software checks pass (274.01 s); an appended uniform-control admission check passes
+(49.08 s), inheriting those exact unchanged implementation/prior-test bytes by hash. Controller
+construction, vehicle stepping and simulator runs were denied. Earlier 79-pass development
+gate is retained. Scoped Ruff and whitespace checks pass; both geometries statically admit.
+
+The [prospective protocol](sirl_w2_a/PROTOCOL.md) is frozen before dispatch. W2 allocation is
+3,600 s / 14 attempts; no numerical run has occurred at this implementation checkpoint.
+W1 ledger remains byte-identical at 1,807.435470 s / 13 attempts. Numerical results will be
+recorded separately under `results/sirl_w2_a`; actual velocity efficacy remains untested.
+No Workbench, production controller/model, physical deployment or independent Verification work.
+
+---
+
 # SIRL-W2 — squared-velocity backend, software WORK only
 
 **WORK_COMPLETE_PENDING_REVIEW. Velocity efficacy UNTESTED; new controller trials 0.**

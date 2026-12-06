@@ -5,7 +5,18 @@ import numpy as np
 from .polynomial import bernstein, difference, hull, product
 
 
-def certify(speed, original, previous, basis, weights, geometry, capability):
+def certify(
+    speed,
+    original,
+    previous,
+    basis,
+    weights,
+    geometry,
+    capability,
+    *,
+    expected_reduction=None,
+    enforce_increment=True,
+):
     config, knots = basis.config, geometry.knots
     for curve in (speed, original, previous):
         if not np.isin(curve.x, knots).all():
@@ -26,7 +37,9 @@ def certify(speed, original, previous, basis, weights, geometry, capability):
     original_z = product(original, original)
     # Compare the actual squared-speed polynomial with the ideal z0-Phi*w.
     residual = bernstein(difference(z, original_z, knots), knots, 6)
-    residual += bernstein(basis.spline(weights), knots, 6)
+    residual += bernstein(
+        basis.spline(weights) if expected_reduction is None else expected_reduction, knots, 6
+    )
     export_error = float(np.max(abs(residual)) / (2 * config.minimum_speed_mps))
     failures = []
     checks = {
@@ -34,7 +47,7 @@ def certify(speed, original, previous, basis, weights, geometry, capability):
         "original_ceiling": float(np.max(order_original)) <= tol,
         "reduction_only": float(np.max(order_previous)) <= tol,
         "increment": np.min(increment[0]) >= -tol
-        and np.max(increment[1]) <= config.increment_m2ps2 + tol,
+        and (not enforce_increment or np.max(increment[1]) <= config.increment_m2ps2 + tol),
         "acceleration": max(acceleration) <= capability.acceleration_mps2 + tol,
         "braking": max(braking) <= capability.braking_mps2 + tol,
         "lateral_demand": max(lateral) <= capability.lateral_mps2 + tol,
@@ -75,6 +88,7 @@ def certify(speed, original, previous, basis, weights, geometry, capability):
         export_speed_error_bound_mps=export_error,
         numerical_tolerance=tol,
         geometry_id=geometry.identity,
+        comparison_control=not enforce_increment,
         axle_force_balance_or_closed_loop_feasibility_proven=False,
     )
     if failures:

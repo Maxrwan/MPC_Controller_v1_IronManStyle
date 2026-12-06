@@ -1125,3 +1125,25 @@ baseline eligibility, causal speed benefit and velocity efficacy remain untested
 Review the [W2 WORK report](sirl_w2/WORK.md) and prospectively authorize a numerical campaign
 before execution. No global convergence, per-axle force feasibility, real-time qualification,
 physical deployment or Workbench promotion follows. Verification and integration remain separate.
+
+## ADR-167 — Source-independent W2 observations and admitted-reference numerical execution
+
+Primary SIRL-W2-A authorizes focused corrections and conditional numerical progression for the
+single mu 0.25 plant case. A validated complete-lap observation carries explicit provenance,
+eligibility and target/reference/controller/nominal-model/plant/timing/initial-protocol/geometry/grid
+identities. The mathematical demand function is independent of synthetic recording authority;
+the synthetic adapter retains source, native coverage, chronology and timing checks. No physical
+utilization estimator is implied. The demonstrated lateral learner and squared-speed QP are unchanged.
+
+A narrow W2 worker route reuses the retained serial source-pinned worker mechanics, copying and
+strictly reloading the admitted package into both real controller reference inputs. Reference
+admission is distinct from scientific retention. Frozen lateral weights and separate velocity
+weights remain explicit. A repository-shared W2 ledger survives worktree changes and cannot borrow
+from the immutable W1 ledger. No production controller, simulator, model or Workbench source changes.
+
+The prospective [W2-A protocol](sirl_w2_a/PROTOCOL.md) freezes baseline trigger regions, paired
+single-update thresholds, independent arms, resource/throughput gates and optional uniform controls
+before numerical dispatch. Stronger 10%/25% targets remain descriptive. Candidate failure preserves
+the parent; no forced slowing or rescue tuning. Controlled offline eligibility does not remove host
+deadline evidence or establish real-time, cumulative learning or physical viability. Engineering
+Review and independent Verification remain separate gates.

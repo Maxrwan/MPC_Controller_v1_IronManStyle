@@ -1,6 +1,7 @@
 """Reviewable offline candidate preparation; no retention or numerical execution authority."""
 
 from pathlib import Path
+from time import perf_counter, process_time
 
 import numpy as np
 
@@ -72,6 +73,7 @@ def prepare(
             velocity_basis,
             capability,
         )
+        qp_wall, qp_cpu = perf_counter(), process_time()
         weights, qp = propose(
             velocity_basis,
             target.splines["v_ref_mps"],
@@ -81,6 +83,8 @@ def prepare(
             geometry,
             capability,
         )
+        qp["weight_update_wall_s_including_parent_check_and_assembly"] = perf_counter() - qp_wall
+        qp["weight_update_cpu_s_including_parent_check_and_assembly"] = process_time() - qp_cpu
         if not qp["changed"]:
             record = dict(
                 status="NO_SPEED_DEMAND_EVIDENCE",
@@ -90,6 +94,7 @@ def prepare(
             )
             write(output / "no_update.json", record)
             return previous, weights, record
+        reference_wall, reference_cpu = perf_counter(), process_time()
         reference, admission = build(
             target_folder,
             output / "reference",
@@ -104,6 +109,8 @@ def prepare(
             previous_weights=previous_weights,
             mode=mode,
         )
+        admission["reference_preparation_wall_s"] = perf_counter() - reference_wall
+        admission["reference_preparation_cpu_s"] = process_time() - reference_cpu
         record = dict(
             status="REFERENCE_ADMITTED_PENDING_NUMERICAL_REVIEW",
             signal=signal,

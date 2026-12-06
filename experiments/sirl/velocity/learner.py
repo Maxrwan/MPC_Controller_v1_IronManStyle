@@ -108,6 +108,7 @@ def propose(
         regularization=regularization,
         coefficient_units="m^2/s^2",
         iterations=result.info.iter,
+        solver_run_time_s=result.info.run_time,
         maximum_constraint_violation=violation,
         roundoff_projection_m2ps2=projection,
         ordering=(
