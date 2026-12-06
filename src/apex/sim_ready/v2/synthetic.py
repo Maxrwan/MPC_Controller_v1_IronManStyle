@@ -82,12 +82,14 @@ class SyntheticPlantEndpoint:
         for _ in range(2):
             authority(control.module.session.buffer.active, self.steps * 0.005)
             before = self.state.copy()
+            start_time = self.steps * 0.005
             self.state = self.plant.step(self.state, self.held, 0.005)
+            self.steps += 1
             self.evidence.json(
                 "physics",
                 {
-                    "start_time": self.steps * 0.005,
-                    "end_time": (self.steps + 1) * 0.005,
+                    "start_time": start_time,
+                    "end_time": self.steps * 0.005,
                     "state_before": before,
                     "state_after": self.state,
                     "actually_held_native_input": self.held,
@@ -96,7 +98,6 @@ class SyntheticPlantEndpoint:
                     "provenance": "independent_synthetic_numpy_plant",
                 },
             )
-            self.steps += 1
             self.observe(self.steps * 0.005)
 
     def stop(self):

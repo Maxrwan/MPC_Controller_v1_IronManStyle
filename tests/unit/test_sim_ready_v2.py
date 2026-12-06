@@ -3,6 +3,7 @@
 import copy
 import json
 import runpy
+import socket
 import threading
 from pathlib import Path
 
@@ -25,6 +26,20 @@ def no_optimizer(monkeypatch):
     import casadi
 
     monkeypatch.setattr(casadi, "nlpsol", lambda *a, **k: pytest.fail("OPTIMIZER_PROHIBITED"))
+
+
+@pytest.fixture
+def server_ready(monkeypatch):
+    event = threading.Event()
+    original = socket.socket.listen
+
+    def listen(sock, *args, **kwargs):
+        result = original(sock, *args, **kwargs)
+        event.set()
+        return result
+
+    monkeypatch.setattr(socket.socket, "listen", listen)
+    return event
 
 
 @pytest.fixture
@@ -314,7 +329,7 @@ def test_actuator_target_speed_is_incompatible():
         NativeLatchAdapter(Endpoint())
 
 
-def test_bounded_transport_without_numerical_imports(tmp_path, ready):
+def test_bounded_transport_without_numerical_imports(tmp_path, ready, server_ready):
     control, _, _, _ = ready
     import tempfile
 
@@ -330,12 +345,7 @@ def test_bounded_transport_without_numerical_imports(tmp_path, ready):
 
     worker = threading.Thread(target=serve)
     worker.start()
-    import time
-
-    for _ in range(100):
-        if path.exists():
-            break
-        time.sleep(0.01)
+    assert server_ready.wait(2), errors
     client = Client(path, timeout=2)
     assert client.call("identity")["module"] == "APEXControl"
     assert client.call("diagnostics")["enabled"]
@@ -495,9 +505,8 @@ def test_spatially_varying_velocity_preserved_without_api_or_configuration_chang
 
 
 @pytest.mark.parametrize("malformed", [False, True])
-def test_full_transport_cycle_and_failure_evidence(tmp_path, malformed):
+def test_full_transport_cycle_and_failure_evidence(tmp_path, malformed, server_ready):
     import tempfile
-    import time
 
     control, evidence, reference = EX["make_control"](tmp_path / "evidence")
     directory = Path(tempfile.mkdtemp(prefix="av2-", dir="/private/tmp"))
@@ -512,12 +521,7 @@ def test_full_transport_cycle_and_failure_evidence(tmp_path, malformed):
 
     worker = threading.Thread(target=serve)
     worker.start()
-    for _ in range(100):
-        if path.exists():
-            break
-        if errors:
-            raise errors[0]
-        time.sleep(0.01)
+    assert server_ready.wait(2), errors
     client = Client(path, timeout=3)
     adapter = NativeLatchAdapter(EX["ScriptedEndpoint"]())
     assert client.call("load_reference", reference)["status"] == "REFERENCE_LOADED"
