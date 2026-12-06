@@ -21,6 +21,20 @@ DEFAULT_OPTIONS = {
 }
 
 
+def original_output_evidence(decision, constraints, objective):
+    """Owned diagnostic copies, including nonfinite bits; never used as a command."""
+    record = {}
+    for name, value in (("decision", decision), ("constraints", constraints)):
+        array = np.array(value, dtype=float, copy=True)
+        record[name + "_shape"] = list(array.shape)
+        record[name + "_float64_le_hex"] = array.astype("<f8").tobytes().hex()
+        record[name] = array.tolist() if np.isfinite(array).all() else None
+    scalar = np.array([float(objective)], dtype="<f8")
+    record["objective"] = float(scalar[0]) if np.isfinite(scalar[0]) else None
+    record["objective_float64_le_hex"] = scalar.tobytes().hex()
+    return record
+
+
 class IpoptSolver:
     def __init__(self, problem, options=None):
         self.problem = problem
@@ -65,6 +79,7 @@ class IpoptSolver:
                 "objective": float(answer["f"]),
                 "primal_infeasibility": infeasibility,
                 "ipopt_statistics": stats,
+                "original_optimizer_output": original_output_evidence(x, g, answer["f"]),
             }
             return SolverResult(
                 success, stats["return_status"], x if success else None, self.last_statistics

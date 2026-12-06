@@ -1,0 +1,40 @@
+{
+  "schema": "apex.gym.profile/1",
+  "profile_id": "upstream-4fdb9c7e6fb7-reference-only",
+  "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "file_hashes": {
+    "LICENSE": "da1f6b460422b28683c1e3896fc7969c21f0a1cbf0f2f121d3ecc0cdd58ef34f",
+    "gym/f110_gym/envs/dynamic_models.py": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+    "gym/f110_gym/envs/base_classes.py": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+    "gym/f110_gym/envs/f110_env.py": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436"
+  },
+  "qualification": "UPSTREAM_CANDIDATE_CONVERSION",
+  "target_implementation_confirmed": false,
+  "origin_semantics": "upstream_high_speed_cg",
+  "state_semantics": "signed_scalar_speed_and_sideslip",
+  "parameters": {
+    "mu": 1.0489,
+    "C_Sf": 4.718,
+    "C_Sr": 5.4562,
+    "lf": 0.15875,
+    "lr": 0.17145,
+    "h": 0.074,
+    "m": 3.74,
+    "I": 0.04712,
+    "s_min": -0.4189,
+    "s_max": 0.4189,
+    "sv_min": -3.2,
+    "sv_max": 3.2,
+    "v_switch": 7.319,
+    "a_max": 9.51,
+    "v_min": -5.0,
+    "v_max": 20.0,
+    "width": 0.31,
+    "length": 0.58
+  },
+  "physics_timestep_seconds": 0.01,
+  "integrator": "RK4",
+  "steering_buffer_entries": 2,
+  "external_speed_cap_mps": null,
+  "parameter_origin": "CONFIRMED_UPSTREAM_REFERENCE_ONLY_NOT_TARGET_DEFAULTS"
+}

@@ -1,0 +1,33 @@
+{
+  "track/centerline.csv": {
+    "current_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+    "external_sha256": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+    "bytes_identical": true,
+    "external_path": "track/levine/centerline.csv"
+  },
+  "track/boundaries.csv": {
+    "current_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+    "external_sha256": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+    "bytes_identical": true,
+    "external_path": "track/levine/boundaries.csv"
+  },
+  "track/track.yaml": {
+    "current_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+    "external_sha256": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+    "bytes_identical": true,
+    "external_path": "track/levine/track.yaml"
+  },
+  "reference/planning_reference.csv": {
+    "current_sha256": "66ba1606ae965866f2f0a95fa58fde98de38187b572875d20bf790952da7a63f",
+    "external_sha256": "5766760c2bc85f0475bb8a82266be489bd50632154ce5343d0670750f79f0180",
+    "bytes_identical": false,
+    "external_path": "reference/integration/planning_reference.csv"
+  },
+  "reference/adapter_manifest.json": {
+    "current_sha256": "036c5d38920d2e85280ea5839b132fa03f289d237fb1e97b970e04cb2865d8e7",
+    "external_sha256": "de1a1d36ee7d4f295c3e2f4c5350e4109c375e44cb0180c4d3fce99a422460c6",
+    "bytes_identical": false,
+    "external_path": "reference/integration/adapter_manifest.json"
+  },
+  "selection": "Existing admitted reference remains selected; no external resource replacement."
+}

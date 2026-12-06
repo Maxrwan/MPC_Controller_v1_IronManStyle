@@ -1,3 +1,13 @@
+# SIM_READY_V2 corrective closure - WORK checkpoint
+
+Primary authorizes the narrowly ported optimizer-output admission correction, parameter/source
+isolation, upstream actuator candidate and one conditional replacement2s smoke. Existing V2 is retained.
+See docs/sim_ready/v2/corrective/. The historical7d25347 failure/claim remain untouched. Replacement
+is NOT RUN and requires fresh independent readiness plus focused Verification. No target Gym/ROS/
+AMD64/physical qualification, research merge, model retuning or actual-target lap is authorized.
+
+---
+
 # SIM_READY_V2 - integrated Control WORK delivery
 
 **WORK_COMPLETE_PENDING_REVIEW. GENUINE NUMERICAL SMOKE FAILED/UNQUALIFIED.**

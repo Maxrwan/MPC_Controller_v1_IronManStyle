@@ -1166,3 +1166,14 @@ Constant1m/s Levine is the initial benchmark, not an actuator cap or restriction
 profiles. Optional progression requires external feasibility/readiness and separate execution authority.
 These are transport/lifecycle decisions; controller mathematics, synthetic parameters and mission/safety
 ownership remain unchanged. See `docs/sim_ready/v2/` for authoritative API, physical contract and limits.
+
+
+## SIM_READY_V2 corrective optimizer admission (2026-12-06)
+
+Primary explicitly authorizes initial-progress restoration copied from2d8697e without importing
+PhysicsV2 science. Preserve and independently evaluate raw output first; restore only initial progress
+from the exact NLP input within unchanged1e-6/1e-8 tolerances; reevaluate and retain strict domains.
+The admitted copy feeds prediction/packets/gains/warm-start. Preserve exact raw/parameter/guess evidence
+and original solver statistics, including rejected output. The old failed attempt stays consumed; one
+new source-bound replacement has a distinct claim. Actual plant parameters, upstream defaults and
+historical analytical prediction mapping remain separate from authoritative synthetic V1 parameters.

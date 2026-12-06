@@ -24,8 +24,19 @@ ALLOWED = (
     "examples/sim_ready/v2/",
     "docs/sim_ready/v2/",
     "tests/unit/test_sim_ready_v2",
+    "tests/unit/test_optimizer_admission.py",
+    "resources/sim_ready_v2/upstream_f1tenth/",
 )
-HOOKS = {"src/apex/sim_ready/module.py", "src/apex/sim_ready/timing.py"}
+HOOKS = {
+    "src/apex/sim_ready/module.py",
+    "src/apex/sim_ready/timing.py",
+    "src/apex/control/mpc/controller.py",
+    "src/apex/optimization/solvers/ipopt.py",
+}
+CORRECTIVE_ADDITIONS = {
+    "src/apex/control/mpc/admission.py",
+    "tests/fixtures/sim_ready_v2_corrective/startup_failure.json",
+}
 DOCS = {"docs/CODEX_HANDOFF.md", "docs/DECISIONS.md"}
 _owners = {}
 
@@ -65,7 +76,7 @@ def admit_source(root, revision):
     changed = git(root, "diff", "--name-only", V1, revision).splitlines()
     previous = set(git(root, "ls-tree", "-r", "--name-only", V1).splitlines())
     for name in changed:
-        if name in HOOKS | DOCS:
+        if name in HOOKS | DOCS | CORRECTIVE_ADDITIONS:
             continue
         if name in previous or not name.startswith(ALLOWED):
             raise ValueError("UNAUTHORIZED_SOURCE_CHANGE:" + name)

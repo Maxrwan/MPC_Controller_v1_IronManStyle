@@ -1,0 +1,107 @@
+{
+  "schema": "apex.parameter-ownership/1",
+  "A_frozen_prediction": {
+    "owner": "Control/Primary",
+    "source": "configs/performance/apex_performance_synthetic_v1.json",
+    "source_sha256": "5299adca29d5c5bd383252cd2c299a392dd6872dc6bb72d1a4dd7ecfb8dd1ebf",
+    "values": {
+      "mass_kg": 2,
+      "yaw_inertia_kg_m2": 0.025,
+      "wheelbase_m": 0.3,
+      "lf_m": 0.15,
+      "lr_m": 0.15,
+      "cg_height_m": 0.04,
+      "Cf_N_per_rad": 45,
+      "Cr_N_per_rad": 45,
+      "mu": 1.0
+    },
+    "status": "AUTHORITATIVE_SYNTHETIC_NOT_IDENTIFIED",
+    "changes": "Only separately authorized optimizer-output admission overlay; no parameter changes"
+  },
+  "B_actual_simulator": {
+    "owner": "Simulation",
+    "status": "UNKNOWN",
+    "values": null,
+    "reported_equations": "Phase11F.4 modifiedCGblend reported; source not supplied"
+  },
+  "C_upstream_defaults": {
+    "owner": "Pinned official upstream",
+    "status": "CONFIRMED_UPSTREAM",
+    "revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+    "parameters": {
+      "mu": 1.0489,
+      "C_Sf": 4.718,
+      "C_Sr": 5.4562,
+      "lf": 0.15875,
+      "lr": 0.17145,
+      "h": 0.074,
+      "m": 3.74,
+      "I": 0.04712,
+      "s_min": -0.4189,
+      "s_max": 0.4189,
+      "sv_min": -3.2,
+      "sv_max": 3.2,
+      "v_switch": 7.319,
+      "a_max": 9.51,
+      "v_min": -5.0,
+      "v_max": 20.0,
+      "width": 0.31,
+      "length": 0.58
+    },
+    "normalized_stiffness_warning": "C_Sf/C_Sr are not dimensional APEX axle stiffness"
+  },
+  "D_historical_mapping": {
+    "owner": "Historical Phase7 handover",
+    "status": "REPORTED_EXTERNAL",
+    "file": "config/simulator_native_vehicle.yaml",
+    "sha256": "57e6d4653859d43da5485617839ee5a433d668ce471ed287978abaaee4c9c43c",
+    "values": {
+      "mass_kg": 3.74,
+      "yaw_inertia_kg_m2": 0.04712,
+      "wheelbase_m": 0.3302,
+      "lf_m": 0.15875,
+      "lr_m": 0.17145,
+      "cg_height_m": 0.074,
+      "Cf_N_per_rad": 94.27424262155307,
+      "Cr_N_per_rad": 100.94891169196734,
+      "mu": 1.0489
+    },
+    "meaning": "Analytical local-equivalence prediction mapping, not actual Gym plant identity"
+  },
+  "E_integration": {
+    "owner": "Control and external execution owners",
+    "feedback_tracker_application_Hz": 100,
+    "nominal_NMPC_Hz": 10,
+    "logical_preparation_seconds": 0.1,
+    "local_benchmark_body_vx_mps": 1.0,
+    "controller_limits": {
+      "delta_rad": [
+        -0.4,
+        0.4
+      ],
+      "delta_rate_radps": 1.0,
+      "native_a_mps2": [
+        -3,
+        2
+      ],
+      "vx_model_domain_mps": [
+        0.5,
+        6
+      ]
+    },
+    "experiment_speed_permission": "external; neither1m/s reference nor6m/s model bound grants permission",
+    "target_speed_cap": "UNKNOWN, must be declared; no automatic cap removal"
+  },
+  "F_unknown": {
+    "owner": "Simulation response",
+    "quantities": [
+      "actual engine source/equations/parameters",
+      "actual actuator/PID/buffer endpoint and observations",
+      "modified low-speed branch",
+      "actual speed cap",
+      "AMD64 binaries and container",
+      "startup/motion/safety owner"
+    ],
+    "status": "UNKNOWN_NOT_CONFIRMED"
+  }
+}

@@ -12,7 +12,12 @@ from pathlib import Path
 IMAGE = "sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3"
 
 
-def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=None):
+def launch(
+    source, manifest_sha, revision, output, *, smoke=False, readiness=None, replacement_smoke=False
+):
+    if smoke and replacement_smoke:
+        raise ValueError("ONE_EXPERIMENT_MODE_REQUIRED")
+    experiment = smoke or replacement_smoke
     source, output = Path(source).resolve(), Path(output).resolve()
     manifest = source / "SIM_READY_SOURCE.json"
     if hashlib.sha256(manifest.read_bytes()).hexdigest() != manifest_sha:
@@ -56,14 +61,23 @@ def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=Non
         "--entrypoint",
         "python",
     ]
-    if smoke:
+    if experiment:
         if readiness is None:
             raise ValueError("INDEPENDENT_READINESS_REQUIRED")
         readiness = Path(readiness).resolve()
         command.extend(["--mount", f"type=bind,src={readiness},dst=/readiness.json,readonly"])
-        ledger = Path(__file__).resolve().parents[3] / "results/sim_ready_v2/attempts"
+        ledger = Path(__file__).resolve().parents[3] / (
+            "results/sim_ready_v2_corrective/attempts"
+            if replacement_smoke
+            else "results/sim_ready_v2/attempts"
+        )
+        ledger_name = (
+            "SIM_READY_V2_REPLACEMENT_2S_ATTEMPT.json"
+            if replacement_smoke
+            else "SIM_READY_V2_2S_ATTEMPT.json"
+        )
         ledger.mkdir(parents=True, exist_ok=True)
-        if (ledger / "SIM_READY_V2_2S_ATTEMPT.json").exists():
+        if (ledger / ledger_name).exists():
             raise ValueError("V2_ONE_SHOT_ALREADY_CLAIMED_NO_RETRY")
         command.extend(["--mount", f"type=bind,src={ledger},dst=/attempts"])
     command.extend(
@@ -80,14 +94,14 @@ def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=Non
             "/diagnostics/worker",
         ]
     )
-    if smoke:
+    if experiment:
         command.extend(
             [
-                "--smoke",
+                "--replacement-smoke" if replacement_smoke else "--smoke",
                 "--readiness",
                 "/readiness.json",
                 "--attempt-ledger",
-                "/attempts/SIM_READY_V2_2S_ATTEMPT.json",
+                "/attempts/" + ledger_name,
             ]
         )
     started = time.monotonic()
@@ -129,7 +143,13 @@ def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=Non
             "source_revision": revision,
             "manifest_sha256": manifest_sha,
             "image": IMAGE,
-            "scope": "GENUINE_SMOKE" if smoke else "PREFLIGHT_ONLY",
+            "scope": (
+                "GENUINE_CORRECTIVE_REPLACEMENT"
+                if replacement_smoke
+                else "GENUINE_SMOKE"
+                if smoke
+                else "PREFLIGHT_ONLY"
+            ),
             "exit_code": None if process is None else process.returncode,
             "reason": reason,
             "wall_seconds": time.monotonic() - started,
@@ -156,10 +176,17 @@ if __name__ == "__main__":
     p.add_argument("--revision", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--replacement-smoke", action="store_true")
     p.add_argument("--readiness")
     a = p.parse_args()
     result = launch(
-        a.source, a.manifest_sha, a.revision, a.output, smoke=a.smoke, readiness=a.readiness
+        a.source,
+        a.manifest_sha,
+        a.revision,
+        a.output,
+        smoke=a.smoke,
+        readiness=a.readiness,
+        replacement_smoke=a.replacement_smoke,
     )
     print(json.dumps(result))
     raise SystemExit(

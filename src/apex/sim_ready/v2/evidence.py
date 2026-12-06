@@ -3,6 +3,8 @@
 import csv
 import hashlib
 import json
+import math
+import struct
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
@@ -91,6 +93,21 @@ def thaw(value):
     return value
 
 
+def preserve_nonfinite(value):
+    """Lossless diagnostic JSON tags; this function never supplies controller inputs."""
+    if is_dataclass(value):
+        value = asdict(value)
+    if hasattr(value, "tolist"):
+        value = value.tolist()
+    if isinstance(value, float) and not math.isfinite(value):
+        return {"schema": "apex.ieee754/1", "float64_le_hex": struct.pack("<d", value).hex()}
+    if isinstance(value, dict):
+        return {key: preserve_nonfinite(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [preserve_nonfinite(item) for item in value]
+    return value
+
+
 class Evidence:
     def __init__(self, directory, manifest, *, max_bytes=134217728, max_packets=1000):
         self.directory = Path(directory)
@@ -133,7 +150,10 @@ class Evidence:
         (self.directory / name).write_text(text)
 
     def json(self, kind, value):
-        text = json.dumps(value, default=encode, allow_nan=False, sort_keys=True) + "\n"
+        text = (
+            json.dumps(preserve_nonfinite(value), default=encode, allow_nan=False, sort_keys=True)
+            + "\n"
+        )
         self._charge(len(text.encode()))
         self.streams[kind].write(text)
         self.streams[kind].flush()

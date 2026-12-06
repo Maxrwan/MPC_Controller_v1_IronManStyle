@@ -1,0 +1,15 @@
+{
+  "schema": "apex.gym.upstream-source/1",
+  "repository": "https://github.com/f1tenth/f1tenth_gym",
+  "revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "files": {
+    "LICENSE": "da1f6b460422b28683c1e3896fc7969c21f0a1cbf0f2f121d3ecc0cdd58ef34f",
+    "gym/f110_gym/envs/dynamic_models.py": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+    "gym/f110_gym/envs/base_classes.py": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+    "gym/f110_gym/envs/f110_env.py": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436"
+  },
+  "local_resource_root": "resources/sim_ready_v2/upstream_f1tenth/4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "source_status": "CONFIRMED_UPSTREAM",
+  "actual_target_status": "UNKNOWN",
+  "licensing": "Root MIT license plus BSD-3-style source headers retained byte-for-byte."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "apex.replacement-smoke/1",
+  "authorization": "Primary SIM_READY_V2 corrective closure,6December2026",
+  "scope": "ONE_V2_CORRECTIVE_REPLACEMENT_2S",
+  "maximum_attempts": 1,
+  "duration_seconds": 2,
+  "initial_state": [
+    1,
+    0,
+    -0.002733,
+    -0.008398,
+    0,
+    -0.493774
+  ],
+  "actual_initial_input": [
+    0,
+    0
+  ],
+  "reference_sha256": "7ab66cc066c5a44a0fc7cf4410f0c96ed9abc96d1ea135e1788ce226caa2cb72",
+  "runtime_image": "sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3",
+  "mode": {
+    "feedback_Hz": 100,
+    "tracker_Hz": 100,
+    "applications_Hz": 100,
+    "NMPC_nominal_Hz": 10,
+    "logical_availability_seconds": 0.1,
+    "physics_substep_seconds": 0.005
+  },
+  "limits": {
+    "wall_seconds": 180,
+    "cpu_seconds": 120,
+    "memory_bytes": 1073741824,
+    "cpus": 1,
+    "pids": 128,
+    "output_bytes": 134217728,
+    "tmp_bytes": 67108864,
+    "free_disk_floor_bytes": 1073741824
+  },
+  "acceptance": [
+    "Exactly400 physical5mssteps through2.000s and200valid moving application reports on0.00..1.99s; independent owner confirms no more steps.",
+    "Authentic sequential100Hz sample identities; original validity times; no stale/restamped feedback.",
+    "All solver preparations/admissions successful; no controller fallback, invalid physical domain, corridor exit, source/admission failure or rejected handoff.",
+    "Completion before coincident release; only fixed100ms future availability; active authority across every moving interval; one pending preparation.",
+    "Original raw/admitted optimizer decisions, exact NLP inputs, packet/gain origins, physical/feedback/application histories and timing retained; censored future nodes remain explicit.",
+    "Positive actual net progress and nonstationary physical observations over the authorized interval; unchanged reference/initial/profile/runtime."
+  ],
+  "stop": "First validity/application/authority/solver/preparation/handoff/resource failure or authorized2s endpoint. No automatic retry.",
+  "historical_attempt": "Original7d25347 failure/claim immutable and consumed. Replacement has a new exclusive ledger."
+}

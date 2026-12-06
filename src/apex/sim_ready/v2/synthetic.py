@@ -153,6 +153,14 @@ def run_2s(control, owner):
             applications += 1
             owner.advance(control)
         # Endpoint at 2s is truth only; no new command or release at the stopping endpoint.
+        if owner.steps != 400 or applications != 200 or not owner.state[4] > INITIAL[4]:
+            raise ValueError("INCOMPLETE_OR_NONMOVING_2S_INTERVAL")
+        for preparation in control.module.preparations:
+            diagnostic = preparation["diagnostics"]
+            if not diagnostic.get("success") or not diagnostic.get(
+                "optimizer_output_admission", {}
+            ).get("accepted"):
+                raise ValueError("NUMERICAL_PREPARATION_OR_ADMISSION_FAILED")
         result.update(status="PASS", termination="AUTHORIZED_2S_END")
     except Exception as error:
         result["termination"] = type(error).__name__ + ":" + str(error)

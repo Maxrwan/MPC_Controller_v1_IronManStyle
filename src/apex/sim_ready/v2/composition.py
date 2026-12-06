@@ -4,7 +4,14 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from apex.preintegration.profile import MANIFEST, Components, canonical, match
+from apex.preintegration.profile import (
+    MANIFEST,
+    Components,
+    canonical,
+    imported_identities,
+    match,
+    sha,
+)
 from apex.sim_ready.reference import load_levine
 
 
@@ -65,8 +72,16 @@ def compose_selected(root, reference, *, admission, solver_factory=None):
         "reference": reference.manifest,
         "reference_scope": "OFFLINE_UNAPPROVED",
         "integration": "SIM_READY_V2",
+        "scientific_profile": {
+            "path": MANIFEST,
+            "sha256": sha(root / MANIFEST),
+            "vehicle_path": profile["vehicle"]["file"]["path"],
+            "vehicle_sha256": sha(root / profile["vehicle"]["file"]["path"]),
+            "optimizer_admission": "initial-progress-restoration/1",
+        },
         "prediction_feedback_grid": "genuine 100 Hz external feedback and application",
     }
+    imported_identities(root, admission.environment)
     return Components(
         controller,
         TrajectoryPlanner(controller, track),
