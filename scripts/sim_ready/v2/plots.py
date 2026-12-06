@@ -16,6 +16,13 @@ def plot(directory):
     directory = Path(directory)
     output = directory / "plots"
     output.mkdir(exist_ok=True)
+    summary = json.loads((directory / "summary.json").read_text())
+    scope = (
+        str(summary.get("status"))
+        + " | "
+        + str(summary.get("simulated_seconds", "scripted"))
+        + " s coverage"
+    )
 
     def read(name):
         with (directory / (name + ".csv")).open() as stream:
@@ -39,7 +46,7 @@ def plot(directory):
             ax.set_ylabel(label)
             ax.grid(alpha=0.2)
         axes[-1, 0].set_xlabel("Logical simulation time [s]")
-        fig.suptitle(title)
+        fig.suptitle(title + "\n" + scope)
         fig.tight_layout()
         fig.savefig(output / (filename + ".png"), dpi=150)
         plt.close(fig)
@@ -125,7 +132,7 @@ def plot(directory):
     ax.set(
         xlabel="Canonical progress [m]",
         ylabel="Centerline lateral position [m]",
-        title="Planning, truth and estimate in Frenet coordinates",
+        title="Planning, truth and estimate in Frenet coordinates\n" + scope,
     )
     ax.legend()
     ax.grid(alpha=0.2)

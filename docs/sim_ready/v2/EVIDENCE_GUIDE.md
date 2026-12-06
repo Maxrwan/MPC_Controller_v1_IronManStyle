@@ -25,6 +25,7 @@ epoch and writes the next under epochs/UUID; truth timestamps never mix across r
 | localization_errors.csv | Six estimate-minus-independent-truth errors at original estimate validity times |
 | timing.csv | Logical time and operation, actual host wall/CPU, tracker/step time and fixed logical availability; transport overhead column is explicitly unavailable unless supplied |
 | authority.csv | Active plan identity and remaining nominal horizon [s] at each command event |
+| physics.jsonl | Original physical substep start/end, pre/post canonical states, actually held input, active packet/reference and plant provenance; supplied by the plant owner |
 | events.jsonl | Lifecycle, reference updates, original Control events, rejected inputs, inhibits, failures and termination |
 | plots/ | Post-run standardized PNGs and availability.json, generated without executing the controller |
 | CHECKSUMS.sha256 | Final file inventory; run plots tool updates it after adding figures |
@@ -62,3 +63,10 @@ CSV/JSONL directly and use `numpy.load(...,allow_pickle=False)` for packet array
 On failure retain partial files, original worker exit/log and one-attempt claim. A crash before final
 aggregation may leave packet_index OPEN; reconstruct exact original arrays from original_packet
 JSONL records. Do not delete a failure and replace it with a successful retry.
+
+The retained failed7d25347 attempt predates future-only initial-feedback receipt instrumentation: its
+original feedback.csv has zero rows, while the source state/sample/time/clock survives in preparation
+records. Do not backfill that file or claim health/uncertainty/arrival metadata were recorded there.
+It contains one genuine initial plant truth observation and zero physical steps; no meaningful animated
+replay can be generated from that single state. The supplied replay procedure applies to future genuine
+recordings with at least two states. Original failure files remain unchanged.

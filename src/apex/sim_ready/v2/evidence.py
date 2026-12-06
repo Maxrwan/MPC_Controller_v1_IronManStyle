@@ -113,7 +113,7 @@ class Evidence:
             writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="raise")
             writer.writeheader()
             self.writers[kind] = writer
-        for name in ("preparations", "handoffs", "events"):
+        for name in ("preparations", "handoffs", "events", "physics"):
             self.streams[name] = (self.directory / (name + ".jsonl")).open("w")
         (self.directory / "references").mkdir()
         (self.directory / "plots").mkdir()
@@ -166,6 +166,13 @@ class Evidence:
     def reference(self, reference):
         self.references[reference.sha256] = reference
         self.write_json("references/" + reference.sha256 + ".json", reference.message())
+
+    def received_feedback(self, message):
+        try:
+            value = json.loads(json.dumps(message, default=encode, allow_nan=False))
+        except (TypeError, ValueError):
+            value = {"invalid_non_json_representation": repr(message)[:2048]}
+        self.json("events", {"operation": "feedback_received", "original_message": value})
 
     def feedback(self, message):
         self.row(

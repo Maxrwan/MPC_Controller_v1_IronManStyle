@@ -64,7 +64,8 @@ speed/PID/cap/saturation semantics. The run manifest must identify them; unknown
 Keep original physical integration histories (timestamps, pre/post states, actually held input) and
 original application histories (requested, latched, physical actuator observations, saturation/delay).
 Derived CSVs/plots cannot replace those originals. Preserve failed/partial runs and termination/owner
-no-more-steps confirmation. Level2 acceleration/braking must distinguish Fx/m from dvx/dt-r*vy;
+no-more-steps confirmation. Level2 acceleration/braking must distinguish requested Fx/m from the realized/reconstructed
+longitudinal effect, and Fx/m from dvx/dt itself. The selected model has Fx/m=dvx/dt-r*vy;
 interval reconstructions state their physical interval and method.
 
 ## Recorded visual replay

@@ -109,6 +109,7 @@ class APEXControl:
         return self._response("INHIBITED", (self.inhibited,))
 
     def _feedback(self, message):
+        self.evidence.received_feedback(message)
         state = admit_feedback(
             message,
             clock=self.configuration["clock_id"],
@@ -206,6 +207,7 @@ class APEXControl:
                 journal=self.evidence.control_event,
             )
             self.current = sample
+            self.evidence.feedback(message)
             self._check_result(
                 self.module.initialize(sample, 0, actual_input=pair, actual_input_time=0),
                 "INITIALIZED",
@@ -225,7 +227,6 @@ class APEXControl:
             self.awaiting = self.module.check_startup_preposition(sample, 0)
             self._check_result(self.awaiting, "VALID_NOMINAL")
             self.startup = True
-            self.evidence.feedback(message)
             return self._response("STARTUP_PREPOSITION_REQUIRED", output=self.awaiting)
         except Exception as error:
             return self._fail(error)

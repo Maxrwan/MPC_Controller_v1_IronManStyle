@@ -407,6 +407,8 @@ def test_public_finite_preparation_preserves_identity_and_rejected_packet(tmp_pa
         result = control.initialize(initial, {"delta": 0, "a_cmd": 0})
         assert result["status"] == expected, result
         assert evidence.packet_index[0]["reference"]["sha256"] == control.reference.sha256
+        assert len(evidence.estimates) == 1
+        assert "feedback_received" in (evidence.directory / "events.jsonl").read_text()
         if expected == "INHIBITED":
             assert evidence.packet_index[0]["disposition"] == "REJECTED"
             # Startup rejects immediately because its declared availability is zero.

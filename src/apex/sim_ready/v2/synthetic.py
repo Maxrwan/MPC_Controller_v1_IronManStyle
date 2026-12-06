@@ -81,7 +81,21 @@ class SyntheticPlantEndpoint:
             raise ValueError("PHYSICS_PERMISSION_REVOKED")
         for _ in range(2):
             authority(control.module.session.buffer.active, self.steps * 0.005)
+            before = self.state.copy()
             self.state = self.plant.step(self.state, self.held, 0.005)
+            self.evidence.json(
+                "physics",
+                {
+                    "start_time": self.steps * 0.005,
+                    "end_time": (self.steps + 1) * 0.005,
+                    "state_before": before,
+                    "state_after": self.state,
+                    "actually_held_native_input": self.held,
+                    "active_plan_id": control.module.session.buffer.active_plan_id,
+                    "reference": control.reference.manifest,
+                    "provenance": "independent_synthetic_numpy_plant",
+                },
+            )
             self.steps += 1
             self.observe(self.steps * 0.005)
 
