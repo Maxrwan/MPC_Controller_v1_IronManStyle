@@ -122,3 +122,40 @@ See [optional reference/velocity progression and recorded replay](PROGRESSION.md
 is the initial required benchmark; compliant spatially varying body-vx profiles use the same API.
 Reference speed does not impose an actuator cap. Subsequent Simulation evidence must include
 exact engine/source/vehicle/launch identities and original physics/application histories.
+
+
+## Corrective closure and immediately runnable Gym preview
+
+The replacement local smoke passed once; original and replacement claims are consumed. Do not run
+--smoke or --replacement-smoke again under this authorization. Native preflight remains optimizer-free.
+The source includes the narrowly ported admission correction and the authoritative synthetic profile.
+
+The candidate preview needs only stdlib Python3.10+ and never calls an endpoint:
+
+```sh
+PYTHONPATH=source/src python3 source/examples/sim_ready/v2/gym_candidate.py \
+  --output /tmp/apex-gym-candidate-new.json
+```
+
+For real upstream function characterization, create a SEPARATE environment; never install these
+packages into the frozen native numerical image or ROS environment:
+
+```sh
+uv venv --python python3.12 /tmp/apex-gym-characterization
+uv pip install --python /tmp/apex-gym-characterization/bin/python \
+  numpy==2.2.6 numba==0.61.2 llvmlite==0.44.0
+NUMBA_CACHE_DIR=/tmp/apex-gym-numba OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  PYTHONDONTWRITEBYTECODE=1 /tmp/apex-gym-characterization/bin/python -I -B \
+  source/scripts/sim_ready/v2/characterize_gym.py --output /tmp/apex-gym-functions-new
+```
+
+This executes pinned upstream actuator/derivative functions and explicitly non-driving reset/queue
+fixtures, not a vehicle integration or the historical native benchmark. Use the supplied matching
+characterization receipt with --characterization to the example for source-verified status; changed
+adapter/conversion/profile identities require new characterization. Actual-target status stays false.
+
+The existing ROSControlBridge remains appropriate for qualified exact-native endpoints. Giving it the
+Gym candidate will produce an explicit incompatible-history inhibition with zero endpoint calls.
+Actual Gym application requires the source/config/observation/AMD64 checklist and Primary's separate
+history-policy decision. Follow the10ms genuine estimate -> Control -> admitted translation/application
+-> actual disposition -> physics -> next estimate sequence; Control still owns internal scheduling.

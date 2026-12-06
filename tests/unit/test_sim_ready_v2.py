@@ -573,3 +573,27 @@ def test_configuration_rejects_unsupported_coordinate_frame(ready):
     configuration["frame_id"] = "rear_axle"
     with pytest.raises(InterfaceError, match="CONFIGURATION_DOMAIN"):
         APEXControl(configuration, track=control.track, factory=control.factory, evidence=evidence)
+
+
+def test_translated_gym_report_cannot_overwrite_exact_input_history(ready):
+    from apex.sim_ready.v2.gym_adapter import GymProfile, UpstreamGymAdapter
+
+    control, evidence, _, _ = ready
+    profile = GymProfile.from_message(
+        json.loads(
+            (ROOT / "configs/sim_ready/v2/corrective/upstream_reference_profile.json").read_text()
+        )
+    )
+    sample = EX["feedback"]((2, 0, 0, 0, 0, 0), 0, 0, control.configuration)
+    result = control.step(sample)
+    previous = control.module.applied
+    report = UpstreamGymAdapter(profile).apply(result["output"])
+    assert report["command"] is None and "native_latched" not in report
+    result = control.report_application(report)
+    assert result["status"] == "INHIBITED"
+    assert result["reasons"] == ["GYM_TRANSLATED_INPUT_HISTORY_NOT_AUTHORIZED"]
+    assert control.module.applied == previous and control.module.session.buffer.active is None
+    assert (
+        "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY"
+        in (evidence.directory / "actuator.jsonl").read_text()
+    )

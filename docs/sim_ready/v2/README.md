@@ -1,9 +1,12 @@
 # APEX Control SIM_READY_V2
 
-**WORK_COMPLETE_PENDING_REVIEW. Genuine numerical qualification is blocked:** the sole
-authorized attempt failed startup admission before motion and is consumed. No retry is authorized.
-See VALIDATION.md and the independent audit. This additive integration subsystem retains the V1 scientific
-source and synthetic configuration. It owns nominal control and logical scheduling. It grants no
+**WORK_COMPLETE_PENDING_REVIEW** is the final delivery target. The corrective local numerical
+smoke passed once on144e82b:2s/400physicssteps/200movingapplications. The original failed attempt
+is preserved and both allowances are consumed. Actuator candidate/recipient consolidation continues;
+actual Gym/ROS, AMD64, physical actuation and real-time qualification remain outstanding.
+
+The additive integration subsystem retains the V1 formulation and synthetic configuration,
+with only the authorized optimizer-output admission correction. It owns nominal control and logical scheduling. It grants no
 physical motion permission. Read [delivery evidence](VALIDATION.md) for actual executed checks.
 
 The recipient calls the admitted `apex.sim_ready.v2.runtime.open_control` factory or uses the
@@ -26,3 +29,9 @@ See [optional reference/velocity progression and recorded replay](PROGRESSION.md
 is the initial required benchmark; compliant spatially varying body-vx profiles use the same API.
 Reference speed does not impose an actuator cap. Subsequent Simulation evidence must include
 exact engine/source/vehicle/launch identities and original physics/application histories.
+
+Corrective references: [optimizer admission](corrective/ADMISSION_CONTRACT.md),
+[parameter ownership](corrective/PARAMETER_OWNERSHIP.md), [Gym conversion](corrective/GYM_ACTUATOR_SPEC.md),
+[input-history decision](corrective/APPLICATION_HISTORY_PROPOSAL.md),
+[actual-target checklist](corrective/TARGET_COMPATIBILITY_CHECKLIST.md) and
+[future characterization](corrective/CHARACTERIZATION_PROCEDURE.md).

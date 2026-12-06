@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_adapter_result:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "apex.gym.adapter-result/1"
+    },
+    "status": {
+      "const": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY"
+    },
+    "qualification": {
+      "enum": [
+        "UPSTREAM_CANDIDATE_CONVERSION",
+        "UPSTREAM_SOURCE_VERIFIED_CONVERSION"
+      ]
+    },
+    "command": {
+      "type": "null"
+    },
+    "candidate": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "qualification",
+    "command",
+    "candidate",
+    "reasons"
+  ],
+  "additionalProperties": false
+}

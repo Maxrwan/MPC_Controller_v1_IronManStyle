@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_application:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "apex.gym.application/1"
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "endpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "proposal_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "application_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "application_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "requested_native": {
+      "$ref": "apex:command:2"
+    },
+    "translated_action": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "accepted_action": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "disposition": {
+      "const": "TARGET_ACCEPTANCE_ONLY_NOT_NATIVE_ACK"
+    },
+    "target_modified": {
+      "type": "boolean"
+    },
+    "observations": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_status": {
+      "const": "UNCONFIRMED_TARGET"
+    },
+    "input_history_eligible": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "session",
+    "endpoint_id",
+    "proposal_id",
+    "application_id",
+    "application_time",
+    "requested_native",
+    "translated_action",
+    "accepted_action",
+    "disposition",
+    "target_modified",
+    "observations",
+    "provenance",
+    "source_status",
+    "input_history_eligible"
+  ],
+  "additionalProperties": false
+}

@@ -1177,3 +1177,16 @@ The admitted copy feeds prediction/packets/gains/warm-start. Preserve exact raw/
 and original solver statistics, including rejected output. The old failed attempt stays consumed; one
 new source-bound replacement has a distinct claim. Actual plant parameters, upstream defaults and
 historical analytical prediction mapping remain separate from authoritative synthetic V1 parameters.
+
+
+## Version-specific upstream Gym conversion and withheld application mode (2026-12-06)
+
+Pin conventional upstream4fdb9c7 and keep target modifications/parameters/observations unconfirmed.
+Use the source-derived high-speed affine sideslip/acceleration relation and analytical piecewise-PID
+inverse for diagnostic conversion, with explicit bounds/caps/queue and provenance. This does not
+change Control equations or its exact-native history. The candidate makes zero endpoint calls and
+returns INCOMPATIBLE_TRANSLATED_INPUT_HISTORY; typed target/interval records cannot overwrite
+native previous input. A future translated mode requires Primary's input-history/predictor decision.
+No steering teleportation, extra native rate clamp, noncausal compensation, target/source substitution
+or actual-target driving is introduced. Source-function characterization uses an isolated NumPy/Numba
+environment; frozen native runtime and original Simulation baseline are untouched.

@@ -317,6 +317,13 @@ class APEXControl:
     def report_application(self, message):
         try:
             self._live()
+            if isinstance(message, dict) and message.get("schema") in (
+                "apex.gym.adapter-result/1",
+                "apex.gym.application/1",
+                "apex.gym.interval-reconstruction/1",
+            ):
+                self.evidence.actuator(message)
+                raise InterfaceError("GYM_TRANSLATED_INPUT_HISTORY_NOT_AUTHORIZED")
             required = (
                 "schema",
                 "session",

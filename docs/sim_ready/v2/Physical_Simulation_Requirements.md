@@ -108,3 +108,25 @@ application histories. Retain independent recorded plant states and provide a vi
 reproducible replay procedure in PROGRESSION.md. A replay must not regenerate or replace physics.
 Constant1m/s is the required first reference benchmark; it does not impose a1m/s actuator speed cap.
 Optional progression preserves the controller and requires separate readiness/authorization.
+
+
+## Parameter provenance and version-specific actuation
+
+Keep frozen Control prediction parameters, actual plant values, upstream defaults, historical analytical
+mapping and experiment/actuator settings separately owned. The supplied Phase7 mapping is not proof
+of the deployed Gym equations; the later report's modifiedCGblend remains REPORTED_EXTERNAL until
+actual source is supplied. C_Sf/C_Sr are normalized Gym coefficients, not APEX dimensional axle stiffness.
+The compatibility register has zero actual-target confirmed entries. Supply the exact checklist package
+before target qualification, including engine/parameter/runtime hashes and original physical histories.
+
+The pinned source has high-speed scalar-speed/sideslip states, a piecewise proportional speed law,
+a delayed steering target and fixed steering rate. Its public velocity fields cannot substitute missing
+body vy/beta/actual angle. An instantaneous body/scalar conversion is source-characterized, but the
+existing exact-native history cannot represent its delayed/varying actuator realization. The candidate
+therefore does not command. Actual acceptance, post-buffer target, raw/constrained inputs, physical
+angle and retrospective equivalent effect must remain distinct observations. See corrective/GYM_ACTUATOR_SPEC.md.
+
+Later straight/corner/steering/saturation/timestep procedures require predeclared quantitative bias,
+RMS/peak, delay, saturation and chronology gates justified by the actual envelope and measurement/
+numerical accuracy. No physical performance tolerances are invented here. Source-function float64
+identity checks and the local synthetic smoke do not authorize actual Gym movement or physical driving.

@@ -1,0 +1,221 @@
+{
+  "schema": "apex.gym.compatibility-assumptions/1",
+  "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "actual_target_confirmed_entries": 0,
+  "allowed_categories": [
+    "CONFIRMED_UPSTREAM",
+    "REPORTED_EXTERNAL",
+    "CONFIRMED_TARGET",
+    "ASSUMED_CANDIDATE",
+    "UNKNOWN"
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "GYM-001",
+      "quantity_or_behavior": "Public action order",
+      "value": [
+        "steering_angle_target_rad",
+        "scalar_velocity_target_mps"
+      ],
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json; Simulator.step",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Wrong channels/units or endpoint action law",
+      "required_test_or_inspection": "Inspect target endpoint and known-input non-driving dispatch",
+      "affected_component": "gym_adapter.preview",
+      "qualification_status": "UPSTREAM_ONLY"
+    },
+    {
+      "assumption_id": "GYM-002",
+      "quantity_or_behavior": "Piecewise speed PID",
+      "value": "Forward gains10*a_max/v_max and10*a_max/(-v_min), reverse/rest factors2",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json dynamic_models.pid; isolated222checks",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Inverse acceleration incorrect",
+      "required_test_or_inspection": "Hash target PID; compare exact function over branches/gains",
+      "affected_component": "gym_conversion.inverse_forward_pid",
+      "qualification_status": "UPSTREAM_SOURCE_VERIFIED_ONLY"
+    },
+    {
+      "assumption_id": "GYM-003",
+      "quantity_or_behavior": "High-speed state and CG velocities",
+      "value": "[X,Y,delta,v,psi,r,beta], vx=v*cos(beta),vy=v*sin(beta)",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json vehicle_dynamics_st",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Scalar speed incorrectly treated as canonicalvx",
+      "required_test_or_inspection": "Inspect actual equations/origin and available state observations",
+      "affected_component": "gym_conversion.scalar_acceleration_for_native",
+      "qualification_status": "UPSTREAM_ONLY"
+    },
+    {
+      "assumption_id": "GYM-004",
+      "quantity_or_behavior": "Public velocity observation",
+      "value": "linear_vels_x=state[3], linear_vels_y=0; beta/actualdelta not supplied there",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json base_classes.py608-609",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Missing lateral velocity or actuator state silently invented",
+      "required_test_or_inspection": "Inspect target feedback construction, estimator and actuator observations",
+      "affected_component": "gym_adapter.preview required observation message",
+      "qualification_status": "UPSTREAM_ONLY"
+    },
+    {
+      "assumption_id": "GYM-005",
+      "quantity_or_behavior": "Steering response",
+      "value": "Fixed magnitude sv_max outside strictabs(error)>1e-4; constraints suppressoutward rate, not final-angle clip",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json pid and steering_constraint; actuator-only discrete fixture",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Delay/overshoot misreported as exact angle latch",
+      "required_test_or_inspection": "Targetstep/reversal/deadband/limit test atdeclaredh",
+      "affected_component": "gym_conversion.pid_request/constrained_steering",
+      "qualification_status": "UPSTREAM_SOURCE_VERIFIED_ONLY"
+    },
+    {
+      "assumption_id": "GYM-006",
+      "quantity_or_behavior": "Steering target queue",
+      "value": "Twoentries; emptybuffer returnszero firsttwoupdates then oldesttarget",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json RaceCar.update_pose source statements fixture",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Wrong delay/phase or invented compensation",
+      "required_test_or_inspection": "Inspect construction, wrappers, update order and reset",
+      "affected_component": "SteeringTargetBuffer",
+      "qualification_status": "UPSTREAM_ONLY"
+    },
+    {
+      "assumption_id": "GYM-007",
+      "quantity_or_behavior": "Reset semantics",
+      "value": "RaceCar clearsstate/queue; F110Env.reset callsonezeroactionstep, time=h, queue[0]",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json exactresetmethods with explicitlynon-driving coordinatorstub",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Wronginitial state, clock or queuealignment",
+      "required_test_or_inspection": "Observe targetreset beforeandafterwrapperinitialization",
+      "affected_component": "reset integration checklist",
+      "qualification_status": "UPSTREAM_ONLY_NO_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "assumption_id": "GYM-008",
+      "quantity_or_behavior": "Integration",
+      "value": "F110Env/Simulator defaultRK4, directRaceCar defaultEuler; timestep0.01s",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json constructors/update_pose",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Wrong delay/saturation-stage andnumerical assumptions",
+      "required_test_or_inspection": "Obtain actualintegrator/h/substeps and boundedrefinement",
+      "affected_component": "GymProfile",
+      "qualification_status": "UPSTREAM_ONLY"
+    },
+    {
+      "assumption_id": "GYM-009",
+      "quantity_or_behavior": "ModifiedCGbranch",
+      "value": "Reportedblend0.4..0.5m/s, relaxation0.10s andchangedodometry/IMU/frames",
+      "category": "REPORTED_EXTERNAL",
+      "supporting_evidence": "TechnicalPDF SHA84abec93...43ea75 page16",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Upstreamconversion/low-speedstate meaning maynottransfer",
+      "required_test_or_inspection": "Provide actual modifiedsource andbranch tests",
+      "affected_component": "profile origin/admission",
+      "qualification_status": "BLOCKED_TARGET_SOURCE_MISSING"
+    },
+    {
+      "assumption_id": "GYM-010",
+      "quantity_or_behavior": "Actualsimulatorparameters",
+      "value": null,
+      "category": "UNKNOWN",
+      "supporting_evidence": "Actual targetdictionary absent; defaults andhistoricalmapping are differentownershipsets",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Gains, dynamicprojection, saturation, geometry wrong",
+      "required_test_or_inspection": "Supply exact parameterdictionary/origins/hash",
+      "affected_component": "GymProfile, parameter_ownership.json B",
+      "qualification_status": "BLOCKED_TARGET_CONFIG_MISSING"
+    },
+    {
+      "assumption_id": "GYM-011",
+      "quantity_or_behavior": "Actuatorconversionobservations",
+      "value": "Needs current scalarv,beta,r,actualdelta with time/origin/provenance",
+      "category": "ASSUMED_CANDIDATE",
+      "supporting_evidence": "Required by verifiedinstantaneous mapping; defaultpublicobs are insufficient",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Cannot compute truthfulconversion; remainunsupported",
+      "required_test_or_inspection": "Identify actualmeasurements/estimates andtheirfuturephysicalcounterparts; disclose idealquantities",
+      "affected_component": "gym_adapter.preview",
+      "qualification_status": "CANDIDATE_ONLY"
+    },
+    {
+      "assumption_id": "GYM-012",
+      "quantity_or_behavior": "Instantaneousbodyconversion",
+      "value": "native_a=a*cos(beta)-v*sin(beta)*(beta_dot+r), beta_dot=b0+b1*a",
+      "category": "CONFIRMED_UPSTREAM",
+      "supporting_evidence": "Pinned official f1tenth/f1tenth_gym4fdb9c7e6fb7c701290f4dc18377d07c1681724f; hashes in upstream_source.json instantaneousfunctioncomparisons",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "BodyFx/m andscalarvdot confused",
+      "required_test_or_inspection": "Compare targetequations, stageconstraints andreportedinputquantity",
+      "affected_component": "gym_conversion.beta_affine/scalar_acceleration_for_native",
+      "qualification_status": "UPSTREAM_FUNCTIONS_ONLY_NOT_HELD_INPUT"
+    },
+    {
+      "assumption_id": "GYM-013",
+      "quantity_or_behavior": "Exactnativeapplicationhistory",
+      "value": null,
+      "category": "UNKNOWN",
+      "supporting_evidence": "Pinned speed/steeringendpoint cannot establish currentAPEXsame-event nativehistory",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Predictor/tracker precedinginput silently changesmeaning",
+      "required_test_or_inspection": "Primary decision on APPLICATION_HISTORY_PROPOSAL.md beforeanytranslatedmode",
+      "affected_component": "UpstreamGymAdapter.apply, APEXControl.report_application",
+      "qualification_status": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY"
+    },
+    {
+      "assumption_id": "GYM-014",
+      "quantity_or_behavior": "External speed cap",
+      "value": "Historical1m/s cap reported; actualcurrentcap unconfirmed",
+      "category": "REPORTED_EXTERNAL",
+      "supporting_evidence": "Primary clarification andtechnicalreport; not adopted as default",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Positiveacceleration maybe clipped atreference speed",
+      "required_test_or_inspection": "Supply declared speed envelope/cap andknowninputresponse; ownerapprovalbeforechanges",
+      "affected_component": "GymProfile.speed_cap",
+      "qualification_status": "TARGET_CAP_UNKNOWN"
+    },
+    {
+      "assumption_id": "GYM-015",
+      "quantity_or_behavior": "ActualAMD64runtime",
+      "value": "ReportedPython3.12.16/LinuxAMD64/ROS3.10; lockprovided, binaries absent",
+      "category": "REPORTED_EXTERNAL",
+      "supporting_evidence": "Phase7config/requirements-linux-amd64.lock andtechnicalPDF",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "No binary/runtime admission orperformanceequivalence",
+      "required_test_or_inspection": "Supply imageID/platform/executable/distribution/nativeidentities",
+      "affected_component": "native runtime admission",
+      "qualification_status": "AMD64_UNQUALIFIED"
+    },
+    {
+      "assumption_id": "GYM-016",
+      "quantity_or_behavior": "Startup/motion/termination owner",
+      "value": null,
+      "category": "UNKNOWN",
+      "supporting_evidence": "Gymreset atrest doesnotmeet APEXdynamicdomain; localpositiveinitialfixture is synthetic",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Invalidstart or unauthorizedmotion",
+      "required_test_or_inspection": "Provide validstartup/actualinput/ownerpermission/stopcontract",
+      "affected_component": "external lifecycle/bridge",
+      "qualification_status": "EXTERNAL_PREREQUISITES_MISSING"
+    },
+    {
+      "assumption_id": "GYM-017",
+      "quantity_or_behavior": "Targetlockstepandfeedback",
+      "value": "Historical5x10ms aftersynchronous50ms command is reported, newtargetrequires10ms feedback/application",
+      "category": "REPORTED_EXTERNAL",
+      "supporting_evidence": "TechnicalPDF pages11..13 versusnewPrimarycontract",
+      "actual_target_confirmation_required": true,
+      "consequence_if_false": "Wrong architecture, stalesamples, hiddenlatency",
+      "required_test_or_inspection": "Supply actualclockcoordinator, bridge, schemas, originaltimestamps andhistories",
+      "affected_component": "public coordinator/transport integration",
+      "qualification_status": "TARGET_IMPLEMENTATION_UNQUALIFIED"
+    }
+  ]
+}

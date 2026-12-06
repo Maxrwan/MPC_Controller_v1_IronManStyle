@@ -130,7 +130,7 @@ class Evidence:
             writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="raise")
             writer.writeheader()
             self.writers[kind] = writer
-        for name in ("preparations", "handoffs", "events", "physics"):
+        for name in ("preparations", "handoffs", "events", "physics", "actuator"):
             self.streams[name] = (self.directory / (name + ".jsonl")).open("w")
         (self.directory / "references").mkdir()
         (self.directory / "plots").mkdir()
@@ -259,6 +259,10 @@ class Evidence:
         )
         nominal = tuple(packet.sample(output.time)[0])
         self.active_samples.append((output.time, reference["sha256"], packet.plan_id, nominal))
+
+    def actuator(self, record):
+        """Separate versioned translated/diagnostic records; never native history."""
+        self.json("actuator", {"schema": "apex.actuator-evidence/1", "record": record})
 
     def application(self, message, *, prelaunch):
         self.row(

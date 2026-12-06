@@ -4,6 +4,8 @@ from .wire import SCHEMA, InterfaceError
 
 
 class NativeLatchAdapter:
+    qualification = "EXACT_NATIVE_ENDPOINT"
+
     def __init__(self, endpoint):
         if endpoint.capabilities != {
             "input": "front_angle_force_per_mass",
@@ -35,3 +37,7 @@ class NativeLatchAdapter:
         if prelaunch_wall_seconds is not None:
             report["prelaunch_wall_seconds"] = prelaunch_wall_seconds
         return report
+
+
+# Explicit selection only; no endpoint-name inference or automatic mapping.
+from .gym_adapter import GymProfile, UpstreamGymAdapter  # noqa: E402,F401

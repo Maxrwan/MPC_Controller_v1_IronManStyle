@@ -82,3 +82,22 @@ See [optional reference/velocity progression and recorded replay](PROGRESSION.md
 is the initial required benchmark; compliant spatially varying body-vx profiles use the same API.
 Reference speed does not impose an actuator cap. Subsequent Simulation evidence must include
 exact engine/source/vehicle/launch identities and original physics/application histories.
+
+
+## Corrective/source ownership additions
+
+The selected optimizer admits an owned copy only after raw/full feasibility, restores solely first
+progress to the exact NLP input within existing tolerances and reevaluates. Do not generalize this
+into state clamping, retuning or a different model. The replacement local2s run passed once; both
+allowances are consumed. Retain original failure and replacement evidence as separate runs.
+
+Use the explicit parameter ownership and compatibility registers. Never load the external ZIP's native
+APEX tree or historical mapped YAML/options into Control. The corrected external reference differs
+from the admitted reference; do not replace it automatically. Verify imported origins/profile identities.
+
+The upstream Gym candidate is noncommanding. Its inverse speed law and instantaneous scalar/body
+conversion are not a realized native latch. Do not fill native_latched with requested commands, select
+an automatic fallback, change the predictor's preceding input, teleport steering or suppress actuator
+lag. Record translated targets/observations in the versioned actuator stream. Missing target source or
+application-history policy is an incompatibility to report using the checklist/proposal. Never treat
+REPORTED_EXTERNAL or CONFIRMED_UPSTREAM assumptions as CONFIRMED_TARGET.

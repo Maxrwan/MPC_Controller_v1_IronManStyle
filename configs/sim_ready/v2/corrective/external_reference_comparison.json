@@ -29,5 +29,45 @@
     "bytes_identical": false,
     "external_path": "reference/integration/adapter_manifest.json"
   },
-  "selection": "Existing admitted reference remains selected; no external resource replacement."
+  "selection": "Existing admitted reference remains selected; no external resource replacement.",
+  "current_reference_summary": {
+    "samples": 1255,
+    "columns": [
+      "s_track_m",
+      "e_y_ref_m",
+      "e_psi_ref_rad",
+      "kappa_ref_1pm",
+      "v_ref_mps"
+    ],
+    "body_vx_min": 1.0,
+    "body_vx_max": 1.0,
+    "e_y_min": -0.617565,
+    "e_y_max": 0.443608
+  },
+  "current_semantic_track_identity": {
+    "boundary_hash": "4b4ba85fac93f3ba",
+    "lap_length_m": 62.77379646790066,
+    "track_hash": "a44e46d238cf50c2",
+    "track_id": "levine"
+  },
+  "external_reference_summary": {
+    "samples": 1255,
+    "columns": [
+      "s_track_m",
+      "e_y_ref_m",
+      "e_psi_ref_rad",
+      "kappa_ref_1pm",
+      "v_ref_mps"
+    ],
+    "body_vx_min": 1.0,
+    "body_vx_max": 1.0,
+    "e_y_min": -0.533608884037,
+    "e_y_max": 0.173067051966
+  },
+  "external_semantic_track_identity": {
+    "boundary_hash": "4b4ba85fac93f3ba",
+    "lap_length_m": 62.77379646790066,
+    "track_hash": "a44e46d238cf50c2",
+    "track_id": "levine"
+  }
 }

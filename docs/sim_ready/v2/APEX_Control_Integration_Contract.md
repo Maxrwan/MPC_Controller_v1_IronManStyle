@@ -14,7 +14,9 @@ The integration base is `840df0c0d31173791c7f22ded70e2763ef8dcf34`; frozen scien
 `48adbdf64d492592d15e23c917aca71fa58aa8a5`. No Physics V2, Efficiency, SIRL or Safety candidate
 is promoted. The original combined-grip synthetic vehicle, N=8, dt=0.1 s, 0.8 s horizon, four RK4
 substeps, objective, terminal penalty, solver options, warm starts, delay predictor, gain equations,
-continuity and reserve checks remain selected. Effective identities are recorded in the manifest.
+continuity and reserve checks remain selected. The only authorized scientific-boundary correction is
+initial-progress optimizer-output admission described below; equations/weights/options are unchanged.
+Effective identities are recorded in the manifest.
 
 ## Units, coordinates and commands
 
@@ -174,3 +176,60 @@ Scientific output lives in a mandatory fresh directory. See EVIDENCE_GUIDE.md fo
 original-time prediction errors, partial failure evidence and post-run plots. Source/runtime admission
 is mandatory before numerical composition. The qualified available image is Linux ARM64 CPython3.12.14;
 AMD64 remains blocked pending the actual owner environment and its independent qualification.
+
+
+## Corrective optimizer admission and numerical disposition
+
+Before solving, retain the exact original NLP initial state, full parameters and guess. Preserve raw
+optimizer x/g/objective and original statistics. Independently test raw shape/finite feasibility at the
+unchanged constraint1e-6 and variable1e-8 tolerances. Only first progress coordinate may be restored
+to the exact NLP initial progress within those tolerances; re-evaluate the complete copied decision
+against identical parameters/equations/bounds, require exact initial-progress equality and keep strict
+canonical/physical/packet checks. Use the admitted copy consistently for warm start, prediction,
+packet and gains. Measured states, later nodes, controls and slacks are never clamped. The known
+recurring initial state remains the original nonlinear prediction, never future truth.
+
+The original7d25347 failed startup remains FAILED/consumed. A separately authorized replacement
+on144e82b passed the complete2s local independent-NumPy-plant case:400physical5mssteps and200genuine
+100Hz moving applications,20successful preparations,19accepted packets and onepending at stop.
+This is local synthetic truth-feedback evidence, not actual localization/Gym/AMD64/physical readiness.
+Both claims remain consumed and no further attempt is authorized. Full raw/admitted/NLP/physics/
+application histories and independent readiness/post-run receipts are retained.
+
+## Parameter ownership and upstream Gym candidate
+
+The authoritative prediction profile remains synthetic m2kg/Iz0.025kgm²/L0.30m/Cf=Cr45N/rad/mu1,
+N8/dt0.1/fourRK4substeps and the original solver options. Actual plant parameters are separate.
+Upstream defaults and the historical analytical local-equivalence mapping are context, not substitution
+authority. The supplied ZIP's historical native tree is isolated and never imported or benchmarked.
+See corrective/PARAMETER_OWNERSHIP.md and the versioned machine registers for exact source identities.
+
+The conventional upstream is pinned at4fdb9c7e6fb7c701290f4dc18377d07c1681724f. It accepts steering
+and scalar-speed targets; its high-speed state is [X,Y,delta,v,psi,r,beta]. Public linear_vels_x=v,
+linear_vels_y=0 are not the two canonical body velocities. The separately configured adapter derives:
+
+```text
+vx=v*cos(beta); vy=v*sin(beta); beta_dot=b0+b1*a_scalar
+native_equivalent=a_scalar*cos(beta)-v*sin(beta)*(beta_dot+r)
+a_scalar_desired=(a_cmd+v*sin(beta)*(b0+r))/(cos(beta)-v*sin(beta)*b1)
+v_target=v+a_scalar_desired/Kp
+```
+
+Kp follows the actual forward acceleration/braking branch computed from admitted endpoint parameters.
+Speed/acceleration saturation, the explicit external cap, actual steering and delayed target are logged
+separately. Low-speed/reverse/unsafe inversions are rejected. Steering uses the unchanged native
+rate validation plus independent plant rate/queue behavior; no double rate law or noncausal compensation.
+
+UPSTREAM_CANDIDATE_CONVERSION and UPSTREAM_SOURCE_VERIFIED_CONVERSION are diagnostic statuses,
+not actual-target qualification. Exact source hashes and matching isolated function evidence are required
+for source-verified status. The current candidate is deliberately noncommanding: apply returns
+INCOMPATIBLE_TRANSLATED_INPUT_HISTORY, command=None, no endpoint call and no native_latched.
+Submitting its versioned report to Control inhibits with GYM_TRANSLATED_INPUT_HISTORY_NOT_AUTHORIZED.
+The exact-native contract remains unchanged. A speed target cannot be fabricated into an exact pair.
+
+A retrospective interval-average a_equiv=(delta_vx-integral(r*vy))/duration is a diagnostic with original
+interval identity, not measured force or a known start-of-interval input. New actuator.jsonl and
+apex.gym.* /1 schemas keep these observations separate from existing native columns. Primary must
+review the smallest preceding-input policy proposal in corrective/APPLICATION_HISTORY_PROPOSAL.md
+before any translated endpoint can command through Control. The actual modifiedCGengine, endpoint,
+parameters and AMD64 runtime are still required; upstream behavior does not confirm those assumptions.

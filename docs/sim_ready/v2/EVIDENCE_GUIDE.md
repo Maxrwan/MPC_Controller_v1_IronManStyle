@@ -70,3 +70,26 @@ records. Do not backfill that file or claim health/uncertainty/arrival metadata 
 It contains one genuine initial plant truth observation and zero physical steps; no meaningful animated
 replay can be generated from that single state. The supplied replay procedure applies to future genuine
 recordings with at least two states. Original failure files remain unchanged.
+
+
+## Corrective admission and actuator extensions
+
+Each preparation now retains exact NLP initial/parameter/guess snapshots, complete raw optimizer
+vectors and byte hex, raw/restored feasibility and admitted candidate values. Full solver x/g/objective
+output is separately retained even when original success/finite checks reject it. Prediction states,
+packet/gains and warm-start use only the admitted copy. Requests/records survive later gain failures.
+Nonfinite diagnostic floats use apex.ieee754/1 with original float64 little-endian hex; they never enter
+controller inputs and do not relax admission. Existing finite fields/column meanings remain unchanged.
+
+actuator.jsonl is a new apex.actuator-evidence/1 stream for apex.gym.conversion/application/interval/
+adapter-result messages. Native requested/validated pair, translated action, actual target acceptance,
+post-buffer target, raw/constrained input, physical angle, saturation/delay and retrospective effects
+remain separate. Predicted fields are never relabeled observed. Retrospective reconstructed a_equiv
+states actual interval/method and is neither measured tire force nor eligible exact-native history.
+Unavailable observations remain null/absent. Actual target has not been qualified.
+
+The replacement contains201 feedback rows (one identical sample0 reused during same-time startup),
+401 original truth rows,400 physical substep histories,200 moving reports,20 original packets/gains,
+19 accepted and one pending at stop. Original-time prediction populations are144 observed and36
+future-censored nodes. Replay/plots use a separate derived copy; original raw checksums remain intact.
+These are synthetic truth-feedback results, not localization-estimation performance in the actual stack.

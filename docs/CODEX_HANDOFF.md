@@ -1,3 +1,15 @@
+# SIM_READY_V2 corrective closure - actuator review checkpoint
+
+The sole replacement on144e82b PASSED2.000s/400steps/200movingapplications/20preparations;
+independent readiness and recorded post-run audit PASS are retained.19packets accepted,1pending.
+Original7d25347 failure/claim remain unchanged; both allowances consumed, no further attempt.
+Source-pinned upstream candidate, parameter/assumption registers and non-driving characterization
+are implemented. It does not command: translated speed/steering cannot satisfy exact-native history;
+Primary policy decision and actual target source/AMD64/observations remain required. No research merge,
+retuning, actual Gym/ROS lap or physical deployment. Final actuator review/verification/package pending.
+
+---
+
 # SIM_READY_V2 corrective closure - WORK checkpoint
 
 Primary authorizes the narrowly ported optimizer-output admission correction, parameter/source

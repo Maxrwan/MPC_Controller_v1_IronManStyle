@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_observation:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "apex.gym.actuator-observation/1"
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "event_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "sample_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "frame_id": {
+      "const": "cg_body"
+    },
+    "origin": {
+      "const": "upstream_high_speed_cg"
+    },
+    "scalar_speed_mps": {
+      "type": "number"
+    },
+    "beta_rad": {
+      "type": "number"
+    },
+    "yaw_rate_radps": {
+      "type": "number"
+    },
+    "physical_steering_rad": {
+      "type": "number"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "role": {
+      "const": "actuator_conversion_only"
+    },
+    "post_buffer_steering_target_rad": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema",
+    "time",
+    "event_time",
+    "clock_id",
+    "sample_id",
+    "frame_id",
+    "origin",
+    "scalar_speed_mps",
+    "beta_rad",
+    "yaw_rate_radps",
+    "physical_steering_rad",
+    "provenance",
+    "role"
+  ],
+  "additionalProperties": false
+}

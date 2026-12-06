@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:gym_interval:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "apex.gym.interval-reconstruction/1"
+    },
+    "status": {
+      "const": "RETROSPECTIVE_DIAGNOSTIC_NOT_ACK"
+    },
+    "interval_start": {
+      "type": "number",
+      "minimum": 0
+    },
+    "interval_end": {
+      "type": "number",
+      "minimum": 0
+    },
+    "interval_duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "a_equiv_mps2": {
+      "type": "number"
+    },
+    "integral_r_vy_mps": {
+      "type": "number"
+    },
+    "method": {
+      "const": "trapezoidal_recorded_observations"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "measured_tire_force": {
+      "const": false
+    },
+    "native_latched": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "interval_start",
+    "interval_end",
+    "interval_duration",
+    "a_equiv_mps2",
+    "integral_r_vy_mps",
+    "method",
+    "provenance",
+    "measured_tire_force",
+    "native_latched"
+  ],
+  "additionalProperties": false
+}

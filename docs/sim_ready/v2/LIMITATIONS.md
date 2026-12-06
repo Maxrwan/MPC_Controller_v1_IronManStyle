@@ -1,15 +1,7 @@
-# Current Blocking Numerical Finding
-
-The sole newly authorized smoke failed before motion because an optimized initial progress of
--3.032290599135673e-57m failed the preserved strict nonnegative-progress check. It remains a hard
-scientific stop pending Primary/Engineering review. No successful numerical100Hz execution, actual
-Gym/ROS integration or replay is claimed. The attempt is consumed and must not be retried under
-this authorization. See VALIDATION.md and the independent audit. Future-only evidence corrections
-do not resolve this scientific boundary or grant numerical qualification.
-
 # Remaining Limitations and Owner Obligations
 
-The implementation is a nominal Control subsystem. Engineering/Verification evidence is scoped
+The implementation is a nominal Control subsystem. The original failed startup is preserved; the
+one separately authorized corrected2s local smoke passed and both claims are consumed. Engineering/Verification evidence is scoped
 in VALIDATION.md. Source package availability is not physical deployment approval.
 
 - Actual Simulation Gym engine source, ROS bridge/current command endpoint, Phase11F.4 report,
@@ -55,3 +47,10 @@ See [optional reference/velocity progression and recorded replay](PROGRESSION.md
 is the initial required benchmark; compliant spatially varying body-vx profiles use the same API.
 Reference speed does not impose an actuator cap. Subsequent Simulation evidence must include
 exact engine/source/vehicle/launch identities and original physics/application histories.
+
+
+The source-verified upstream candidate is delivered with zero endpoint calls, explicit unsupported
+input-history semantics and a Primary policy proposal. It is not complete Gym compatibility. Actual
+modifiedCGsource/parameters/PID/queue/observations, a scientific history decision, AMD64 admission,
+valid startup and external readiness remain outstanding. No additional numerical campaign or actual
+Gym/ROS lap is authorized. See corrective/ for exact source identities, assumptions and procedures.
