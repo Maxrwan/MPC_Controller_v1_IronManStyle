@@ -53,6 +53,8 @@ def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=Non
         "PYTHONDONTWRITEBYTECODE=1",
         "--workdir",
         "/source",
+        "--entrypoint",
+        "python",
     ]
     if smoke:
         if readiness is None:
@@ -67,7 +69,6 @@ def launch(source, manifest_sha, revision, output, *, smoke=False, readiness=Non
     command.extend(
         [
             IMAGE,
-            "python",
             "-P",
             "-S",
             "scripts/sim_ready/v2/worker.py",

@@ -73,9 +73,9 @@ docker run --rm --name apex-v2-service --network none --cpus 1 \
   --mount "type=bind,src=$PWD/source,dst=/source,readonly" \
   --mount type=bind,src=/tmp/apex-v2-ipc,dst=/ipc \
   --mount type=bind,src=/tmp/apex-v2-service-evidence,dst=/diagnostics \
-  --workdir /source \
+  --workdir /source --entrypoint python \
   sha256:c0bc422a682ff7556e61f0d6199f8148679deb98d58bd601b21a640aab6987b3 \
-  python -P -S scripts/sim_ready/v2/server.py --revision EXACT_REVISION \
+  -P -S scripts/sim_ready/v2/server.py --revision EXACT_REVISION \
   --source-manifest-sha SOURCE_EXPORT_SHA256 --socket /ipc/control.sock \
   --output /diagnostics/run
 ```
