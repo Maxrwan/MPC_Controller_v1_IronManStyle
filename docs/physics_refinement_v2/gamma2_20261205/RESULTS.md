@@ -200,8 +200,9 @@ P2 substantially reduces P1's subsequent technical-section transient (69.993 mm 
 No aggregate result is presented as uniform sector improvement.
 
 P1/P2 had 622/623 recurring releases, no urgent triggers and no skipped planner
-opportunities. P3 had 316 recurring releases: two urgent releases, six urgent
-triggers (four while busy), and one skipped fixed opportunity at t54.0 s during
+opportunities. P3 had 316 recurring releases: six urgent releases (two immediate
+and four deferred after busy triggers), six urgent triggers (four while busy),
+and one skipped fixed opportunity at t54.0 s during
 an imposed-availability preparation. This is retained, not a tracker miss or a
 failed case. The original urgent policy and packet authority were not altered.
 Minimum trajectory reserves were 0.667 /0.667 /0.567 s. Nominal packet jumps and

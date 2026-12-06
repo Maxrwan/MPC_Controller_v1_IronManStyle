@@ -38,7 +38,8 @@ degradation. This compares different synthetic plants, not measured tire accurac
 
 Prefer **10 Hz geometric for this gamma-2 Planning reference**: 5 Hz reduces
 preparations 49.1987% but worsens lateral/prediction RMS 20.0468%/35.9734%, with
-larger subsequent technical-section errors, two urgent releases and one skipped
+larger subsequent technical-section errors, six urgent releases (two immediate,
+four deferred) and one skipped
 planner opportunity. Both frequencies pass hard gates; no retrospective frequency
 threshold or adaptive switching policy is introduced. The intended universal 5 Hz
 preference is therefore narrowed to supported conditions. No operational default

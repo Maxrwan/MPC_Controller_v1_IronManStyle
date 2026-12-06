@@ -1,4 +1,22 @@
-# PHYSICS-REFINEMENT-V2 — final Engineering Review CHANGES_REQUIRED
+# PHYSICS-REFINEMENT-V2 — ER-01 corrected; final review continuing
+
+Primary accepted ER-01 and authorized immediate narrative correction and continued
+independent review. P3 has **six urgent releases: two immediate and four deferred**
+after busy triggers. RESULTS, FORMULATION and the producer handoff narrative below
+now agree with the retained raw records and analysis.json. Original reviewed
+delivery48897b2, stopped-review delivery6982633 and the independent finding remain
+preserved. No scientific source, raw history, analysis or numerical evidence changed.
+
+The remaining independent Engineering Review resumes against the exact correction
+commit. Minor reporting discrepancies may be corrected and independently reconciled
+within this assignment; consequential science/implementation/provenance/evidence
+blockers still stop progress. Formal Verification remains gated on a complete
+independent review PASS, then proceeds under existing conditional authorization.
+No numerical experiment, freeze, promotion or A1 implementation is authorized.
+
+---
+
+# Historical stopped final review — CHANGES_REQUIRED at6982633
 
 Fresh-context independent review of delivery48897b200e7218253b6cdd30527b9bcc4751844b
 and scientific source2d8697ed5ccb0decc8ec02979328808ae48e1c74 stopped at ER-01.
@@ -19,8 +37,8 @@ this delivery retains the independent review and updates handoff status only.
 
 ---
 
-Historical producer handoff below is retained verbatim. Its two-urgent-release
-statement is the reporting finding above, not the current review disposition.
+Historical producer handoff below retains the earlier work history with ER-01's
+release-count narrative corrected. Original bytes remain pinned at48897b2.
 
 # PHYSICS-REFINEMENT-V2 — representative validation and closure proposal
 
@@ -36,8 +54,9 @@ P1/P2/P3 ran once each at **2d8697ed5ccb0decc8ec02979328808ae48e1c74** and passe
 two laps, all scientific gates, reconciliation and original worker exit0. Recommend
 the corrected V2 formulation; prefer gamma-2 geometric10Hz for quality, retaining
 the exact conservative enriched5Hz scope. Gamma-2 5Hz passes hard gates and halves
-preparations, but worsens lateral/prediction RMS20.0468%/35.9734%, with two urgent
-releases and one skipped planner opportunity. No universal5Hz selection is forced.
+preparations, but worsens lateral/prediction RMS20.0468%/35.9734%, with six urgent
+releases (two immediate, four deferred) and one skipped planner opportunity.
+No universal5Hz selection is forced.
 
 [Results/evidence](physics_refinement_v2/gamma2_20261205/RESULTS.md),
 [exact proposed source/configuration](physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json),
