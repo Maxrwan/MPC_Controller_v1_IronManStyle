@@ -28,7 +28,8 @@ def bundle(destination, revision, evidence=None):
         shutil.copytree(source, folder / "validation")
     (folder / "README.md").write_text(
         "# APEX CONTROL SIM_READY_V2\n\nWORK_COMPLETE_PENDING_REVIEW.\n\n"
-        "Numerical qualification is blocked: the sole smoke failed at startup and is consumed. "
+        "The one corrective replacement passed the complete 2s local synthetic interval. "
+        "The original failed attempt is retained; both allowances are consumed. "
         "Start with docs/QUICK_START.md and docs/VALIDATION.md. "
         "Source includes the callable module, "
         + "adapters, schemas, pinned resources and runnable examples. "
@@ -47,7 +48,14 @@ def bundle(destination, revision, evidence=None):
         "target": "Linux ARM64 CPython3.12.14",
         "linux_amd64": "NOT_QUALIFIED",
         "status": "WORK_COMPLETE_PENDING_REVIEW",
-        "numerical_status": "FAIL_STARTUP_REJECTION_ATTEMPT_CONSUMED",
+        "numerical_status": "PASS_LOCAL_SYNTHETIC_REPLACEMENT_ATTEMPT_CONSUMED",
+        "numerical_source_revision": "144e82ba4509a3adea19884157a634e98b329ceb",
+        "original_numerical_status": "FAIL_STARTUP_REJECTION_ATTEMPT_CONSUMED",
+        "upstream_conversion": "UPSTREAM_SOURCE_VERIFIED_CONVERSION",
+        "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+        "translated_application": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY",
+        "actual_target": "NOT_QUALIFIED",
+        "physical_real_time": "NOT_QUALIFIED",
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     files = {

@@ -4,9 +4,11 @@ The implementation is a nominal Control subsystem. The original failed startup i
 one separately authorized corrected2s local smoke passed and both claims are consumed. Engineering/Verification evidence is scoped
 in VALIDATION.md. Source package availability is not physical deployment approval.
 
-- Actual Simulation Gym engine source, ROS bridge/current command endpoint, Phase11F.4 report,
-  Linux AMD64 image/lock/native inventory and valid startup/motion agreement are absent. Supplied
-  handoff contains reference data and historic source observations, not those actual sources.
+- Actual Simulation Gym engine source, ROS bridge/current command endpoint, Linux AMD64
+  image/native inventory and valid startup/motion agreement are absent. The supplied Phase7 ZIP,
+  AMD64 dependency lock and Phase11F.4 PDF establish historical context, not those actual sources
+  or runtime compatibility. Exact external identities are in configs/sim_ready/v2/corrective/external_materials.json
+  in the source tree, not assumed installed on the target.
 - No actual Gym/ROS actuation, truth-feedback run, estimated-feedback run or full lap was executed.
   Existing accepted synchronous Simulation baseline was not modified. The ARM64 original runtime
   is available and separately admitted; it does not qualify AMD64/WSL2 or ROS3.10 native numerics.
@@ -38,8 +40,8 @@ Before external testing, the Simulation owner supplies exact engine/endpoint sou
 reference/origin metadata, authentic100Hz estimate semantics, actual initial input and valid startup,
 command characterization straight/corner sequences, bounded plant step-refinement where applicable,
 termination/resource criteria and external motion/safety owner. Independently confirm readiness, run
-one short isolated truth-feedback test, then a matched estimated-feedback test. Only after the authorized
-validity gates pass may the separately conditional conservative full-lap demonstration be dispatched.
+one short isolated truth-feedback test, then a matched estimated-feedback test only with separate
+execution authorization. This corrective assignment authorizes no actual Gym/ROS movement or lap.
 No automatic retry or gate relaxation is permitted. These missing prerequisites do not prevent review
 of the complete standalone implementation, schemas, transport, examples, docs and evidence package.
 

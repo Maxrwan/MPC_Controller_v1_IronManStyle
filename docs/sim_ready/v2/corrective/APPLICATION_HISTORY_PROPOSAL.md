@@ -26,6 +26,28 @@ input. Instantaneous equivalent input computed from a known engine law is a mode
 not measured held tire force. End-of-interval angle plus average acceleration mixes temporal meanings
 unless a new contract explicitly defines and validates it. No such policy is selected or implemented.
 
+The smallest proposed extension for review is a separate **realized-history mode**. For each completed
+physical interval I_k=[t_k,t_(k+1)], retain the original actuator/state observations and their times:
+
+```text
+u_equiv(t) = [delta_actual(t), dvx/dt - r(t)*vy(t)]
+a_bar[k] = (vx(t_(k+1))-vx(t_k)-integral_I_k(r*vy dt)) / (t_(k+1)-t_k)
+```
+
+The first equation is an instantaneous dynamic equivalence only when the derivative, frames, origin
+and actual engine law/observations justify it. The second follows by integrating the V1 body-vx
+identity and is available only after t_(k+1). It must retain its interval and reconstruction error; it
+cannot be relabeled as u(t_k). Under a candidate new predictor contract, completed history would be
+replayed through dx/dt=f(x,u_equiv(t)) using timestamped observations, while future actuator response
+would need a separately justified causal model. A last completed interval average alone does not
+define that future response or a constant held input. Exact-native mode would continue unchanged.
+
+Primary must specify and validate what replaces the single preceding pair in the NMPC first input
+increment, warm-start context, steering-rate check and future-handoff predictor before this can be
+implemented. Choosing those meanings here would change the scientific contract without authority.
+Any actuator-specific internal observation must declare its estimator/actuator role and prospective
+physical counterpart; ideal plant truth is not silently routed into normal Control feedback.
+
 Required prior evidence: actual modified target source/parameters/observations and update order,
 known-input straight/corner/steering/saturation tests, interval reconstruction errors and timestep
 sensitivity; demonstrated effects on future-handoff prediction and application staleness. Predeclare

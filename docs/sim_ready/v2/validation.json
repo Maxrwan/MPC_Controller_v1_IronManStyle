@@ -1,64 +1,179 @@
 {
-  "schema": "apex.sim-ready-v2.validation/2",
-  "status": "WORK_COMPLETE_PENDING_REVIEW",
-  "scientific_revision": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
-  "integration_base": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
-  "reviewed_and_tested_source": "346fd0aa3fee8a362dcca63872f5c71f234bdccb",
-  "genuine_attempt_source": "7d253473122656d72848ef23f54ca2519284a461",
-  "scoped_checks": {
-    "focused_suite": {
-      "passed": 181,
-      "failed": 0,
-      "skipped": 0,
-      "log": "work/verification_346fd0a.log"
-    },
-    "final_map_frame_boundary": {
-      "passed": 1,
-      "log": "work/frame_configuration_check.log",
-      "base_revision": "346fd0aa3fee8a362dcca63872f5c71f234bdccb",
-      "tested_source_sha256": {
-        "src/apex/sim_ready/v2/control.py": "21de0983cc6eb29575a458e075f922a2850ae8ebf9613361fd58f8d79373d630",
-        "tests/unit/test_sim_ready_v2.py": "4ff509b6175ce664983f4b7c66f3e00b5efdf4ba740de6e741dce044847b0605"
-      }
-    },
-    "json_schema_messages": 32,
-    "native_optimizer_free_preflight": "PASS",
-    "pdf_visual_review": "PASS, 3 API pages and 2 physical-requirement pages"
+  "application_qualification": "INCOMPATIBLE_TRANSLATED_INPUT_HISTORY",
+  "contract_sha256": "287c490ce620fd0c5d3c032ae917ed19c97104cdb75534620f141bc75da3f8a4",
+  "evidence_archive": {
+    "archive": "docs/sim_ready/v2/corrective/validation_evidence.tar.gz",
+    "bytes": 6961204,
+    "members": 143,
+    "sha256": "2410f500e14ce27721742dfda72b144d38827a8591de879cd781f05aa19c9741",
+    "status": "PASS_CHECKSUM_RECONCILIATION"
   },
+  "exact_native_contract": "UNCHANGED",
+  "external_execution": {
+    "actual_Gym_ROS": "NOT_RUN_NOT_QUALIFIED",
+    "full_lap": "NOT_RUN",
+    "linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED",
+    "physical_vehicle_real_time": "NOT_RUN_NOT_QUALIFIED"
+  },
+  "genuine_attempt_source": "144e82ba4509a3adea19884157a634e98b329ceb",
   "genuine_numerical": {
-    "status": "FAIL_STARTUP_REJECTION",
-    "attempt_consumed": true,
     "automatic_retry": false,
-    "solver_status": "Solve_Succeeded",
-    "iterations": 19,
-    "nominal_initial_s_abs_m": -3.032290599135673e-57,
-    "authentic_initial_s_abs_m": 0.0,
-    "simulated_seconds": 0,
-    "plant_substeps": 0,
-    "moving_applications": 0,
-    "raw_original_feedback_rows": 0,
-    "original_packets": 1,
-    "observed_prediction_nodes": 1,
-    "censored_prediction_nodes": 8,
+    "external_Gym_ROS": "NOT_RUN",
+    "feedback_records": 201,
+    "final_state": [
+      0.9999828643583497,
+      -5.729968278565388e-07,
+      -1.9451075556633947e-06,
+      -0.01110321029693484,
+      1.9997828408148262,
+      -0.514316880090114
+    ],
+    "host_wall_seconds": 2.5505176269999996,
+    "metrics": {
+      "localization_rms": {
+        "e_psi": 0.0,
+        "e_y": 0.0,
+        "r": 1.238425805262481e-19,
+        "s_abs": 6.252479775957364e-17,
+        "vx": 0.0,
+        "vy": 1.419873385843452e-20
+      },
+      "planning_heading_rms_rad": 0.0001659310240792662,
+      "planning_lateral_rms_m": 3.328763523529577e-05
+    },
+    "moving_applications": 200,
     "no_more_steps_confirmed": true,
-    "container_removed": true
+    "packets": 20,
+    "pending_at_stop": {
+      "available_time": 2.0,
+      "cpu_seconds": 0.05188812500000051,
+      "plan_id": 19,
+      "release_time": 1.9,
+      "sample_id": 190,
+      "session": "c707b1f18fdc4b8592150bd967af24cd",
+      "wall_seconds": 0.0520197919999994
+    },
+    "plant_substeps": 400,
+    "prediction_censored": 36,
+    "prediction_observed": 144,
+    "schema": "apex.summary/2",
+    "scope": "GENUINE_2S_SYNTHETIC_TRUE100",
+    "simulated_seconds": 2.0,
+    "status": "PASS",
+    "termination": "AUTHORIZED_2S_END",
+    "truth_records": 401,
+    "unavailable": [
+      "external Gym actuator state",
+      "measured plant axle tire forces",
+      "full-body physical clearance"
+    ]
   },
   "independent_review": {
-    "readiness": "PASS for exact7d25347 before sole attempt",
-    "postrun_audit": "COMPLETE; failure unqualified",
-    "future_only_evidence_corrections": "SCOPED_PASS through346fd0a",
-    "readiness_receipt_sha256": "160519210f0bb8361e815b6c8529357063ff6704e3ea493016875836ad813b30",
-    "postrun_receipt_sha256": "e10832544db36cd9d3361a66a699e159b31332254334837ce3979e117d9d38eb"
+    "review/actuator_a5c65f7_independent.json": {
+      "sha256": "59c6749ca8bd9300e84c37d164672f612c7875ee2c42ed1fa60eb6c3501c79f2",
+      "status": "PASS"
+    },
+    "review/post_run_144e82b_independent.json": {
+      "sha256": "11b98a7dda9b7b0c952828c8c1c9f7e413de34ed765a8b887f99be18e22a23d5",
+      "status": "PASS"
+    },
+    "review/readiness_144e82b_independent.json": {
+      "sha256": "f70251d55fb392e0008f8bc6e6b13efdb3bbdc742221bc9126e3b69800e83a4f",
+      "status": "PASS"
+    }
   },
-  "external_execution": {
-    "Gym_ROS": "NOT_RUN",
-    "linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED",
-    "full_lap": "NOT_RUN",
-    "hardware": "NOT_RUN"
+  "integration_base": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
+  "native_preflight": {
+    "optimizer_constructed": false,
+    "source_manifest_sha256": "afa0bca9d6c8bf9dbdad56c5a0b0ad637d3c7815d1c18626bd35a2c2e109983c",
+    "source_revision": "a5c65f75c01496a8ba506b3551130297e511ff6f",
+    "status": "PASS"
   },
-  "required_decision": "Primary/Engineering Orchestrator reviews preserved optimizer-boundary versus strict nominal-state admission incompatibility. No clamp, tolerance/initial-state change or numerical retry authorized.",
-  "primary_benchmark": "constant body-longitudinal 1 m/s Levine; no actuator speed cap",
-  "variable_velocity": "compliant spatial vx adapter/preview software-tested; no new numerical campaign",
-  "replay": "generation instructions and executable provided; sole failed run has one plant state and cannot form a meaningful animated replay",
-  "unexecuted": "full historical regression/campaign, external actuator characterization and plant refinement, external truth/estimated feedback, racing progression, physical acceptance"
+  "no_further_numerical_attempt_authorized": true,
+  "original_failed_attempt": {
+    "consumed": true,
+    "original_raw_checksum_entries": 17,
+    "retained_unchanged": true,
+    "simulated_seconds": 0,
+    "source": "7d253473122656d72848ef23f54ca2519284a461",
+    "status": "FAIL_STARTUP_REJECTION"
+  },
+  "primary_benchmark": "constant body-longitudinal 1m/s Levine, no actuator cap",
+  "replay": {
+    "coverage_seconds": [
+      0,
+      2
+    ],
+    "fps": 20,
+    "frames": 41,
+    "source": "401 genuine independent NumPy plant truth rows",
+    "view": "canonical Frenet, no invented world pose"
+  },
+  "required_decision": "Primary reviews APPLICATION_HISTORY_PROPOSAL.md before any translated endpoint can command; actual Simulation source/config/observations/runtime confirmation also required.",
+  "reviewed_and_tested_source": "a5c65f75c01496a8ba506b3551130297e511ff6f",
+  "schema": "apex.sim-ready-v2.validation/3",
+  "scientific_revision": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "scoped_checks": {
+    "focused_suite": {
+      "failed": 0,
+      "log": "work/verification_actuator_final.log",
+      "passed": 245,
+      "seconds": 11.24,
+      "skipped": 0
+    },
+    "json_schema_messages": {
+      "Gym_profile_and_messages": 6,
+      "existing": 32
+    },
+    "native_optimizer_free_preflight": "PASS",
+    "pdf_visual_review": "PASS:4 integration +2 physical pages, all visually inspected",
+    "ruff": "PASS:32 files lint/format"
+  },
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "upstream_characterization": {
+    "APEX_optimizer_executed": false,
+    "actual_target_qualified": false,
+    "adapter_source_sha256": "64e5198148c454897dc54620f0b2fccc0b3a544d0afc25bb0426e4cbb14f22ab",
+    "all_checks_passed": true,
+    "characterization_script_sha256": "ae399448dafc097001315f344c07b46fb4d98693d51cdd95d4408a15d0399eff",
+    "checks": 222,
+    "conversion_source_sha256": "b09817810773f214ac193ee52712cbeefd5a7c1f1354bdb25807cdec59fb43da",
+    "function_rows_sha256": "19adbd2f35fc1d5a850faf0120b4b74dcc5109e9b1e8df2dd5439b79866459ba",
+    "max_absolute_error": 4.440892098500626e-16,
+    "physical_performance_tolerances": "PENDING owner envelope, sensor accuracy and numerical fidelity; no invented physical acceptance values",
+    "plant_stepped": false,
+    "profile_sha256": "22985b4e09a63da8e95ceddad2e2672b0d0584f19ba9f21413a0bd1e3ba75863",
+    "qualification": "UPSTREAM_SOURCE_VERIFIED_CONVERSION",
+    "reset_fixture": {
+      "F110Env": "exact source reset method with non-driving step stub; time0.01, queue[0]",
+      "RaceCar": "exact source reset method; queue empty",
+      "full_Gym_runtime": "NOT_INSTALLED_NOT_EXECUTED"
+    },
+    "roundoff_criterion": "64*float64_epsilon*max(1,abs(actual),abs(predicted)); arithmetic identity, not physical performance acceptance",
+    "schema": "apex.gym.characterization/1",
+    "source_files": {
+      "LICENSE": "da1f6b460422b28683c1e3896fc7969c21f0a1cbf0f2f121d3ecc0cdd58ef34f",
+      "gym/f110_gym/envs/base_classes.py": "8f198397851c5eebfa27562b8d56222e4cc4731eac92344a5128695ffd3b53f6",
+      "gym/f110_gym/envs/dynamic_models.py": "e9bebc447179163c11d536228c29a5cc155b6d9916f06e5ad2358259d03af6f6",
+      "gym/f110_gym/envs/f110_env.py": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436"
+    },
+    "status": "PASS_UPSTREAM_FUNCTION_CHARACTERIZATION",
+    "steering_only_Euler_fixture": {
+      "angles": [
+        0.41600000000000004,
+        0.384,
+        0.41600000000000004,
+        0.384,
+        0.41600000000000004,
+        0.384
+      ],
+      "dt": 0.01,
+      "initial_angle": 0.384,
+      "meaning": "source-defined actuator-only discrete response; target oscillation is retained",
+      "physical_driving": false,
+      "target": 0.4
+    },
+    "upstream_revision": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f"
+  },
+  "variable_velocity": "compliant spatial vx supported without retuning/API change; optional later progression only"
 }

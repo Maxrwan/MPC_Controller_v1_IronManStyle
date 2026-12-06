@@ -34,3 +34,7 @@ this is an evidence serialization extension only, never a controller input or ad
 The new replacement is separately bounded by `configs/sim_ready/v2/corrective/replacement_smoke.json`.
 Independent readiness and focused Verification are prerequisites. The old --smoke claim stays consumed;
 --replacement-smoke uses a different exclusive ledger. A failed replacement cannot be retried.
+
+The sole replacement subsequently passed on144e82b after independent readiness and focused
+Verification. Both claims are now consumed. Full numerical disposition and exact receipts are in
+../VALIDATION.md; no additional dispatch is authorized.

@@ -1,8 +1,8 @@
 # APEX Control SIM_READY_V2
 
-**WORK_COMPLETE_PENDING_REVIEW** is the final delivery target. The corrective local numerical
+**WORK_COMPLETE_PENDING_REVIEW.** The corrective local numerical
 smoke passed once on144e82b:2s/400physicssteps/200movingapplications. The original failed attempt
-is preserved and both allowances are consumed. Actuator candidate/recipient consolidation continues;
+is preserved and both allowances are consumed. The source-verified actuator candidate is delivered;
 actual Gym/ROS, AMD64, physical actuation and real-time qualification remain outstanding.
 
 The additive integration subsystem retains the V1 formulation and synthetic configuration,

@@ -62,12 +62,13 @@ relabeling speed as vx, fabricating a native applied pair or weakening the contr
 ## Scientific and physical limits
 
 Canonical `[vx,vy,r,e_psi,s_abs,e_y]` stays SI and centerline Frenet. Native `[delta,a_cmd]` is front
-road-wheel angle and Fx/m. `dvx/dt=a_cmd+r*vy`; target speed conversion is unqualified. Dynamic
+road-wheel angle and Fx/m. `dvx/dt=a_cmd+r*vy`; actual target speed application remains unqualified. Dynamic
 initialization requires forward valid speed; synthetic preposition is not a physical start maneuver.
 Document plant equations, origin/frames, actuator dynamics/saturation/caps and sensor idealizations.
 Truth-feedback validation is separately labeled; production estimation cannot silently consume truth.
-ARM64 runtime qualification is not AMD64 qualification. Actual Gym engine/bridge/report/source and
-owner motion contract were not available in this delivery.
+ARM64 runtime qualification is not AMD64 qualification. Actual Gym engine/bridge implementation and
+owner motion contract were not available. The supplied historical ZIP/PDF/AMD64 lock establish
+context, not actual installed source or runtime admission.
 
 ## Diagnose and report incompatibility
 

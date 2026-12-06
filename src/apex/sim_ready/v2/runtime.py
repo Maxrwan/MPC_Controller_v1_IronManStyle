@@ -82,8 +82,8 @@ def admit_source(root, revision):
             raise ValueError("UNAUTHORIZED_SOURCE_CHANGE:" + name)
     if sha(root / MANIFEST) != MANIFEST_SHA:
         raise ValueError("SCIENTIFIC_PROFILE_CHANGED")
-    # Both permitted facade files are review-bound by exact hashes in the delivery.
-    # Scientific implementation/configuration and every other V1 file remain byte-identical.
+    # Facade hooks and the bounded admission/diagnostic overlay are review-bound in delivery.
+    # Other scientific implementation/configuration and V1 files remain byte-identical.
     from apex.sim_ready.reference import admit_resources
 
     admit_resources(root)

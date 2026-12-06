@@ -1,3 +1,29 @@
+# SIM_READY_V2 corrective closure - WORK_COMPLETE_PENDING_REVIEW
+
+The authorized bounded work is complete. Numerical correction source144e82b passed the sole
+replacement2.000s/400physicssteps/200movingapplications, with independent readiness and recorded
+post-run audit PASS. Original7d25347 failure/claim and all17checksums remain unchanged. Both
+allowances are consumed; no further closed-loop attempt, research merge, retuning or target lap.
+
+Final focused Verification on a5c65f7:245passed/0failed; source-pinned upstream characterization:
+222non-driving function comparisons PASS, maximum4.45e-16 absolute discrepancy. Fresh independent
+actuator review PASS binds a5c65f7. Optimizer-disabled final ARM64/source/scripted preflight passes;
+actual one-thread/native/import/profile identities remain admitted. Subsequent edits consolidate only
+docs, packaging metadata, comments and offline recorded-data plots; evidence keeps its exact source.
+
+UPSTREAM_SOURCE_VERIFIED_CONVERSION is delivered as a noncommanding preview. Application returns
+INCOMPATIBLE_TRANSLATED_INPUT_HISTORY with zero endpoint calls/ACK. The coordinator inhibits translated
+reports without altering exact-native preceding input. Primary must decide the mathematical input-history
+proposal; Simulation must supply actual source/config/observations/startup/AMD64 artifacts. Zero
+CONFIRMED_TARGET assumptions. Actual Gym/ROS, AMD64, physical vehicle and real-time are unqualified.
+
+Updated contracts/PDFs, ownership and17-entry assumption registers, examples/schemas, eleven derived
+plots and41-frame genuine-state replay accompany docs/sim_ready/v2/VALIDATION.md. The corrective
+evidence archive preserves originals and independent receipts; previous delivery/evidence are retained.
+The final archive/source SHA and push are recorded in the delivery receipt and final response. STOP.
+
+---
+
 # SIM_READY_V2 corrective closure - actuator review checkpoint
 
 The sole replacement on144e82b PASSED2.000s/400steps/200movingapplications/20preparations;

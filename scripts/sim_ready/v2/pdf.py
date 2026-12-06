@@ -53,6 +53,7 @@ def render(source):
     )
     styles["Title"].textColor = colors.HexColor("#11354A")
     styles["Heading2"].textColor = colors.HexColor("#007C88")
+    styles["Heading2"].keepWithNext = True
     story = []
     paragraph = []
     table = []

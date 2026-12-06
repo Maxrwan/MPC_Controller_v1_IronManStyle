@@ -20,7 +20,14 @@
       "status": "unverified research candidate"
     }
   },
-  "source_preservation": "all V1 tracked files except two facade hooks and standing docs; additive V2 files",
+  "source_preservation": "V1 tracked files preserved except two facade hooks, bounded controller admission integration, IPOPT raw-output diagnostics and standing docs; additive V2/admission files",
   "runtime_target": "linux_arm64_py31214",
-  "target_linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED"
+  "target_linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED",
+  "authorized_admission_overlay": {
+    "donor": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+    "implemented_source": "144e82ba4509a3adea19884157a634e98b329ceb",
+    "scope": "Raw feasibility then exact known initial-progress restoration only; original equations/parameters/options and strict downstream domains unchanged",
+    "constraint_tolerance": 1e-06,
+    "variable_bound_tolerance": 1e-08
+  }
 }

@@ -54,8 +54,10 @@ VECLIB_MAXIMUM_THREADS=1 MPLCONFIGDIR=/tmp/apex-v2-mpl \
 ```
 
 Plots cover Frenet Planning/truth/estimate, six localization errors, Planning/active-nominal tracking,
-original prediction errors, requested/validated native commands, speed, authority/reserve and timing.
-Raw commands retain actual latch/physical observations; unavailable physical steering, tire utilization
+original prediction errors, requested/validated/observed native applications, speed, authority/reserve
+and timing. Synthetic plant modeled combined demand and center corridor clearance are plotted only
+when the original truth row explicitly declares synthetic_plant_diagnostics. These are neither measured
+Gym forces nor full-footprint clearance. Raw commands retain actual latch/physical observations; unavailable physical steering, tire utilization
 or footprint clearance must not be misrepresented. World-pose plotting requires actual aligned world
 observations; the default canonical Frenet plot avoids inventing them. Independent analysis can read
 CSV/JSONL directly and use `numpy.load(...,allow_pickle=False)` for packet arrays.
@@ -70,6 +72,10 @@ records. Do not backfill that file or claim health/uncertainty/arrival metadata 
 It contains one genuine initial plant truth observation and zero physical steps; no meaningful animated
 replay can be generated from that single state. The supplied replay procedure applies to future genuine
 recordings with at least two states. Original failure files remain unchanged.
+
+The corrective replacement has 401 genuine recorded plant states. Its separate derived directory
+includes eleven standard plots and a 41-frame / 20fps Frenet GIF covering 0-2s, without physics
+execution or interpolated display states. Original eighteen run checksums remain unchanged.
 
 
 ## Corrective admission and actuator extensions

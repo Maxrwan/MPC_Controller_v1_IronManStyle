@@ -85,8 +85,9 @@ host execution can be slower than simulation time; these are resource guards, no
 Use the bounded supervisor for qualification runs. The external owner must supervise service lifetime,
 stop physics on disconnection/inhibition and confirm cleanup; do not detach an unowned worker.
 
-The ROS Python3.10 process needs only these stdlib-compatible files: v2/wire.py, transport.py,
-actuator.py and the bridge example. With `source/src` on PYTHONPATH, importing these files does not
+The ROS Python3.10 process uses the stdlib-compatible v2 wire/transport/actuator package, including
+the actuator's gym_adapter.py/gym_conversion.py imports, and the bridge example. With `source/src`
+on PYTHONPATH, importing these files does not
 import NumPy/SciPy/CasADi. `ROSControlBridge` takes an actual characterized native latch adapter:
 
 ```python

@@ -1,3 +1,8 @@
+# Historical implementation checkpoint (superseded)
+
+This interim record predates the authorized replacement. Current closure, review and evidence are
+in ../VALIDATION.md. Both attempts are now consumed; the replacement passed once.
+
 # Corrective implementation checkpoint
 
 Bounded WORK continues on codex/sim-ready-v2 from reviewed34805cb. The admission correction,

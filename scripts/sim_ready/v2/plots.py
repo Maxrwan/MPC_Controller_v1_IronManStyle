@@ -28,20 +28,25 @@ def plot(directory):
         with (directory / (name + ".csv")).open() as stream:
             return list(csv.DictReader(stream))
 
-    def series(name, columns, title, filename, time="time"):
+    def series(name, columns, title, filename, time="time", group=None):
         rows = read(name)
         fig, axes = plt.subplots(
             len(columns), 1, figsize=(9, max(3, 2 * len(columns))), squeeze=False, sharex=True
         )
         for ax, (field, label) in zip(axes[:, 0], columns):
-            data = [
-                (float(row[time]), float(row[field]))
-                for row in rows
-                if row.get(field) not in (None, "")
-            ]
-            if data:
-                ax.plot(*zip(*data), linewidth=1)
-            else:
+            groups = {row.get(group) for row in rows} if group else {None}
+            plotted = False
+            for identity in sorted(groups, key=str):
+                data = [
+                    (float(row[time]), float(row[field]))
+                    for row in rows
+                    if row.get(field) not in (None, "")
+                    and (group is None or row.get(group) == identity)
+                ]
+                if data:
+                    ax.plot(*zip(*sorted(data)), linewidth=1)
+                    plotted = True
+            if not plotted:
                 ax.text(0.5, 0.5, "Unavailable in this run", ha="center", transform=ax.transAxes)
             ax.set_ylabel(label)
             ax.grid(alpha=0.2)
@@ -84,6 +89,7 @@ def plot(directory):
         "Original prediction errors; censored endpoints omitted (SI)",
         "prediction_errors",
         time="prediction_time",
+        group="plan_id",
     )
     series(
         "commands",
@@ -95,6 +101,36 @@ def plot(directory):
         "Requested / validated native commands; see raw latch observations",
         "native_commands",
     )
+    # Read original endpoint observations separately; never infer an ACK from a request.
+    fig, axes = plt.subplots(2, 1, figsize=(9, 5), sharex=True)
+    command_rows = read("commands")
+    for ax, channel, unit in zip(axes, ("delta", "a_cmd"), ("rad", "m/s²")):
+        for prefix in ("requested_", "validated_"):
+            data = [
+                (float(row["time"]), float(row[prefix + channel]))
+                for row in command_rows
+                if row.get(prefix + channel) not in (None, "")
+            ]
+            if data:
+                ax.plot(*zip(*data), label=prefix.rstrip("_"), linewidth=1)
+        data = []
+        for row in command_rows:
+            if row.get("native_latched"):
+                observation = json.loads(row["native_latched"])
+                if channel in observation:
+                    data.append((float(row["time"]), float(observation[channel])))
+        if data:
+            ax.plot(*zip(*data), ".", markersize=2, label="observed native latch")
+        else:
+            ax.text(0.5, 0.5, "Native latch unavailable", ha="center", transform=ax.transAxes)
+        ax.set_ylabel(channel + " [" + unit + "]")
+        ax.grid(alpha=0.2)
+        ax.legend()
+    axes[-1].set_xlabel("Logical simulation time [s]")
+    fig.suptitle("Requested / validated / observed native application\n" + scope)
+    fig.tight_layout()
+    fig.savefig(output / "native_application.png", dpi=150)
+    plt.close(fig)
     series(
         "truth",
         [("vx", "vx [m/s]"), ("vy", "vy [m/s]"), ("r", "r [rad/s]")],
@@ -115,6 +151,42 @@ def plot(directory):
     )
     # Canonical progress/lateral view, valid without inventing world coordinates.
     truth, feedback = read("truth"), read("feedback")
+    # Only the independent synthetic plant supplies these modeled diagnostics.
+    # Do not substitute controller forces or label them as measured Gym forces.
+    synthetic = []
+    for row in truth:
+        observation = json.loads(row.get("physical_observation") or "{}")
+        if observation.get("kind") == "synthetic_plant_diagnostics":
+            synthetic.append((float(row["time"]), observation))
+    if synthetic:
+        fig, axes = plt.subplots(2, 1, figsize=(9, 5), sharex=True)
+        for axle in ("front", "rear"):
+            data = [
+                (time, obs["values"][axle + "_combined_utilization"])
+                for time, obs in synthetic
+                if axle + "_combined_utilization" in obs.get("values", {})
+            ]
+            if data:
+                axes[0].plot(*zip(*data), label=axle)
+        axes[0].set_ylabel("Modeled combined demand [-]")
+        axes[0].legend()
+        data = [
+            (time, obs["frenet_center_corridor_clearance_m"])
+            for time, obs in synthetic
+            if "frenet_center_corridor_clearance_m" in obs
+        ]
+        if data:
+            axes[1].plot(*zip(*data))
+        axes[1].set_ylabel("Center corridor clearance [m]")
+        axes[1].set_xlabel("Logical simulation time [s]")
+        for ax in axes:
+            ax.grid(alpha=0.2)
+        fig.suptitle(
+            "Synthetic plant diagnostics; no measured Gym forces / footprint clearance\n" + scope
+        )
+        fig.tight_layout()
+        fig.savefig(output / "synthetic_plant_diagnostics.png", dpi=150)
+        plt.close(fig)
     fig, ax = plt.subplots(figsize=(9, 4))
     for rows, label in ((truth, "independent truth"), (feedback, "estimate")):
         if rows:

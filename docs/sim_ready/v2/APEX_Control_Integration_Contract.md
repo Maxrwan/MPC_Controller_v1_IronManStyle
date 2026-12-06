@@ -161,7 +161,8 @@ separate observations. The optional physical observation object must state prove
 It does not fabricate actual steering state from a steering target or native acceleration from a
 speed target. Target-speed/PID, steering-rate-only, speed-capped or delayed/asynchronous-latch
 endpoints return ACTUATOR_ENDPOINT_INCOMPATIBLE until a characterized contract is reviewed.
-Actual Gym source/endpoint was unavailable here, so no Gym conversion is qualified or supplied as exact.
+Actual target Gym source/endpoint was unavailable here. The source-verified upstream preview below
+is conditional and is never supplied as an exact-native application.
 
 ## Transport, errors and evidence
 
