@@ -1,4 +1,33 @@
-# PHYSICS-REFINEMENT-V2 — ER-01 corrected; final review continuing
+# PHYSICS-REFINEMENT-V2 — VERIFIED_AWAITING_ACCEPTANCE
+
+Complete independent Engineering Review PASS covers corrected delivery
+`6014c1b147c2b318fa23445df9d9bb49be8d775f`. Separately authorized scoped formal
+Verification PASS covers exact scientific source
+**`2d8697ed5ccb0decc8ec02979328808ae48e1c74`** and all467 bound source/config/test
+members. No scientific source changed; no new numerical experiment or pytest run.
+Historical source48adbdf, failed G5/export recovery, failed CACHE/P4 prerequisite,
+ER-01 and all complete raw archives remain preserved.
+
+[Independent review](physics_refinement_v2/final_review_20261206/continued_independent/REVIEW.md),
+[formal Verification and applicability](physics_refinement_v2/verification_20261206/REPORT.md),
+[exact source/configuration](physics_refinement_v2/verification_20261206/RELEASE_IDENTITY.json),
+[final evidence manifest](physics_refinement_v2/verification_20261206/EVIDENCE_MANIFEST.json).
+Retain conservative exact enriched5Hz and representative geometric gamma-2 10Hz;
+gamma-2 geometric5Hz remains a feasible lower-compute alternative with quality loss.
+P3 correctly has six urgent releases: two immediate and four deferred. P4 remains
+blocked/not run and adoption inconclusive. No adaptive selection or operational
+default change is introduced.
+
+The proposed exact scientific base for later A1 is2d8697ed5ccb0decc8ec02979328808ae48e1c74,
+with these bound operating points and Verification evidence, after Primary acceptance
+and separate A1 authorization. No freeze, promotion, historical-release merge or A1
+implementation occurred. No physical SID, Pi/WCET, full-domain robustness, swept-body
+safety, recursive feasibility/stability or external/hardware integration claim.
+Stop at **VERIFIED_AWAITING_ACCEPTANCE** for Primary's final acceptance decision.
+
+---
+
+# Historical correction — ER-01 corrected; final review continuing
 
 Primary accepted ER-01 and authorized immediate narrative correction and continued
 independent review. P3 has **six urgent releases: two immediate and four deferred**

@@ -1,0 +1,26 @@
+{
+  "kind": "PROPOSAL_ONLY",
+  "scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "configuration_identity_file": "docs/physics_refinement_v2/verification_20261206/RELEASE_IDENTITY.json",
+  "required_next_decision": "Primary final scientific acceptance",
+  "after_acceptance_proposal": [
+    "Designate the exact verified scientific source and two bound scoped synthetic operating points.",
+    "Keep historical48adbdf release immutable; make no operational default or adaptive selection change.",
+    "Use the verified source/configuration as the proposed base for separately authorized Computational Track A1."
+  ],
+  "historical_frozen_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "recommended_A1_scientific_base": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "freeze_applied": false,
+  "tag_created": false,
+  "merge_performed": false,
+  "promotion_applied": false,
+  "A1_implementation_started": false,
+  "scientific_acceptance_granted_by_this_file": false,
+  "limits": [
+    "Synthetic assumptions; no physical SID.",
+    "No Pi real-time/WCET or deployment qualification.",
+    "No swept-body safety, full-domain robustness, recursive feasibility or formal stability.",
+    "No external Simulation/hardware integration completion.",
+    "Gamma2 enrichment unavailable; CACHE/P4 not retried."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "classification": "OFFLINE_AUDIT_DEVELOPMENT_FAILURE_NOT_SCIENTIFIC_EXECUTION",
+  "checks": 167408,
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/final_review_20261206/continued_independent/audit_retained.py\", line 428, in <module>\n    try:main()\n  File \"/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/final_review_20261206/continued_independent/audit_retained.py\", line 414, in main\n    cache=cache_audit();reused=prior_checks()\n  File \"/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/final_review_20261206/continued_independent/audit_retained.py\", line 400, in prior_checks\n    m=load(DOC/name);check(pinned(revision,m['source_sha256'])==m['source_sha256'],'prior exact manifest '+name)\n  File \"/private/tmp/apex-v2-final-contract-20261204/results/physics_refinement_v2/final_review_20261206/continued_independent/audit_retained.py\", line 39, in check\n    raise AssertionError(message)\nAssertionError: prior exact manifest final_focused_manifest.json\n"
+}

@@ -7,8 +7,10 @@ restores only the first optimized progress coordinate to the known NLP initial
 progress after raw feasibility checks, then independently revalidates the complete
 decision. It changes no equation, measured state, canonical validation or solver
 tolerance. The authorized conservative and representative numerical programs are
-now complete; the [closure proposal](gamma2_20261205/RESULTS.md) is
-WORK_COMPLETE_PENDING_REVIEW, without scientific freeze.
+now complete. Final independent review and [scoped formal Verification](verification_20261206/REPORT.md)
+pass on exact scientific source2d8697ed5ccb0decc8ec02979328808ae48e1c74.
+Current status is VERIFIED_AWAITING_ACCEPTANCE, without scientific freeze;
+the [original closure results](gamma2_20261205/RESULTS.md) retain their WORK-stage history.
 This document owns the V2 mathematics; historical specifications continue to own
 legacy reproduction. The mission authorization is implemented on a branch from
 SIM-READY-V1 `840df0c0d31173791c7f22ded70e2763ef8dcf34`, whose ancestor is the

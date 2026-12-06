@@ -1,0 +1,18 @@
+{
+  "stage": "FORMAL_VERIFICATION",
+  "disposition": "PASS",
+  "exact_current_tabular_regression_flags_and_source_hashes_match": true,
+  "retained_fidelity_all_numerical_parameter_values_match": true,
+  "retained_fidelity_direct_model_and_integration_sources_match": {
+    "src/apex/physics_v2/config.py": "6b67da04d5b2f7e55048d0490dbbede6122ab0b186b576b9528556bdb0a3c084",
+    "src/apex/physics_v2/plant.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+    "src/apex/physics_v2/symbolic.py": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1",
+    "src/apex/physics_v2/tire.py": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1",
+    "src/apex/models/integration.py": "02009193fb2d25e83560a2da37f216048dfa3ededcb3de8616b90e411473ad51",
+    "src/apex/models/frenet.py": "a8c6190bd6be9f2a284c83b5c31e5d6cb2d8ef1f791b49bbebdd3c110a36ee96",
+    "src/apex/state.py": "b2b16555f8ae83f041ee821906305accc56010b643bb3fa514f90a8a17e66862"
+  },
+  "other_source_evolution": "Orchestration/admission/type wrappers remain governed by prior independent review and newer applicable checks; no blanket oldworker identity or oldfullsuite claim.",
+  "repeated_numerical_checks": 0,
+  "remaining_applicability_uncertainty": []
+}

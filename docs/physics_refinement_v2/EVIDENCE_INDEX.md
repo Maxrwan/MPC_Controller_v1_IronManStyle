@@ -6,7 +6,21 @@ unrotated/tanh physics. Numerical results are reported under their original
 conditions; failed and censored cases remain with their studies. No historical
 campaign is rerun to populate this index.
 
-Latest representative validation and closure proposal (2026-12-05):
+Latest final Engineering Review and scoped formal Verification (2026-12-06):
+[independent PASS](final_review_20261206/continued_independent/REVIEW.md),
+[formal Verification PASS](verification_20261206/REPORT.md),
+[per-check reuse](verification_20261206/APPLICABILITY.md),
+[exact verified source/configurations](verification_20261206/RELEASE_IDENTITY.json),
+[final evidence manifest](verification_20261206/EVIDENCE_MANIFEST.json).
+Reviewed documentation6014c1b preserves scientific source2d8697e and all467 bound
+files. ER-01 now correctly reports six urgent releases, two immediate/four deferred.
+All histories and six original archives remain preserved. No numerical experiment
+or pytest check was repeated; individually applicable prior checks and independently
+rebuilt populations were reused. Scope remains conservative enriched5Hz and gamma-2
+geometric10Hz, with geometric5Hz retained as a feasible tradeoff. P4 remains blocked.
+Status **VERIFIED_AWAITING_ACCEPTANCE**; no acceptance, freeze, promotion or A1.
+
+Previously completed representative validation and closure proposal (2026-12-05):
 [results and limitations](gamma2_20261205/RESULTS.md),
 [conservative evidence PASS](gamma2_20261205/conservative_independent/REVIEW.md),
 [source readiness PASS](gamma2_20261205/readiness_independent/REVIEW.md),

@@ -1,0 +1,116 @@
+{
+  "status": "VERIFIED_AWAITING_ACCEPTANCE",
+  "scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "corrected_reviewed_delivery": "6014c1b147c2b318fa23445df9d9bb49be8d775f",
+  "branch": "codex/physics-refinement-v2",
+  "repository": "Maxrwan/MPC_Controller_v1_IronManStyle",
+  "source_manifest": {
+    "path": "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json",
+    "sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc",
+    "members": 467
+  },
+  "source_snapshot_sha256": "39a31428adcaaa53bc3997b9cc463d854530fdd1ec71b2a9a565215d0bd76317",
+  "state_order": [
+    "vx",
+    "vy",
+    "r",
+    "e_psi",
+    "s_abs",
+    "e_y"
+  ],
+  "state_units": [
+    "m/s",
+    "m/s",
+    "rad/s",
+    "rad",
+    "m",
+    "m"
+  ],
+  "control_order": [
+    "delta",
+    "a_cmd"
+  ],
+  "control_units": [
+    "rad",
+    "m/s^2"
+  ],
+  "vehicle_interface": "configs/vehicles/physics_refinement_v2.json",
+  "vehicle_sha256": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5",
+  "fixed_controller": {
+    "tire_physics": {
+      "model": "reduced_pacejka_circle_v2",
+      "longitudinal_allocation": "normal_load_proportional_body_x",
+      "front_shape": 1.3,
+      "rear_shape": 1.3,
+      "demand_margin": 0.0001
+    },
+    "costs": {
+      "lateral": 2,
+      "dynamic": 1.0,
+      "speed": 1.0,
+      "control": 1.0,
+      "rate": 1.0,
+      "terminal": 1.0,
+      "alpha_vy": 1.0,
+      "alpha_r": 1.0
+    },
+    "horizon": 8,
+    "dt": 0.1,
+    "substeps": 4,
+    "steering_rate": 1.0,
+    "minimum_speed": 0.5,
+    "denominator_margin": 0.01,
+    "minimum_axle_load": 1e-06,
+    "tracker_margin": 0.08,
+    "racing_reference": true,
+    "progress_weight": 0.0
+  },
+  "fixed_controller_identity_sha256": "6d553c28f04a48494b9da25b3abe4057e8e892852272bd6fb25446a2bcd365f0",
+  "delay_predictor": "existing nonlinear Architecture A; committed_prefix_prediction=false",
+  "codriver": "100Hz TVLQR, unchanged longitudinal feedback and authority/recovery",
+  "progress_weight": 0,
+  "operating_points": {
+    "conservative": {
+      "planner_hz": 5,
+      "reference": "exact prior reference_final enriched cache",
+      "cache": {
+        "path": "results/physics_refinement_v2/reference_final/cache.json",
+        "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+        "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+        "archive": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+        "archive_sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+        "archive_member": "physics_refinement_v2/reference_final/cache.json"
+      },
+      "evidence_delivery": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+      "adoption": "independently confirmed; scope limited to conservative synthetic configuration"
+    },
+    "representative_gamma2": {
+      "planner_hz": 10,
+      "reference_package": "configs/planning/task007b/gamma_2p000",
+      "reference_kind": "geometric",
+      "selected_case": "P2",
+      "case_executable": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+      "alternative_5Hz": "P3 passes hard gates but quality degradation favors retaining10Hz",
+      "enriched_5Hz": "P4 NOT_RUN_INFEASIBLE; adoption inconclusive"
+    }
+  },
+  "gamma2_planning_sha256": {
+    "configs/planning/task007b/gamma_2p000/planning_manifest.json": "5e7bccf1a300fb6737fc6b6b6e0c9aa921c110b11ffc5762a73f57f830a8660c",
+    "configs/planning/task007b/gamma_2p000/planning_reference.csv": "6206e18ce3cb105d58d0923564336e28c00ec44aee3fd8a06ff7a37bcf84e2df",
+    "configs/planning/task007b/gamma_2p000/planning_validation.json": "279582d2dcf37fdf4008ddc7f926109ef3d730a0e64c188d7003755d08871fa7",
+    "configs/planning/task007b/gamma_2p000/speed_polynomial.json": "f335e78fc6c735c952f49078077a573ee989dd2be71497e90451e34a79f2c7ea",
+    "configs/planning/task007b/gamma_2p000/track_source.json": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55"
+  },
+  "conservative_cache": {
+    "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+    "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+    "source_binding_unchanged": true
+  },
+  "physical_parameters_identified": false,
+  "scientific_acceptance": false,
+  "scientific_freeze_applied": false,
+  "promotion_applied": false,
+  "operational_defaults_changed": false,
+  "recommended_scientific_base_for_A1": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "A1_authorized_or_started": false
+}
