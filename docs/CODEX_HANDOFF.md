@@ -1,15 +1,25 @@
-# SIM_READY_V2 - implementation and review checkpoint
+# SIM_READY_V2 - integrated Control WORK delivery
 
-Bounded integration WORK on `codex/sim-ready-v2`, based on delivered V1 `840df0c` and frozen
-science `48adbdf`. Public genuine100Hz coordinator, same-track finite/periodic reference adapter,
-exact-native actuator/stdlib AF_UNIX bridge, bounded evidence and recipient contracts are implemented.
-Constant1m/s remains the first benchmark; variable spatial vx is supported without API/science changes.
-Fresh independent review found chronology and boundary defects, corrected before the numerical gate.
-Focused checks and schema/native readiness evidence are tracked in `docs/sim_ready/v2/VALIDATION.md`.
-The one new genuine2s allowance remains UNRUN at this checkpoint; no historical allowance is reused.
-Actual Gym/ROS/AMD64 source/runtime and physical startup/motion prerequisites are absent. No external
-run, lap, promotion, deployment or Simulation-baseline edit is authorized/performed. Continue only the
-current consolidated assignment's review, focused verification, conditional one-shot and packaging.
+**WORK_COMPLETE_PENDING_REVIEW. GENUINE NUMERICAL SMOKE FAILED/UNQUALIFIED.**
+Branch `codex/sim-ready-v2`; selected V1 `840df0c`, frozen science `48adbdf`. Final source346fd0a
+passes181 focused checks plus a final map-frame-boundary case,32 schema message checks, native
+optimizer-free ARM64/source/scripted preflight and5-page PDF visual review. Independent readiness
+and post-run audit are attached in `docs/sim_ready/v2/`; the final delivery commit is reported after push.
+
+The one authorized genuine attempt at7d25347 solved startup but was correctly rejected: original
+optimized initial s_abs=-3.032290599135673e-57m violates the preserved strict nonnegative-state gate.
+Actual initial s_abs=0; no preposition, enablement, moving application or plant step occurred. The
+original packet/failure/claim/17 raw checksums are retained. The allowance is consumed; no clamp,
+tolerance/initial-state change, retuning or retry. Future-only evidence fixes through346fd0a preserve
+initial feedback receipts and accurate physical-step accounting without changing the scientific gate.
+
+Delivered API/coordinator, finite/periodic references, genuine100Hz interface, exact-native/AF_UNIX
+adapters, stdlib ROS-side bridge, schemas, examples, evidence, PDFs and self-contained source package
+are ready for Engineering review with this explicit numerical blocker. Constant1m/s remains the first
+benchmark; spatial vx profiles use the same API, with optional progression separately gated and no
+actuator cap. Actual Gym/ROS/AMD64/source/startup/motion prerequisites are absent; no external run,
+full lap, promotion, deployment or Simulation-baseline edit occurred. Next required decision is
+Primary review of boundary/admission compatibility and external integration obligations. STOP.
 
 ---
 

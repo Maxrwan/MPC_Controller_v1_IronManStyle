@@ -30,6 +30,8 @@ def render(source):
             fontSize=9,
             leading=12.5,
             spaceAfter=7,
+            allowWidows=0,
+            allowOrphans=0,
             textColor=colors.HexColor("#26384A"),
         )
     )
@@ -101,11 +103,15 @@ def render(source):
             flush_paragraph()
             flush_table()
             if in_code:
-                story.append(
-                    KeepTogether(
-                        [Preformatted("\n".join(code), styles["CodeAPEX"], maxLineLength=95)]
-                    )
-                )
+                block = Preformatted("\n".join(code), styles["CodeAPEX"], maxLineLength=95)
+                if (
+                    story
+                    and isinstance(story[-1], Paragraph)
+                    and story[-1].style.name == "Heading2"
+                ):
+                    story.append(KeepTogether([story.pop(), block]))
+                else:
+                    story.append(KeepTogether([block]))
                 code.clear()
             in_code = not in_code
             continue

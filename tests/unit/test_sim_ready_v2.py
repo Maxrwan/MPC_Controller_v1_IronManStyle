@@ -563,3 +563,13 @@ def test_full_transport_cycle_and_failure_evidence(tmp_path, malformed, server_r
         assert not errors
     evidence.finalize({"status": "SCRIPTED_TRANSPORT_TEST"})
     directory.rmdir()
+
+
+def test_configuration_rejects_unsupported_coordinate_frame(ready):
+    from apex.sim_ready.v2.control import APEXControl
+
+    control, evidence, _, _ = ready
+    configuration = dict(control.configuration)
+    configuration["frame_id"] = "rear_axle"
+    with pytest.raises(InterfaceError, match="CONFIGURATION_DOMAIN"):
+        APEXControl(configuration, track=control.track, factory=control.factory, evidence=evidence)

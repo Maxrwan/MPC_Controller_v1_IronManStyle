@@ -1,3 +1,12 @@
+# Current Blocking Numerical Finding
+
+The sole newly authorized smoke failed before motion because an optimized initial progress of
+-3.032290599135673e-57m failed the preserved strict nonnegative-progress check. It remains a hard
+scientific stop pending Primary/Engineering review. No successful numerical100Hz execution, actual
+Gym/ROS integration or replay is claimed. The attempt is consumed and must not be retried under
+this authorization. See VALIDATION.md and the independent audit. Future-only evidence corrections
+do not resolve this scientific boundary or grant numerical qualification.
+
 # Remaining Limitations and Owner Obligations
 
 The implementation is a nominal Control subsystem. Engineering/Verification evidence is scoped

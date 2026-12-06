@@ -28,6 +28,7 @@ def bundle(destination, revision, evidence=None):
         shutil.copytree(source, folder / "validation")
     (folder / "README.md").write_text(
         "# APEX CONTROL SIM_READY_V2\n\nWORK_COMPLETE_PENDING_REVIEW.\n\n"
+        "Numerical qualification is blocked: the sole smoke failed at startup and is consumed. "
         "Start with docs/QUICK_START.md and docs/VALIDATION.md. "
         "Source includes the callable module, "
         + "adapters, schemas, pinned resources and runnable examples. "
@@ -46,6 +47,7 @@ def bundle(destination, revision, evidence=None):
         "target": "Linux ARM64 CPython3.12.14",
         "linux_amd64": "NOT_QUALIFIED",
         "status": "WORK_COMPLETE_PENDING_REVIEW",
+        "numerical_status": "FAIL_STARTUP_REJECTION_ATTEMPT_CONSUMED",
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     files = {

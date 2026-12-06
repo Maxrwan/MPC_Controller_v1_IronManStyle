@@ -34,6 +34,7 @@ class APEXControl:
             raise InterfaceError("CONFIGURATION_NOT_QUALIFIED")
         if (
             configuration["track_id"] != track.track_id
+            or configuration["frame_id"] != "map"
             or type(configuration["max_ticks"]) is not int
             or not 1 <= configuration["max_ticks"] <= 10000
         ):

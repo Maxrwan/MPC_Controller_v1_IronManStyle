@@ -1,6 +1,8 @@
 # APEX Control SIM_READY_V2
 
-**WORK_COMPLETE_PENDING_REVIEW.** This additive integration subsystem retains the V1 scientific
+**WORK_COMPLETE_PENDING_REVIEW. Genuine numerical qualification is blocked:** the sole
+authorized attempt failed startup admission before motion and is consumed. No retry is authorized.
+See VALIDATION.md and the independent audit. This additive integration subsystem retains the V1 scientific
 source and synthetic configuration. It owns nominal control and logical scheduling. It grants no
 physical motion permission. Read [delivery evidence](VALIDATION.md) for actual executed checks.
 

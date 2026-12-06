@@ -1,0 +1,64 @@
+{
+  "schema": "apex.sim-ready-v2.validation/2",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "scientific_revision": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "integration_base": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
+  "reviewed_and_tested_source": "346fd0aa3fee8a362dcca63872f5c71f234bdccb",
+  "genuine_attempt_source": "7d253473122656d72848ef23f54ca2519284a461",
+  "scoped_checks": {
+    "focused_suite": {
+      "passed": 181,
+      "failed": 0,
+      "skipped": 0,
+      "log": "work/verification_346fd0a.log"
+    },
+    "final_map_frame_boundary": {
+      "passed": 1,
+      "log": "work/frame_configuration_check.log",
+      "base_revision": "346fd0aa3fee8a362dcca63872f5c71f234bdccb",
+      "tested_source_sha256": {
+        "src/apex/sim_ready/v2/control.py": "21de0983cc6eb29575a458e075f922a2850ae8ebf9613361fd58f8d79373d630",
+        "tests/unit/test_sim_ready_v2.py": "4ff509b6175ce664983f4b7c66f3e00b5efdf4ba740de6e741dce044847b0605"
+      }
+    },
+    "json_schema_messages": 32,
+    "native_optimizer_free_preflight": "PASS",
+    "pdf_visual_review": "PASS, 3 API pages and 2 physical-requirement pages"
+  },
+  "genuine_numerical": {
+    "status": "FAIL_STARTUP_REJECTION",
+    "attempt_consumed": true,
+    "automatic_retry": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "nominal_initial_s_abs_m": -3.032290599135673e-57,
+    "authentic_initial_s_abs_m": 0.0,
+    "simulated_seconds": 0,
+    "plant_substeps": 0,
+    "moving_applications": 0,
+    "raw_original_feedback_rows": 0,
+    "original_packets": 1,
+    "observed_prediction_nodes": 1,
+    "censored_prediction_nodes": 8,
+    "no_more_steps_confirmed": true,
+    "container_removed": true
+  },
+  "independent_review": {
+    "readiness": "PASS for exact7d25347 before sole attempt",
+    "postrun_audit": "COMPLETE; failure unqualified",
+    "future_only_evidence_corrections": "SCOPED_PASS through346fd0a",
+    "readiness_receipt_sha256": "160519210f0bb8361e815b6c8529357063ff6704e3ea493016875836ad813b30",
+    "postrun_receipt_sha256": "e10832544db36cd9d3361a66a699e159b31332254334837ce3979e117d9d38eb"
+  },
+  "external_execution": {
+    "Gym_ROS": "NOT_RUN",
+    "linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED",
+    "full_lap": "NOT_RUN",
+    "hardware": "NOT_RUN"
+  },
+  "required_decision": "Primary/Engineering Orchestrator reviews preserved optimizer-boundary versus strict nominal-state admission incompatibility. No clamp, tolerance/initial-state change or numerical retry authorized.",
+  "primary_benchmark": "constant body-longitudinal 1 m/s Levine; no actuator speed cap",
+  "variable_velocity": "compliant spatial vx adapter/preview software-tested; no new numerical campaign",
+  "replay": "generation instructions and executable provided; sole failed run has one plant state and cannot form a meaningful animated replay",
+  "unexecuted": "full historical regression/campaign, external actuator characterization and plant refinement, external truth/estimated feedback, racing progression, physical acceptance"
+}
