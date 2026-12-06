@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:reference:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.reference/2"
+    },
+    "reference_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "track_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "semantics": {
+      "const": {
+        "coordinates": "centerline_frenet_left_positive",
+        "velocity": "body_longitudinal_mps",
+        "corridor": "authoritative_track",
+        "interpolation": "linear_unwrapped_heading",
+        "dynamic_reference": "zero_sideslip_geometric"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "periodic",
+            "finite"
+          ]
+        },
+        "start_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_m": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "start_m",
+        "end_m"
+      ]
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "type": "number",
+          "minimum": 0
+        },
+        "valid_until": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 20000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "s_abs_m": {
+            "type": "number"
+          },
+          "e_y_ref_m": {
+            "type": "number"
+          },
+          "e_psi_ref_rad": {
+            "type": "number"
+          },
+          "kappa_ref_1pm": {
+            "type": "number"
+          },
+          "vx_ref_mps": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 6
+          },
+          "a_ref_mps2": {
+            "const": 0
+          }
+        },
+        "required": [
+          "s_abs_m",
+          "e_y_ref_m",
+          "e_psi_ref_rad",
+          "kappa_ref_1pm",
+          "vx_ref_mps",
+          "a_ref_mps2"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "schema",
+    "reference_id",
+    "track_id",
+    "frame_id",
+    "semantics",
+    "coverage",
+    "activation",
+    "samples",
+    "provenance"
+  ]
+}

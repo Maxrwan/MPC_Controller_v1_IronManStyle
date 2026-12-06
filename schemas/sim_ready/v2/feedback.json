@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:feedback:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.control/2"
+    },
+    "sample_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "event_time": {
+      "type": "number"
+    },
+    "arrival_time": {
+      "type": "number"
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "track_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vx": {
+          "type": "number"
+        },
+        "vy": {
+          "type": "number"
+        },
+        "r": {
+          "type": "number"
+        },
+        "e_psi": {
+          "type": "number"
+        },
+        "s_abs": {
+          "type": "number"
+        },
+        "e_y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "vx",
+        "vy",
+        "r",
+        "e_psi",
+        "s_abs",
+        "e_y"
+      ]
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "const": true
+        },
+        "status": {
+          "const": "healthy"
+        }
+      },
+      "required": [
+        "valid",
+        "status"
+      ]
+    },
+    "uncertainty": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state_stddev": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "vx": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "vy": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "e_psi": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "s_abs": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "e_y": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "vx",
+                "vy",
+                "r",
+                "e_psi",
+                "s_abs",
+                "e_y"
+              ]
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "state_stddev",
+            "provenance"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "sample_id",
+    "valid_time",
+    "event_time",
+    "arrival_time",
+    "clock_id",
+    "frame_id",
+    "track_id",
+    "state",
+    "health"
+  ]
+}

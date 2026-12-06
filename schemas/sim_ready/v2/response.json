@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:response:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.control/2"
+    },
+    "module": {
+      "const": "APEXControl"
+    },
+    "version": {
+      "const": "2.0.0"
+    },
+    "configuration_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "session": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "REFERENCE_LOADED",
+        "REJECTED",
+        "INHIBITED",
+        "STARTUP_PREPOSITION_REQUIRED",
+        "ENABLED",
+        "VALID_NOMINAL",
+        "APPLICATION_RECORDED",
+        "TRUTH_RECORDED",
+        "CLOSED",
+        "RESET"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "session",
+            "time",
+            "reasons",
+            "command",
+            "proposal_id",
+            "plan_id",
+            "sample_id",
+            "stage",
+            "requested",
+            "application_id",
+            "endpoint_id",
+            "reference",
+            "requires_prelaunch_report"
+          ],
+          "properties": {
+            "status": {
+              "const": "VALID_NOMINAL"
+            },
+            "session": {},
+            "time": {
+              "type": "number"
+            },
+            "reasons": {},
+            "command": {
+              "$ref": "apex:command:2"
+            },
+            "proposal_id": {},
+            "plan_id": {},
+            "sample_id": {},
+            "stage": {},
+            "requested": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "application_id": {},
+            "endpoint_id": {},
+            "reference": {},
+            "requires_prelaunch_report": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "preparation_completion": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "module",
+    "version",
+    "configuration_id",
+    "session",
+    "reference",
+    "status",
+    "reasons",
+    "output",
+    "preparation_completion"
+  ]
+}

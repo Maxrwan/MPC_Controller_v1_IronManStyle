@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:truth:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.truth/2"
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vx": {
+          "type": "number"
+        },
+        "vy": {
+          "type": "number"
+        },
+        "r": {
+          "type": "number"
+        },
+        "e_psi": {
+          "type": "number"
+        },
+        "s_abs": {
+          "type": "number"
+        },
+        "e_y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "vx",
+        "vy",
+        "r",
+        "e_psi",
+        "s_abs",
+        "e_y"
+      ]
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "track_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "X": {
+          "type": "number"
+        },
+        "Y": {
+          "type": "number"
+        },
+        "psi": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "X",
+        "Y",
+        "psi"
+      ]
+    },
+    "physical_observation": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "time",
+    "state",
+    "clock_id",
+    "frame_id",
+    "track_id",
+    "provenance"
+  ]
+}

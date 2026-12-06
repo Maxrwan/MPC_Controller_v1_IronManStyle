@@ -1,0 +1,9 @@
+{
+  "schema": "apex.configuration/2",
+  "configuration_id": "v1-levine-100hz-10hz-fixed100ms",
+  "endpoint_id": "synthetic-native-endpoint",
+  "clock_id": "local-simulation",
+  "frame_id": "map",
+  "track_id": "levine",
+  "max_ticks": 1000
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:command:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "delta": {
+      "type": "number"
+    },
+    "a_cmd": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "delta",
+    "a_cmd"
+  ]
+}

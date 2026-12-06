@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:application:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.control/2"
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "endpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "application_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "proposal_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "application_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "disposition": {
+      "const": "exact_native_latch"
+    },
+    "native_latched": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "delta": {
+          "type": "number"
+        },
+        "a_cmd": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "delta",
+        "a_cmd"
+      ]
+    },
+    "prelaunch_wall_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "translated_command": {
+      "type": "object"
+    },
+    "physical_observation": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "session",
+    "endpoint_id",
+    "application_id",
+    "proposal_id",
+    "application_time",
+    "disposition",
+    "native_latched"
+  ]
+}

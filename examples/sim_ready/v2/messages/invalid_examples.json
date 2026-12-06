@@ -1,0 +1,110 @@
+{
+  "scope": "INVALID_INTERFACE_EXAMPLES",
+  "cases": [
+    {
+      "kind": "feedback",
+      "message": {
+        "schema": "apex.control/2",
+        "sample_id": 0,
+        "valid_time": -0.01,
+        "event_time": 0,
+        "arrival_time": 0,
+        "clock_id": "local-simulation",
+        "frame_id": "map",
+        "track_id": "levine",
+        "state": {
+          "vx": 2.0,
+          "vy": 0.0,
+          "r": 0.0,
+          "e_psi": 0.0,
+          "s_abs": 0.0,
+          "e_y": 0.0
+        },
+        "health": {
+          "valid": true,
+          "status": "healthy"
+        },
+        "uncertainty": null
+      },
+      "expected_reason_category": "STALE_FUTURE_OR_INVALID_FEEDBACK"
+    },
+    {
+      "kind": "feedback",
+      "message": {
+        "schema": "apex.control/2",
+        "sample_id": 0,
+        "valid_time": 0,
+        "event_time": 0,
+        "arrival_time": 0,
+        "clock_id": "local-simulation",
+        "frame_id": "map",
+        "track_id": "levine",
+        "state": {
+          "vx": 2.0,
+          "vy": 0.0,
+          "r": 0.0,
+          "e_psi": 0.0,
+          "s_abs": 0.0,
+          "e_y": 0.0
+        },
+        "health": {
+          "valid": false,
+          "status": "degraded"
+        },
+        "uncertainty": null
+      },
+      "expected_reason_category": "FEEDBACK_HEALTH_NOT_ADMITTED"
+    },
+    {
+      "kind": "feedback",
+      "message": {
+        "schema": "apex.control/2",
+        "sample_id": 0,
+        "valid_time": 0,
+        "event_time": 0,
+        "arrival_time": 0,
+        "clock_id": "local-simulation",
+        "frame_id": "rear_axle",
+        "track_id": "levine",
+        "state": {
+          "vx": 2.0,
+          "vy": 0.0,
+          "r": 0.0,
+          "e_psi": 0.0,
+          "s_abs": 0.0,
+          "e_y": 0.0
+        },
+        "health": {
+          "valid": true,
+          "status": "healthy"
+        },
+        "uncertainty": null
+      },
+      "expected_reason_category": "FEEDBACK_IDENTITY_MISMATCH"
+    },
+    {
+      "kind": "application",
+      "message": {
+        "schema": "apex.control/2",
+        "session": "ab76c2540a804edf964239e4def3dc62",
+        "endpoint_id": "synthetic-native-endpoint",
+        "application_id": 2,
+        "proposal_id": 1,
+        "application_time": 0.0,
+        "disposition": "target_speed_latched",
+        "native_latched": {
+          "delta": 0.2,
+          "a_cmd": 0.0
+        },
+        "translated_command": {
+          "delta_rad": 0.2,
+          "force_per_mass_mps2": 0.0
+        },
+        "physical_observation": {
+          "kind": "SCRIPTED_NO_PHYSICS"
+        }
+      },
+      "expected_reason_category": "ACTUATOR_ENDPOINT_INCOMPATIBLE"
+    }
+  ]
+}

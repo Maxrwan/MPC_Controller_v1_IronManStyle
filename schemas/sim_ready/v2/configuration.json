@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:configuration:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.configuration/2"
+    },
+    "configuration_id": {
+      "const": "v1-levine-100hz-10hz-fixed100ms"
+    },
+    "endpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "frame_id": {
+      "const": "map"
+    },
+    "track_id": {
+      "const": "levine"
+    },
+    "max_ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": [
+    "schema",
+    "configuration_id",
+    "endpoint_id",
+    "clock_id",
+    "frame_id",
+    "track_id",
+    "max_ticks"
+  ]
+}

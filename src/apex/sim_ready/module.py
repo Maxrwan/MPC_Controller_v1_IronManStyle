@@ -7,7 +7,7 @@ from apex.preintegration import validation as v
 from apex.preintegration.records import Output, Prepared
 
 from .startup import StartupPreposition
-from .timing import STRICT, SimulationSession, tick
+from .timing import GENUINE, STRICT, SimulationSession, tick
 
 
 @dataclass(frozen=True)
@@ -100,6 +100,10 @@ class ControlModule(StartupPreposition):
         if not self._prepositioned:
             raise v.BoundaryError("STARTUP_PREPOSITION_REPORT_REQUIRED")
 
+    def _genuine_event(self, now):
+        event = tick(now)
+        return self.session.timing_mode == GENUINE or event % 2 == 0
+
     def _validate_report(self, report, checked, feedback, now):
         if not isinstance(report, ApplicationReport) or checked is None:
             raise v.BoundaryError("APPLICATION_REPORT_IDENTITY")
@@ -170,7 +174,7 @@ class ControlModule(StartupPreposition):
                 self._require_preposition()
             if (
                 feedback.time != now
-                or event % 2
+                or not self._genuine_event(now)
                 or (startup and event != 0)
                 or (not startup and event == 0)
                 or type(urgent) is not bool
@@ -250,12 +254,12 @@ class ControlModule(StartupPreposition):
         except Exception as error:
             return self._fail("begin_preparation", now, error)
 
-    def complete_preparation(self, ticket, feedback, now):
+    def complete_preparation(self, ticket, feedback, now, *, rejection_reasons=()):
         try:
             self._live()
             if self._pending is None or ticket is not self._pending[0]:
                 raise v.BoundaryError("PREPARATION_IDENTITY")
-            if feedback.time != now or tick(now) % 2:
+            if feedback.time != now or not self._genuine_event(now):
                 raise v.BoundaryError("GENUINE_COMPLETION_EVENT_REQUIRED")
             self.session._check(feedback, now)
             if now < ticket.available_time - 1e-10:
@@ -263,6 +267,13 @@ class ControlModule(StartupPreposition):
                     "NOT_READY", self.session.session_id, now, ("SIMULATED_AVAILABILITY_PENDING",)
                 )
             prepared = self._pending[1]
+            if rejection_reasons:
+                self.session.observe_completion(prepared, now)
+                self._pending = None
+                self.session._event(
+                    "offer", now, "REJECTED", tuple(rejection_reasons), plan_id=ticket.plan_id
+                )
+                return Output("REJECTED", self.session.session_id, now, tuple(rejection_reasons))
             if prepared.packet is not None:
                 import numpy as np
 
@@ -326,7 +337,7 @@ class ControlModule(StartupPreposition):
         try:
             self._live()
             self._require_preposition()
-            if tick(now) % 2 or feedback.time != now or proposal.time != now:
+            if not self._genuine_event(now) or feedback.time != now or proposal.time != now:
                 raise v.BoundaryError("GENUINE_APPLICATION_EVENT_REQUIRED")
             if self._checked is not None:
                 raise v.BoundaryError("APPLICATION_REPORT_REQUIRED")

@@ -1,0 +1,26 @@
+{
+  "scientific": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "integration_base": "840df0c0d31173791c7f22ded70e2763ef8dcf34",
+  "selected_profile": "configs/performance/apex_performance_synthetic_v1.json",
+  "research_not_promoted": {
+    "physics_v2": {
+      "revision": "698263346e9beff514b00fd3e057ca6bdb2b40b0",
+      "status": "CHANGES_REQUIRED"
+    },
+    "efficiency": {
+      "revision": "37b3f19a5d58f9a76cfd9dee5cb5bf4352edc980",
+      "status": "clock-only pending review"
+    },
+    "sirl": {
+      "revision": "4b5d057c9c791a1d617eaeeeef64c5b6311f4571",
+      "status": "software WORK pending review"
+    },
+    "safety": {
+      "revision": "24cd70ca18b3efa56a9412d7cef9a86466091721",
+      "status": "unverified research candidate"
+    }
+  },
+  "source_preservation": "all V1 tracked files except two facade hooks and standing docs; additive V2 files",
+  "runtime_target": "linux_arm64_py31214",
+  "target_linux_amd64": "NOT_AVAILABLE_NOT_QUALIFIED"
+}

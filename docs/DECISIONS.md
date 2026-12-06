@@ -1150,3 +1150,19 @@ evidence, caps and cleanup passed both programmatic and independent read-only re
 The new claim is consumed without retry; no historical or external allowance was changed.
 Standalone Control handoff is complete; external Simulation and physical/clearance acceptance
 remain separate. See [closure report](sim_ready/CLOSURE_VERIFICATION.md).
+
+
+## SIM_READY_V2 integration boundary (2026-12-06)
+
+Use delivered V1 `840df0c0d31173791c7f22ded70e2763ef8dcf34` and frozen science
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`; no research candidate promotion. Add a genuine100Hz
+feedback/application mode and a public coordinator using the existing NMPC/predictor/TVLQR/buffer.
+Retain fixed100ms preparation availability, including failed/rejected host results; expose completion
+before a coincident release. Keep existing50Hz facade mode. Require exact observed native latch;
+unsupported speed/PID endpoints are explicit incompatibilities. Restrict initialized-session reference
+replacement to reset/startup, binding immutable content identity to each preparation/original packet.
+Finite references never wrap/extrapolate. Truth is evaluation-only and reset evidence uses separate epochs.
+Constant1m/s Levine is the initial benchmark, not an actuator cap or restriction on compliant spatial vx
+profiles. Optional progression requires external feasibility/readiness and separate execution authority.
+These are transport/lifecycle decisions; controller mathematics, synthetic parameters and mission/safety
+ownership remain unchanged. See `docs/sim_ready/v2/` for authoritative API, physical contract and limits.

@@ -6,6 +6,7 @@ from apex.preintegration.session import ControlSession
 
 STRICT = "strict"
 HELD = "simulation_50hz_held_feedback"
+GENUINE = "simulation_100hz_genuine_feedback"
 
 
 def tick(time, *, period=0.01):
@@ -61,13 +62,27 @@ class SimulationSession(ControlSession):
     """
 
     def __init__(self, factory, *, timing_mode=STRICT, **kwargs):
-        if timing_mode not in (STRICT, HELD):
+        if timing_mode not in (STRICT, HELD, GENUINE):
             raise ValueError("Unknown timing mode")
         self.timing_mode = timing_mode
         super().__init__(factory, **kwargs)
 
     def _check(self, feedback, now):
         if self.timing_mode == STRICT:
+            return super()._check(feedback, now)
+        if self.timing_mode == GENUINE:
+            event = tick(now)
+            if self.last_sample is None:
+                if event != 0 or feedback.sample_id != 0:
+                    raise v.BoundaryError("GENUINE_INITIAL_SAMPLE_REQUIRED")
+            elif feedback.sample_id != self.last_sample.sample_id:
+                if (
+                    feedback.sample_id != self.last_sample.sample_id + 1
+                    or event != tick(self.last_sample.time) + 1
+                ):
+                    raise v.BoundaryError("SAMPLE_REORDERED_OR_MISSING")
+            elif now != self.last_sample.time:
+                raise v.BoundaryError("SAMPLE_RESTAMPED_OR_MISSING")
             return super()._check(feedback, now)
         if self.closed or self.inhibited:
             raise v.BoundaryError("SESSION_CLOSED_OR_INHIBITED")

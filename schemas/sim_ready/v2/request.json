@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex:request:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "apex.control/2"
+    },
+    "request_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "method": {
+      "enum": [
+        "identity",
+        "load_reference",
+        "initialize",
+        "enable",
+        "step",
+        "report_application",
+        "withdraw_reference",
+        "diagnostics",
+        "record_truth",
+        "inhibit",
+        "close",
+        "reset"
+      ]
+    },
+    "args": {
+      "type": "array",
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "method",
+    "args"
+  ]
+}

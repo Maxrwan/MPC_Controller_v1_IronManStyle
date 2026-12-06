@@ -1,0 +1,950 @@
+# PRIMARY APEX — SIM_READY_V2: COMPLETE INTEGRATED CONTROL MODULE AND SIMULATION CONTRACT
+
+**Decision: AUTHORIZE BOUNDED INTEGRATION DEVELOPMENT, ADAPTER IMPLEMENTATION, DOCUMENTATION AND CONDITIONAL VALIDATION**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Proposed branch: `codex/sim-ready-v2`
+
+## 1. Mission
+
+Develop and deliver a complete, self-contained APEX Control subsystem suitable for direct integration with the Simulation team's existing F1TENTH Gym, ROS 2, localization and Planning environment.
+
+This assignment must consolidate the existing controller implementation and all necessary integration adaptations into one coherent deliverable.
+
+The Simulation team must no longer be responsible for reconstructing our asynchronous controller architecture or independently coordinating its internal mathematical and execution components.
+
+The final deliverable must include:
+
+- The complete callable Control module.
+- Internal execution coordination.
+- Reference and feedback adapters.
+- Simulator-compatible actuator and transport adapters.
+- A qualified 100 Hz feedback/application interface.
+- Physical simulation requirements.
+- An authoritative external interface contract.
+- Reproducible integration examples.
+- Standardized diagnostic and scientific evidence exports.
+- Sufficient documentation for implementation by another engineering team using AI-assisted development.
+
+This is one consolidated assignment, not the beginning of another extended research program.
+
+Prioritize integration readiness, scientific correctness and simplicity.
+
+## 2. Background and reason for this assignment
+
+The Simulation team's first complete autonomous ROS lap is an important functional achievement.
+
+However, the accepted experiment described in `APEX_Technical_Handover.pdf`, Phase 11F.4, uses a synchronous 20 Hz MPC implementation with:
+
+- N=20.
+- Prediction timestep 0.05 s.
+- Prediction horizon 1.0 s.
+- First-command application.
+- Simulation time held until each solve completes.
+- Selected modified IPOPT tolerances.
+- A target-speed conversion for the native longitudinal command.
+
+That differs substantially from the Control architecture previously delivered to Simulation.
+
+The purpose of this assignment is not to criticize the Simulation team's previous work, but to eliminate architectural ambiguity and prevent further incompatible reconstructions.
+
+Their existing functional baseline must be preserved.
+
+Their controller-specific assumptions must not be adopted as requirements for APEX Control.
+
+The new interface should be sufficiently explicit that another engineer does not need to study the internal controller implementation before integrating it.
+
+## 3. Authoritative scientific and implementation sources
+
+Start by inspecting the actual current repository and identifying all applicable accepted revisions.
+
+The original frozen scientific baseline is:
+
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`
+
+The delivered standalone SIM_READY_V1 package is:
+
+`840df0c0d31173791c7f22ded70e2763ef8dcf34`
+
+Relevant implementation and documentation include:
+
+- `src/apex/sim_ready/`
+- `src/apex/preintegration/`
+- `src/apex/control/trajectory/`
+- `src/apex/control/mpc/`
+- `docs/sim_ready/FINAL_HANDOFF.md`
+- `docs/sim_ready/README.md`
+- `examples/sim_ready/fake_endpoint.py`
+- Existing W1 interface, authority and verification evidence.
+- Existing Levine Planning resources and reference-provider implementation.
+
+Reuse these components wherever possible.
+
+Do not recreate NMPC, TVLQR, the trajectory buffer or numerical prediction architecture.
+
+Inspect the current status of Physics Refinement V2, computational optimization, SIRL and Safety branches.
+
+Do not import an unaccepted research candidate merely because it is newer.
+
+At the time of this assignment's preparation, Physics Refinement V2 has a final-review reporting correction outstanding. Its latest branch status must be rechecked before any scientific-source selection.
+
+Use SIM_READY_V1 as the initial integration base unless a subsequently accepted scientific source has been explicitly authorized for promotion.
+
+Keep scientific composition separate from transport and integration adapters so that an approved newer formulation can be substituted later without rewriting the external contract.
+
+Record all selected source and configuration identities.
+
+## 4. Scientific architecture preservation
+
+Preserve the actual selected controller formulation.
+
+For the original SIM_READY_V1 configuration, this includes:
+
+- Six canonical vehicle states.
+- Two native control inputs.
+- N=8 prediction intervals.
+- Prediction timestep 0.1 s.
+- Prediction horizon 0.8 s.
+- Existing RK4 integration and substeps.
+- Existing objective function and terminal penalty.
+- Existing constraint definitions.
+- Existing solver options.
+- Existing delay prediction.
+- Existing TVLQR equations and gain preparation.
+- Existing warm-start behavior.
+- Existing packet authority, continuity and reserve checks.
+
+Do not alter these to make the external simulation easier to integrate.
+
+Do not reproduce the synchronous N20 controller described in the Simulation team's report.
+
+Do not silently change solver tolerances, prediction horizon, vehicle parameters or controller weights.
+
+If an actual scientific incompatibility is discovered, retain its evidence and report the required decision to Primary.
+
+A successful simulation obtained by changing the scientific problem without authorization is not an acceptable deliverable.
+
+## 5. Responsibility boundary
+
+The module is responsible for nominal predictive vehicle control.
+
+It must not perform mission supervision.
+
+Control receives an externally selected reference and attempts to follow it within its mathematical and physical domain.
+
+The module must not independently decide:
+
+- Which obstacle to avoid.
+- Whether to overtake.
+- Whether to defend a position.
+- Which externally generated trajectory is strategically preferable.
+- When the vehicle is physically permitted to begin driving.
+- Whether an emergency maneuver is required.
+- How the complete vehicle safety system should respond to a critical fault.
+
+These responsibilities remain external.
+
+Preserve internal numerical validity checks, trajectory authority checks, command bounds and urgent replanning mechanisms. These are controller execution functions, not mission supervision.
+
+The module may reject invalid inputs, refuse invalid trajectory authority and return explicit noncommanding/inhibited states.
+
+It must not invent an emergency steering command, braking policy, fallback speed or supervisory reference when nominal authority is unavailable.
+
+Provide external lifecycle operations for initialization, enablement, reference submission, inhibition, closure and explicit reset.
+
+External motion permission and emergency-stop authority remain separate.
+
+## 6. Public Control interface
+
+Design a small, well-defined public interface.
+
+The intended usage is approximately:
+
+```python
+control = APEXControl(configuration)
+
+control.load_reference(reference)
+control.initialize(initial_feedback, actual_input)
+
+output = control.step(feedback)
+
+control.report_application(application_report)
+```
+
+This is illustrative; Codex may choose the simplest compatible concrete API.
+
+The external caller must not need to manually execute individual NMPC, gain-generation, packet-acceptance or TVLQR operations.
+
+The public interface should expose:
+
+- Module and configuration identity.
+- Session identity.
+- Reference ingestion and validation.
+- State-feedback submission.
+- Nominal command output.
+- Application reporting.
+- Status and explicit rejection reasons.
+- Diagnostic retrieval.
+- External enable/inhibit/close/reset operations.
+
+Retain the existing lower-level scientific interfaces internally.
+
+Do not remove validated operations merely to simplify the public API.
+
+Define the exact event order, required inputs, returned outputs and error behavior.
+
+Include machine-readable schemas and working example messages.
+
+## 7. Generic reference adapter
+
+Inspect and reuse the existing reference-provider, Planning-adapter and internal trajectory-packet infrastructure.
+
+Implement an external reference adapter that is independent of the department or algorithm that generated the reference.
+
+Support the existing periodic racing reference as the first integration target.
+
+Also define and validate a finite local reference representation suitable for externally selected avoidance or defensive trajectories that can be represented within the existing Frenet formulation.
+
+A reference must contain or unambiguously identify:
+
+- Schema version and reference identity.
+- Track and coordinate-frame identity.
+- Geometry and canonical progress association.
+- Desired velocity and its physical meaning.
+- Required lateral and heading reference quantities.
+- Curvature information.
+- Required corridor information or association with the authoritative track corridor.
+- Coverage and validity domain.
+- Periodic or finite-reference semantics.
+- Activation/withdrawal information.
+- Optional dynamic reference quantities with explicit provenance.
+
+A state-estimation message is feedback, not a trajectory.
+
+A raw obstacle message is not an automatically actionable reference.
+
+Support only reference representations that can be translated into the existing mathematical formulation without changing their intended meaning.
+
+Do not claim arbitrary Cartesian, time-parameterized, reverse-motion or discontinuous trajectories are supported unless their compatibility is established.
+
+Never silently:
+
+- Regenerate a racing line.
+- Change a supplied velocity profile.
+- Substitute scalar speed for body-longitudinal velocity.
+- Invent curvature.
+- Extend a finite trajectory beyond its valid coverage.
+- Wrap a finite trajectory as if it were periodic.
+- Declare dynamic feasibility solely because geometry is smooth.
+
+The adapter must generate the actual reference preview required by NMPC.
+
+The existing NMPC planner remains responsible for producing optimized trajectories and preparing their TVLQR gains.
+
+External reference objects must never directly acquire internal optimized-packet authority.
+
+## 8. Reference replacement and versioning
+
+Provide explicit support for externally selected reference changes within the supported domain.
+
+This must not introduce automatic strategic reference selection.
+
+Bind every optimization preparation and resulting trajectory packet to its exact reference identity.
+
+A reference change must not mutate an in-flight optimization problem or silently change an already prepared packet's reference association.
+
+Define deterministic behavior for:
+
+- New reference submission during an active trajectory.
+- Submission during pending preparation.
+- Invalid or incompatible replacement references.
+- Reference expiration or external withdrawal.
+- Insufficient preview coverage.
+- Pending packets generated from earlier references.
+- Transition to a newly accepted optimized trajectory.
+
+Reuse the established trajectory authority and handoff rules.
+
+An earlier optimized trajectory may retain authority only while permitted by its declared validity, the existing buffer rules and the external reference authority.
+
+An externally withdrawn reference must not continue to authorize motion.
+
+Do not invent an automatic transition or safety fallback policy.
+
+Implement only transitions that can be justified using the existing scientific formulation and reviewed interface semantics.
+
+If unrestricted runtime reference replacement cannot be supported without a consequential architectural decision, deliver the supported subset, explicit rejection behavior and a bounded interface limitation rather than inventing new control mathematics.
+
+At minimum, test compliant finite-reference ingestion and identity-preserving preparation.
+
+## 9. Genuine 100 Hz feedback interface
+
+The previous SIM_READY_V1 compatibility interface used:
+
+- Genuine feedback at 50 Hz.
+- TVLQR calculation at 100 Hz.
+- Actual command application at 50 Hz.
+
+That was a compatibility accommodation for the earlier simulator.
+
+The Simulation team's current environment reports 100 Hz state-estimate publication.
+
+The new integration target is:
+
+- Genuine state estimates at 100 Hz.
+- TVLQR calculation at 100 Hz.
+- Nominal command application at 100 Hz.
+- NMPC planning at the explicitly configured and authorized frequency.
+
+Inspect the existing strict and held-feedback modes.
+
+Do not assume selecting strict mode alone removes all 20 ms restrictions. Existing facade operations also contain explicit event-grid checks.
+
+Implement a bounded genuine-100-Hz mode and qualify it end to end.
+
+Preserve the original 50 Hz compatibility mode where practical, but do not use it as the primary target.
+
+Each state-feedback message must provide:
+
+- Original validity timestamp.
+- Sequence/sample identity.
+- Clock identity.
+- Frame and track identity.
+- Canonical named state values.
+- Available health and uncertainty metadata.
+
+Canonical state:
+
+`[vx, vy, r, e_psi, s_abs, e_y]`
+
+Use SI units and original coordinate conventions.
+
+Do not restamp an old estimate to manufacture a fresh 100 Hz sample.
+
+The estimator may propagate its state between lower-frequency sensor updates. Genuine 100 Hz estimation does not require every physical sensor to operate at 100 Hz.
+
+Reject invalid, reordered, conflicting, missing, future or stale feedback according to the documented admission contract.
+
+Do not silently reinterpret external health flags as healthy states.
+
+## 10. Internal execution coordinator and simulation clock
+
+Encapsulate the controller's logical scheduling within the module.
+
+Simulation retains ownership of the authoritative simulation clock and actual physics advancement.
+
+Control retains ownership of internal NMPC/TVLQR scheduling and trajectory authority.
+
+For the initial V1-compatible integration:
+
+- Base Control event interval: 10 ms.
+- TVLQR event frequency: 100 Hz.
+- Genuine feedback/application frequency: 100 Hz.
+- Nominal NMPC release frequency: 10 Hz.
+- Existing fixed logical preparation availability offset: 100 ms.
+- One pending preparation at a time.
+
+Do not introduce adaptive frequency or adaptive handoff timing.
+
+Other accepted operating configurations may be explicitly selected only when their scheduling and scientific configuration have been qualified. The initial integration need not validate every possible frequency.
+
+The recurring event order must preserve the existing architecture:
+
+1. Receive authentic state feedback at the current logical event.
+2. Process eligible preparation completion and waiting-packet handoff.
+3. Calculate TVLQR using valid active trajectory authority.
+4. Validate and expose the eligible native command.
+5. Receive the actual application disposition.
+6. At an eligible NMPC release event, prepare using the genuine current state and actual preceding applied-input context.
+7. Retain the new prepared result privately until its declared logical availability.
+
+Provide a clear cycle diagram and an exact event table covering startup and recurring releases.
+
+Completion/handoff must precede a coincident new release.
+
+A preparation result must not become authoritative merely because the host calculation has returned.
+
+Preserve genuine source timestamps and original prediction origins.
+
+If a release is busy, retain the original busy-release/urgent-demand semantics. Do not create an unbounded queue of optimization requests.
+
+Deterministic simulation may execute host computations synchronously and hold the simulator's wall execution while doing so.
+
+This is acceptable provided the simulated vehicle continues to evolve under the previously authoritative trajectory across the prescribed logical preparation interval.
+
+The new packet is offered only at its correct logical event.
+
+Do not replace the intended logical timing schedule with actual host computation durations.
+
+Record actual preparation wall/CPU time separately.
+
+No real-time qualification is implied.
+
+## 11. Native command semantics
+
+Preserve the authoritative native command:
+
+`u = [delta, a_cmd]`
+
+Where:
+
+- delta is equivalent front road-wheel steering angle in radians.
+- a_cmd is the configured longitudinal force-per-mass command in m/s².
+
+For the original V1-compatible formulation:
+
+`Fx_total = m * a_cmd`
+
+`dvx/dt = a_cmd + r * vy`
+
+Use the actual selected formulation's documented body-force convention if a newer accepted physics source is used.
+
+The acceleration-equivalent command is not a target velocity.
+
+Do not divide it by mass again.
+
+Preserve the selected native command, steering-rate and model-domain constraints.
+
+Do not substitute values from the Simulation team's synchronous controller configuration.
+
+## 12. Simulator actuator adapter
+
+Take ownership of the Control-side actuator conversion implementation.
+
+Inspect the actual available Simulation source, Gym engine and command endpoint before selecting a conversion method.
+
+Determine whether the plant exposes:
+
+- Direct steering and acceleration/force inputs.
+- A steering-rate and longitudinal-acceleration interface.
+- Steering and target-speed commands only.
+- Internal actuator states and actual application observations.
+
+Prefer the simplest scientifically defensible mapping using an existing plant interface.
+
+If direct acceleration or force-equivalent actuation is available, characterize and use it consistently.
+
+If only target-speed actuation is available, implement or reuse a documented approximate conversion that accounts for the actual internal speed controller and relevant state definitions.
+
+Do not assume that integrating a_cmd into a speed target reproduces a_cmd physically.
+
+Do not claim exact equivalence without evidence.
+
+Characterize:
+
+- Requested versus latched command.
+- Steering-target versus actual road-wheel angle.
+- Requested versus realized longitudinal input.
+- Internal speed-controller behavior.
+- Saturation, rate limits and actuator delay.
+- Effects of externally imposed speed caps.
+- Low-speed behavior.
+
+Distinguish the native input accepted at the actuator boundary from the physical actuator state and reconstructed average longitudinal dynamic effect.
+
+The existing exact native-latch reporting contract cannot be satisfied by fabricating an equivalent applied pair.
+
+If the actual endpoint cannot support the required application semantics, implement a clearly reviewed adapter contract or return a specific incompatibility finding.
+
+Do not simply disable application validation.
+
+Provide a short straight-line and cornering characterization, with known input sequences, for each genuinely supported actuator mapping.
+
+No arbitrary actuator tuning or plant parameter changes are authorized merely to obtain better controller results.
+
+## 13. General physical simulation requirements
+
+Prepare an authoritative physical-environment contract for the Simulation team.
+
+The simulator must represent a coherent autonomous vehicle, not an environment artificially designed to make APEX succeed.
+
+Retain the existing Gym/ROS setup wherever scientifically sufficient.
+
+Require the following.
+
+### Vehicle geometry and physical origin
+
+Declare mass, yaw inertia, wheelbase, axle offsets, footprint, CG location and all relevant frame definitions.
+
+Plant motion, odometry, IMU quantities, wheel measurements, localization and footprint geometry must refer to consistent physical points.
+
+### Vehicle dynamics
+
+Declare the actual implemented equations, tire-force assumptions, load-transfer treatment, longitudinal actuation, steering dynamics and low-speed model.
+
+Plant/model mismatch is permitted and useful when identified.
+
+Do not require the simulation plant to reproduce the controller's exact internal model.
+
+### Numerical integration
+
+Declare the actual plant integration method and timestep/substeps.
+
+The 100 Hz feedback/application grid does not prescribe the controller's internal RK4 step or require identical plant and prediction integrators.
+
+Establish reasonable numerical fidelity through a bounded step-refinement comparison where applicable.
+
+Do not silently increase the physics timestep to simplify orchestration.
+
+### Sensor realism
+
+Simulated IMU, wheel and LiDAR measurements must represent physically meaningful quantities.
+
+Distinguish acquisition time, publication time and feedback validity time.
+
+Document sensor rates, noise, bias, latency and idealized measurement assumptions.
+
+A rotating LiDAR emulator must not manufacture physically inconsistent per-ray timestamps or apply deskew to artificially constructed distortion without disclosure.
+
+Do not require elaborate photorealism, high-fidelity suspension or unnecessary sensor complexity for the initial functional experiment.
+
+### Environment and physical constraints
+
+Declare map resolution, track geometry, boundary conventions, footprint assumptions and nominal actuator limits.
+
+Distinguish the reference speed from the physical speed limit and actuator saturation.
+
+A low-speed integration cap must not silently prevent commands assumed feasible by the controller.
+
+### Independent evaluation truth
+
+Simulator truth is permitted for evaluation and explicitly isolated truth-feedback tests.
+
+It must not replace missing localization feedback or silently support production state estimates.
+
+Document every ideal simulator quantity consumed by the estimation, actuation and safety interfaces.
+
+### Startup and stopping
+
+The external system owns physically valid startup, motion permission and stopping.
+
+The dynamic racing controller must not be initialized outside its valid domain.
+
+The existing synthetic startup-preposition convention must not be reported as a physically qualified actuator maneuver.
+
+Provide an integration procedure that accommodates the actual simulator startup state and externally approved initial input.
+
+Do not invent a new supervisory startup controller within APEX Control.
+
+## 14. Transport and existing Simulation environment
+
+Implement the minimum practical external client and transport adapter needed for the existing setup.
+
+The Simulation report identifies:
+
+- ROS 2 Humble.
+- Linux AMD64 container under Windows/WSL2.
+- ROS Python 3.10.
+- Separate native Python 3.12 runtime.
+- Local AF_UNIX IPC.
+- Deterministic lockstep coordination.
+
+Reuse compatible existing transport where practical.
+
+Provide a clear ROS-side client/bridge that handles message conversion, communication and the public Control interface without exposing internal scheduling.
+
+The ROS-side environment must not import incompatible native numerical dependencies.
+
+The controller environment must remain isolated and reproducible.
+
+The previously verified ARM64 SIM_READY_V1 runtime does not establish AMD64 equivalence.
+
+Qualify the actual AMD64 target and dependency identities where accessible.
+
+Do not bypass existing source or runtime admission merely to make the process start.
+
+If the actual Simulation source or runtime is unavailable, provide:
+
+- A tested portable transport implementation.
+- Exact supported message schemas.
+- A representative endpoint example.
+- Precise integration instructions.
+- A specific list of missing external artifacts.
+
+Clearly mark actual Gym/ROS integration as untested in that situation.
+
+Do not invent successful external execution.
+
+## 15. Standardized scientific evidence export
+
+The module and supplied integration adapter must export sufficient information for Control to analyze the complete system independently.
+
+Use simple existing data formats: JSON, JSONL, CSV and NPZ where appropriate.
+
+Reuse existing evidence utilities rather than building another complex evidence-management framework.
+
+Define a mandatory output directory and stable file schemas.
+
+The complete integration run should produce at least:
+
+### `manifest.json`
+
+Source revisions, configuration identities, reference hashes, plant/runtime metadata, run identity, timing mode, resource limits and experiment scope.
+
+### `summary.json`
+
+Run disposition, actual coverage, solver/admission outcomes, tracking metrics, physical observations and limitations.
+
+### `feedback.csv`
+
+Original state estimates with all six channels, validity timestamps, arrival/event times, sequence identity, health and uncertainty where available.
+
+### `truth.csv`
+
+Independent simulator truth with physical timestamps and canonical state/world-pose observations.
+
+Truth availability must not influence normal controller feedback.
+
+### `reference.csv` or equivalent immutable reference files
+
+Exact reference samples, geometry, speed, curvature, validity and identity.
+
+Retain all externally supplied reference revisions used during the run.
+
+### `commands.csv`
+
+Requested native command, validated native command, translated simulator command, actual application disposition and observed physical actuator behavior.
+
+Distinguish instantaneous quantities from interval-average reconstructions.
+
+### `preparations.jsonl`
+
+Every NMPC release, original input snapshot, reference identity, prediction origin, preparation availability, solver status, iterations, residuals, timing and admission result.
+
+### `packets.npz` and `packet_index.json`
+
+Complete original optimized state/input trajectories, timestamps, gains, source identities and relevant feasibility/slack information.
+
+Retain rejected, accepted and pending packet identities.
+
+### `handoffs.jsonl`
+
+Packet offers, acceptance/rejection reasons, active authority, expiry, reserve and urgent/busy-release events.
+
+### `tracking.csv`
+
+Truth versus Planning-reference errors and truth versus active NMPC nominal-trajectory errors.
+
+Retain the distinct definitions.
+
+### `prediction_errors.csv`
+
+Realized future errors relative to original nominal prediction timestamps.
+
+Preserve original packet origins, all six state channels and censoring rules.
+
+Do not substitute later acceptance times or extrapolate beyond recorded truth.
+
+### `timing.csv`
+
+Logical event chronology, host preparation wall/CPU observations, tracker timing, transport overhead and application events.
+
+Distinguish imposed logical availability from actual computational timing.
+
+### `events.jsonl`
+
+Reference updates, lifecycle events, rejected data, invalid inputs, external inhibits, failures and termination.
+
+### `plots/`
+
+Generate a concise standardized set of plots covering:
+
+- Reference, truth and estimated trajectory.
+- All six localization errors.
+- Racing-line tracking errors.
+- Active nominal-trajectory tracking errors.
+- Original prediction errors by channel.
+- Native requested and actual actuator behavior.
+- Speed and steering traces.
+- Tire utilization where physically available.
+- Packet authority and trajectory reserve.
+- NMPC preparation and tracker timing.
+- Clearances where independently available.
+
+Do not fabricate unavailable physical quantities.
+
+For example, if Gym does not expose actual axle tire forces, do not present controller-estimated tire utilization as measured plant tire utilization.
+
+Preserve the original raw evidence so derived metrics can be independently reproduced.
+
+Retain partial evidence on failure.
+
+Bound memory, output growth and per-run resources.
+
+Avoid expensive synchronous full-history serialization at every 10 ms event.
+
+## 16. Validation plan
+
+Perform validation in the smallest scientifically sufficient sequence.
+
+### A. Source and interface verification
+
+Confirm selected controller mathematics, configuration and source preservation.
+
+Verify that no prohibited mathematical changes were introduced.
+
+Test public interface schemas, timestamp admission, reference validation, lifecycle and application reporting.
+
+### B. Deterministic execution tests
+
+Use clearly labeled scripted packets and fake endpoints to verify:
+
+- Genuine 100 Hz state/application chronology.
+- NMPC release and future-availability ordering.
+- Completion before coincident release.
+- Active/pending packet distinction.
+- Busy-release handling.
+- Application identity and duplicate rejection.
+- Missing/stale/reordered feedback.
+- Invalid and expired references.
+- Reference identity preservation across updates.
+- External inhibition and closure.
+
+Scripted results are interface evidence only.
+
+### C. Genuine numerical smoke
+
+Execute a short bounded numerical experiment using the actual selected NMPC, nonlinear predictor and TVLQR with an independent available synthetic plant.
+
+Exercise the complete new public module and genuine 100 Hz interface.
+
+Use the existing conservative Levine reference and an explicit valid initial state.
+
+A single bounded approximately two-second genuine smoke is authorized after independent readiness confirmation.
+
+Do not repeat a successful smoke simply for additional documentation.
+
+### D. Actuator and transport characterization
+
+Where the actual Simulation endpoint is available, execute bounded transport and actuator characterization using known inputs.
+
+Verify command semantics and physical application behavior before attributing tracking results to Control.
+
+### E. Intended architecture in Gym
+
+If actual Gym source, runtime, reference, valid startup and approved simulation motion conditions are available, proceed to a short bounded truth-feedback integration test.
+
+Truth feedback must be explicitly labeled and isolated.
+
+Then perform a matched bounded estimated-feedback experiment.
+
+Retain the same plant, reference, controller and timing conditions wherever possible.
+
+### F. First full-stack demonstration
+
+A single conservative full-lap experiment is conditionally authorized only if:
+
+- The actual target environment is available.
+- Required independent readiness checks pass.
+- The intended controller is genuinely executing.
+- The actuator mapping has been characterized.
+- Reference and initial-state admission pass.
+- The external simulation owner and motion/safety contract are established.
+- The short integrated experiment satisfies its approved validity gates.
+
+Use authentic localization feedback.
+
+Use deterministic logical timing.
+
+Do not require host real-time execution.
+
+Define the exact completion, resource and stopping conditions before dispatch.
+
+Retain all failures and partial observations.
+
+Do not relax validity or physical requirements after observing an unsuccessful run.
+
+Do not automatically retry failed experiments.
+
+If the external environment or approved motion prerequisites are unavailable, stop external numerical execution and deliver the tested integration package with a precise remaining execution procedure.
+
+This does not prevent completion of the standalone implementation deliverables.
+
+## 17. Required integration documentation
+
+Produce the following concise but complete documents.
+
+### APEX Control Integration Contract
+
+The authoritative external API, state/reference/command schemas, timing, application reporting, lifecycle, reference updates, status meanings and responsibilities.
+
+### Physical Simulation Environment Requirements
+
+The minimum scientific plant, sensor, actuator, geometry, clock and truth-evaluation requirements.
+
+Separate mandatory physical consistency from optional future fidelity improvements.
+
+### Simulation Integration Quick Start
+
+Exact installation and launch steps, runtime dependencies, configuration, bridge setup and a complete runnable connection example.
+
+Provide actual commands rather than abstract architecture descriptions.
+
+### AI Implementation Context
+
+A self-contained instruction document that the Simulation team can supply to its AI development tools.
+
+It must explicitly explain:
+
+- What APEX Control already does internally.
+- What the Simulation team must implement.
+- What the Simulation team must not modify.
+- Exact public schemas and event order.
+- Physical assumptions and validity requirements.
+- How to inspect diagnostics.
+- How to recognize and report an incompatibility.
+- The prohibition on reconstructing or replacing internal scientific components.
+- The prohibition on changing controller mathematics to resolve integration difficulties.
+- The requirement to verify AI-generated adaptations against the authoritative contract.
+
+Include at least one complete valid session example and representative invalid-interface examples.
+
+### Results and Evidence Guide
+
+Describe every generated output file, its schema, units, scientific interpretation and associated plotting or analysis procedure.
+
+Explain the distinction between estimation, tracking, prediction and actuator errors.
+
+### Remaining Limitations
+
+Explicitly identify any unsupported reference types, unavailable measurements, runtime restrictions, unresolved physical mappings or external qualification obligations.
+
+Do not conceal limitations behind a successful scripted example.
+
+Produce a polished recipient-facing PDF for the interface and physical-environment contract, alongside editable source documentation.
+
+## 18. Final delivery package
+
+Deliver one self-contained package, tentatively:
+
+`APEX_CONTROL_SIM_READY_V2.tar.gz`
+
+Include:
+
+```text
+APEX_CONTROL_SIM_READY_V2/
+    README.md
+    manifest.json
+    CHECKSUMS.sha256
+
+    control/
+        [exact selected scientific source]
+
+    adapters/
+        reference/
+        feedback/
+        actuator/
+        transport/
+
+    integration/
+        [public API and execution coordinator]
+        [ROS/Gym client]
+
+    configs/
+        [explicit qualified configurations]
+
+    schemas/
+        [machine-readable contracts]
+
+    examples/
+        [working connection examples]
+
+    docs/
+        APEX_Control_Integration_Contract.pdf
+        Physical_Simulation_Requirements.pdf
+        QUICK_START.md
+        AI_IMPLEMENTATION_CONTEXT.md
+        EVIDENCE_GUIDE.md
+        LIMITATIONS.md
+
+    validation/
+        [test reports]
+        [independent review]
+        [numerical evidence]
+```
+
+This directory structure is illustrative.
+
+Reuse the existing packaging infrastructure and repository conventions rather than creating unnecessary duplicate source trees.
+
+The delivered package must contain actual implementation source and runnable integration examples, not only architectural documentation.
+
+Identify any externally required runtime image or source resource explicitly.
+
+Do not describe a source archive as a complete runnable container image if the numerical binaries are not included.
+
+## 19. Engineering workflow
+
+Use one consolidated Codex assignment.
+
+Proceed through:
+
+1. Bounded implementation.
+2. Targeted Engineering Review using fresh context.
+3. Focused Verification.
+4. Conditional authorized numerical integration checks.
+5. Final package and evidence delivery.
+
+Use previously established applicable scientific verification wherever its source identity and integrity remain established.
+
+Do not repeat the complete historical NMPC, physics or timing campaign.
+
+Resolve bounded implementation defects within the authorized integration scope.
+
+If a consequential scientific or supervisory decision is required, stop that portion of the work and report the concrete blocker.
+
+Continue independent deliverable portions where possible.
+
+Do not expand into a general simulation framework or a new Control research program.
+
+## 20. Prohibited scope
+
+Do not:
+
+- Replace the NMPC solver.
+- Retune controller weights.
+- Change prediction horizon or discretization.
+- Redesign TVLQR.
+- Introduce a new vehicle model.
+- Introduce automatic supervisory behavior.
+- Implement obstacle-avoidance decisions inside Control.
+- Merge unaccepted Physics V2, SIRL or computational research candidates.
+- Introduce autonomous frequency/reference selection.
+- Perform physical hardware tests.
+- Claim real-time qualification from deterministic simulation.
+- Modify the Simulation team's original accepted baseline.
+
+Do not implement any of these merely because they would simplify integration.
+
+## 21. Final acceptance criteria and stopping condition
+
+The assignment is complete when:
+
+- The actual selected APEX controller is encapsulated behind the documented public interface.
+- Genuine 100 Hz external feedback/application is implemented and qualified within the supported environment.
+- Internal timing and trajectory authority are correctly coordinated.
+- External references are handled without introducing strategic decision-making.
+- Supported actuator and transport mappings have explicit, scientifically defensible semantics.
+- The recipient does not need to reconstruct the controller internally.
+- Required physical-environment assumptions are documented.
+- The standardized evidence outputs are implemented and demonstrated.
+- The package, documentation, source identities and validation results are reproducible.
+- Remaining external blockers are specifically identified without unsupported claims.
+
+Deliver a concise final report distinguishing:
+
+1. Implemented functionality.
+2. Independently reviewed functionality.
+3. Verified interface behavior.
+4. Genuine numerical experiments.
+5. Actual external Gym/ROS execution, if performed.
+6. Unavailable or untested capabilities.
+7. Exact package and source identities.
+8. Remaining integration obligations.
+
+Stop at `WORK_COMPLETE_PENDING_REVIEW`, with the internal review and Verification evidence attached.
+
+Do not merge into the frozen scientific release or authorize physical deployment.
+
+**The final objective is to make APEX Control a genuinely usable subsystem whose scientific implementation remains under Control ownership, while making external integration straightforward, reproducible and difficult to misunderstand.**

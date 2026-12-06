@@ -1,3 +1,18 @@
+# SIM_READY_V2 - implementation and review checkpoint
+
+Bounded integration WORK on `codex/sim-ready-v2`, based on delivered V1 `840df0c` and frozen
+science `48adbdf`. Public genuine100Hz coordinator, same-track finite/periodic reference adapter,
+exact-native actuator/stdlib AF_UNIX bridge, bounded evidence and recipient contracts are implemented.
+Constant1m/s remains the first benchmark; variable spatial vx is supported without API/science changes.
+Fresh independent review found chronology and boundary defects, corrected before the numerical gate.
+Focused checks and schema/native readiness evidence are tracked in `docs/sim_ready/v2/VALIDATION.md`.
+The one new genuine2s allowance remains UNRUN at this checkpoint; no historical allowance is reused.
+Actual Gym/ROS/AMD64 source/runtime and physical startup/motion prerequisites are absent. No external
+run, lap, promotion, deployment or Simulation-baseline edit is authorized/performed. Continue only the
+current consolidated assignment's review, focused verification, conditional one-shot and packaging.
+
+---
+
 # SIM-READY-V1 — final standalone Control handoff
 
 **SIM_READY_V1_CONTROL_HANDOFF_COMPLETE**
