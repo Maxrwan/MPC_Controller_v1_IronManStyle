@@ -1,3 +1,42 @@
+# SIRL-W2-B0 — advisory acceleration formulation and retained-data diagnosis
+
+**WORK_COMPLETE_PENDING_REVIEW. Design/diagnosis only; zero new controller trials, QP solves,
+plant evaluations or W2 spending.** Reviewed SIRL `107d0b9b4b0e647e3fab18b8066b59bbce9683be`;
+legacy `48adbdf64d492592d15e23c917aca71fa58aa8a5`; Physics V2 candidate
+`2d8697ed5ccb0decc8ec02979328808ae48e1c74`. Branch `codex/sirl-w1`; delivery SHA/URL follows push.
+
+Four retained W2-A full baselines reproduce diagnostic arrays exactly. At high-utilization
+codriver samples, actual-minus-Planning speed means are +0.229191/+0.246738 m/s (original/retained
+lateral geometry), whereas actual-minus-NMPC nominal means are −0.004503/−0.003841 m/s.
+The codriver tracks an already faster optimized nominal trajectory; feedback is small. Reference
+acceleration was identically zero, so no causal response to changing it is identifiable.
+Native force/load decomposition confirms lateral-dominated tire demand. Reconstructed frozen
+preview sampling is explicitly labelled separately from recorded packets and observations.
+
+Both exact sources share byte-identical input-reference cost and tracker, consuming acceleration
+in preview row 10. Proposed source-independent periodic-cubic acceleration overlay preserves
+force/mass semantics and nominal-provider behavior at zero weights. Proposed shadow squared-speed
+proposal/derivative encourages upstream braking while keeping Planning velocity unchanged.
+The negative-only advisory case is distinct from a consistent paired velocity/acceleration case.
+No backend or controller adapter was implemented. V2 parent cache must be validated before a
+separately admitted advisory overlay; never skip its type-gated validation or transfer its certificate.
+
+Report includes minimum implementation, focused test plan, pending numerical parameters/eligibility
+and a proposed legacy-first A/B/C protocol (≤7 new attempts /2400 s), with optional D deferred.
+All require subsequent Primary review/authorization. No allocation is spent or reset by this task.
+W1 stays 1807.435470 s/13 attempts; W2 stays 1123.260858 s/6, all ledger bytes unchanged.
+Original W2-A no-ops, lateral/velocity algorithms, all historical evidence and both frozen sources
+are unchanged. Assessment assertions and source/data/ledger checks pass; focused Ruff/format and
+local-link/whitespace checks accompany delivery. No future backend tests, broad regression,
+Workbench integration, physical estimation, safety work or independent Verification performed.
+
+[Formulation and compatibility report](sirl_w2_b0/WORK.md),
+[exact source inspection](sirl_w2_b0/SOURCE_AUDIT.md),
+[retained diagnosis](sirl_w2_b0/diagnosis.json),
+[plots](sirl_w2_b0/retained_diagnosis.png), [archive index](sirl_w2_b0/evidence.json).
+
+---
+
 # SIRL-W2-A — eligible no-ops; velocity efficacy untested
 
 **WORK_COMPLETE_PENDING_REVIEW.** Numerical implementation

@@ -1,0 +1,31 @@
+{
+  "schema": "apex-sirl-w2b0-retained-diagnosis/1",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "archive": "retained_diagnosis.tar.gz",
+  "bytes": 8330382,
+  "sha256": "321a861f38a408d9df1641a63c720bec17e6676c89bfd8b64011c635fb9e7b54",
+  "indexed_files": 13,
+  "review": "107d0b9b4b0e647e3fab18b8066b59bbce9683be",
+  "legacy": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "physics_v2": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "diagnostic_script_sha256": "09e600e070e8fb4640765f67bf1fceec666bd729f35da2c02ffecf36fc8c7795",
+  "plot_script_sha256": "7d22f20985ba7a9196270877675056f2dbae9ae135468b96140bb1e942fa0782",
+  "diagnostic_output_sha256": "34b6c33a301f7956aa61b65fb59006e38a8910535b4b3f4d4cba57b6056d7139",
+  "original_W2A_indexed_files_unchanged": 138,
+  "ledger_hashes": {
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w1_execution_budget.json": "cf0f80f70e8fec3bd62d83fefb7d25dc3e8083a245ba695f6fa28c747900209c",
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w2_execution_budget.json": "7613373345e566e2b0dca9f071d0c3587e026daebca7403ca3618c52cd5627a2",
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w2_preparation_costs.json": "952b418c36dc44f5c9d08b79805b6b469d216cc912d6af0a9e90a1dede54b983",
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/results/sirl_w2_allocation.json": "e017bdf71bca1bb73778a7347cccfddfbdfd7af4205999fc0e5460c5cf6e6876"
+  },
+  "new_controller_trials": 0,
+  "new_plant_evaluations": 0,
+  "new_QP_solves": 0,
+  "W2_allocation_spent_s": 0,
+  "learning_backend_implemented": false,
+  "compatibility": "Exact-source contract inspection; no V2 runtime integration or controller test",
+  "scope": "Retained measurements and derived arrays; computed feedforward never executed",
+  "validation": "Archive members, sizes and SHA256 reconciled; same-agent checks, not independent Verification",
+  "original_trials": "Original native W2-A archive preserved at ../sirl_w2_a/evidence.json",
+  "independent_verification": false
+}

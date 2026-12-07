@@ -1154,3 +1154,23 @@ no-ops: every utilization >0.8 station failed the retained speed-tracking eligib
 No QP/candidate was evaluated and no eligibility criterion changed. W2 used 1,123.260858 s
 and six attempts, W1 remained unchanged, and all 22 measured host deadline events are retained.
 Defer Workbench integration; velocity efficacy and independent Verification remain unresolved.
+
+
+## ADR-168 — Prepare an advisory acceleration reference contract; implementation deferred
+
+Primary SIRL-W2-B0 redirects longitudinal investigation to the existing soft acceleration-input
+reference while preserving squared-speed and lateral SIRL. Exact legacy and Physics V2 inspection
+shows a shared force/mass channel and objective contract; their prediction/tire physics remain
+separate. The proposed provider-plus-periodic-basis correction changes only the advisory reference.
+Zero weights preserve the selected nominal provider. V2 cache binding/certification remains
+attached to its original parent; a modified overlay must carry separate admission and explicitly
+lack inherited physical-consistency certification. No frozen source is changed or branch merged.
+
+Retained W2-A data place most excess body speed in optimized nominal-versus-Planning tracking;
+constant zero a_ref provides no causal acceleration-reference response evidence. A physically
+informed upstream-braking proposal, new acceleration eligibility rule, separate units/lineage,
+minimum implementation and bounded legacy-first protocol are prepared for review only. No new
+learning backend, QP solve, plant evaluation, controller trial or budget spending occurred.
+All W2-A no-ops/evidence and both historical ledgers remain unchanged. Proposed numerical settings,
+V2 overlay admission and any subsequent implementation/execution require Primary review.
+See the [B0 report](sirl_w2_b0/WORK.md); stop at WORK_COMPLETE_PENDING_REVIEW.
