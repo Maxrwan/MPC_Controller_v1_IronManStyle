@@ -1,0 +1,187 @@
+# PRIMARY APEX — PHYSICS REFINEMENT V2 FINAL ACCEPTANCE AND COMPUTATIONAL TRACK A1
+
+**Decision: ACCEPT SCOPED PHYSICS V2 SCIENCE, AUTHORIZE FREEZE RECORD AND BOUNDED A1 DEVELOPMENT**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Verified scientific source:
+`2d8697ed5ccb0decc8ec02979328808ae48e1c74`
+
+Corrected Engineering Review delivery:
+`6014c1b147c2b318fa23445df9d9bb49be8d775f`
+
+Formal Verification delivery:
+`3ded3eee2ed7ae9ce6eaaa7690b020178291326a`
+
+## 1. Final scientific acceptance
+
+Primary accepts the completed independent Engineering Review and formal Verification dispositions.
+
+ER-01 is resolved. P3 has six urgent releases, comprising two immediate and four deferred.
+
+Accept Physics Refinement V2 as the new scoped synthetic scientific baseline.
+
+Record the exact verified scientific source, parameter registry, configuration identities and retained evidence using the existing RELEASE_IDENTITY.json, EVIDENCE_MANIFEST.json and PROMOTION_PROPOSAL.json.
+
+Retain the selected operating points:
+
+- Conservative: exact validated enriched reference at 5 Hz.
+- Representative gamma-2: geometric reference at 10 Hz.
+- Gamma-2 geometric 5 Hz: feasible lower-computation alternative, with documented tracking and prediction degradation.
+- Gamma-2 enriched P4: blocked/not run; adoption remains inconclusive.
+
+Preserve all original negative, failed and recovered evidence.
+
+Do not retry CACHE or P4.
+
+Do not reopen the completed physics validation campaign.
+
+Do not introduce automatic frequency or reference selection.
+
+## 2. Scientific freeze
+
+Establish the accepted Physics Refinement V2 freeze record, using the existing repository release conventions.
+
+The scientific executable remains exactly `2d8697ed5ccb0decc8ec02979328808ae48e1c74`.
+
+The acceptance record is distinct from the executable source identity.
+
+Preserve the original Performance Synthetic V1 baseline:
+
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`
+
+Do not overwrite, force-update or merge into that historical release.
+
+Do not change operational defaults.
+
+This acceptance covers synthetic scientific correctness and the specifically validated configurations. It does not establish physical SID, real-time performance, swept-body safety, recursive feasibility, formal stability or deployment readiness.
+
+## 3. Begin Computational Track A1
+
+Create an isolated development branch, preferably:
+
+`codex/lightweight-handoff-prediction`
+
+Base its scientific implementation on the exact newly accepted Physics V2 source.
+
+Bind the acceptance and Verification evidence to the new branch without modifying the frozen scientific source.
+
+The initial objective is reducing the computational cost of handoff-state prediction while preserving its causal and physical meaning.
+
+Review the historical Task007D lightweight prediction study, D5 causal review, asynchronous planner specification, current Architecture A implementation and Raspberry Pi preparation-time breakdown.
+
+Reuse the previous research rather than rediscovering it.
+
+## 4. Initial candidate comparison
+
+Implement or recover the smallest applicable versions of:
+
+A — Existing nonlinear Architecture A predictor, unchanged baseline.
+
+B — Active-packet nominal sampling at the intended future handoff time.
+
+C — Active-packet nominal sampling with the previously investigated current-state error correction, including correct wrapped-angle treatment.
+
+Preserve the original preceding-input prediction requirements separately. Sampling a nominal state does not automatically establish the correct preceding actuator input.
+
+Do not introduce a new adaptive predictor, neural network, frequency-selection policy or elaborate hybrid prediction system at this stage.
+
+If a historical lightweight implementation is incompatible with the refined physical formulation, identify and correct only the relevant bounded compatibility issue.
+
+## 5. Preserve scientific isolation
+
+Do not change:
+
+- Accepted V2 vehicle and tire equations.
+- Vehicle parameters.
+- NMPC horizon, discretization or cost.
+- IPOPT options or admission tolerances.
+- TVLQR gain equations.
+- Reference geometry or speed profiles.
+- Authority, continuity, urgent replanning or recovery semantics.
+- Physical and scientific acceptance gates.
+
+Every candidate must use release-known information only.
+
+Prohibit future truth, actual future computation duration, unknown future actuator commands and extrapolation beyond valid packet coverage.
+
+## 6. Proposed experiment design
+
+Prepare matched comparisons at both selected operating points:
+
+- Conservative enriched 5 Hz.
+- Representative gamma-2 geometric 10 Hz.
+
+Use the same reference, initial conditions, plant, controller settings and declared logical handoff timing within each candidate comparison.
+
+Do not allow faster host computation to change the logical availability conditions during the initial scientific comparisons.
+
+Separate:
+
+- Prediction accuracy.
+- Closed-loop tracking and physical behavior.
+- Actual predictor computation cost.
+- Actual complete preparation cost.
+- Imposed logical availability.
+
+Retain the nonlinear predictor as the reference against which alternatives are assessed.
+
+The previous gamma-2 5 Hz alternative may be included in a later targeted comparison if necessary, but do not expand the initial matrix without justification.
+
+## 7. Metrics and decision requirements
+
+Include:
+
+- All six handoff-state prediction error channels.
+- Original future trajectory prediction errors.
+- Lateral, heading and velocity tracking.
+- Preceding-input prediction consistency.
+- Solver iterations and preparation-time distributions.
+- Predictor-specific wall/CPU timing.
+- Trajectory acceptance and reserve.
+- Urgent releases and busy-release events.
+- Physical constraints and tire utilization.
+
+Compare complete matched populations and retain unfavorable cases.
+
+Predeclare meaningful accuracy-versus-computation adoption criteria before numerical execution.
+
+Do not assume that reduced predictor computation guarantees reduced complete preparation time or acceptable tracking.
+
+## 8. Execution authority
+
+Authorize the acceptance/freeze record, source-isolated A1 implementation, applicable software tests and preparation of the bounded numerical protocol.
+
+Use lightweight scratch development for non-driving implementation checks.
+
+Provide the proposed numerical cases, duration, resource ceilings, acceptance criteria and stopping conditions for Primary approval before dispatching a new genuine closed-loop campaign.
+
+Do not repeat completed Physics V2 experiments solely to establish source provenance.
+
+Keep the work proportionate. Do not create another extensive evidence-management framework.
+
+## 9. Parallel integration separation
+
+SIM_READY_V2 corrective and Gym adapter work continues independently on its existing branch.
+
+Do not merge Physics V2 into the ongoing integration assignment automatically.
+
+The accepted physical formulation will be incorporated into the unified Control module through a later explicit consolidation task.
+
+## 10. Deliverables and stopping condition
+
+Deliver:
+
+- Physics V2 acceptance and freeze record.
+- Exact A1 branch and scientific base identities.
+- Lightweight predictor implementation candidates.
+- Focused causal and mathematical checks.
+- Proposed matched comparison protocol.
+- Numerical resource and acceptance proposal.
+- Concise assessment of expected computational savings and remaining risks.
+
+Stop at `A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION`.
+
+No physical deployment, production predictor selection or operational default change is authorized.
+
+**Physics Refinement V2 is accepted within its verified scientific scope. Computational efficiency is now the next development priority.**

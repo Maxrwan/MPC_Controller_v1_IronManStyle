@@ -6,7 +6,18 @@ unrotated/tanh physics. Numerical results are reported under their original
 conditions; failed and censored cases remain with their studies. No historical
 campaign is rerun to populate this index.
 
-Latest final Engineering Review and scoped formal Verification (2026-12-06):
+Latest Primary acceptance and scoped freeze (2026-12-07):
+[authoritative separate acceptance record](acceptance_20261207/primary_acceptance.json),
+[scope and release identity](acceptance_20261207/README.md).
+Scientific source remains exactly2d8697e; reviewed6014c1b and verified3ded3ee records
+remain immutable. Conservative enriched5Hz and representative geometric gamma-2 10Hz
+are accepted within their validated synthetic scopes; gamma-2 geometric5Hz remains
+a feasible alternative. P4 remains blocked/adoption inconclusive. No physics rerun,
+automatic selection, operational-default change or integration merge is implied.
+Isolated A1 implementation/non-driving checks and protocol preparation are separately
+authorized, while a new genuine closed-loop campaign still requires Primary approval.
+
+Previous final Engineering Review and scoped formal Verification (2026-12-06):
 [independent PASS](final_review_20261206/continued_independent/REVIEW.md),
 [formal Verification PASS](verification_20261206/REPORT.md),
 [per-check reuse](verification_20261206/APPLICABILITY.md),

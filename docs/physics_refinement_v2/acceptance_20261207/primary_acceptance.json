@@ -1,0 +1,101 @@
+{
+  "schema": "apex-physics-v2-primary-acceptance/1.0.0",
+  "authority": "Primary APEX",
+  "decision_date": "2026-12-07",
+  "decision": "ACCEPTED_SCOPED_SYNTHETIC_SCIENTIFIC_BASELINE",
+  "scientific_executable": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "corrected_engineering_review_delivery": "6014c1b147c2b318fa23445df9d9bb49be8d775f",
+  "formal_verification_delivery": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+  "acceptance_record_delivery": "Containing Git commit; exact SHA in final handoff and annotated tag",
+  "primary_authorization": {
+    "path": "docs/physics_refinement_v2/acceptance_20261207/PRIMARY_AUTHORIZATION.txt",
+    "sha256": "e443b445eac0e5d63923610ec7c9b277f9f1b95993bb519b3ff3d3150592a70e"
+  },
+  "bound_verification_records": {
+    "RELEASE_IDENTITY.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/RELEASE_IDENTITY.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "dc042c8fd80685b06401ca835f77496cf78c9f212dd7708d5c6a2bed7dec05cb"
+    },
+    "EVIDENCE_MANIFEST.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/EVIDENCE_MANIFEST.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "a9cd81b176f530eb27b42822a1a787ee66c52b5c784834705a82050d7698b9db"
+    },
+    "PROMOTION_PROPOSAL.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/PROMOTION_PROPOSAL.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "269468f218a7b7de1813f447ab5eb7e6dbead93d7c01744bd5579dd573486b38"
+    },
+    "verification_record.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/verification_record.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "50ec889aaddabec2ed793a0d9f81b930acf337e8b7a3aae1078531483e973c89"
+    }
+  },
+  "source_manifest": {
+    "path": "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json",
+    "sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc",
+    "entries": 467
+  },
+  "parameter_registry": {
+    "path": "configs/vehicles/physics_refinement_v2.json",
+    "sha256": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5"
+  },
+  "operating_points": {
+    "conservative": {
+      "planner_hz": 5,
+      "reference": "exact prior reference_final enriched cache",
+      "cache": {
+        "path": "results/physics_refinement_v2/reference_final/cache.json",
+        "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+        "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+        "archive": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+        "archive_sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+        "archive_member": "physics_refinement_v2/reference_final/cache.json"
+      },
+      "evidence_delivery": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+      "adoption": "independently confirmed; scope limited to conservative synthetic configuration"
+    },
+    "representative_gamma2": {
+      "planner_hz": 10,
+      "reference_package": "configs/planning/task007b/gamma_2p000",
+      "reference_kind": "geometric",
+      "selected_case": "P2",
+      "case_executable": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+      "alternative_5Hz": "P3 passes hard gates but quality degradation favors retaining10Hz",
+      "enriched_5Hz": "P4 NOT_RUN_INFEASIBLE; adoption inconclusive"
+    }
+  },
+  "ER01": {
+    "resolved": true,
+    "P3_urgent_releases": 6,
+    "immediate": 2,
+    "deferred": 4
+  },
+  "freeze": {
+    "content_identity_frozen": true,
+    "annotated_tag": "physics-refinement-v2",
+    "tag_target": "Containing acceptance-record commit, following performance-synthetic-v1 convention; executable identity remains2d8697e",
+    "old_baseline": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+    "old_tag": "performance-synthetic-v1",
+    "old_tag_object_unchanged": "76d9eaa65af02efb0263916adc75d5247a0e778f",
+    "historical_record_flags": "Prior proposal/Verification JSON remains immutable and historical; this overlay records subsequent Primary acceptance."
+  },
+  "inherited_evidence": "Exact independently reviewed and formally verified retained observations; no campaign or correctness suite rerun for acceptance.",
+  "scope_limits": [
+    "Synthetic science and specifically validated configurations only; no physical SID.",
+    "No real-time/Pi/WCET, swept-body safety, full-domain robustness, recursive feasibility, formal stability or deployment qualification.",
+    "No automatic reference/frequency selection or operational default change.",
+    "P4 blocked/not run and adoption inconclusive; CACHE/P4 must not be retried.",
+    "Historical negative, failed, recovered and censored evidence retained."
+  ],
+  "A1_authority": {
+    "implementation_and_applicable_software_checks": true,
+    "preferred_branch": "codex/lightweight-handoff-prediction",
+    "scientific_base": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+    "new_genuine_closed_loop_campaign": false,
+    "stop": "A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION",
+    "parallel_integration": "SIM_READY_V2/Gym remains separate; no merge or consolidation authorized"
+  }
+}

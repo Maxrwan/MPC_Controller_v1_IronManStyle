@@ -1251,3 +1251,20 @@ errors, startup inclusion, original timestamps and coverage/censoring. Retain ex
 10%/10% criteria and explicit zero/missing denominator policy. Gate remains closed.
 See [corrective WORK](physics_refinement_v2/final_contract/WORK.md) and the
 [targeted review handoff](physics_refinement_v2/final_contract/REVIEW_HANDOFF.md).
+
+## 2026-12-07 — Primary acceptance of scoped Physics Refinement V2
+
+Primary accepts the independently reviewed and formally verified synthetic source
+2d8697ed5ccb0decc8ec02979328808ae48e1c74. Record subsequent acceptance separately
+from immutable source/proposal/evidence identities, following the existing release
+overlay and annotated acceptance-checkpoint convention. Preserve48adbdf and its
+performance-synthetic-v1 tag. No equation, parameter, default or historical release
+changes. Conservative exact enriched5Hz and representative geometric gamma-2 10Hz
+remain scoped selections; gamma-2 geometric5Hz is a feasible tradeoff, and P4 remains
+blocked/inconclusive. Physical/deployment limitations are retained.
+
+Primary authorizes isolated A1 candidate implementation and focused non-driving
+checks, with numerical comparisons proposed for later approval. No automatic
+frequency/reference selection, production predictor choice, physics rerun or
+SIM_READY_V2/Gym consolidation is authorized. See the
+[acceptance and boundaries](physics_refinement_v2/acceptance_20261207/README.md).

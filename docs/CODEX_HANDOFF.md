@@ -1,4 +1,26 @@
-# PHYSICS-REFINEMENT-V2 — VERIFIED_AWAITING_ACCEPTANCE
+# PHYSICS-REFINEMENT-V2 — Primary accepted scoped synthetic baseline
+
+Primary accepts verified scientific source **2d8697ed5ccb0decc8ec02979328808ae48e1c74**,
+reviewed6014c1b and verified3ded3ee. The separate
+[acceptance/freeze record](physics_refinement_v2/acceptance_20261207/README.md)
+binds the exact source, registry, selected operating points and complete evidence.
+The annotated physics-refinement-v2 acceptance tag leaves performance-synthetic-v1
+and48adbdf immutable. All467 bound scientific files and runtime defaults are unchanged.
+
+Conservative exact enriched5Hz and representative geometric gamma-2 10Hz remain
+selected; gamma-2 geometric5Hz remains a feasible alternative with quality loss.
+P4 remains blocked/not run and adoption inconclusive. No CACHE/P4 or physics rerun.
+No physical SID, real-time/Pi, swept-body, stability or deployment qualification.
+
+Primary now authorizes isolated A1 implementation, applicable non-driving checks and
+a bounded comparison proposal, stopping at A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION.
+No new genuine closed-loop campaign, production predictor selection, operational
+default change or SIM_READY_V2/Gym merge is authorized. A1 will bind this acceptance
+without changing the accepted scientific implementation.
+
+---
+
+# Historical Verification handoff — VERIFIED_AWAITING_ACCEPTANCE
 
 Complete independent Engineering Review PASS covers corrected delivery
 `6014c1b147c2b318fa23445df9d9bb49be8d775f`. Separately authorized scoped formal

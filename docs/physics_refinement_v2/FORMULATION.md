@@ -9,7 +9,9 @@ decision. It changes no equation, measured state, canonical validation or solver
 tolerance. The authorized conservative and representative numerical programs are
 now complete. Final independent review and [scoped formal Verification](verification_20261206/REPORT.md)
 pass on exact scientific source2d8697ed5ccb0decc8ec02979328808ae48e1c74.
-Current status is VERIFIED_AWAITING_ACCEPTANCE, without scientific freeze;
+Primary subsequently [accepted and froze the scoped synthetic reference](acceptance_20261207/README.md)
+on2026-12-07, with the acceptance record distinct from the exact executable source.
+This changes no equation, runtime default or historical release;
 the [original closure results](gamma2_20261205/RESULTS.md) retain their WORK-stage history.
 This document owns the V2 mathematics; historical specifications continue to own
 legacy reproduction. The mission authorization is implemented on a branch from
