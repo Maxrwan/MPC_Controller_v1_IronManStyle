@@ -1147,3 +1147,10 @@ before numerical dispatch. Stronger 10%/25% targets remain descriptive. Candidat
 the parent; no forced slowing or rescue tuning. Controlled offline eligibility does not remove host
 deadline evidence or establish real-time, cumulative learning or physical viability. Engineering
 Review and independent Verification remain separate gates.
+
+The authorized numerical campaign at `1b7256d9a3d088387d6d03d25b0d0dad7195c5e7`
+completed both health pilots and repeated full baselines. Both velocity arms returned eligible
+no-ops: every utilization >0.8 station failed the retained speed-tracking eligibility check.
+No QP/candidate was evaluated and no eligibility criterion changed. W2 used 1,123.260858 s
+and six attempts, W1 remained unchanged, and all 22 measured host deadline events are retained.
+Defer Workbench integration; velocity efficacy and independent Verification remain unresolved.

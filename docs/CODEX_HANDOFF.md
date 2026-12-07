@@ -1,23 +1,40 @@
-# SIRL-W2-A — implementation gate ready; numerical WORK in progress
+# SIRL-W2-A — eligible no-ops; velocity efficacy untested
 
-Primary SIRL-W2-A authorizes one fixed lower-friction scenario and conditional numerical
-progression from reviewed `4b5d057c9c791a1d617eaeeeef64c5b6311f4571`. Scientific runtime
-remains `48adbdf64d492592d15e23c917aca71fa58aa8a5`; branch `codex/sirl-w1`, isolated
-worktree `sirl-w2-a`. The independently active `codex/sim-ready-v2` checkout is preserved.
+**WORK_COMPLETE_PENDING_REVIEW.** Numerical implementation
+`1b7256d9a3d088387d6d03d25b0d0dad7195c5e7` on `codex/sirl-w1`; reviewed W2 delivery
+`4b5d057c9c791a1d617eaeeeef64c5b6311f4571`; frozen controller/model/loader
+`48adbdf64d492592d15e23c917aca71fa58aa8a5`. Delivery SHA/URL follows after push.
+The independently active `codex/sim-ready-v2` checkout is preserved.
 
-Implemented source-independent validated complete-lap observations, strict synthetic authority,
-admitted-reference execution through the actual controller, independent per-geometry progression
-and separate repository-shared W2 accounting. Lateral learning and the velocity QP are unchanged.
-80 focused software checks pass (274.01 s); an appended uniform-control admission check passes
-(49.08 s), inheriting those exact unchanged implementation/prior-test bytes by hash. Controller
-construction, vehicle stepping and simulator runs were denied. Earlier 79-pass development
-gate is retained. Scoped Ruff and whitespace checks pass; both geometries statically admit.
+Implemented validated source-independent complete-lap observations and a narrow admitted-package
+execution route through the actual frozen controller. Preserved synthetic authority and unchanged
+lateral learner/velocity QP. Prospective protocol frozen before dispatch; plant mu 0.25, nominal
+mu 1.0, nominal stiffnesses, unchanged gamma-1 speed and controlled timing composition.
 
-The [prospective protocol](sirl_w2_a/PROTOCOL.md) is frozen before dispatch. W2 allocation is
-3,600 s / 14 attempts; no numerical run has occurred at this implementation checkpoint.
-W1 ledger remains byte-identical at 1,807.435470 s / 13 attempts. Numerical results will be
-recorded separately under `results/sirl_w2_a`; actual velocity efficacy remains untested.
-No Workbench, production controller/model, physical deployment or independent Verification work.
+Both health pilots and two complete baselines per geometry pass controlled offline gates.
+A RMS 6.914273 mm, B retained lateral RMS 3.229396 mm; actual laps 59.571812/59.569683 s.
+Repeated spatial error, utilization and velocity are identical at numerical resolution.
+Utilization exceeds 0.8 at 19 A/17 B stations, but all fail retained ±5% speed tracking
+(about 7.4–31.5% overspeed). Both C velocity-only and D combined return **eligible no-ops**;
+no QP, learned candidate or uniform duplicate lap was dispatched. All velocity weights stay zero;
+original/retained lateral references preserved. No velocity-benefit or convergence claim.
+
+80 focused checks plus one appended uniform-admission check pass, with controller/physics
+execution denied and exact prior-test/source applicability established. Scoped Ruff/format and
+whitespace checks pass. Same-agent post-run reconciliation covers 102,206 states/segments,
+51,102 applications, 5,112 plans, source/reference authority and 330 unchanged historical files.
+Broad regression and independent Verification remain deferred.
+
+W2 total 1,123.260858/3,600 s and 6/14 attempts, including 21.129532 s static preparation;
+remaining 2,476.739142 s/8 attempts unspent. W1 remains byte-identical at 1,807.435470 s/13.
+Preserved 9 host codriver +13 planner deadline events: observed real-time compliance failed.
+No model-domain/solver/fallback/boundary/resource failure or rescue tuning. Native SINGLE observed.
+
+Recommend **deferring Workbench integration**: velocity efficacy remains untested under the
+retained eligibility rule. No production/frozen source, Workbench, physical deployment or
+independent Verification changes. Review [WORK](sirl_w2_a/WORK.md),
+[protocol](sirl_w2_a/PROTOCOL.md), [machine results](sirl_w2_a/results_summary.json),
+[weights/lineage](sirl_w2_a/weights_and_lineage.json), [archive](sirl_w2_a/evidence.json).
 
 ---
 

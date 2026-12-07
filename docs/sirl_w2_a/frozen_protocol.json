@@ -1,0 +1,82 @@
+{
+  "authority": "PRIMARY-APEX-SIRL-W2-A-3600s-14-attempts",
+  "review": "4b5d057c9c791a1d617eaeeeef64c5b6311f4571",
+  "controller_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "protocol": {
+    "pilot_start_m": 8.0,
+    "pilot_window_m": [
+      18.0,
+      31.0
+    ],
+    "pilot_exit_m": 35.0,
+    "pilot_duration_s": 18.0,
+    "full_duration_s": 160.0,
+    "measurement_floor_m": 0.0001,
+    "repeatability_m": 0.0001,
+    "utilization_repeatability": 0.03,
+    "utilization_improvement_floor": 0.005,
+    "seam_limit_m": 0.001,
+    "maximum_slack_m": 1e-06,
+    "peak_fraction": 0.05,
+    "clearance_loss_m": 0.005,
+    "activity_fraction": 0.1,
+    "timing_fraction": 0.25,
+    "lap_penalty_fraction": 0.05,
+    "utilization_peak_increase": 0.01,
+    "near_saturation_increase_s": 0.01,
+    "matched_lap_fraction": 0.01,
+    "numerical_wall_s": 3600.0,
+    "maximum_trials": 14,
+    "trial_wall_s": 900.0,
+    "trial_cpu_s": 720,
+    "rss_bytes": 805306368,
+    "trial_output_bytes": 268435456,
+    "total_output_bytes": 4294967296,
+    "assessment_mode": "controlled_offline_w1_b"
+  },
+  "velocity_config": {
+    "knot_spacing_m": 0.5,
+    "evaluation_spacing_m": 0.1,
+    "eta": 0.01,
+    "gain": 0.25,
+    "increment_m2ps2": 0.25,
+    "export_reserve_m2ps2": 2e-05,
+    "minimum_speed_mps": 0.5,
+    "certificate_spacing_m": 0.05,
+    "export_speed_error_mps": 1e-06,
+    "export_z_derivative_error_mps2": 1e-08,
+    "export_acceleration_reserve_mps2": 1e-06,
+    "export_min_knot_separation_m": 1e-07,
+    "numerical_tolerance": 2e-08
+  },
+  "scenario": {
+    "controller_mu": 1.0,
+    "plant_mu": 0.25,
+    "front_stiffness_Nprad": 45,
+    "rear_stiffness_Nprad": 45
+  },
+  "high_demand_region": "baseline trigger mask frozen before candidate",
+  "single_update_scoring": "min baseline RMS/P95 minus max candidate RMS/P95",
+  "stronger_targets_descriptive_only": {
+    "RMS": 0.1,
+    "utilization": 0.1,
+    "trigger_stations": 0.25
+  },
+  "failure_isolation": "per geometry/arm except source, allocation or chronology authority failure",
+  "order": [
+    "A_health",
+    "B_health",
+    "A_baseline_pair",
+    "B_baseline_pair",
+    "C_velocity_pair",
+    "D_combined_pair",
+    "U_C_pair",
+    "U_D_pair"
+  ],
+  "partial_lap_learning": false,
+  "maximum_velocity_updates_per_geometry": 1,
+  "uniform_control": "Separate branch from same-geometry baseline; not a learned update; original ceiling and physical restrictions, 5% predicted penalty; per-update 0.25 limit applies to learned profiles only",
+  "budget_accounting": "controller supervisor wall plus production reference preparation; software checks excluded",
+  "throughput_gate": "Before baselines allow 2 per healthy geometry plus one candidate pair; before candidate/control require remaining two-trial forecast; C then D priority; controls after both learning arms",
+  "repeatability": "error RMS <=0.1 mm; candidate utilization difference <=0.03 within frozen baseline mask"
+}
