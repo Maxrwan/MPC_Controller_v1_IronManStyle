@@ -1,0 +1,309 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "execution_authorized": false,
+  "authorization_required": "Primary approval of exact reviewed A1 revision, cases, durations, resources, metrics and criteria before dispatch",
+  "source_identity": "docs/computation/a1/source_identity.json",
+  "protocol": "docs/computation/a1/PROTOCOL.md",
+  "methods": [
+    "A",
+    "B",
+    "C"
+  ],
+  "cases": [
+    {
+      "id": "CE5-A",
+      "point": "CE5",
+      "method": "A",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    },
+    {
+      "id": "CE5-B",
+      "point": "CE5",
+      "method": "B",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    },
+    {
+      "id": "CE5-C",
+      "point": "CE5",
+      "method": "C",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    },
+    {
+      "id": "G2G10-A",
+      "point": "G2G10",
+      "method": "A",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    },
+    {
+      "id": "G2G10-B",
+      "point": "G2G10",
+      "method": "B",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    },
+    {
+      "id": "G2G10-C",
+      "point": "G2G10",
+      "method": "C",
+      "completion": "two reconciled seam crossings",
+      "max_preparations": 2000
+    }
+  ],
+  "points": {
+    "CE5": {
+      "reference": "exact retained conservative reference_final",
+      "planner_hz": 5,
+      "initial": {
+        "state_order": [
+          "vx",
+          "vy",
+          "r",
+          "e_psi",
+          "s_abs",
+          "e_y"
+        ],
+        "state_units": [
+          "m/s",
+          "m/s",
+          "rad/s",
+          "rad",
+          "m",
+          "m"
+        ],
+        "state": [
+          2.63476525459,
+          0.0,
+          0.5565047719611866,
+          -0.09678921322589984,
+          0.0,
+          -0.0815680079953
+        ],
+        "previous_control": [
+          0.0,
+          0.0
+        ],
+        "progress_m": 0.0,
+        "source": "unchanged conservative Planning geometric reference sampled at s_abs=0; shared across all prepared cases",
+        "id": "3a893fdbf30683de58b24285f65cda22cd49c813acdd73a049e646ba89843adf"
+      },
+      "delay_s": [
+        0.06
+      ],
+      "tracker_delay_s": 0,
+      "physical_ceiling_s": 150,
+      "wall_ceiling_s": 900,
+      "scientific_slack_m": 1e-05,
+      "cache": {
+        "path": "results/physics_refinement_v2/reference_final/cache.json",
+        "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+        "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+        "archive": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+        "archive_sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+        "archive_member": "physics_refinement_v2/reference_final/cache.json"
+      }
+    },
+    "G2G10": {
+      "reference": "accepted geometric configs/planning/task007b/gamma_2p000",
+      "planner_hz": 10,
+      "initial": {
+        "state_order": [
+          "vx",
+          "vy",
+          "r",
+          "e_psi",
+          "s_abs",
+          "e_y"
+        ],
+        "state_units": [
+          "m/s",
+          "m/s",
+          "rad/s",
+          "rad",
+          "m",
+          "m"
+        ],
+        "state": [
+          5.26953050918,
+          0.0,
+          1.1130095439223733,
+          -0.09678921322589984,
+          0.0,
+          -0.0815680079953
+        ],
+        "previous_control": [
+          0.0,
+          0.0
+        ],
+        "source": "unchanged Performance Synthetic V1 gamma_2p000 Planning geometric state at s_abs=0; common across all laws/references",
+        "id": "dc47ced1cb8e6b01537b893877c33f89170317dc325b59f654420591a0160659"
+      },
+      "delay_s": [
+        0.035,
+        0.055,
+        0.045,
+        0.025
+      ],
+      "tracker_delay_s": 0.005,
+      "physical_ceiling_s": 80,
+      "wall_ceiling_s": 600,
+      "scientific_slack_m": 1e-06,
+      "planning_files": {
+        "configs/planning/task007b/gamma_2p000/planning_manifest.json": "5e7bccf1a300fb6737fc6b6b6e0c9aa921c110b11ffc5762a73f57f830a8660c",
+        "configs/planning/task007b/gamma_2p000/planning_reference.csv": "6206e18ce3cb105d58d0923564336e28c00ec44aee3fd8a06ff7a37bcf84e2df",
+        "configs/planning/task007b/gamma_2p000/planning_validation.json": "279582d2dcf37fdf4008ddc7f926109ef3d730a0e64c188d7003755d08871fa7",
+        "configs/planning/task007b/gamma_2p000/speed_polynomial.json": "f335e78fc6c735c952f49078077a573ee989dd2be71497e90451e34a79f2c7ea",
+        "configs/planning/task007b/gamma_2p000/track_source.json": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55"
+      }
+    }
+  },
+  "controller": {
+    "source": "accepted V2 unchanged",
+    "horizon": 8,
+    "prediction_dt_s": 0.1,
+    "rk4_substeps": 4,
+    "plant_dt_s": 0.005,
+    "tracker_dt_s": 0.01,
+    "committed_prefix_prediction": false,
+    "strict_model_handoffs": true,
+    "rolling_delay": {
+      "initial_s": 0.017,
+      "window": 10,
+      "maximum_s": 0.3
+    },
+    "logical_availability": "injected/replayed by release index; never actual future wall duration",
+    "scheduler": "original variable availability/authority/continuity/urgent/recovery; no fixed handoff"
+  },
+  "paired_replay": {
+    "population": "every recurring release from all six cases; each source case separately; startup forecast excluded",
+    "passes": 1,
+    "methods": [
+      "A",
+      "B",
+      "C"
+    ],
+    "maximum_forecasts": 36000,
+    "wall_ceiling_s": 1200,
+    "no_optimizer_or_plant_propagation": true,
+    "truth": "original recorded state interpolation <=5ms brackets; wrapped heading; phase-aware applied-input events; no extrapolation; contaminated continuations retained in primary realized scores"
+  },
+  "metrics": {
+    "state_order": [
+      "vx",
+      "vy",
+      "r",
+      "e_psi",
+      "s_abs",
+      "e_y"
+    ],
+    "state_units": [
+      "m/s",
+      "m/s",
+      "rad/s",
+      "rad",
+      "m",
+      "m"
+    ],
+    "handoff_residual": "forecast minus actual at release+causal delay estimate; heading wrapped",
+    "preceding_input": [
+      "delta [rad]",
+      "a_cmd [m/s^2]"
+    ],
+    "tracking": [
+      "ey",
+      "wrapped heading",
+      "vx"
+    ],
+    "trajectory_prediction": "Task007C accepted original node4 lateral RMS at original origin+0.4 s; actual minus nominal; accepted startup plan0 included; all6 errors reported",
+    "cost": "predictor including both capture layers, copies, input preview and validation; full prep including NLP/admission/gains; wall and CPU separate from evidence and injected delay",
+    "event_metrics": [
+      "acceptance",
+      "reserve",
+      "continuity",
+      "urgent immediate/deferred",
+      "busy triggers",
+      "skipped planner opportunities",
+      "tracker/actuator misses"
+    ],
+    "physical": [
+      "constraints",
+      "center clearance",
+      "stage/node slack",
+      "domain",
+      "tire utilization"
+    ]
+  },
+  "adoption": {
+    "scope": "proposal; requires every rule at both points, whole native run and subsequent lap, every source-case paired replay stratum; no production selection",
+    "min_predictor_mean_wall_and_cpu_improvement": 0.25,
+    "min_complete_preparation_mean_wall_and_cpu_improvement": 0.05,
+    "max_predictor_and_preparation_p95_degradation": 0.1,
+    "max_each_six_state_rms_and_both_input_rms_degradation": 0.1,
+    "max_each_tracking_rms_and_selected_prediction_rms_and_mean_iterations_degradation": 0.1,
+    "min_margin_fraction_of_positive_A": 0.9,
+    "no_additional": [
+      "rejection",
+      "fallback",
+      "exhaustion",
+      "tracker/actuator miss",
+      "urgent release",
+      "busy trigger"
+    ],
+    "minimum_handoff_truth_coverage": 0.99,
+    "maximum_step4_eligible_fraction_difference": 0.05,
+    "maximum_normalized_spatial_bin_fraction_difference": 0.05,
+    "spatial_bins_per_lap": 8,
+    "no_missing_spatial_bins": true,
+    "minimum_p95_count": 20,
+    "zero_zero": "no change and no improvement",
+    "zero_positive": "degradation fails",
+    "missing_nonfinite_incomparable_or_insufficient": "INCONCLUSIVE; hard gate failure is REJECTED",
+    "threshold_changes": "Primary before outcome data only",
+    "enrichment_policy": "existing historical10% improvement in one of3 with <=10% deterioration in other2 unchanged; no new reference adoption decision"
+  },
+  "resources": {
+    "aggregate_bytes": 3221225472,
+    "journal_bytes": 536870912,
+    "minimum_free_bytes": 1073741824,
+    "dispatch_free_reservation_bytes": 8589934592,
+    "max_cases": 6,
+    "max_total_preparations": 12000,
+    "max_total_wall_s": 5700,
+    "worker_walls_include_cleanup": true,
+    "cap_includes": "all new A1 raw/partial/log/temporary/export/archive files",
+    "preflight": "all-worktree guards, process exclusion, disk checks, native SINGLE readback; serial fresh workers",
+    "no_retry": true
+  },
+  "resource_projection": {
+    "method": "linear scaling of retained full raw case bytes to physical ceilings, three per point;100% extra allowance inclusive of additional recording/export/archive",
+    "E5": {
+      "bytes": 78307604,
+      "duration_s": 59.655,
+      "source": "docs/physics_refinement_v2/gamma2_20261205/resource_assessment.json"
+    },
+    "P2": {
+      "bytes": 126154590,
+      "duration_s": 62.365,
+      "archive": "docs/physics_refinement_v2/gamma2_20261205/numerical_evidence.tar.gz",
+      "archive_sha256": "00a803d2ef3623b350b4a64e53a9338bb4c3610f80f67eb2b86fb1685d02704a"
+    },
+    "base_bytes": 1076185842.8568292,
+    "with_allowance_bytes": 2152371685.7136583,
+    "below_proposed_cap": true,
+    "authorization": "new proposed limit; old gamma2-only resource amendment not reused"
+  },
+  "stop_policy": "PROTOCOL.md: immediate scientific stops, durable partial evidence, no retry, A failure blocks B/C at that point; shared provenance/science issue stops all",
+  "not_authorized": [
+    "numerical dispatch",
+    "reference regeneration",
+    "CACHE/P4",
+    "gamma2 5Hz expansion",
+    "hardware",
+    "GUI deployment",
+    "production predictor selection",
+    "SIM_READY_V2 merge"
+  ]
+}

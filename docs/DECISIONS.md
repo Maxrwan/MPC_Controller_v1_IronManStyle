@@ -1268,3 +1268,17 @@ checks, with numerical comparisons proposed for later approval. No automatic
 frequency/reference selection, production predictor choice, physics rerun or
 SIM_READY_V2/Gym consolidation is authorized. See the
 [acceptance and boundaries](physics_refinement_v2/acceptance_20261207/README.md).
+
+## 2026-12-07 — Isolated A1 state prediction candidates
+
+Recover only nominal sampling and constant six-channel release-error correction
+through the existing experimental predictor/release-observer seams. Inject the
+accepted V2 symbolic model explicitly, since historical lightweight code constructs
+the older tire formulation. Keep nonlinear A's actual previous-input value and
+legacy API unchanged; do not enable committed-prefix mode to repair the baseline.
+Estimate B/C preceding applied input separately with release-known pending work
+and existing actuator/feedback laws. Snapshot/timer costs belong to computation;
+evidence recording remains distinct. No accepted implementation, scheduler,
+authority or default changes. No adaptive/P1b candidate, new campaign or integration
+merge is authorized. The [six-case proposal](computation/a1/PROTOCOL.md) requires
+Primary numerical authorization before execution, with no production selection.

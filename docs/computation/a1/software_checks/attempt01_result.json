@@ -1,0 +1,19 @@
+{
+  "kind": "non-driving software checks only",
+  "base_revision": "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0",
+  "python": "3.12.14",
+  "files_sha256": {
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "tests/unit/test_a1_prediction.py": "d8d5038c56bfbe35e2b613cb1bba0da3a862a96b0e09131a0d30dc0aa67c9880",
+    "tests/conftest.py": "33f0ce8f7ddf2645c3fccac0da666c07a6a81e4185b5793324f160a057d5efe4",
+    "pyproject.toml": "c8ea69a3a486c9794b6cf88ac26566211c6f1bb7b7286d86dbaa36a191353d41",
+    "configs/vehicles/physics_refinement_v2.json": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5"
+  },
+  "command": "VECLIB_MAXIMUM_THREADS=1 PYTHONPATH=.:scripts:src <workspace-python> /private/tmp/a1_software_check_20261207.py",
+  "pytest_args": [
+    "-q",
+    "tests/unit/test_a1_prediction.py"
+  ],
+  "error": "PermissionError(1, 'Operation not permitted (originated from sysctl() malloc 1/3)')",
+  "exit_code": 1
+}

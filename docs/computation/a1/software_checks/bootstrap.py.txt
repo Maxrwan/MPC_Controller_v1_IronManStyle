@@ -1,0 +1,26 @@
+import hashlib
+import json
+import platform
+import subprocess
+from pathlib import Path
+
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+
+root = Path.cwd()
+out = root / 'results/computational_a1/software_20261207_02'
+paths = ['experiments/a1/predictors.py', 'tests/unit/test_a1_prediction.py', 'tests/conftest.py', 'pyproject.toml', 'configs/vehicles/physics_refinement_v2.json']
+record = {'kind': 'non-driving software checks only', 'base_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), 'python': platform.python_version(), 'files_sha256': {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in paths}, 'command': 'VECLIB_MAXIMUM_THREADS=1 PYTHONPATH=.:scripts:src <workspace-python> /private/tmp/a1_software_check_20261207.py', 'pytest_args': ['-q', 'tests/unit/test_a1_prediction.py']}
+try:
+    record['preflight'] = preflight(root)
+    record['native'] = configure_accelerate(1)
+    (out / 'invocation.json').write_text(json.dumps(record, indent=2) + '\n')
+    import numpy, casadi, pytest
+    record['versions'] = {'numpy': numpy.__version__, 'casadi': casadi.__version__, 'pytest': pytest.__version__}
+    record['exit_code'] = pytest.main(record['pytest_args'])
+except BaseException as error:
+    record['error'] = repr(error)
+    record['exit_code'] = 1
+finally:
+    (out / 'result.json').write_text(json.dumps(record, indent=2) + '\n')
+raise SystemExit(record['exit_code'])

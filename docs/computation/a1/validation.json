@@ -1,0 +1,95 @@
+{
+  "status": "A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION",
+  "stage": "WORK checks only; independent review/formal Verification of A1 not claimed",
+  "execution_authorized": false,
+  "base_revision": "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0",
+  "delivery_revision": "Containing Git commit; exact SHA/URL supplied in final handoff",
+  "accepted_scientific_source": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "unchanged_accepted_bindings": 467,
+  "bound_verification_records_unchanged": true,
+  "historical_tag_unchanged": true,
+  "acceptance_tag_unchanged": true,
+  "retained_archives_sha256": {
+    "docs/physics_refinement_v2/retained_evidence.tar.gz": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+    "docs/physics_refinement_v2/execution_20261204/numerical_evidence.tar.gz": "532598538c3a96469a5751efec2e2cc17edad0a2de04442556e76ebaf33b1c24",
+    "docs/physics_refinement_v2/final_contract/evidence.tar.gz": "d881f129eb8183ab28fcf4f912a4441a9df601e6d049117bf809492b9d7e9f22",
+    "docs/physics_refinement_v2/corrective/evidence.tar.gz": "6344a4dc55d6bb89feecddbd5a6bc7ca6bc3105c24e3e36f38b304cc34778f22",
+    "docs/physics_refinement_v2/recovery_20261205/continuation_evidence.tar.gz": "8821468076226c8f93b78b1a5da08673292bba0b6ea4394a4c3cf75ea44ac9bd",
+    "docs/physics_refinement_v2/verification_20261206/supporting_evidence.tar.gz": "fafdcbe5086c7098ca549d6da53d1be02106aab951698ebebcbfd4269334e552",
+    "docs/physics_refinement_v2/gamma2_20261205/numerical_evidence.tar.gz": "00a803d2ef3623b350b4a64e53a9338bb4c3610f80f67eb2b86fb1685d02704a"
+  },
+  "tests": {
+    "command": "VECLIB_MAXIMUM_THREADS=1 PYTHONPATH=.:scripts:src <workspace-python> /private/tmp/a1_software_check_20261207.py",
+    "selection": "-q tests/unit/test_a1_prediction.py",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "log": "docs/computation/a1/software_checks/attempt02_pytest.log",
+    "manifest": "docs/computation/a1/software_checks/attempt02_result.json",
+    "native": {
+      "requested_ceiling": 1,
+      "set_status": 0,
+      "blas_threading_mode": 1,
+      "mode_name": "single",
+      "exact_active_thread_count_available": false
+    },
+    "preflight_passed": true,
+    "first_attempt": "sandbox process inventory denied before tests; preserved attempt01 result; successful attempt02 obtained read-only inventory access",
+    "scope": "no solver, reference generation, plant step or runner execution; existing symbolic A predictor evaluated for software identity only",
+    "timing_not_a_benchmark": true
+  },
+  "checks": {
+    "ruff": "pass for experiments and new test",
+    "format": "pass;4 Python files",
+    "diff_check": "pass",
+    "json_parse": "pass",
+    "local_links_checked": 9,
+    "initial_states_match_prior_contracts": true,
+    "reference_files_match": true,
+    "legacy_scientific_tree_unchanged": true,
+    "changed_paths_within_allowlist": true
+  },
+  "applicability": {
+    "accepted_V2": "inherited unchanged467-member source/config/test manifest and original independent review/Verification, no repeat experiments",
+    "new_A1": "only focused non-driving WORK tests; no closed-loop/adoption/compute/hardware result",
+    "unexecuted": [
+      "six proposed cases",
+      "paired replay cost/accuracy analysis",
+      "A1 independent Engineering Review",
+      "formal A1 Verification",
+      "hardware/GUI/production deployment"
+    ]
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "casadi": "3.8.1",
+    "pytest": "9.1.1",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "storage_observation": {
+    "free_bytes": 9507311616,
+    "proposed_dispatch_reservation_bytes": 8589934592,
+    "reservation_currently_satisfied": true,
+    "meaning": "point observation for proposal, no dispatch authorization or physical reservation"
+  },
+  "work_files_sha256": {
+    "docs/CODEX_HANDOFF.md": "09cca502c491384104f6187e7d7fd41fe7f11d5e376919a54a47d08a85849d00",
+    "docs/DECISIONS.md": "491be94f26ba3374c1194c044ff587d6872879a9e3bd9517048d34a1e4ba5e28",
+    "docs/computation/a1/PROTOCOL.md": "4b7e4cc3d60b18886c9296ad1fe821efdfa1e8c7a3bae1532fca9cdb2c0205d6",
+    "docs/computation/a1/README.md": "333ffb5ea81b6d3a133324bf5daf6958b34eea366cc12a97459021eb61d382b2",
+    "docs/computation/a1/execution_proposal.json": "d9022b38c5b912edfbcbba7b2beb9cce5ea9da04b80a79c3d60f159e3f1ab88f",
+    "docs/computation/a1/software_checks/attempt01_pytest.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/computation/a1/software_checks/attempt01_result.json": "b6cab13b0cc7557d424fc655b971fedeb5e3c40b6a3187eb5d66fddb89b1796f",
+    "docs/computation/a1/software_checks/attempt02_invocation.json": "8a08d3928838ec5e8e686d96303203c330766c604293a9e481d0f0bad3bb3781",
+    "docs/computation/a1/software_checks/attempt02_pytest.log": "fb9421a174475092e96a3e59ca570ee0e27c12539baa038b6b5715a0fb42557b",
+    "docs/computation/a1/software_checks/attempt02_result.json": "ee08e775c535d0a08f7187781186992b8a3ef85eaac9ba6741b07350ec0ab4f6",
+    "docs/computation/a1/software_checks/bootstrap.py.txt": "15474b4a917c7c297fdbb86e88fc97003e6eb3d45efd4d9c92da0163eadb51e4",
+    "docs/computation/a1/source_identity.json": "05606d323c41d54129e12caa64b42c85b5f42b2a70ea51e5f288ecf6687c237e",
+    "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
+    "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "tests/unit/test_a1_prediction.py": "d8d5038c56bfbe35e2b613cb1bba0da3a862a96b0e09131a0d30dc0aa67c9880"
+  }
+}

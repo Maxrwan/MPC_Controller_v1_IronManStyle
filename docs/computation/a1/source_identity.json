@@ -1,0 +1,100 @@
+{
+  "status": "A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION",
+  "execution_authorized": false,
+  "branch": "codex/lightweight-handoff-prediction",
+  "scientific_executable": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "acceptance_checkpoint": "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0",
+  "engineering_review": "6014c1b147c2b318fa23445df9d9bb49be8d775f",
+  "formal_verification": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+  "acceptance_record": {
+    "path": "docs/physics_refinement_v2/acceptance_20261207/primary_acceptance.json",
+    "sha256": "64e04cd3c41177283ea881fff7b79ed514339f23ba0a115cd497dc7bbfa3c70c"
+  },
+  "acceptance_tag": {
+    "name": "physics-refinement-v2",
+    "object": "6cda06648c240cd869eb7c0a7c09501713c75110",
+    "peeled": "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0",
+    "meaning": "separate acceptance checkpoint, not scientific executable"
+  },
+  "historical_v1_tag": {
+    "name": "performance-synthetic-v1",
+    "object": "76d9eaa65af02efb0263916adc75d5247a0e778f",
+    "peeled": "48adbdf64d492592d15e23c917aca71fa58aa8a5"
+  },
+  "accepted_source_manifest": {
+    "path": "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json",
+    "sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc",
+    "members": 467,
+    "unchanged": true
+  },
+  "bound_verification_records": {
+    "RELEASE_IDENTITY.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/RELEASE_IDENTITY.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "dc042c8fd80685b06401ca835f77496cf78c9f212dd7708d5c6a2bed7dec05cb"
+    },
+    "EVIDENCE_MANIFEST.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/EVIDENCE_MANIFEST.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "a9cd81b176f530eb27b42822a1a787ee66c52b5c784834705a82050d7698b9db"
+    },
+    "PROMOTION_PROPOSAL.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/PROMOTION_PROPOSAL.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "269468f218a7b7de1813f447ab5eb7e6dbead93d7c01744bd5579dd573486b38"
+    },
+    "verification_record.json": {
+      "path": "docs/physics_refinement_v2/verification_20261206/verification_record.json",
+      "revision": "3ded3eee2ed7ae9ce6eaaa7690b020178291326a",
+      "sha256": "50ec889aaddabec2ed793a0d9f81b930acf337e8b7a3aae1078531483e973c89"
+    }
+  },
+  "parameter_registry": {
+    "path": "configs/vehicles/physics_refinement_v2.json",
+    "sha256": "80781f3482b21952a4624820feeca8b9a51f9b2552adf8f551cd96440f592fb5"
+  },
+  "operating_points": {
+    "conservative": {
+      "planner_hz": 5,
+      "reference": "exact prior reference_final enriched cache",
+      "cache": {
+        "path": "results/physics_refinement_v2/reference_final/cache.json",
+        "file_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+        "payload_sha256": "062591e3daca43ee9a1aba39bb8359f9d6b7914a5323102cb37c7b6c45421d5f",
+        "archive": "docs/physics_refinement_v2/retained_evidence.tar.gz",
+        "archive_sha256": "4066eaf6d5c21707210387bc66c8ae994aef95c6d4aa57dd444d4114f750c5f3",
+        "archive_member": "physics_refinement_v2/reference_final/cache.json"
+      },
+      "evidence_delivery": "c19d98c01c90ee5b16cc8e41d2c82b4addd56001",
+      "adoption": "independently confirmed; scope limited to conservative synthetic configuration"
+    },
+    "representative_gamma2": {
+      "planner_hz": 10,
+      "reference_package": "configs/planning/task007b/gamma_2p000",
+      "reference_kind": "geometric",
+      "selected_case": "P2",
+      "case_executable": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+      "alternative_5Hz": "P3 passes hard gates but quality degradation favors retaining10Hz",
+      "enriched_5Hz": "P4 NOT_RUN_INFEASIBLE; adoption inconclusive"
+    }
+  },
+  "reviewed_historical_sources": {
+    "docs/TASK007D_LIGHTWEIGHT_PREDICTION_STUDY.md": "f1fcf052acbc2c5002ee8d2733d1c4881aa68c1fabe6307704d22575f187a440",
+    "docs/TASK007D_D5_CAUSAL_REVIEW.md": "bd61dbb4612f91411a9e0dae4d57ab9831b16dfa296ef1d2af5e71fc185a36ed",
+    "docs/ASYNC_PLANNER_CODRIVER_SPEC.md": "ac4cf83e20ecf16586442f9fa84f0cb99f0d00c805373f09b766820deb33d97f",
+    "scripts/task007dp/candidates.py": "17191282b51392dec200531089005ce413c8c4a3b279f9b5893b7425d13f4aae",
+    "src/apex/control/trajectory/prediction.py": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+    "src/apex/control/trajectory/planner.py": "7974456599fadbd885937fb9199cc263a65a0f4281378f2bbc1c2c657943de44",
+    "src/apex/simulation/asynchronous.py": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7",
+    "src/apex/simulation/prediction_capture.py": "f8f4d7d840a73744aebbe85dc09d817b79e839022bd7298bbde792ee061d4a29",
+    "scripts/task007c_resume/physics.py": "53e6ea8cf0b58a0cf6c6af6a7c8cb7edfa5c36827ea28662e6a24017925f87f8"
+  },
+  "pi_historical_review": {
+    "revision": "ae3444e82cb98489412868e8c705eddd6322e32f",
+    "path": "exports/pi_compute_benchmark_v0/reviews/pi5_20261128/PRIMARY_REVIEW.md",
+    "blob": "ef4f80518fbd7b6bb7f9b4f1e548cbb6979b2da8",
+    "sha256": "1f7f9f61e5668324dbcd35a37771344302bc301fde5e7ea46464eee695bb1c45",
+    "qualification": "historical V1 Pi submission; not V2/A1 timing evidence; branch untouched"
+  },
+  "delivery_revision": "Containing commit, supplied in final handoff. New implementation hashes are in validation.json; no self-referential SHA."
+}

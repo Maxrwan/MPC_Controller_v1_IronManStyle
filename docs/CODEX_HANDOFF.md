@@ -1,3 +1,29 @@
+# Computational A1 — A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION
+
+Isolated `codex/lightweight-handoff-prediction` inherits the accepted V2 executable
+`2d8697ed5ccb0decc8ec02979328808ae48e1c74` through separate acceptance checkpoint
+`b8d3324fd0135022ab5cc4ea2ad8aba5432061b0` and annotated `physics-refinement-v2`
+tag. No accepted scientific source/configuration/test binding changed (467/467).
+No SIM_READY_V2/Gym merge or operational default change occurred.
+
+[A1 WORK handoff](computation/a1/README.md) describes unchanged nonlinear A,
+V2-compatible nominal B and six-error corrected C, separate causal preceding-input
+preview, immutable release snapshots and explicit experimental injection only.
+Focused non-driving checks:30 passed; Ruff/format, source/evidence preservation
+and documentation checks are recorded in [validation](computation/a1/validation.json).
+One sandbox-blocked preflight and its successful fresh replacement are retained;
+no genuine A1 numerical trial, solver benchmark or physical experiment ran.
+
+[Proposed six-case protocol](computation/a1/PROTOCOL.md): A/B/C at conservative
+exact enriched5Hz and gamma-2 geometric10Hz; two crossings,150/80 s physical ceilings;
+900/600 s per-case wall,3 GiB output cap,8 GiB dispatch reservation. These are
+proposals, not inherited resource authorization. Adoption criteria, zero/missing
+rules, complete populations, original fourth-step prediction RMS and stops are
+predeclared. Execution remains closed until Primary approves the pinned revision,
+cases, durations, resources and criteria. No production choice is made. Stop here.
+
+---
+
 # PHYSICS-REFINEMENT-V2 — Primary accepted scoped synthetic baseline
 
 Primary accepts verified scientific source **2d8697ed5ccb0decc8ec02979328808ae48e1c74**,
