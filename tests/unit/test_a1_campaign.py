@@ -455,3 +455,41 @@ def test_deferred_urgency_uses_first_unconsumed_trigger():
         ],
     )
     assert urgent_origins(raw)[2]["busy"] is True
+
+
+def test_shared_export_watchdog_stops_active_export_before_point_wall(tmp_path):
+    import sys
+
+    from experiments.a1.supervision import supervise
+
+    folder = tmp_path / "worker"
+    script = (
+        "import json,time;from pathlib import Path;"
+        "p=Path('worker');p.mkdir();"
+        "(p/'export_boundary.json').write_text(json.dumps({'monotonic_start_s':time.monotonic()}));"
+        "time.sleep(10)"
+    )
+    result = supervise(
+        [sys.executable, "-c", script],
+        folder=folder,
+        timeout=5,
+        cwd=tmp_path,
+        output_root=tmp_path,
+        aggregate_limit=3 * 2**30,
+        export_allowance_s=0.3,
+    )
+    assert result["reason"] == "shared_analysis_export_timeout"
+    assert result["forced_kill"] and result["export_phase_observed"]
+    assert result["persisted_evidence"]["checkpoint_inspection_deferred_to_analysis"]
+    assert not campaign.continuation_allowed(result)
+
+
+def test_known_exhaustion_is_hard_failure_while_duration_censoring_is_not():
+    from experiments.a1.metrics import scientific_failure_observed
+
+    assert scientific_failure_observed(dict(stop_reason="exhausted_outside_baseline_domain"))
+    assert scientific_failure_observed(dict(stop_reason="fallback_outside_validity_domain"))
+    assert not scientific_failure_observed(dict(stop_reason="duration"))
+    cases = {n: dict(pass_gate=True, windows={}) for n in ("CE5-A", "CE5-B")}
+    cases["CE5-B"].update(pass_gate=False, known_scientific_failure=True)
+    assert compare("CE5", "B", cases, {})["disposition"] == "HARD_SCIENTIFIC_REJECTION"

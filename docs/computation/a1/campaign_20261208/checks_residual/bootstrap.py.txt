@@ -1,0 +1,20 @@
+import hashlib,json,platform,subprocess
+from pathlib import Path
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+root=Path.cwd(); out=root/'results/computational_a1/readiness_checks_20261208_05'
+paths=[str(p) for p in (root/'experiments/a1').glob('*.py')]+['tests/unit/test_a1_prediction.py','tests/unit/test_a1_campaign.py','docs/computation/a1/campaign_20261208/binding.json']
+r=dict(kind='non-driving focused readiness software checks',base_revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),python=platform.python_version(),source_sha256={str(Path(p).relative_to(root) if Path(p).is_absolute() else p):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths},selection=['-q','tests/unit/test_a1_campaign.py','tests/unit/test_a1_prediction.py::test_A_is_exact_legacy_API_with_actual_tracker_previous'])
+try:
+ r['preflight']=preflight(root,aggregate_limit=3*2**30)
+ r['native']=configure_accelerate(1)
+ (out/'invocation.json').write_text(json.dumps(r,indent=2)+'\n')
+ import pytest
+ r['exit_code']=pytest.main(r['selection'])
+ from experiments.a1.runtime import provenance
+ r['actual_environment']=provenance(r['native'])
+except BaseException as e:
+ r.update(error=repr(e),exit_code=1)
+finally:
+ (out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
+raise SystemExit(r['exit_code'])

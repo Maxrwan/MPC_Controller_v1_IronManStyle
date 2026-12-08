@@ -21,6 +21,7 @@ SOURCES = [
     "experiments/a1/runtime.py",
     "experiments/a1/analysis.py",
     "experiments/a1/metrics.py",
+    "experiments/a1/supervision.py",
 ]
 
 
@@ -128,8 +129,10 @@ def require_worker(case):
 
 def run():
     from physics_refinement_v2.evidence import atomic_json
-    from physics_refinement_v2.run import preflight, supervise
+    from physics_refinement_v2.run import preflight
     from threading_study.config import environment
+
+    from experiments.a1.supervision import supervise
 
     p, receipt = readiness()
     if OUTPUT.exists():
@@ -169,6 +172,9 @@ def run():
         }
         (OUTPUT / "temporary").mkdir()
         for case in p["cases"]:
+            remaining(
+                1200, case_analysis_wall + 1.0
+            )  # Cleanup/metadata reserve inside shared pool.
             name, point = case["id"], p["points"][case["point"]]
             baseline = case["point"] + "-A"
             if case["method"] != "A" and not outcomes.get(baseline, {}).get("pass_gate"):
@@ -203,6 +209,7 @@ def run():
                 env=env,
                 output_root=OUTPUT,
                 aggregate_limit=resource["aggregate_bytes"],
+                export_allowance_s=remaining(1200, case_analysis_wall),
             )
             summary_path = OUTPUT / name / "summary.json"
             summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
@@ -261,6 +268,8 @@ def run():
             with guard.open("x") as stream:
                 stream.write(f"owner_pid={os.getpid()}\n")
         atomic_json(OUTPUT / "analysis.preflight.json", checked)
+        if checked["free_bytes"] < resource["dispatch_free_reservation_bytes"]:
+            raise OSError("A1 analysis pre-dispatch reservation unavailable")
         atomic_json(
             OUTPUT / "analysis.claim.json", dict(executable_revision=receipt["reviewed_revision"])
         )

@@ -22,7 +22,14 @@ from apex.physics_v2.symbolic import SymbolicBicycleV2
 from apex.simulation.prediction_capture import PredictionRelease
 from apex.state import STATE_NAMES
 from experiments.a1.campaign import OUTPUT, digest
-from experiments.a1.metrics import Truth, criterion, distribution, summarize_pairs, urgent_origins
+from experiments.a1.metrics import (
+    Truth,
+    criterion,
+    distribution,
+    scientific_failure_observed,
+    summarize_pairs,
+    urgent_origins,
+)
 from experiments.a1.predictors import Candidate, PlannerAdapter
 from experiments.a1.runtime import inputs
 
@@ -589,6 +596,7 @@ def compare(point, method, cases, pairs):
         candidate.get("scientific_startup_stop", False)
         or bool(candidate.get("failure") and not candidate.get("partial"))
         or candidate.get("checks", {}).get("positive_center_clearance") is False
+        or candidate.get("known_scientific_failure", False)
     )
     candidate_forecast_invalid = False
     reference_forecast_invalid = False
@@ -816,6 +824,10 @@ def analyze(plan, native_mode):
             )
             cases[name]["observed_threads"] = sorted({p["observed_threads"] for p in preps})
             cases[name]["native"] = summary["native"]
+            cases[name]["known_scientific_failure"] = scientific_failure_observed(raw)
+            cases[name]["whole_worker_evidence_clocks"] = {
+                k: summary.get(k) for k in ("evidence_wall_s", "evidence_cpu_s")
+            }
             cases[name]["constraint_activity"] = dict(
                 max_predicted_slack_m=max(
                     (

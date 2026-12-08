@@ -1,25 +1,30 @@
 {
   "disposition": "CHANGES_REQUIRED",
-  "reviewed_revision": "0d922b6cea1c3c0d7578f8baa2517bdbedadcd7c",
+  "reviewed_revision": "e7e0df0b5a523ec8919b7dbf27abbe408ec0187a",
   "execution_binding_sha256": "61372b1b89ffe664a3c56807609f7d8f2efffc47a630414d6ead150a7cdc7f71",
   "execution_source_sha256": {
     "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
     "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
     "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
-    "experiments/a1/campaign.py": "67fca814aabf45acdcc523943212812f59014128971d47f694c9771c0af9a991",
-    "experiments/a1/runtime.py": "a229558cc5de268861e1cfe69d2be6a09783e446ab9414dca66a5f3b0848601c",
-    "experiments/a1/analysis.py": "330af2ad2b2ea7b6704eae0f7d2324495a7f259ae3e95517f034996c38fda21a",
-    "experiments/a1/metrics.py": "1852147ad8fceadc55399e9687e16bcdc27a169c77f37c39f43ecf1f2ed03205"
+    "experiments/a1/campaign.py": "2260b42ccdd927befd81504c41afd027198132fc024803009f580114aaed72e5",
+    "experiments/a1/runtime.py": "b1d582b2c7c54e8f7fe3fe84baa5c80b0afdb7a63d654ce4e90b8e21e022c789",
+    "experiments/a1/analysis.py": "4bcd9a99d5bbcc57194e9642bb4a6bcd74f3207383599b995aa17ae6ba624c2d",
+    "experiments/a1/metrics.py": "4b336c43042ec9e816f4d3e5464c4f12226cd8646c193fd18b36874daa39b6a4"
   },
-  "findings": [
-    "R1",
-    "R2",
-    "R3",
-    "R4",
-    "R5",
-    "R6",
-    "R7"
+  "environment_versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "casadi": "3.8.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "unresolved_findings": [
+    "R2 explicit exhaustion/fallback classification",
+    "R5 prospective shared export ceiling"
   ],
   "genuine_execution_performed": false,
-  "review": "review_0d922b6.md"
+  "review": "review_e7e0df0.md"
 }

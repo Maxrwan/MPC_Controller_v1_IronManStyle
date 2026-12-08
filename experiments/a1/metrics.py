@@ -47,6 +47,21 @@ def urgent_origins(raw):
     return origins
 
 
+def scientific_failure_observed(raw):
+    return bool(
+        raw.get("fallbacks")
+        or any(not h["accepted"] for h in raw.get("handoffs", []))
+        or raw.get("stop_reason")
+        in (
+            "exhausted_outside_baseline_domain",
+            "fallback_outside_validity_domain",
+            "scientific_model_invalid_handoff",
+            "model_or_control_validity_failure",
+            "startup_failed",
+        )
+    )
+
+
 class Truth:
     def __init__(self, raw):
         self.raw = raw
