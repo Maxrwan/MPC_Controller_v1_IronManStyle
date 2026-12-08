@@ -1,0 +1,38 @@
+{
+  "disposition": "PASS",
+  "reviewed_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+  "execution_binding_sha256": "61372b1b89ffe664a3c56807609f7d8f2efffc47a630414d6ead150a7cdc7f71",
+  "execution_source_sha256": {
+    "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
+    "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "experiments/a1/campaign.py": "bf1d112f77316985521c3145a8dff148fb610fb65bf60eea4f58f52a754d2c25",
+    "experiments/a1/runtime.py": "b1d582b2c7c54e8f7fe3fe84baa5c80b0afdb7a63d654ce4e90b8e21e022c789",
+    "experiments/a1/analysis.py": "a4601da19a59e60cd91af4ac3810fc9a499ddc70a1369002e58a59779b595081",
+    "experiments/a1/metrics.py": "4b971420d8ea82aa107652016a2792d2b9d719a7fc8e8d8aaf062b34896dadd2",
+    "experiments/a1/supervision.py": "9846f15a5775ea1cf164a86f5503bef2f55551a58dc42d0a4b39833c1cc54c1d"
+  },
+  "environment_versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "casadi": "3.8.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "review": "review_8c293fc.md",
+  "audit": "audit_8c293fc.json",
+  "resolved_findings": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "unresolved_consequential_findings": [],
+  "genuine_execution_performed": false
+}

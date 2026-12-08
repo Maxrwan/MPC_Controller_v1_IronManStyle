@@ -1,0 +1,384 @@
+{
+  "reviewed_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+  "result": "../checks_residual/result.json",
+  "result_sha256": "9e4aedd3228e5f46acd12f4e88eaedfe8f6c0fadbbd4fd752105423a3301e8ed",
+  "pytest_log_sha256": "d77969beb615e7d0ba40b71d3817295adc200b67d8aca373742b1b198c124d06",
+  "reported_affected_passes": 33,
+  "source_hash_checks": {
+    "experiments/a1/metrics.py": true,
+    "experiments/a1/analysis.py": true,
+    "experiments/a1/predictors.py": true,
+    "experiments/a1/__init__.py": true,
+    "experiments/a1/runtime.py": true,
+    "experiments/a1/campaign.py": true,
+    "experiments/a1/supervision.py": true,
+    "tests/unit/test_a1_prediction.py": true,
+    "tests/unit/test_a1_campaign.py": true,
+    "docs/computation/a1/campaign_20261208/binding.json": true
+  },
+  "imported_module_checks": {
+    "physics_refinement_v2": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "threading_study.config": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "physics_refinement_v2.evidence": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "physics_refinement_v2.run": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.base": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.coordinates": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.coordinates.angles": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.progress": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.centerline": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.closed_track": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.io": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.track.synthetic": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.trajectory": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.state": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.trajectory.packet": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.trajectory.prediction": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.vehicle": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.vehicle.parameters": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.baseline.lqr": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.baseline.references": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.baseline.speed": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.baseline.controller": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.baseline": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.trajectory.tracker": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.errors": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.tire.config": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.tire.base": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.tire.linear": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.tire.grip": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.tire": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2.tire": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2.config": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.frenet": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.integration": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.vehicle.force_allocation": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.constants": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.vehicle.load_transfer": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.models.vehicle.dynamic_bicycle": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.admission": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.cost": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.preview": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.symbolic_model": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.problem": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.warm_start": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.optimization": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.optimization.base": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc.controller": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.mpc": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2.symbolic": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.simulation": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.simulation.prediction_capture": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.predictors": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.control.trajectory.planner": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.simulation.diagnostic_timing": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.simulation.fixed_handoff": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.simulation.asynchronous": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.campaign": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007d.diagnostics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007d.metrics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "physics_refinement_v2.completion": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "physics_refinement_v2.metrics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "physics_refinement_v2.gamma2_metrics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007b.metrics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.config": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.planning_reference": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.planning_reference.reference": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.planning_reference.track": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007c_resume.physics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007d.sensitivity": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "task007d.forensics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.metrics": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2.plant": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.physics_v2.reference": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.runtime": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.analysis": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.optimization.solvers": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "apex.optimization.solvers.ipopt": {
+      "correct_root": true,
+      "hash_matches": true
+    },
+    "experiments.a1.supervision": {
+      "correct_root": true,
+      "hash_matches": true
+    }
+  },
+  "environment_versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "casadi": "3.8.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "native": {
+    "requested_ceiling": 1,
+    "set_status": 0,
+    "blas_threading_mode": 1,
+    "mode_name": "single",
+    "exact_active_thread_count_available": false
+  },
+  "observed_threads": 1,
+  "all467_match": true,
+  "scientific_dependency_diff": [],
+  "approved_protocol_candidate_diff": [],
+  "new_pytest_executed_by_reviewer": false,
+  "genuine_execution_performed": false
+}

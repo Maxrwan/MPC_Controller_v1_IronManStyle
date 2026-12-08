@@ -1,3 +1,16 @@
+# A1 independent readiness PASS — bounded campaign authorized
+
+Fresh-context independent PASS binds exact executable
+8c293fc793a0c215f41a8b8147a8fa22a2bf9d24, all8 campaign source hashes and exact
+environment versions. All467 accepted scientific bindings and original af86589
+candidates/protocol/proposal remain unchanged. Original stopped findings and
+all focused checks are preserved. See [readiness review](computation/a1/campaign_20261208/readiness/REVIEW.md).
+Primary conditional execution authorization is now usable, subject to fresh
+preflight/guards. Six fixed one-shot cases, complete evidence review and focused
+formal Verification remain. No production predictor adoption is authorized.
+
+---
+
 # A1 readiness correction — targeted re-review pending
 
 Initial independent readiness found seven blockers at0d922b6; all original findings
