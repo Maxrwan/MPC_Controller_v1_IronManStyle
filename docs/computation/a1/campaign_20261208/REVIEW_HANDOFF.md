@@ -1,3 +1,8 @@
+Correction submitted for targeted re-review; see [CORRECTIONS.md](CORRECTIONS.md).
+The initial review and49-pass provenance remain historical. Current corrected
+software and environment evidence are in checks_correction/04_result.json.
+Independent PASS must include environment_versions (python plus observed package versions).
+
 # A1 campaign readiness handoff
 
 Status: WORK_COMPLETE_PENDING_INDEPENDENT_READINESS. No genuine A1 dispatch.

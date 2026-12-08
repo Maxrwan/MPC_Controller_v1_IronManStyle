@@ -116,7 +116,7 @@ def test_both_capture_layers_preserve_actual_values_and_restore_aliases(
     original = (asynchronous.CommittedControlPrefix, asynchronous.PredictionRelease)
     evidence = Evidence(tmp_path, dict(kind="software-only chronology"))
     planner = Planner(
-        SimpleNamespace(problem=SimpleNamespace(model=model)),
+        SimpleNamespace(problem=SimpleNamespace(model=model), solution=None),
         straight_geometry,
         evidence,
         "A",
@@ -218,8 +218,240 @@ def test_complete_one_pass_reconstructs_A_exactly_and_scores_all_methods(
 
 
 def test_scientific_failure_is_distinct_from_relative_criterion_failure():
-    assert compare("CE5", "B", {}, {})["disposition"] == "HARD_SCIENTIFIC_REJECTION_OR_NOT_RUN"
+    assert compare("CE5", "B", {}, {})["disposition"] == "NOT_RUN_BASELINE_FAILED"
     # A successful run with insufficient second-lap population is inconclusive;
     # missing data never become physical infeasibility or an adoption pass.
     cases = {"CE5-A": dict(pass_gate=True, windows={}), "CE5-B": dict(pass_gate=True, windows={})}
     assert compare("CE5", "B", cases, {})["disposition"] == "INCONCLUSIVE"
+
+
+def test_backend_observation_retains_failed_answer_bits_and_returns_same_object(tmp_path):
+    from experiments.a1.analysis import unwire
+    from experiments.a1.runtime import BackendObservation
+
+    bits = np.array([0x7FF8000000000042, 0x8000000000000000], dtype=np.uint64)
+    answer = dict(x=bits.view(np.float64), g=np.array([2.0]), f=np.array([3.0]))
+
+    class Backend:
+        def __call__(self, **kwargs):
+            return answer
+
+        def stats(self):
+            return dict(success=False)
+
+    evidence = Evidence(tmp_path, dict(kind="backend serialization protocol fixture"))
+    wrapped = BackendObservation(Backend(), evidence, lambda: 7)
+    assert wrapped(x0=np.array([1.0])) is answer
+    assert wrapped.stats() == dict(success=False)
+    row = inspect_journal(tmp_path)["records"][-1]["payload"]
+    np.testing.assert_array_equal(unwire(row["answer"]["x"]).view(np.uint64), bits)
+    assert row["plan_id"] == 7 and row["call"]["wall_s"] >= 0
+
+
+def test_admitted_decision_is_copied_before_packet_work(model, straight_geometry, tmp_path):
+    from experiments.a1.analysis import unwire
+
+    states = np.arange(12, dtype=float).reshape(6, 2)
+    controls = np.zeros((2, 1))
+    slacks = np.zeros((2, 2))
+    solution = (states, controls, slacks)
+
+    def pack(*values):
+        return np.concatenate([v.flatten(order="F") for v in values])
+
+    controller = SimpleNamespace(problem=SimpleNamespace(model=model, pack=pack), solution=solution)
+    evidence = Evidence(tmp_path, dict(kind="admission serialization protocol fixture"))
+    planner = Planner(controller, straight_geometry, evidence, "A", 1e-5)
+    planner.observe_optimizer(0, 0, dict(success=True))
+    expected = pack(*solution).copy()
+    states[:] = 0
+    saved = inspect_journal(tmp_path)["records"][-1]["payload"]
+    np.testing.assert_array_equal(unwire(saved["admitted_decision"]), expected)
+
+
+def test_zero_clearance_is_a_hard_gate(straight_geometry, monkeypatch):
+    from experiments.a1 import metrics
+
+    monkeypatch.setattr(metrics, "assess_completion", lambda *a, **k: dict(complete=True))
+    monkeypatch.setattr(metrics, "scientific_gate", lambda *a: True)
+    monkeypatch.setattr(metrics, "chronology", lambda *a: [])
+    width = straight_geometry.sample(0).left_width
+    raw = dict(
+        states=[
+            dict(
+                time=0,
+                s_abs=0,
+                e_y=width,
+                boundary_violation=False,
+                front_utilization=0,
+                rear_utilization=0,
+            )
+        ],
+        handoffs=[],
+        plans=[dict(max_slack=0)],
+        reserves=[dict(reserve=1)],
+        failure=None,
+        stop_reason="protocol_fixture",
+    )
+    summary = metrics.case_summary(
+        raw,
+        None,
+        straight_geometry,
+        dict(physical_ceiling_s=1, scientific_slack_m=1e-5),
+        [2, 0, 0, 0, 0, width],
+    )
+    assert not summary["pass_gate"] and not summary["checks"]["positive_center_clearance"]
+
+
+def test_partial_view_never_adds_terminal_truth():
+    from experiments.a1.analysis import checkpoint_view
+
+    initial = [2, 0, 0, 0, 0, 0]
+    checkpoint = dict(
+        physical_time=0.01,
+        physical_state=[2, 0, 0, 0, 0.02, 0],
+        active_plan_id=0,
+        lap_times=[],
+        records=dict(states=[dict(time=0.005, s_abs=0.01)], plans=[], packets=[]),
+    )
+    raw = checkpoint_view(
+        dict(records=[dict(kind="checkpoint", payload=checkpoint)]),
+        dict(initial=dict(state=initial)),
+    )
+    assert raw["end_time"] == 0.01 and raw["states"][-1]["time"] == 0.005
+    assert raw["unavailable_in_flight_data"] and raw["derived_partial_view"]
+
+
+def test_exhausted_analysis_budget_cannot_dispatch_and_timeout_is_point_specific():
+    with pytest.raises(OSError):
+        campaign.remaining(1200, 1200)
+    assert campaign.remaining(1200, 1199) == 1
+    assert campaign.continuation_allowed(dict(reason="supervisor_timeout", returncode=-15))
+    assert campaign.continuation_allowed(dict(reason="worker_exit", returncode=2))
+    assert not campaign.continuation_allowed(dict(reason="worker_exit", returncode=1))
+    assert not campaign.continuation_allowed(
+        dict(reason="free_disk_floor_exceeded", returncode=-15)
+    )
+
+
+def test_constraint_labels_cover_exact_accepted_NLP_without_solving(model):
+    from apex.control.mpc.problem import MPCConfig, MPCProblem
+    from experiments.a1.runtime import constraint_labels
+
+    problem = MPCProblem(
+        model.parameters,
+        MPCConfig(horizon=8, dt=0.1, substeps=4, tire_physics=model.tire_physics),
+        prediction_model=model,
+    )
+    labels = constraint_labels(problem)
+    assert len(labels) == len(problem.lbg)
+    assert "interval7.stage15.frenet_denominator" in labels and "node8.left_boundary" in labels
+
+
+def test_population_summaries_keep_diagnostic_strata_and_invalid_forecast_hard_rejection():
+    from experiments.a1.analysis import pair_populations
+
+    row = dict(
+        method="B",
+        forecast_success=False,
+        eligible=False,
+        wall_s=1,
+        cpu_s=1,
+        release_phase="first",
+        lap=1,
+        spatial_bin=0,
+        sector="hairpin",
+        target_kind="interior",
+        estimated_delay=0.017,
+        release_time=1,
+        reason="forecast_invalid",
+    )
+    out = pair_populations([row])["B"]
+    assert out["all"]["forecast_failures"] == 1 and out["strata"]["sector"]["hairpin"]["count"] == 1
+    cases = {n: dict(pass_gate=True, windows={}) for n in ("CE5-A", "CE5-B")}
+    result = compare("CE5", "B", cases, {"CE5-A": [row]})
+    assert result["disposition"] == "HARD_SCIENTIFIC_REJECTION"
+
+
+@pytest.mark.parametrize("fail", [False, True])
+def test_export_boundary_covers_return_and_failure_without_changing_runner(tmp_path, fail):
+    from experiments.a1.runtime import ExportBoundary
+
+    value = object()
+
+    class Runner:
+        def run(self, initial):
+            assert initial is value
+            if fail:
+                raise RuntimeError("fixture stop")
+            return value
+
+    original = Runner()
+    proxy = ExportBoundary(original, tmp_path)
+    proxy.execution_observer = value
+    assert original.execution_observer is value
+    if fail:
+        with pytest.raises(RuntimeError, match="fixture stop"):
+            proxy.run(value)
+    else:
+        assert proxy.run(value) is value
+    assert json.loads((tmp_path / "export_boundary.json").read_text())["monotonic_start_s"] > 0
+
+
+def test_failed_terminal_attempt_is_included_in_whole_preparation_cost(straight_geometry):
+    from experiments.a1.analysis import native
+
+    raw = {
+        k: []
+        for k in (
+            "states",
+            "controls",
+            "plans",
+            "packets",
+            "handoffs",
+            "reserves",
+            "releases",
+            "triggers",
+            "misses",
+            "codriver_misses",
+            "fallbacks",
+        )
+    }
+    raw.update(end_time=0, startup_packet_accepted=False, lap_times=[])
+    cost = dict(
+        complete_wall_s=2,
+        complete_cpu_s=1,
+        predictor_wall_s=0,
+        predictor_cpu_s=0,
+        raw_instrumented_wall_s=2,
+        raw_instrumented_cpu_s=1,
+        evidence_wall_s=0,
+        evidence_cpu_s=0,
+        capture=dict(wall_s=0, cpu_s=0),
+    )
+    prep = dict(
+        release_time=0,
+        startup=True,
+        event=dict(solver_attempted=False),
+        error=dict(reason="fixture"),
+        cost=cost,
+    )
+    summary = dict(
+        completion=dict(reconciled_crossing_times_s=[]), pass_gate=False, failure="fixture"
+    )
+    result, _ = native(raw, [prep], None, straight_geometry, summary)
+    assert result["windows"]["whole"]["complete"]["wall"]["count"] == 1
+    assert result["windows"]["whole"]["failed_attempts_cost"]["wall"]["mean"] == 2
+
+
+def test_deferred_urgency_uses_first_unconsumed_trigger():
+    from experiments.a1.metrics import urgent_origins
+
+    raw = dict(
+        releases=[dict(time=0.1, plan_id=1, urgent=False), dict(time=0.16, plan_id=2, urgent=True)],
+        triggers=[
+            dict(time=0.12, kind="urgent_replan", busy=True),
+            dict(time=0.16, kind="urgent_replan", busy=False),
+        ],
+    )
+    assert urgent_origins(raw)[2]["busy"] is True

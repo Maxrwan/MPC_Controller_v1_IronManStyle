@@ -2,8 +2,9 @@
 
 from contextlib import contextmanager
 from dataclasses import asdict
-from time import perf_counter, process_time
+from time import monotonic, perf_counter, process_time
 
+import numpy as np
 import psutil
 from physics_refinement_v2.evidence import ExecutionEvidence, atomic_json, run_recorded
 
@@ -38,6 +39,157 @@ class Evidence(ExecutionEvidence):
 
     def append(self, kind, payload):
         self.record(kind, lambda: payload)
+
+
+class ScientificCaseStop(ValueError):
+    """Candidate/point-specific stop, including startup before runner's try block."""
+
+
+class RuntimeIntegrityError(RuntimeError):
+    """Shared import/backend/thread mismatch; no candidate continuation."""
+
+
+def wire(value):
+    array = np.asarray(value, dtype=float)
+    return dict(
+        shape=list(array.shape),
+        values=array.tolist(),
+        float64_le_hex=array.astype("<f8").tobytes().hex(),
+    )
+
+
+def constraint_labels(problem):
+    from apex.state import STATE_NAMES
+
+    n = problem.config.horizon
+    labels = [f"initial.{k}" for k in STATE_NAMES]
+    labels += [f"shooting{k}.{c}" for k in range(n) for c in STATE_NAMES]
+    for k in range(n + 1):
+        labels += [
+            f"node{k}.{c}"
+            for c in ("left_boundary", "right_boundary", "speed", "frenet_denominator")
+        ]
+        if k < n:
+            labels += [
+                f"input{k}.{c}"
+                for c in (
+                    "steering_increment",
+                    "front_load",
+                    "rear_load",
+                    "front_projected_demand",
+                    "rear_demand",
+                )
+            ]
+            labels += [
+                f"interval{k}.stage{j}.{c}"
+                for j in range(problem.transition.size2_out(1))
+                for c in ("speed", "frenet_denominator")
+            ]
+    if len(labels) != len(problem.lbg):
+        raise RuntimeIntegrityError("Constraint label/bound shape mismatch")
+    return labels
+
+
+class BackendObservation:
+    """Persist original backend outputs even when the unchanged adapter rejects them."""
+
+    def __init__(self, backend, evidence, plan_id):
+        self.backend, self.evidence, self.plan_id = backend, evidence, plan_id
+
+    def __call__(self, *args, **kwargs):
+        wall, cpu = perf_counter(), process_time()
+        try:
+            answer = self.backend(*args, **kwargs)
+        except BaseException as exception:
+            error_info = dict(type=type(exception).__name__, reason=str(exception))
+            elapsed = dict(wall_s=perf_counter() - wall, cpu_s=process_time() - cpu)
+            self.evidence.record(
+                "backend_output",
+                lambda: dict(
+                    plan_id=self.plan_id(),
+                    answer=None,
+                    error=error_info,
+                    call=elapsed,
+                    request={k: wire(v) for k, v in kwargs.items()},
+                ),
+            )
+            raise
+        elapsed = dict(wall_s=perf_counter() - wall, cpu_s=process_time() - cpu)
+        self.evidence.record(
+            "backend_output",
+            lambda: dict(
+                plan_id=self.plan_id(),
+                answer={k: wire(v) for k, v in answer.items()},
+                call=elapsed,
+                request={k: wire(v) for k, v in kwargs.items()},
+            ),
+        )
+        return answer  # Same object and bits; no altered result, options or extra solve.
+
+    def stats(self):
+        return self.backend.stats()
+
+
+def provenance(native):
+    import importlib.metadata
+    import sys
+    from pathlib import Path
+
+    from threadpoolctl import threadpool_info
+
+    files = {}
+    for name, module in list(sys.modules.items()):
+        if name.startswith(
+            ("apex", "experiments", "physics_refinement_v2", "task007", "threading_study")
+        ) and getattr(module, "__file__", None):
+            path = Path(module.__file__).resolve()
+            if not path.is_relative_to(ROOT.resolve()):
+                raise RuntimeIntegrityError("Repository import outside pinned worktree: " + name)
+            files[name] = dict(path=str(path), sha256=digest(path))
+    config = np.__config__.CONFIG
+    blas = config["Build Dependencies"]["blas"]["name"]
+    threads = psutil.Process().num_threads()
+    if native["blas_threading_mode"] != 1 or blas != "accelerate" or threads != 1:
+        raise RuntimeIntegrityError("Actual numerical backend/native SINGLE mismatch")
+    return dict(
+        imported_repository_modules=files,
+        imported_dependency_origins={
+            name: getattr(sys.modules.get(name), "__file__", None)
+            for name in ("numpy", "scipy", "casadi", "pandas")
+        },
+        native=native,
+        numpy_config=config,
+        observed_threads=threads,
+        threadpools=threadpool_info(),
+        versions={
+            p: importlib.metadata.version(p)
+            for p in ("numpy", "scipy", "casadi", "pandas", "matplotlib", "psutil", "threadpoolctl")
+        },
+    )
+
+
+class ExportBoundary:
+    """Keep original run behavior; durable start lets parent charge the entire export."""
+
+    def __init__(self, runner, folder):
+        self.runner, self.folder = runner, folder
+
+    @property
+    def execution_observer(self):
+        return self.runner.execution_observer
+
+    @execution_observer.setter
+    def execution_observer(self, value):
+        self.runner.execution_observer = value
+
+    def run(self, initial):
+        try:
+            return self.runner.run(initial)
+        finally:
+            atomic_json(
+                self.folder / "export_boundary.json",
+                dict(monotonic_start_s=monotonic(), cpu_start_s=process_time()),
+            )
 
 
 @contextmanager
@@ -97,12 +249,29 @@ def inputs(point, *, cache_path=None):
 
 class Planner(TrajectoryPlanner):
     def __init__(self, controller, track, evidence, method, slack):
-        super().__init__(controller, track, optimizer_observer=evidence.optimizer)
+        super().__init__(controller, track, optimizer_observer=self.observe_optimizer)
         self.evidence, self.slack, self.method = evidence, slack, method
         self.adapter = PlannerAdapter(Candidate(method, controller.problem.model, track))
         self.predictor = self.adapter
         self.capture = dict(wall_s=0.0, cpu_s=0.0)
         self.attempts = 0
+        self.observed_plan_id = None
+
+    def observe_optimizer(self, plan_id, time, diagnostics):
+        self.evidence.record(
+            "optimizer_output",
+            lambda: dict(
+                plan_id=plan_id,
+                release_time=time,
+                diagnostics=diagnostics,
+                admitted_decision=None
+                if self.controller.solution is None
+                else wire(self.controller.problem.pack(*self.controller.solution)),
+                admitted_states_controls_slacks=None
+                if self.controller.solution is None
+                else [wire(v) for v in self.controller.solution],
+            ),
+        )
 
     def observe(self, context, previous, first):
         self.adapter.bind(context, previous)
@@ -119,8 +288,11 @@ class Planner(TrajectoryPlanner):
 
     def prepare(self, *args, **kwargs):
         if self.attempts >= 2000:
-            raise ValueError("A1 maximum preparation attempts reached")
+            raise ScientificCaseStop("A1 maximum preparation attempts reached")
+        if psutil.Process().num_threads() != 1:
+            raise RuntimeIntegrityError("Observed native worker threads changed")
         self.attempts += 1
+        self.observed_plan_id = args[0]
         startup = kwargs.get("startup", False)
         capture = dict(wall_s=0.0, cpu_s=0.0) if startup else self.capture.copy()
         self.adapter.last_timing = None
@@ -133,13 +305,16 @@ class Planner(TrajectoryPlanner):
                 dict(plan_id=args[0], physical_time=args[2], method=self.method),
             )
             packet, event = super().prepare(*args, **kwargs)
+            event["a1_method"] = self.method
+            if psutil.Process().num_threads() != 1:
+                raise RuntimeIntegrityError("Observed native worker threads changed after prepare")
             if (
                 packet is None
                 or not event["success"]
                 or event.get("max_slack") is None
                 or event["max_slack"] > self.slack
             ):
-                raise ValueError(
+                raise ScientificCaseStop(
                     "A1 preparation/slack scientific stop: " + str(event.get("status"))
                 )
             return packet, event
@@ -220,16 +395,24 @@ def execute(name, plan, native):
             native=native,
             parameters=asdict(p),
             configuration=asdict(controller.config),
+            nlp_bounds={
+                k: wire(getattr(controller.problem, k)) for k in ("lbg", "ubg", "lbx", "ubx")
+            },
+            constraint_labels=constraint_labels(controller.problem),
         ),
     )
     planner = Planner(controller, track, evidence, case["method"], point["scientific_slack_m"])
+    controller.solver.backend = BackendObservation(
+        controller.solver.backend, evidence, lambda: planner.observed_plan_id
+    )
+    evidence.append("runtime_provenance", provenance(native))
 
     class CheckedPlant(DynamicBicycleV2):
         def diagnostics(self, state, control):
             d = super().diagnostics(state, control)
             g = track.sample(state[4] % track.length)
             if (
-                not -g.right_width <= state[5] <= g.left_width
+                not -g.right_width < state[5] < g.left_width
                 or max(d.front_combined_utilization, d.rear_combined_utilization) > 1 + 1e-9
             ):
                 raise ModelValidationError("A1 physical scientific stop")
@@ -281,7 +464,31 @@ def execute(name, plan, native):
         evidence.append(
             "cold_setup", dict(wall_s=perf_counter() - setup_wall, cpu_s=process_time() - setup_cpu)
         )
-        result = run_recorded(runner, initial, sink)
+        try:
+            result = run_recorded(ExportBoundary(runner, folder), initial, sink)
+        except ScientificCaseStop as error:
+            evidence.append(
+                "startup_scientific_stop",
+                dict(physical_time=0.0, known_initial_state=initial, error=str(error)),
+            )
+            atomic_json(
+                folder / "summary.json",
+                dict(
+                    pass_gate=False,
+                    case=name,
+                    method=case["method"],
+                    failure=str(error),
+                    stop_reason="startup_scientific_stop",
+                    native=native,
+                    completion=dict(
+                        complete=False,
+                        reconciled_crossing_times_s=[],
+                        last_confirmed_physical_time=0.0,
+                    ),
+                    no_returned_raw=True,
+                ),
+            )
+            return 2
     analysis_start = perf_counter()
     summary = case_summary(result, reference, track, point, initial)
     summary.update(

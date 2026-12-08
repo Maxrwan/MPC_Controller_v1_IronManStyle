@@ -13,11 +13,12 @@ from apex.state import STATE_NAMES
 def distribution(values):
     values = list(values)
     if not values or not all(isinstance(v, (int, float)) and isfinite(v) for v in values):
-        return dict(count=len(values), mean=None, median=None, p95=None, max=None)
+        return dict(count=len(values), mean=None, median=None, p05=None, p95=None, max=None)
     return dict(
         count=len(values),
         mean=float(np.mean(values)),
         median=float(np.median(values)),
+        p05=float(np.quantile(values, 0.05)) if len(values) >= 20 else None,
         p95=float(np.quantile(values, 0.95)) if len(values) >= 20 else None,
         max=float(max(values)),
     )
@@ -26,6 +27,24 @@ def distribution(values):
 def rms(rows, key):
     values = [r[key] for r in rows if r.get(key) is not None]
     return float(np.sqrt(np.mean(np.square(values)))) if values else None
+
+
+def urgent_origins(raw):
+    """Every release consumes pending urgency; preserve the first unconsumed trigger."""
+    origins = {}
+    previous = -np.inf
+    for release in raw["releases"]:
+        requests = [
+            r
+            for r in raw["triggers"]
+            if r.get("kind") == "urgent_replan" and previous < r["time"] <= release["time"] + 1e-10
+        ]
+        if release["urgent"]:
+            if not requests:
+                raise ValueError("Urgent release lacks its recorded triggering demand")
+            origins[release["plan_id"]] = requests[0]
+        previous = release["time"]
+    return origins
 
 
 class Truth:
@@ -84,6 +103,10 @@ class Truth:
 
 
 def case_summary(raw, reference, track, point, initial):
+    clearances = []
+    for row in raw["states"]:
+        g = track.sample(row["s_abs"] % track.length)
+        clearances.append(min(g.left_width - row["e_y"], g.right_width + row["e_y"]))
     completion = assess_completion(
         raw,
         dict(
@@ -103,6 +126,7 @@ def case_summary(raw, reference, track, point, initial):
         and max(max(r["front_utilization"], r["rear_utilization"]) for r in raw["states"])
         <= 1 + 1e-9,
         positive_reserve=bool(raw["reserves"]) and min(r["reserve"] for r in raw["reserves"]) > 0,
+        positive_center_clearance=bool(clearances) and min(clearances) > 0,
         slack=bool(raw["plans"])
         and all(
             p.get("max_slack") is not None and p["max_slack"] <= point["scientific_slack_m"]
@@ -154,4 +178,5 @@ def summarize_pairs(rows):
             reason: sum(r.get("reason") == reason for r in rows)
             for reason in sorted({r.get("reason") for r in rows if r.get("reason")})
         },
+        spatial_bins=[sum(r.get("spatial_bin") == i for r in eligible) for i in range(8)],
     )

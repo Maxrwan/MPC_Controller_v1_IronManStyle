@@ -1,3 +1,15 @@
+# A1 readiness correction — targeted re-review pending
+
+Initial independent readiness found seven blockers at0d922b6; all original findings
+are preserved. Bounded corrections address raw/admitted evidence, positive/hard
+gates, complete/partial populations, costs, shared budgets, actual provenance and
+point-specific continuation. Original af86589 protocol/candidates and all467
+scientific bindings remain unchanged. No genuine numerical case has run.
+See [corrections](computation/a1/campaign_20261208/CORRECTIONS.md) and retained
+focused source/environment checks. Numerical gate remains closed pending PASS.
+
+---
+
 # A1 campaign implementation — independent readiness pending
 
 Primary authorizes the fixed six-case campaign conditionally on fresh-context

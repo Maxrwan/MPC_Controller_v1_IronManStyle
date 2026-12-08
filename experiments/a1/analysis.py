@@ -22,7 +22,7 @@ from apex.physics_v2.symbolic import SymbolicBicycleV2
 from apex.simulation.prediction_capture import PredictionRelease
 from apex.state import STATE_NAMES
 from experiments.a1.campaign import OUTPUT, digest
-from experiments.a1.metrics import Truth, criterion, distribution, summarize_pairs
+from experiments.a1.metrics import Truth, criterion, distribution, summarize_pairs, urgent_origins
 from experiments.a1.predictors import Candidate, PlannerAdapter
 from experiments.a1.runtime import inputs
 
@@ -42,15 +42,28 @@ def decode(record):
     )
 
 
-def paired(raw, releases, preps, model, track, stream, counter):
+def paired(raw, releases, preps, model, track, stream, counter, *, sectors=None, cold=None):
     truth = Truth(raw)
-    engines = {m: Candidate(m, model, track) for m in "ABC"}
+    engines = {}
+    for method in "ABC":
+        wall, cpu = perf_counter(), process_time()
+        engines[method] = Candidate(method, model, track)
+        if cold is not None:
+            cold[method] = dict(wall_s=perf_counter() - wall, cpu_s=process_time() - cpu)
     rows = []
     for index, record in enumerate(releases):
         prototype = decode(record)
         t = prototype.prefix.release_time
         target = t + prototype.estimated_delay
         pid = prototype.plan_id
+        prefix_arguments = asdict(
+            prototype.prefix
+        )  # Replay-only decoding, outside controller cost.
+        progress = prototype.state[4] % track.length
+        sector = next(
+            (s["name"] for s in reversed(sectors or []) if s["start_s_m"] <= progress),
+            "unspecified",
+        )
         for method in "ABC"[index % 3 :] + "ABC"[: index % 3]:
             if counter[0] >= 36000:
                 raise ValueError("A1 paired forecast cap")
@@ -66,6 +79,10 @@ def paired(raw, releases, preps, model, track, stream, counter):
                 forecast_success=False,
                 error=None,
                 eligible=False,
+                release_phase="first" if index == 0 else "later",
+                lap=int(prototype.state[4] // track.length) + 1,
+                spatial_bin=min(7, int(progress / track.length * 8)),
+                sector=sector,
                 target_kind="node"
                 if prototype.packet is not None
                 and np.any(abs(prototype.packet.timestamps - target) <= 1e-10)
@@ -76,7 +93,7 @@ def paired(raw, releases, preps, model, track, stream, counter):
             wall, cpu = perf_counter(), process_time()
             x = u = None
             try:
-                prefix = CommittedControlPrefix(**asdict(prototype.prefix))
+                prefix = CommittedControlPrefix(**prefix_arguments)
                 context = PredictionRelease.capture(
                     pid, prototype.state, prototype.estimated_delay, prefix, buffer, tracker
                 )
@@ -108,6 +125,14 @@ def paired(raw, releases, preps, model, track, stream, counter):
                         actual_input=observation["control"].tolist(),
                     )
             expected = preps.get(pid, {}).get("event")
+            execution = next((p for p in raw.get("plans", []) if p["plan_id"] == pid), {})
+            accepted = next(
+                (h for h in raw["handoffs"] if h["plan_id"] == pid and h["accepted"]), None
+            )
+            row["actual_readiness_offset_s"] = (
+                execution["completion_time"] - target if execution.get("completed") else None
+            )
+            row["actual_acceptance_offset_s"] = accepted["time"] - target if accepted else None
             row["A_exact_identity"] = None
             if method == "A" and preps.get(pid, {}).get("method") == "A" and expected:
                 row["A_exact_identity"] = (
@@ -128,7 +153,202 @@ def paired(raw, releases, preps, model, track, stream, counter):
     return rows
 
 
+def pair_populations(rows):
+    result = {}
+    for method in "ABC":
+        values = [r for r in rows if r["method"] == method]
+        result[method] = dict(
+            all=summarize_pairs(values),
+            uncontaminated_secondary=summarize_pairs(
+                r for r in values if r.get("eligible") and not r.get("contaminated")
+            ),
+            readiness_offset_s=distribution(
+                r["actual_readiness_offset_s"]
+                for r in values
+                if r.get("actual_readiness_offset_s") is not None
+            ),
+            acceptance_offset_s=distribution(
+                r["actual_acceptance_offset_s"]
+                for r in values
+                if r.get("actual_acceptance_offset_s") is not None
+            ),
+            strata={
+                key: {
+                    str(value): summarize_pairs(r for r in values if r.get(key) == value)
+                    for value in sorted({r.get(key) for r in values}, key=str)
+                }
+                for key in (
+                    "release_phase",
+                    "lap",
+                    "estimated_delay",
+                    "target_kind",
+                    "sector",
+                    "spatial_bin",
+                )
+            },
+        )
+    return result
+
+
+def checkpoint_view(status, point):
+    """Derived partial view of exactly synced deltas; never insert terminal truth."""
+    keys = (
+        "states",
+        "controls",
+        "plans",
+        "packets",
+        "triggers",
+        "fallbacks",
+        "handoffs",
+        "releases",
+        "misses",
+        "reserves",
+        "codriver_misses",
+    )
+    raw = {k: [] for k in keys}
+    last = None
+    completions = {}
+    for r in status["records"]:
+        if r["kind"] == "checkpoint":
+            last = r["payload"]
+            for k, values in last["records"].items():
+                raw[k].extend(values)
+        elif r["kind"] == "preparation_completion":
+            completions[r["payload"]["plan_id"]] = r["payload"]
+    raw["plans"] = [completions.get(p["plan_id"], p) for p in raw["plans"]]
+    end = last["physical_time"] if last else 0.0
+    initial = point["initial"]["state"]
+    raw.update(
+        initial_state=initial,
+        terminal_state=dict(time=end, state=last["physical_state"] if last else initial),
+        end_time=end,
+        lap_times=last["lap_times"] if last else [],
+        failure="unavailable_returned_result",
+        stop_reason="partial_checkpoint_view",
+        startup_packet_accepted=bool(
+            last
+            and last["active_plan_id"] is not None
+            and any(p["plan_id"] == 0 for p in raw["packets"])
+        ),
+        derived_partial_view=True,
+        unavailable_in_flight_data=True,
+    )
+    return raw
+
+
+def unwire(record):
+    return np.frombuffer(bytes.fromhex(record["float64_le_hex"]), dtype="<f8").reshape(
+        record["shape"]
+    )
+
+
+def retained_optimizer_report(records):
+    identity = next((r["payload"] for r in records if r["kind"] == "identity"), None)
+    if identity is None:
+        return dict(available=False, reason="worker_terminated_before_identity")
+    backend = [r["payload"] for r in records if r["kind"] == "backend_output"]
+    admitted = [r["payload"] for r in records if r["kind"] == "optimizer_output"]
+    labels = identity["constraint_labels"]
+    low = unwire(identity["nlp_bounds"]["lbg"]).ravel()
+    high = unwire(identity["nlp_bounds"]["ubg"]).ravel()
+    minimum, maximum = np.full(len(low), np.inf), np.full(len(low), -np.inf)
+    margin = np.full(len(low), np.inf)
+    active = np.zeros(len(low), int)
+    nonfinite = np.zeros(len(low), int)
+    returned = 0
+    for row in backend:
+        if row["answer"] is None:
+            continue
+        g = unwire(row["answer"]["g"]).ravel()
+        returned += 1
+        if g.shape != low.shape:
+            raise RuntimeError("Raw NLP constraint/bounds identity mismatch")
+        finite = np.isfinite(g)
+        nonfinite += ~finite
+        minimum = np.minimum(minimum, np.where(finite, g, np.inf))
+        maximum = np.maximum(maximum, np.where(finite, g, -np.inf))
+        distances = np.minimum(g - low, high - g)
+        margin = np.minimum(margin, np.where(finite, distances, np.inf))
+        active += finite & (
+            (np.isfinite(low) & (abs(g - low) <= 1e-6))
+            | (np.isfinite(high) & (abs(high - g) <= 1e-6))
+        )
+    constraints = [
+        dict(
+            index=i,
+            label=label,
+            minimum=float(minimum[i]) if np.isfinite(minimum[i]) else None,
+            maximum=float(maximum[i]) if np.isfinite(maximum[i]) else None,
+            min_bound_margin=float(margin[i]) if np.isfinite(margin[i]) else None,
+            active_count=int(active[i]),
+            nonfinite_count=int(nonfinite[i]),
+        )
+        for i, label in enumerate(labels)
+    ]
+    matches = []
+    for row in admitted:
+        if row["admitted_decision"] is None:
+            continue
+        original = next(
+            b for b in backend if b["plan_id"] == row["plan_id"] and b["answer"] is not None
+        )
+        a = unwire(original["answer"]["x"]).ravel()
+        b = unwire(row["admitted_decision"]).ravel()
+        changed = np.flatnonzero(a.view(np.uint64) != b.view(np.uint64)).tolist()
+        matches.append(changed in ([], [4]))
+    if not all(matches):
+        raise RuntimeError(
+            "Admitted decision differs outside original initial-progress restoration"
+        )
+    return dict(
+        backend_calls=len(backend),
+        raw_answers=returned,
+        backend_exceptions=len(backend) - returned,
+        admitted_count=sum(r["admitted_decision"] is not None for r in admitted),
+        compared_admitted_count=len(matches),
+        separate_original_admitted_only_index4_or_unchanged=all(matches) if matches else None,
+        constraint_rows=constraints,
+        activity_tolerance=1e-6,
+        backend_call={
+            clock: distribution(r["call"][clock + "_s"] for r in backend)
+            for clock in ("wall", "cpu")
+        },
+        admission_records=[
+            dict(
+                plan_id=r["plan_id"],
+                admission={
+                    k: v
+                    for k, v in r["diagnostics"].get("optimizer_output_admission", {}).items()
+                    if k
+                    in (
+                        "contract",
+                        "accepted",
+                        "reason",
+                        "restoration_applied",
+                        "raw_feasibility",
+                        "restored_feasibility",
+                        "downstream_domain_passed",
+                    )
+                },
+                max_slack=r["diagnostics"].get("max_slack"),
+                statistics={
+                    k: r["diagnostics"].get(k)
+                    for k in (
+                        "success",
+                        "status",
+                        "iterations",
+                        "objective",
+                        "primal_infeasibility",
+                    )
+                },
+            )
+            for r in admitted
+        ],
+    )
+
+
 def native(raw, preps, reference, track, summary):
+    origins = urgent_origins(raw)
     prediction = prediction_report(raw, track.length)
     accepted_ids = {h["plan_id"] for h in raw["handoffs"] if h["accepted"]}
     if raw["startup_packet_accepted"]:
@@ -145,7 +365,11 @@ def native(raw, preps, reference, track, summary):
         windows.update(lap1=(0, crossings[0]), lap2=(crossings[0], crossings[1]))
     reports = {}
     for name, (start, end) in windows.items():
-        selected = [p for p in preps if start <= p["release_time"] < end]
+        selected = (
+            list(preps)
+            if name == "whole"
+            else [p for p in preps if start <= p["release_time"] < end]
+        )
         stats = []
         missing_iterations = 0
         for p in selected:
@@ -179,14 +403,7 @@ def native(raw, preps, reference, track, summary):
             for r in raw["triggers"]
             if start <= r["time"] < end and r.get("kind") == "urgent_replan" and r.get("busy")
         ]
-        deferred = 0
-        for release in urgent:
-            preceding = [
-                r
-                for r in raw["triggers"]
-                if r.get("kind") == "urgent_replan" and r["time"] <= release["time"] + 1e-10
-            ]
-            deferred += bool(preceding and preceding[-1].get("busy"))
+        deferred = sum(bool(origins[r["plan_id"]].get("busy")) for r in urgent)
         reports[name] = dict(
             time_range=[start, end],
             tracking=window_tracking(raw, reference, start, end),
@@ -223,12 +440,60 @@ def native(raw, preps, reference, track, summary):
             misses=sum(start <= r["time"] < end for r in raw["misses"]),
             codriver_misses=sum(start <= r["time"] < end for r in raw["codriver_misses"]),
             fallbacks=sum(start <= r["time"] < end for r in raw["fallbacks"]),
+            handoff_continuity={
+                k: distribution(
+                    h["error_" + k]
+                    for h in raw["handoffs"]
+                    if start <= h["time"] < end and "error_" + k in h
+                )
+                for k in STATE_NAMES
+            },
+            measured_stages={
+                k: distribution(
+                    p["event"][k]
+                    for p in selected
+                    if p.get("event") and p["event"].get(k) is not None
+                )
+                for k in (
+                    "preview_time",
+                    "warm_start_preparation_time",
+                    "parameter_update_time",
+                    "solver_adapter_time",
+                    "postprocessing_time",
+                    "solve_time",
+                    "gain_time",
+                )
+            },
+            cost_components={
+                k: distribution(p["cost"][k] for p in selected)
+                for k in (
+                    "raw_instrumented_wall_s",
+                    "raw_instrumented_cpu_s",
+                    "evidence_wall_s",
+                    "evidence_cpu_s",
+                )
+            },
+            capture_components={
+                clock: distribution(
+                    p["cost"]["capture"][clock + "_s"] for p in selected if not p["startup"]
+                )
+                for clock in ("wall", "cpu")
+            },
+            failed_attempts_cost={
+                clock: distribution(
+                    p["cost"]["complete_" + clock + "_s"] for p in selected if p.get("error")
+                )
+                for clock in ("wall", "cpu")
+            },
         )
     return dict(
         windows=reports,
         prediction=prediction,
         lap_times=raw["lap_times"],
         pass_gate=summary["pass_gate"],
+        checks=summary.get("checks", {}),
+        stop_reason=summary.get("stop_reason"),
+        scientific_startup_stop=summary.get("stop_reason") == "startup_scientific_stop",
         failure=summary["failure"],
         attempts=len(preps),
         failed_attempts=sum(p.get("error") is not None for p in preps),
@@ -312,9 +577,27 @@ def physical_report(raw, p, tire, track, source, reference, folder, name):
 
 def compare(point, method, cases, pairs):
     base, candidate = cases.get(point + "-A"), cases.get(point + "-" + method)
-    if not base or not candidate or not candidate["pass_gate"]:
-        return dict(disposition="HARD_SCIENTIFIC_REJECTION_OR_NOT_RUN", criteria={})
-    criteria = {}
+    if not candidate or candidate.get("not_run"):
+        return dict(
+            disposition="NOT_RUN_BASELINE_FAILED",
+            criteria={},
+            reason=None if candidate is None else candidate.get("reason"),
+        )
+    if not base:
+        return dict(disposition="INCONCLUSIVE_BASELINE_UNAVAILABLE", criteria={})
+    hard_invalid = (
+        candidate.get("scientific_startup_stop", False)
+        or bool(candidate.get("failure") and not candidate.get("partial"))
+        or candidate.get("checks", {}).get("positive_center_clearance") is False
+    )
+    candidate_forecast_invalid = False
+    reference_forecast_invalid = False
+    criteria = dict(
+        scientific_gate=dict(
+            status="PASS" if candidate["pass_gate"] else "FAIL" if hard_invalid else "INCONCLUSIVE",
+            reason=candidate.get("failure"),
+        )
+    )
     for window in ("whole", "lap2"):
         a, b = base["windows"].get(window), candidate["windows"].get(window)
         if a is None or b is None:
@@ -398,41 +681,136 @@ def compare(point, method, cases, pairs):
                 criteria[label + "." + m + "_valid_forecasts"] = dict(
                     status="PASS" if v["count"] and v["forecast_failures"] == 0 else "FAIL"
                 )
+                if v["forecast_failures"]:
+                    if m == method:
+                        candidate_forecast_invalid = True
+                    else:
+                        reference_forecast_invalid = True
+                criteria[label + "." + m + "_spatial_coverage"] = dict(
+                    status="PASS" if all(v["spatial_bins"]) else "INCONCLUSIVE",
+                    bins=v["spatial_bins"],
+                )
     statuses = [v["status"] for v in criteria.values()]
     disposition = (
-        "SCIENTIFICALLY_VALID_ADOPTION_CRITERIA_FAILED"
+        "HARD_SCIENTIFIC_REJECTION"
+        if hard_invalid or candidate_forecast_invalid
+        else "INCONCLUSIVE_PARTIAL_OR_REFERENCE_EVIDENCE"
+        if not candidate["pass_gate"] or reference_forecast_invalid
+        else "SCIENTIFICALLY_VALID_ADOPTION_CRITERIA_FAILED"
         if "FAIL" in statuses
         else "INCONCLUSIVE"
         if "INCONCLUSIVE" in statuses
         else "QUALIFIED_AT_POINT"
     )
-    return dict(disposition=disposition, criteria=criteria)
+    return dict(
+        disposition=disposition,
+        criteria=criteria,
+        physical_infeasibility_inferred_from_relative_failure=False,
+    )
 
 
 def analyze(plan, native_mode):
+    from experiments.a1.runtime import provenance
+
     folder = OUTPUT / "analysis"
     folder.mkdir(exist_ok=False)
+    atomic_json(folder / "runtime_provenance.json", provenance(native_mode))
     cases, pairs, raw_cases = {}, {}, {}
     counter = [0]
     with (folder / "paired.jsonl").open("x") as stream:
         for case in plan["cases"]:
             name, point = case["id"], case["point"]
             raw_path = OUTPUT / name / "raw.json"
-            if not raw_path.exists():
+            if not (OUTPUT / name).exists():
+                skipped = OUTPUT / (name + ".skipped.json")
+                cases[name] = dict(
+                    not_run=True,
+                    pass_gate=False,
+                    windows={},
+                    reason=json.loads(skipped.read_text())
+                    if skipped.exists()
+                    else "no_dispatch_claim",
+                )
                 continue
-            raw = json.loads(raw_path.read_text())
-            summary = json.loads((OUTPUT / name / "summary.json").read_text())
-            records = inspect_journal(OUTPUT / name)["records"]
+            status = inspect_journal(OUTPUT / name)
+            records = status["records"]
+            raw = (
+                json.loads(raw_path.read_text())
+                if raw_path.exists()
+                else checkpoint_view(status, plan["points"][point])
+            )
+            summary_path = OUTPUT / name / "summary.json"
+            summary = (
+                json.loads(summary_path.read_text())
+                if summary_path.exists()
+                else dict(
+                    pass_gate=False,
+                    failure="worker_terminated_with_partial_evidence",
+                    stop_reason="partial_worker_exit",
+                    native=native_mode,
+                    completion=dict(reconciled_crossing_times_s=[]),
+                )
+            )
+            supervisor = json.loads((OUTPUT / (name + ".supervisor.json")).read_text())
+            original_scientific_pass = summary["pass_gate"]
+            execution_complete = (
+                supervisor["reason"] == "worker_exit" and supervisor["returncode"] == 0
+            )
+            summary = dict(summary, pass_gate=bool(original_scientific_pass and execution_complete))
             releases = [r["payload"] for r in records if r["kind"] == "release_context"]
             preps = [r["payload"] for r in records if r["kind"] == "a1_preparation"]
             p, tire, track, source, reference, initial = inputs(
                 point, cache_path=OUTPUT / "retained_cache.json"
             )
+            model_wall, model_cpu = perf_counter(), process_time()
             model = SymbolicBicycleV2(p, tire)
+            cold = dict(
+                model=dict(wall_s=perf_counter() - model_wall, cpu_s=process_time() - model_cpu)
+            )
             pairs[name] = paired(
-                raw, releases, {p["plan_id"]: p for p in preps}, model, track, stream, counter
+                raw,
+                releases,
+                {p["plan_id"]: p for p in preps},
+                model,
+                track,
+                stream,
+                counter,
+                sectors=source.manifest["sectors"],
+                cold=cold,
             )
             cases[name], future = native(raw, preps, reference, track, summary)
+            cases[name]["partial"] = (
+                not raw_path.exists()
+                or not summary_path.exists()
+                or not (
+                    supervisor["reason"] == "worker_exit" and supervisor["returncode"] in (0, 2)
+                )
+            )
+            cases[name]["original_scientific_pass_gate"] = original_scientific_pass
+            cases[name]["supervisor_exit"] = dict(
+                reason=supervisor["reason"], returncode=supervisor["returncode"]
+            )
+            cases[name]["durable_evidence_boundary"] = {
+                k: v for k, v in status.items() if k != "records"
+            }
+            cases[name]["native_cold_setup"] = [
+                r["payload"] for r in records if r["kind"] == "cold_setup"
+            ]
+            cases[name]["paired_cold_setup"] = cold
+            cases[name]["optimizer_quality_and_stage_constraints"] = retained_optimizer_report(
+                records
+            )
+            cases[name]["paired_populations"] = pair_populations(pairs[name])
+            budget = OUTPUT / (name + ".export_budget.json")
+            cases[name]["export_analysis_budget"] = (
+                json.loads(budget.read_text()) if budget.exists() else None
+            )
+            cases[name]["timing_boundaries"] = (
+                "Complete preparation excludes explicitly measured evidence copying/serialization. "
+                "Native stage fields retain in-span recording; backend_call reports the exclusive "
+                "backend call. Postmeasurement recording and raw/reconcile/summary export are "
+                "separate. Experimental A is not production timing."
+            )
             cases[name]["physical"] = physical_report(
                 raw, p, tire, track, source, reference, folder, name
             )
@@ -526,7 +904,9 @@ def plots(folder, report, raw, pairs):
             name = point + "-" + method
             if name not in report["cases"]:
                 continue
-            x = report["cases"][name]["windows"]["whole"]
+            x = report["cases"][name]["windows"].get("whole")
+            if x is None:
+                continue
             if x["complete"]["wall"]["mean"] is not None:
                 axes[i, 0].bar(method, 1000 * x["complete"]["wall"]["mean"])
             values = report["paired_summaries"][point + "-A"][method]["wall"]

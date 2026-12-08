@@ -57,12 +57,20 @@ def plan():
 
 
 def readiness():
+    import importlib.metadata
+    import platform
+
     p = plan()
     receipt = json.loads((DOC / "readiness/receipt.json").read_text())
     if digest(DOC / "binding.json") != receipt["execution_binding_sha256"]:
         raise PermissionError("Readiness execution configuration binding changed")
     if receipt["disposition"] != "PASS" or set(receipt["execution_source_sha256"]) != set(SOURCES):
         raise PermissionError("Independent readiness has not passed the complete executable")
+    expected = receipt["environment_versions"]
+    actual = {name: importlib.metadata.version(name) for name in expected if name != "python"}
+    actual["python"] = platform.python_version()
+    if actual != expected:
+        raise PermissionError("Readiness dependency/Python versions changed")
     if any(digest(ROOT / f) != h for f, h in receipt["execution_source_sha256"].items()):
         raise PermissionError("Independent readiness execution bindings changed")
     revision = receipt["reviewed_revision"]
@@ -88,6 +96,19 @@ def readiness():
 
 def bytes_used():
     return sum(p.stat().st_size for p in OUTPUT.rglob("*") if p.is_file())
+
+
+def remaining(limit, used):
+    value = limit - used
+    if value <= 0:
+        raise OSError("Authorized wall allocation exhausted; no dispatch")
+    return value
+
+
+def continuation_allowed(outcome):
+    return outcome["reason"] == "supervisor_timeout" or (
+        outcome["reason"] == "worker_exit" and outcome["returncode"] in (0, 2)
+    )
 
 
 def require_worker(case):
@@ -141,7 +162,12 @@ def run():
             **environment(1),
             "PYTHONPATH": os.pathsep.join(map(str, [ROOT, ROOT / "scripts", ROOT / "src"])),
             "APEX_A1_OWNER": str(os.getpid()),
+            "MPLCONFIGDIR": str(OUTPUT / "cache/matplotlib"),
+            "XDG_CACHE_HOME": str(OUTPUT / "cache/xdg"),
+            "TMPDIR": str(OUTPUT / "temporary"),
+            "PYTHONDONTWRITEBYTECODE": "1",
         }
+        (OUTPUT / "temporary").mkdir()
         for case in p["cases"]:
             name, point = case["id"], p["points"][case["point"]]
             baseline = case["point"] + "-A"
@@ -168,10 +194,11 @@ def run():
                 dict(executable_revision=receipt["reviewed_revision"], case=name),
             )
             print("Dispatch " + name, flush=True)
+            supervise_start = monotonic()
             outcome = supervise(
                 [sys.executable, "-m", "experiments.a1.campaign", "worker", "--case", name],
                 folder=OUTPUT / name,
-                timeout=min(point["wall_ceiling_s"], max(1, 4500 - (monotonic() - start))),
+                timeout=min(point["wall_ceiling_s"], remaining(4500, monotonic() - start)),
                 cwd=ROOT,
                 env=env,
                 output_root=OUTPUT,
@@ -179,7 +206,41 @@ def run():
             )
             summary_path = OUTPUT / name / "summary.json"
             summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-            case_analysis_wall += summary.get("case_analysis_wall_s", 0.0)
+            if (
+                outcome["reason"] == "worker_exit"
+                and outcome["returncode"] in (0, 2)
+                and not summary
+            ):
+                raise RuntimeError("Worker exit lacks its required scientific disposition")
+            if outcome["reason"] == "worker_exit" and outcome["returncode"] == 0:
+                reconciled = OUTPUT / name / "evidence_reconciliation.json"
+                if (
+                    not summary.get("pass_gate")
+                    or not reconciled.exists()
+                    or not json.loads(reconciled.read_text())["passed"]
+                ):
+                    raise RuntimeError("Successful worker lacks complete reconciled evidence")
+            boundary = OUTPUT / name / "export_boundary.json"
+            if boundary.exists():
+                export_start = json.loads(boundary.read_text())["monotonic_start_s"]
+                if not supervise_start <= export_start <= monotonic():
+                    raise RuntimeError("Export cost boundary outside worker lifetime")
+            else:
+                observations = outcome.get("disk_free_observations", [])
+                export_start = supervise_start + (observations[-1]["wall_s"] if observations else 0)
+            charge = monotonic() - export_start
+            case_analysis_wall += charge
+            atomic_json(
+                OUTPUT / (name + ".export_budget.json"),
+                dict(
+                    charged_wall_s=charge,
+                    shared_used_s=case_analysis_wall,
+                    meaning=(
+                        "Upper bound through worker exit and supervisor inspection; "
+                        "all export/reconcile/summary work included"
+                    ),
+                ),
+            )
             outcomes[name] = dict(
                 pass_gate=bool(
                     summary.get("pass_gate")
@@ -191,7 +252,7 @@ def run():
             )
             atomic_json(OUTPUT / "progress.json", outcomes)
             print(name + " " + str(outcomes[name]), flush=True)
-            if outcome["reason"] != "worker_exit" or outcome["returncode"] not in (0, 2):
+            if not continuation_allowed(outcome):
                 raise RuntimeError("Shared runtime/resource/integrity stop; see " + name)
         guard.unlink()
         try:
@@ -206,7 +267,7 @@ def run():
         outcome = supervise(
             [sys.executable, "-m", "experiments.a1.campaign", "analysis"],
             folder=OUTPUT / "analysis",
-            timeout=min(max(1, 1200 - case_analysis_wall), max(1, 5700 - (monotonic() - start))),
+            timeout=min(remaining(1200, case_analysis_wall), remaining(5700, monotonic() - start)),
             cwd=ROOT,
             env=env,
             output_root=OUTPUT,
@@ -219,10 +280,24 @@ def run():
                 analysis=outcome,
                 wall_s=monotonic() - start,
                 output_bytes=bytes_used(),
+                case_export_analysis_charged_s=case_analysis_wall,
+                total_analysis_export_charged_s=case_analysis_wall + outcome["wall_s"],
             ),
         )
         if outcome["returncode"] != 0 or outcome["reason"] != "worker_exit":
             raise RuntimeError("A1 analysis incomplete; retained output is not a pass")
+    except BaseException as error:
+        atomic_json(
+            OUTPUT / "campaign_failure.json",
+            dict(
+                error_type=type(error).__name__,
+                error=str(error),
+                cases=outcomes,
+                wall_s=monotonic() - start,
+                case_export_analysis_charged_s=case_analysis_wall,
+            ),
+        )
+        raise
     finally:
         if guard.exists() and guard.read_text() == f"owner_pid={os.getpid()}\n":
             guard.unlink()

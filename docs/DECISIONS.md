@@ -1292,3 +1292,12 @@ readiness receipt before six one-shot cases; preserve all accepted sources and
 prospective criteria. Compare complete strategies, retaining the A versus B/C
 pending-input difference; no extra ablation or production savings inference.
 See [readiness handoff](computation/a1/campaign_20261208/REVIEW_HANDOFF.md).
+
+Readiness correction: preserve failed raw backend answers via a campaign-local
+callable observer that returns the original answer unchanged, with separately
+recorded admitted vectors. Prefix/first capture and private binding stay timed
+as controller work; replay-only decoding is outside the timer. A durable export
+boundary lets the supervisor charge the entire post-run export/reconciliation
+window to the shared allocation. Bounded startup/timeout outcomes retain partial
+evidence and point-specific continuation; shared integrity failures halt.
+See [correction record](computation/a1/campaign_20261208/CORRECTIONS.md).

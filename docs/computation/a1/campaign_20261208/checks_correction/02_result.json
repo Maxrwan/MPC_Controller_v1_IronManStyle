@@ -1,0 +1,555 @@
+{
+  "kind": "non-driving focused readiness software checks",
+  "base_revision": "0d922b6cea1c3c0d7578f8baa2517bdbedadcd7c",
+  "python": "3.12.14",
+  "source_sha256": {
+    "experiments/a1/metrics.py": "df2dffce2407355380e0ae8393b1f0044d117a78f03c87048054dd5d58b2016f",
+    "experiments/a1/analysis.py": "53d8d03b104f5a590ca55141e972f5d5df9d9112853bc7c7492e0965bf1af3a0",
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+    "experiments/a1/runtime.py": "84aa4f027a672677bd06047e0ef5e03a3a91c26730bdde24fb83ca3d503ca14f",
+    "experiments/a1/campaign.py": "a105d8037e19725c5325cd659f20adf1feb3202d798a2687b7723aa0ddf493fc",
+    "tests/unit/test_a1_prediction.py": "d8d5038c56bfbe35e2b613cb1bba0da3a862a96b0e09131a0d30dc0aa67c9880",
+    "tests/unit/test_a1_campaign.py": "a04cda01828e578b955d28eff44178f2cf757b34fd9c14ac333e9e173fc923e3",
+    "docs/computation/a1/campaign_20261208/binding.json": "61372b1b89ffe664a3c56807609f7d8f2efffc47a630414d6ead150a7cdc7f71"
+  },
+  "selection": [
+    "-ra",
+    "-q",
+    "tests/unit/test_a1_prediction.py",
+    "tests/unit/test_a1_campaign.py"
+  ],
+  "preflight": {
+    "passed": true,
+    "worktrees_checked": [
+      "/Users/marwansaber/.codex/worktrees/control-theory-ct1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/nmpc-weight-m0/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-int-p0-plan/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-sid-r0-w1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/safety-s0/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/sim-ready-v1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/sirl-w2-a/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/workbench-frequency-study/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle_FC1_c99b9df",
+      "/private/tmp/apex-a1-lightweight-20261207",
+      "/private/tmp/apex-v2-final-contract-20261204"
+    ],
+    "explicit_inactive_fixtures": [
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-003-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-003-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-004-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-004-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE"
+    ],
+    "task_output_bytes": 0,
+    "aggregate_output_limit_bytes": 3221225472,
+    "free_bytes": 11007164416,
+    "competing_processes": []
+  },
+  "native": {
+    "requested_ceiling": 1,
+    "set_status": 0,
+    "blas_threading_mode": 1,
+    "mode_name": "single",
+    "exact_active_thread_count_available": false
+  },
+  "exit_code": 0,
+  "actual_environment": {
+    "imported_repository_modules": {
+      "physics_refinement_v2": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/__init__.py",
+        "sha256": "2a79c8789ebe0ffca8aa571c217b9beca4389ee58ebafded6f3aaaf9c2a22a17"
+      },
+      "threading_study.config": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/threading_study/config.py",
+        "sha256": "a50a73015c3ab739c35aa1fd715840364974213bf1c12666269b250264556fc3"
+      },
+      "physics_refinement_v2.evidence": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/evidence.py",
+        "sha256": "3e24a387b0bccc286995f1148782071f5d7f63ed51e06cd0feb7e048df6a8536"
+      },
+      "physics_refinement_v2.run": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/run.py",
+        "sha256": "33f686995c53009ca71f12d3e87f6376a597b03db74db34ffb140bf0de4d1a8c"
+      },
+      "apex": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/__init__.py",
+        "sha256": "2dd176027291d40716c8c828e8a9994afbf247d22bea1426fac52c259cbbc33b"
+      },
+      "apex.track.base": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/base.py",
+        "sha256": "c15e48dfa2a08bfd57040c80b1280a6f56234503361a38cb3cda6cb35e93cca1"
+      },
+      "apex.coordinates": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/coordinates/__init__.py",
+        "sha256": "1c443357b2a8e949a157c09b6fb3b50c170d98c908da8c0e8ebbd7e25f919555"
+      },
+      "apex.coordinates.angles": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/coordinates/angles.py",
+        "sha256": "2ed31ef5153e42083e727efc10b7875277f7f2641a5e16e9790e3f6073b33d05"
+      },
+      "apex.track.progress": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/progress.py",
+        "sha256": "fef18ea7fe610cca1ff80f32acdecf5f756b6d26c1a47e47f0eb23b7ae8dc0d8"
+      },
+      "apex.track.centerline": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/centerline.py",
+        "sha256": "caf28a32f24198fbfd57a7d6a987822f9b4df88ff6b5f1bca5c1f57e2b79429f"
+      },
+      "apex.track.closed_track": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/closed_track.py",
+        "sha256": "c14fb27c1a1182dec564a5a679832e67c6480fb382a15c05dd2c998b138a350e"
+      },
+      "apex.track.io": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/io.py",
+        "sha256": "ee2f5a27740684ddba2f1907c88e8893c6cf0c59150352d35845914d5fd30b65"
+      },
+      "apex.track": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/__init__.py",
+        "sha256": "95dd539a129d605aa979952c68c75d633738d520fa66e06a491b5bfb2ef7907c"
+      },
+      "apex.track.synthetic": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/track/synthetic.py",
+        "sha256": "1e7ed0900af9971d6c68ca810570b9177a97eb830361c580724870752f4744c0"
+      },
+      "apex.control": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/__init__.py",
+        "sha256": "12878dbd9e38ae415462ea0eccbfc315387856736233a7ea4b2f840b1a53e96a"
+      },
+      "apex.control.trajectory": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/trajectory/__init__.py",
+        "sha256": "cea577e6cbeb9df27efdf9b96497e94b61c6e135717bdbbe2704312072b2a238"
+      },
+      "apex.state": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/state.py",
+        "sha256": "b2b16555f8ae83f041ee821906305accc56010b643bb3fa514f90a8a17e66862"
+      },
+      "apex.control.trajectory.packet": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/trajectory/packet.py",
+        "sha256": "00830d2ced67321547add91a4e241664689cdeed57d57f0b9b2d95552b9fd704"
+      },
+      "apex.control.trajectory.prediction": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/trajectory/prediction.py",
+        "sha256": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab"
+      },
+      "apex.models": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/__init__.py",
+        "sha256": "d530a05e192b5d6c8b815c3edb2599a88bc35acac91c83280cd8e22d31a1d0d2"
+      },
+      "apex.models.vehicle": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/vehicle/__init__.py",
+        "sha256": "ab6dddf29c21f198a84b17e28f3dcb8b4b1e6543e0ce5533d4166a062d549a9f"
+      },
+      "apex.models.vehicle.parameters": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/vehicle/parameters.py",
+        "sha256": "5cfce45b4a87577b17193b44cfa24f11c8e29c93082564a596f7ddf4e797fbb2"
+      },
+      "apex.control.baseline.lqr": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/baseline/lqr.py",
+        "sha256": "68e191235e03dda744cc9894ca0981a8df8bd9f1bd0e6331f7872148014cf818"
+      },
+      "apex.control.baseline.references": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/baseline/references.py",
+        "sha256": "9fa0f4c67d8fdd4a535bca5fa43854cf85660d70b6246632ec711f469ad2b081"
+      },
+      "apex.control.baseline.speed": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/baseline/speed.py",
+        "sha256": "5a41c32eaa491f5bf8fdec49827bac3d9aafd78924f10786fd4000d3a0ec941f"
+      },
+      "apex.control.baseline.controller": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/baseline/controller.py",
+        "sha256": "1d738265c24e8ff6fc557ff8d4f82669978fe12e212dcd70dc45eb94cf438ec4"
+      },
+      "apex.control.baseline": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/baseline/__init__.py",
+        "sha256": "2759255fac566e141a1632b0ba734ef840ae4462054f20246ca958c175ea4398"
+      },
+      "apex.control.trajectory.tracker": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/trajectory/tracker.py",
+        "sha256": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27"
+      },
+      "apex.physics_v2": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/__init__.py",
+        "sha256": "663490cbd9e4c13b73b28a1f7326f6558234bb13def0f48ffdeccc6f1639b4ed"
+      },
+      "apex.models.errors": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/errors.py",
+        "sha256": "81baff4659f36bb6aea91e6a27327260b4d69e23de22963de6832199e7f1f916"
+      },
+      "apex.models.tire.config": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/tire/config.py",
+        "sha256": "73f7e47ae5768a6961a8ca65aa40a5da7ecd77e412ac6995a459e969daa83877"
+      },
+      "apex.models.tire.base": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/tire/base.py",
+        "sha256": "da1b635a6da1de465ac7af61dcf3cad8d23ef406eb6dd7f45dad825bc3f60ccf"
+      },
+      "apex.models.tire.linear": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/tire/linear.py",
+        "sha256": "6ae5888b0000cd57a88788463977be1a90fa8e1f6a332f131c66623192ce9cf3"
+      },
+      "apex.models.tire.grip": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/tire/grip.py",
+        "sha256": "e91bab930ee0650578ede2964ef680f77663cfd34d26ab1682c232b34c6d8c90"
+      },
+      "apex.models.tire": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/tire/__init__.py",
+        "sha256": "000e7ac305a2f5bb610e6ee9e066a6f8d82a0ac335c2b9253d292a2c3c96907f"
+      },
+      "apex.physics_v2.tire": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/tire.py",
+        "sha256": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1"
+      },
+      "apex.physics_v2.config": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/config.py",
+        "sha256": "6b67da04d5b2f7e55048d0490dbbede6122ab0b186b576b9528556bdb0a3c084"
+      },
+      "apex.models.frenet": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/frenet.py",
+        "sha256": "a8c6190bd6be9f2a284c83b5c31e5d6cb2d8ef1f791b49bbebdd3c110a36ee96"
+      },
+      "apex.models.integration": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/integration.py",
+        "sha256": "02009193fb2d25e83560a2da37f216048dfa3ededcb3de8616b90e411473ad51"
+      },
+      "apex.models.vehicle.force_allocation": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/vehicle/force_allocation.py",
+        "sha256": "e77d8c87efdaa9c008ec45385ad4dad326cfa2e003798c08e29a5fb9a17647f8"
+      },
+      "apex.models.constants": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/constants.py",
+        "sha256": "1b485d45ad2d74aaa256c1aab00157d7c610db0bea9f744d75376b8e816534be"
+      },
+      "apex.models.vehicle.load_transfer": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/vehicle/load_transfer.py",
+        "sha256": "e96c74199a7d8147866529cb4ecfffbfce74815cb57accb52ea54b407b873be1"
+      },
+      "apex.models.vehicle.dynamic_bicycle": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/models/vehicle/dynamic_bicycle.py",
+        "sha256": "f98fb65312bab4594110eb0a950b0f045b5bea6d18cc081a57bce6978b90762d"
+      },
+      "apex.control.mpc.admission": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/admission.py",
+        "sha256": "20de01da04042cd61800b575da029dc306582aa058ca6a13fa32c186f549cb6b"
+      },
+      "apex.control.mpc.cost": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/cost.py",
+        "sha256": "1b8367af3a41c72fc24573a92d9dba526100e53985e33d2626084b1222c5623b"
+      },
+      "apex.control.mpc.preview": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/preview.py",
+        "sha256": "9f16c3318576c0a15bc9a84a964c13696f201c83dd439cb5a09f0bd35b8e7c3d"
+      },
+      "apex.control.mpc.symbolic_model": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/symbolic_model.py",
+        "sha256": "0ecd8514a786dd4ba96cafffd9893ba61c6fecd1d188b4af0cbc39cbe5433894"
+      },
+      "apex.control.mpc.problem": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/problem.py",
+        "sha256": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6"
+      },
+      "apex.control.mpc.warm_start": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/warm_start.py",
+        "sha256": "0faab03574394c3ecebe071a7c5f4e9e01d704a7d9b625fb6d0c122cc4cb34ed"
+      },
+      "apex.optimization": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/optimization/__init__.py",
+        "sha256": "3af529201789579819dc40831ba819d7651a18d5df5b905928aa3ebf9dc09a55"
+      },
+      "apex.optimization.base": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/optimization/base.py",
+        "sha256": "f4b2368f5055cc9283ed9eab481a8667f4152a751162a22d72f2ed44e87b942b"
+      },
+      "apex.control.mpc.controller": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/controller.py",
+        "sha256": "006f37294199f7cf699b35e0382726bb859ffdc11fe7b15097e10bdd65790560"
+      },
+      "apex.control.mpc": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/mpc/__init__.py",
+        "sha256": "d91fd708ea7a53f7a8a23f558b5724832304b8508dd57828e4bfcaa946bac124"
+      },
+      "apex.physics_v2.symbolic": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/symbolic.py",
+        "sha256": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1"
+      },
+      "apex.simulation": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/simulation/__init__.py",
+        "sha256": "84069322b2562012fcfd863d27f6fc88a0f2d5eaba3a4040f10e896cffc4a513"
+      },
+      "apex.simulation.prediction_capture": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/simulation/prediction_capture.py",
+        "sha256": "f8f4d7d840a73744aebbe85dc09d817b79e839022bd7298bbde792ee061d4a29"
+      },
+      "experiments": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/__init__.py",
+        "sha256": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba"
+      },
+      "experiments.a1": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/__init__.py",
+        "sha256": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a"
+      },
+      "experiments.a1.predictors": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/predictors.py",
+        "sha256": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9"
+      },
+      "apex.control.trajectory.planner": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/control/trajectory/planner.py",
+        "sha256": "7974456599fadbd885937fb9199cc263a65a0f4281378f2bbc1c2c657943de44"
+      },
+      "apex.simulation.diagnostic_timing": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/simulation/diagnostic_timing.py",
+        "sha256": "373c20d762328880c7fa25856f474f49d534b50c176a72f0df97a2f3838bf23f"
+      },
+      "apex.simulation.fixed_handoff": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/simulation/fixed_handoff.py",
+        "sha256": "8f0bc766b6a7c446f36b6a49f6214864906acbb067c57c977469b54e3ff07c12"
+      },
+      "apex.simulation.asynchronous": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/simulation/asynchronous.py",
+        "sha256": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+      },
+      "experiments.a1.campaign": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/campaign.py",
+        "sha256": "a105d8037e19725c5325cd659f20adf1feb3202d798a2687b7723aa0ddf493fc"
+      },
+      "task007d.diagnostics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007d/diagnostics.py",
+        "sha256": "efcc422e7fe1b83ef5ff1312a1ae275f5576005a5e8173fcac306ebac533cfc6"
+      },
+      "task007d.metrics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007d/metrics.py",
+        "sha256": "d4d8bc3c260f3e3701348da330b87cbe2172dc2d5d20882fb21bf480cdf56992"
+      },
+      "physics_refinement_v2.completion": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/completion.py",
+        "sha256": "7b9e067e8cca186d29b8f5cb062e60de5a1bf62d29097e72dbcaacb8a6746e0f"
+      },
+      "physics_refinement_v2.metrics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/metrics.py",
+        "sha256": "6f93ec926ffffe545ea779be5934c403c44366765edf09afd39d5612bc75e666"
+      },
+      "physics_refinement_v2.gamma2_metrics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/physics_refinement_v2/gamma2_metrics.py",
+        "sha256": "199fbeca451ac2387bcdafc676a9aaf054dfd63498a09c2e9ab815bb45f47c88"
+      },
+      "task007b.metrics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007b/metrics.py",
+        "sha256": "49de6daf415a07a6cff056b1a12b71969457fd5d3e2e42dc827fa7ea392a2195"
+      },
+      "apex.config": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/config.py",
+        "sha256": "40227b4ed2a38e30ecfb9acc7f308cf9db31b54dc813bb28850b25800877e0ad"
+      },
+      "apex.planning_reference": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/planning_reference/__init__.py",
+        "sha256": "a0bd2fea9b52abc64271cd57e2b26857c67b148246b2f6ce1baa988349b0899f"
+      },
+      "apex.planning_reference.reference": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/planning_reference/reference.py",
+        "sha256": "d147a6eb193b37e3c7773261d19550c1383528b7aad6f204818f432325b327e3"
+      },
+      "apex.planning_reference.track": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/planning_reference/track.py",
+        "sha256": "a80943d00203e83b11557bf254df66394db466969462ec22a3ae370780a6543d"
+      },
+      "task007c_resume.physics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007c_resume/physics.py",
+        "sha256": "53e6ea8cf0b58a0cf6c6af6a7c8cb7edfa5c36827ea28662e6a24017925f87f8"
+      },
+      "task007d.sensitivity": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007d/sensitivity.py",
+        "sha256": "70ca7bb691829cde0822654979263dc3d35fb70fe776093f01ce8dea4e8ac279"
+      },
+      "task007d.forensics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/scripts/task007d/forensics.py",
+        "sha256": "3a12c1c19d84461eb39d9c853900695efdfcb8ccb1ed9280f885aee56d5f5f4e"
+      },
+      "experiments.a1.metrics": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/metrics.py",
+        "sha256": "df2dffce2407355380e0ae8393b1f0044d117a78f03c87048054dd5d58b2016f"
+      },
+      "apex.physics_v2.plant": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/plant.py",
+        "sha256": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d"
+      },
+      "apex.physics_v2.reference": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/physics_v2/reference.py",
+        "sha256": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2"
+      },
+      "experiments.a1.runtime": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/runtime.py",
+        "sha256": "84aa4f027a672677bd06047e0ef5e03a3a91c26730bdde24fb83ca3d503ca14f"
+      },
+      "experiments.a1.analysis": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/experiments/a1/analysis.py",
+        "sha256": "53d8d03b104f5a590ca55141e972f5d5df9d9112853bc7c7492e0965bf1af3a0"
+      },
+      "apex.optimization.solvers": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/optimization/solvers/__init__.py",
+        "sha256": "10e2109b93a14616b4c0f083fc40b374c4ad77cd73150e090b8c95f891d3e7a0"
+      },
+      "apex.optimization.solvers.ipopt": {
+        "path": "/private/tmp/apex-a1-lightweight-20261207/src/apex/optimization/solvers/ipopt.py",
+        "sha256": "3897eb4e5c2cf55b33b96e361e0c83e43ce783172e7095f59daf72785473c728"
+      }
+    },
+    "native": {
+      "requested_ceiling": 1,
+      "set_status": 0,
+      "blas_threading_mode": 1,
+      "mode_name": "single",
+      "exact_active_thread_count_available": false
+    },
+    "numpy_config": {
+      "Compilers": {
+        "c": {
+          "name": "clang",
+          "linker": "ld64",
+          "version": "15.0.0",
+          "commands": "cc"
+        },
+        "cython": {
+          "name": "cython",
+          "linker": "cython",
+          "version": "3.3.0",
+          "commands": "cython"
+        },
+        "c++": {
+          "name": "clang",
+          "linker": "ld64",
+          "version": "15.0.0",
+          "commands": "c++"
+        }
+      },
+      "Machine Information": {
+        "host": {
+          "cpu": "aarch64",
+          "family": "aarch64",
+          "endian": "little",
+          "system": "darwin"
+        },
+        "build": {
+          "cpu": "aarch64",
+          "family": "aarch64",
+          "endian": "little",
+          "system": "darwin"
+        }
+      },
+      "Build Dependencies": {
+        "blas": {
+          "name": "accelerate",
+          "found": true,
+          "version": "unknown",
+          "detection method": "system",
+          "include directory": "unknown",
+          "lib directory": "unknown",
+          "openblas configuration": "unknown",
+          "pc file directory": "unknown"
+        },
+        "lapack": {
+          "name": "accelerate",
+          "found": true,
+          "version": "unknown",
+          "detection method": "system",
+          "include directory": "unknown",
+          "lib directory": "unknown",
+          "openblas configuration": "unknown",
+          "pc file directory": "unknown"
+        }
+      },
+      "Python Information": {
+        "path": "/private/var/folders/s6/5hzmn6lx4dz5nxs7k_0slzph0000gn/T/build-env-sd3oh5ko/bin/python",
+        "version": "3.12"
+      },
+      "SIMD Extensions": {
+        "baseline": [
+          "NEON",
+          "NEON_FP16",
+          "NEON_VFPV4",
+          "ASIMD"
+        ],
+        "found": [
+          "ASIMDHP",
+          "ASIMDDP"
+        ],
+        "not found": [
+          "ASIMDFHM"
+        ]
+      }
+    },
+    "observed_threads": 1,
+    "threadpools": [],
+    "versions": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "casadi": "3.8.1",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0"
+    }
+  }
+}
