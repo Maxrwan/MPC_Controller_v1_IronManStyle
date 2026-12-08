@@ -1282,3 +1282,13 @@ evidence recording remains distinct. No accepted implementation, scheduler,
 authority or default changes. No adaptive/P1b candidate, new campaign or integration
 merge is authorized. The [six-case proposal](computation/a1/PROTOCOL.md) requires
 Primary numerical authorization before execution, with no production selection.
+
+## 2026-12-08 — Bounded A1 campaign instrumentation
+
+Use existing V2 composition, original planner/runner and bounded evidence/supervisor
+seams. Scope timing aliases to original capture calls, preserve both capture layers
+and separate evidence spans from controller-required work. Bind a fresh independent
+readiness receipt before six one-shot cases; preserve all accepted sources and
+prospective criteria. Compare complete strategies, retaining the A versus B/C
+pending-input difference; no extra ablation or production savings inference.
+See [readiness handoff](computation/a1/campaign_20261208/REVIEW_HANDOFF.md).

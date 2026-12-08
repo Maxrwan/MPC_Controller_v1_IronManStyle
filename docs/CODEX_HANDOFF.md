@@ -1,3 +1,15 @@
+# A1 campaign implementation — independent readiness pending
+
+Primary authorizes the fixed six-case campaign conditionally on fresh-context
+readiness PASS. New isolated dispatcher, instrumentation and analysis preserve
+all467 V2 scientific bindings and the original af86589 candidates/protocol.
+49 focused non-driving checks passed. No genuine A1 dispatch yet.
+See [readiness handoff](computation/a1/campaign_20261208/REVIEW_HANDOFF.md).
+Numerical outputs, decisions, independent evidence review and focused formal
+Verification remain to be performed under the bounded authorization.
+
+---
+
 # Computational A1 — A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION
 
 Isolated `codex/lightweight-handoff-prediction` inherits the accepted V2 executable
