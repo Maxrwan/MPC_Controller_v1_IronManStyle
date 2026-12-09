@@ -6,10 +6,15 @@ Primary's separate Pi authorization, use the delivered branch/revision and
 
 On an identified Raspberry Pi running Linux ARM64, clone the complete repository
 with its protected tags, check out the exact subsequently accepted WORK SHA,
-and use Python3.12.14 with the existing locked dependencies. For example, from
+and use Python 3.12.14 with the existing locked dependencies. For example, from
 that checkout:
 
 ```sh
+git clone https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle.git MPC_A1_EXT_Pi
+cd MPC_A1_EXT_Pi
+git fetch origin --tags
+APEX_ACCEPTED_SHA='<Primary-accepted-WORK-SHA>'
+git switch --create codex/lightweight-handoff-prediction "$APEX_ACCEPTED_SHA"
 python3.12 -m venv .venv_a1ext_pi
 .venv_a1ext_pi/bin/python -m pip install --require-hashes --only-binary=:all: \
   -r docs/computation/a1_pi/requirements.lock
@@ -26,7 +31,7 @@ exactly equal to its proposed future limits. It must come
 from the separate Primary authorization; changing a template is not permission.
 The target allocation is separately prospective and never resets/debits the
 consumed local screening ledger. The default consolidated run is one fresh
-process with at most900 s wall time,256 MiB output,1 GiB free floor and2 GiB
+process with at most 900 s wall time,256 MiB output,1 GiB free floor and 8 GiB
 dispatch reservation. Source/fixture gates, worktree/workload exclusion, actual
 SINGLE observations, output identities, supervisor, native/thermal records and
 all failure rows remain mandatory. Do not retry a failed output identity.
@@ -34,8 +39,8 @@ all failure rows remain mandatory. Do not retry a failed output identity.
 The same entry accepts `preparation`, `solve`, or `complete` for a separately
 authorized component-only dispatch. Do not execute component modes again merely
 because they are already present in the consolidated run. Preparation counts are
-bounded1..200 (default100), warmups1..5 (default3), solve/complete repetitions1..3
-(default3). Construction is outside timing; warmup is separated. First complete
+bounded 1..200 (default 100), warmups 1..5 (default 3), solve/complete repetitions 1..3
+(default 3). Construction is outside timing; warmup is separated. First complete
 invocations and later same-retained-seed invocations are reported separately.
 
 Preparation uses actual A/B/C and selected continuity paths up to the solver
@@ -55,7 +60,7 @@ computational calls, not an online racing latency population. They are marked
 `replay_eligible=false` until an explicitly authorized deterministic replay binds
 contexts, partitions and release chronology. Never sum independent component
 quantiles, cycle samples, extrapolate, discard failures or fabricate tails.
-The small complete-sample count cannot support p95/p99 claims.
+The small complete-sample count cannot support p 95/p 99 claims.
 
 Preserve `invocation.json`, supervisor/exit/log files, component journals,
 complete invocation evidence and environment records. Review all failure counts

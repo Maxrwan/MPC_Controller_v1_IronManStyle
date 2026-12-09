@@ -31,3 +31,10 @@ machine CPU cost. A conditional heldout is permitted only for a qualifying
 continuity candidate. Failed/partial/censored evidence is retained without
 retuning or retries. Independent Engineering Review and formal Verification
 remain subsequent stages; this WORK delivery stops for review.
+
+WORK is now complete. The [report](REPORT.md) records twelve successful short
+segments, 84 admitted solves, 60 accepted handoffs and no qualifying continuity
+variant. The [Pi manifest](pi_manifest.json) retains A/B/C. The initial analysis
+timeout and recovery from retained data are preserved without rerunning a case.
+Use the [review handoff](REVIEW_HANDOFF.md), [receipt](work_record.json),
+[resource ledger](RESOURCE_LEDGER.md) and [Pi instructions](PI_EXECUTION.md).

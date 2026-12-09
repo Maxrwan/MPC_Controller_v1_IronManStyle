@@ -1,11 +1,25 @@
-# A1-EXT — authorized WORK in progress
+# A1-EXT — WORK_COMPLETE_PENDING_REVIEW
 
-Primary accepted A1-Pi implementation5211673 and Verificationddba668 within the
-experimental scope and authorized bounded A1-EXT. The new isolated continuity
-objective, recorder correction and54 focused passes are ready for the pinned
-twelve-case short screen. No scientific source/default changes, Pi execution,
-adoption, duplicate D or full ASAP-MPC are included. See
-[A1-EXT](computation/a1_ext/README.md) and its prospective PLAN.json.
+Primary accepted A1-Pi implementation 5211673 and Verification ddba668 within the
+experimental scope. Bounded A1-EXT WORK is complete: one shared E/F/G soft
+continuity objective on C, the recorder exception correction, 54 focused passes
+and 22 affected recovery passes (34 unchanged passes reused). All twelve matched
+short cases completed: 84 admitted solves and 60 accepted recurring handoffs.
+No continuity setting met the prospective 20% benefit threshold; retain A/B/C
+in the consolidated Pi manifest, with no heldout or retuning.
+
+Numerical source 6250098 remains immutable. The retained-analysis timeout is
+preserved; source e26dbc3 loads the same reference once, recovers analysis without
+reruns and tightens the future Pi mode gate. All 467 science and 8 A1 bindings,
+operational defaults and historical evidence are unchanged; only the authorized
+recorder delta changes the historical 29-file Pi set. See the
+[report](computation/a1_ext/REPORT.md),
+[review handoff](computation/a1_ext/REVIEW_HANDOFF.md),
+[source/evidence receipt](computation/a1_ext/work_record.json) and
+[Pi instructions](computation/a1_ext/PI_EXECUTION.md).
+
+Stop for independent Engineering Review. Formal Verification, Pi execution,
+adoption, duplicate D, full ASAP-MPC and physical operation remain unperformed.
 
 The sections below preserve historical dispositions as issued.
 
@@ -19,7 +33,7 @@ candidate `5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3`; retained smoke source is
 [Verification report](computation/a1_pi/verification/REPORT.md),
 [independent review](computation/a1_pi/engineering_review/REVIEW.md) and
 [bound record](computation/a1_pi/verification/verification_record.json).
-All467 scientific,29 Pi source/fixture and8 original A1 bindings remain unchanged.
+All 467 scientific,29 Pi source/fixture and8 original A1 bindings remain unchanged.
 The independent current30 optimizer-free passes and4 applicable retained chronology
 cases were reused; no successful smoke, solver, plant or Pi campaign was rerun.
 
@@ -57,7 +71,7 @@ Host launcher readiness passed without solver calls. The actual single 0.65 s C
 smoke passed at `d5b0992597ce6b1444c7b86c298270a89119c1fd`: two accepted handoffs,
 about60 ms clipped each, about740 ms retained; no rejection/fallback/deadline miss.
 The failed pre-execution directory setup, test-fixture failure and partial report
-remain preserved. No scientific outcome was retried. All467 bindings and previous
+remain preserved. No scientific outcome was retried. All 467 bindings and previous
 A1 evidence remain unchanged. See [review handoff](computation/a1_pi/REVIEW_HANDOFF.md),
 [WORK record](computation/a1_pi/WORK_RECORD.json) and [evidence](computation/a1_pi/evidence/manifest.json).
 Stop for Primary Engineering Review; this new A1-Pi delivery is not yet independently
@@ -98,7 +112,7 @@ acceptance; no predictor adoption, promotion, merge or further experiment.
 
 Fresh-context independent PASS binds exact executable
 8c293fc793a0c215f41a8b8147a8fa22a2bf9d24, all8 campaign source hashes and exact
-environment versions. All467 accepted scientific bindings and original af86589
+environment versions. All 467 accepted scientific bindings and original af86589
 candidates/protocol/proposal remain unchanged. Original stopped findings and
 all focused checks are preserved. See [readiness review](computation/a1/campaign_20261208/readiness/REVIEW.md).
 Primary conditional execution authorization is now usable, subject to fresh
@@ -164,7 +178,7 @@ reviewed6014c1b and verified3ded3ee. The separate
 [acceptance/freeze record](physics_refinement_v2/acceptance_20261207/README.md)
 binds the exact source, registry, selected operating points and complete evidence.
 The annotated physics-refinement-v2 acceptance tag leaves performance-synthetic-v1
-and48adbdf immutable. All467 bound scientific files and runtime defaults are unchanged.
+and48adbdf immutable. All 467 bound scientific files and runtime defaults are unchanged.
 
 Conservative exact enriched5Hz and representative geometric gamma-2 10Hz remain
 selected; gamma-2 geometric5Hz remains a feasible alternative with quality loss.
@@ -272,7 +286,7 @@ No universal5Hz selection is forced.
 [exact proposed source/configuration](physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json),
 [remaining formal Verification](physics_refinement_v2/gamma2_20261205/VERIFICATION_PLAN.md).
 The approved resource-only ceiling1GiB retained all evidence; journal512MiB, free
-floor1GiB and wall limits remain. All467 execution source bindings,17 protected
+floor1GiB and wall limits remain. All 467 execution source bindings,17 protected
 members, six legacy anchors and three historical archives are unchanged.
 No operational default change, formal Verification, scientific freeze, A1, tuning,
 hardware or GUI/external deployment is authorized or performed. Stop for review.

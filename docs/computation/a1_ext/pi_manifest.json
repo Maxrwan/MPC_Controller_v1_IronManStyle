@@ -1,0 +1,61 @@
+{
+  "schema": "apex.a1-ext.pi/1",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "accepted_parent": "ddba668076656de56d70a39b80121091a47697ab",
+  "implementation_revision": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+  "local_screen_revision": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+  "configurations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "continuity_variant": null,
+  "selection": "None met the prospective20% benefit threshold; F pooled nominal-input improvement2.0757%. No retuning or heldout.",
+  "source_manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+  "fixture_manifest_sha256": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
+  "reference_final_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+  "names": {
+    "A": "Original predictor",
+    "B": "Existing error-corrected A1 C",
+    "C": "Prediction-free progress clipping",
+    "previous_A1_B": "Nominal-only future-state sampling; not duplicated as D"
+  },
+  "modes": [
+    "preparation",
+    "solve",
+    "complete",
+    "all"
+  ],
+  "selected_counts": {
+    "preparation_repetitions": 100,
+    "preparation_warmups": 3,
+    "solver_repetitions": 3,
+    "complete_repetitions": 3,
+    "maximum_solver_calls_default_all": 108
+  },
+  "solver_comparison": {
+    "formulations": [
+      "V1",
+      "V2"
+    ],
+    "point": "G2G10",
+    "scenarios": [
+      "straight",
+      "corner_entry",
+      "braking"
+    ],
+    "same_reference": true,
+    "same_objective_settings": true,
+    "own_formulation_warm_seeds": true
+  },
+  "complete": "Actual joint required preparation+solver+admission+full-gain calls, plus separate tracker/clip costs. Context-indexed compute-only traces; no synthetic quantile sums.",
+  "previous_nominal_only_prep": "Omitted to keep the consolidated matrix minimal; accepted implementation/results remain retained.",
+  "proposed_future_resource_limits": {
+    "wall_s": 900,
+    "output_bytes": 268435456,
+    "minimum_free_bytes": 1073741824,
+    "dispatch_free_bytes": 8589934592
+  },
+  "permission": "Requires separate exact-source/manifest/mode/resource-bound Primary Pi authorization. No Pi execution in this WORK.",
+  "resource_note": "Preserves the existing8GiB pre-dispatch reservation. Prepared only; no Pi execution."
+}

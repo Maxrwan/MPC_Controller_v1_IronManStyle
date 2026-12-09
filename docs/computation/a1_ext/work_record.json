@@ -1,0 +1,140 @@
+{
+  "schema": "apex.a1-ext.work/1",
+  "status": "WORK_COMPLETE_PENDING_REVIEW",
+  "accepted_predecessor": {
+    "implementation": "5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3",
+    "verification_delivery": "ddba668076656de56d70a39b80121091a47697ab",
+    "primary_accepted": true
+  },
+  "numerical_source": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+  "implementation_source": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+  "source_gate": {
+    "scientific": 467,
+    "original_a1": 8,
+    "previous_pi_unchanged": 28,
+    "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+    "ext": 17,
+    "manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+    "revision": "e26dbc3cc000d7047be27134b70d1dae78684e70"
+  },
+  "evidence_identity": {
+    "file": "retained_work.tar.gz",
+    "sha256": "29d08b23c811c022a864cb3e51b7bf33a26c9de492c71aa4a2a45bb5c06f638c",
+    "bytes": 5694046
+  },
+  "evidence_manifest_sha256": "77238c51376b8486c681c17d2c0df8a2307fca5045bc6043807ee45e22d4a0e7",
+  "archive_scope": "All12 consumed cases, failed initial software checks, analysis timeout, successful source-bound checks and recovered retained analysis; no overwritten history.",
+  "scientific_math_unchanged": true,
+  "old_pi_seal_preserved": true,
+  "authorized_existing_delta": "experiments/a1_pi/benchmark.py recorder exception path only",
+  "nlp_dimensions": {
+    "C": {
+      "decisions": 88,
+      "parameters": 123,
+      "constraints": 386
+    },
+    "E_F_G": {
+      "decisions": 88,
+      "parameters": 210,
+      "constraints": 386
+    }
+  },
+  "counts": {
+    "cases": 12,
+    "backend": 84,
+    "admitted": 84,
+    "handoffs": 60
+  },
+  "checks": {
+    "initial_development": "4 failed/10 passed retained, corrected before all numerical dispatch",
+    "initial_focused": "54 passed",
+    "affected_recovery": "22 passed/34 unchanged deselected and reused",
+    "final_unique_applicable_checks": 56,
+    "source_applicability": "Initial full test bytes bind6250098; corrected analysis/target tests and unchanged math binde26dbc3. Tests/logs/seals preserved in archive.",
+    "raw_admission_bits_feasibility": true,
+    "all_raw_histories_reconciled": true,
+    "all60_handoff_diagnostics_reconciled": true,
+    "current_frozen_binding_count": 467,
+    "source_defaults_and_historical_evidence_unchanged": true
+  },
+  "analysis_failure": {
+    "source": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+    "reason": "supervisor_timeout",
+    "wall_s": 44.01553979201708,
+    "returncode": -15,
+    "preserved": true
+  },
+  "analysis_recovery": {
+    "source": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+    "wall_s": 8.412398624990601,
+    "change": "Reuse one immutable reference across all populations; no optimizer/plant calls or case reruns"
+  },
+  "selection": {
+    "configurations": [
+      "A",
+      "B",
+      "C"
+    ],
+    "continuity_variant": null,
+    "largest_input_improvement_fraction": 0.020757079183187605,
+    "threshold": 0.2,
+    "all_quality_guards_passed": true,
+    "heldout_runs": 0,
+    "weights_retuned": false
+  },
+  "pi_manifest_sha256": "be89ac8b9abd8853af769bdd84c8f0617984eafd4a932cd0e1dbb5390468fb7c",
+  "pi_execution": false,
+  "operational_adoption": false,
+  "resource": {
+    "case_s": 113.09379845694639,
+    "shared_s": 113.22295741795097,
+    "total_s": 226.31675587489735,
+    "remaining_shared_s": 96.77704258204903,
+    "raw_bytes": 23946746,
+    "free_bytes": 7705436160
+  },
+  "inherited_shared_charged_s": 1045.8871188352396,
+  "inherited_total_charged_s": 2203.4889037071307,
+  "conservative_aggregate_upper_bytes": 2810678037,
+  "limits_preserved": true,
+  "protected_refs_unchanged": true,
+  "artifact_sha256": {
+    "docs/computation/a1_ext/AUDIT.md": "6bc03a32659f0afbe9d7ea6e3cc35bba6d95bd4a141b208b8eb739a96603a1c0",
+    "docs/computation/a1_ext/MATH.md": "12ec2bbcb39fae1a033f1836c343c0731d0f47c3346256c777d2341a315ce6f0",
+    "docs/computation/a1_ext/PI_EXECUTION.md": "53d5f8de92fd8c213b4dd7d93383efd6b236f3e81e65f71ecac445f0442bb253",
+    "docs/computation/a1_ext/PLAN.json": "67bdeb9a601fac250eaaf3d8911f95ef336bf5925bea6ee21cab4b42ef9a188c",
+    "docs/computation/a1_ext/PRIMARY_AUTHORIZATION.md": "eaf138f9a8fb2a0d127228e59d2d166f9350038f8bc78f0963c66cb1d906d57b",
+    "docs/computation/a1_ext/README.md": "337c894bfa420a830e0ea3dc70d256bf53a82b292ca61f50fc7496405e6e99fb",
+    "docs/computation/a1_ext/RECORDER_CORRECTION.md": "92bc3a9067ed06bc50c9a422428b4fc6617211235625081542acabd23639bcbf",
+    "docs/computation/a1_ext/REPORT.md": "aa45225b269278d493b13e6e628d594fe6b1370665bcf937eb160c98b15bbaba",
+    "docs/computation/a1_ext/RESEARCH_BACKLOG.md": "2ae1f468145ec12e5e11da5ba110152d7a2fc58afccc35ad37be028057549d9f",
+    "docs/computation/a1_ext/RESOURCE_LEDGER.md": "ae55f340e20db3d2fad8bfd3fa55ba94263f1eaf06f9acc6c1322c001fb7168f",
+    "docs/computation/a1_ext/REVIEW_HANDOFF.md": "c16f91363552efb5fb8b638668ac564a24c4f3a93d000ed47d52111fcde1812b",
+    "docs/computation/a1_ext/build_evidence.py": "9ac13666486303c9e1122356e62624fea1a43f45caf5c76291252888e755e7fb",
+    "docs/computation/a1_ext/evidence/build_evidence_executed.py.txt": "9b826331e446423e900440adbd3d8550575a83cf50350d50ccc006e1d49d97d3",
+    "docs/computation/a1_ext/evidence/manifest.json": "77238c51376b8486c681c17d2c0df8a2307fca5045bc6043807ee45e22d4a0e7",
+    "docs/computation/a1_ext/evidence/retained_work.tar.gz": "29d08b23c811c022a864cb3e51b7bf33a26c9de492c71aa4a2a45bb5c06f638c",
+    "docs/computation/a1_ext/pi_manifest.json": "be89ac8b9abd8853af769bdd84c8f0617984eafd4a932cd0e1dbb5390468fb7c",
+    "docs/computation/a1_ext/retained_audit.json": "b1fb3addf449a6637542ac6c610e334d75fd02aff3087ac1d472341a685dec37",
+    "docs/computation/a1_ext/source_manifest.json": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf"
+  },
+  "deferred": [
+    "Independent Engineering Review",
+    "Formal Verification",
+    "Raspberry Pi execution",
+    "Broad regression",
+    "Operational adoption",
+    "Physical operation",
+    "Full ASAP-MPC"
+  ],
+  "next_action": "Independent Engineering Review; stop after WORK. No further numerical execution under this completed screening predicate.",
+  "final_source_preservation_check": {
+    "scientific": 467,
+    "original_a1": 8,
+    "previous_pi_unchanged": 28,
+    "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+    "ext": 17,
+    "manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+    "revision": "e26dbc3cc000d7047be27134b70d1dae78684e70"
+  }
+}

@@ -1,0 +1,2584 @@
+{
+  "scope": "WORK retained-evidence consistency audit, not independent review or formal Verification",
+  "source_execution": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+  "source_analysis": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+  "counts": {
+    "cases": 12,
+    "backend": 84,
+    "admitted": 84,
+    "handoffs": 60
+  },
+  "maxima": {
+    "raw_constraint_violation": 9.56816808006522e-08,
+    "raw_variable_violation": 0.0,
+    "slack": 9.091533370282729e-11,
+    "decomposition": 4.7704895589362195e-17
+  },
+  "common_initial_states": {
+    "G2G10_straight": [
+      5.916949193784423,
+      -0.004068023000394569,
+      0.034177886371251964,
+      0.0013616477222684331,
+      13.743621959630321,
+      0.0014015806205424064
+    ],
+    "G2G10_braking": [
+      4.16120599057209,
+      0.19491417048094836,
+      -1.2613548273491473,
+      -0.0342865304281843,
+      20.023226018811627,
+      0.10049213750612794
+    ]
+  },
+  "tables": {
+    "G2G10_straight-A": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.14809264984677642,
+          "vy": 0.05316919254644207,
+          "r": 0.021344761412224612,
+          "e_psi": 0.010243325472671354,
+          "s_abs": 0.0,
+          "e_y": 0.0030938600543411717
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.2017461149245382,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.645,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.757,
+          0.8,
+          0.8000000000000002,
+          0.8,
+          0.8
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.42541073282822
+        ],
+        "state_jump": 0.01641150667964599,
+        "input_jump": 0.18006017573592498,
+        "desired_jump": 0.17890870299589723,
+        "applied_jump": 0.20198302401923326,
+        "mean_iterations": 12.571428571428571,
+        "mean_ready_s": 0.06422730945217024
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.006992952149760511,
+          "median_s": 0.008547625038772821,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.009789291012566537,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.00658342256377052,
+          "median_s": 0.006491208041552454,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007171333010774106,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03945028586479436,
+          "median_s": 0.03895733295939863,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.055739917035680264,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.0067588630065854105,
+          "median_s": 0.006509708007797599,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00829475000500679,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.06422730945217024,
+          "median_s": 0.06342029105871916,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.07588979200227186,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.002478351109727685,
+          "median_s": 0.0024133329861797392,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0029348329408094287,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 0,
+          "mean_s": null,
+          "median_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": null,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.004389704432862149,
+          0.0014617264344800958,
+          0.010322445687186956,
+          0.0005537517829269296,
+          0.0008355078284094942,
+          0.0002813526470783574
+        ],
+        "nominal_input_jump": [
+          0.0009118318307327619,
+          0.1800024470774321
+        ],
+        "feedback_change": [
+          0.0007652276543101836,
+          0.004389704432862149
+        ],
+        "state_reference_effect": [
+          0.0007650738841224277,
+          0.004389704432862149
+        ],
+        "gain_effect": [
+          4.99097027742856e-07,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.0015821514316711387,
+          0.17873372353547523
+        ],
+        "applied_command_jump": [
+          0.0025230116703706244,
+          0.20158869585056974
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_straight-B": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.14804629697729504,
+          "vy": 0.05318637858206222,
+          "r": 0.021378739113203832,
+          "e_psi": 0.010235272206006939,
+          "s_abs": 0.0,
+          "e_y": 0.00307138597291948
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.20198811710332254,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.645,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.757,
+          0.8,
+          0.8000000000000002,
+          0.8,
+          0.8
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.42540555710795
+        ],
+        "state_jump": 0.015538971765547032,
+        "input_jump": 0.18038724307460155,
+        "desired_jump": 0.1791138104961138,
+        "applied_jump": 0.2022909967714886,
+        "mean_iterations": 12.571428571428571,
+        "mean_ready_s": 0.062046874971461614
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.006631011999810913,
+          "median_s": 0.008035083999857306,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.008651832991745323,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.006588428430924458,
+          "median_s": 0.006542624032590538,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0068424170021899045,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.038015250133217444,
+          "median_s": 0.03898533299798146,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04492812498938292,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006458375128983919,
+          "median_s": 0.006466916995123029,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006603249988984317,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.062046874971461614,
+          "median_s": 0.0621237070299685,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06498450000071898,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0023643691674806178,
+          "median_s": 0.0023090000613592565,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.002678001008462161,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 0,
+          "mean_s": null,
+          "median_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": null,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.004912979454872777,
+          0.0015291401503055308,
+          0.00863313355924513,
+          0.0004471259331090471,
+          0.0012401008871439816,
+          0.0003243592265826767
+        ],
+        "nominal_input_jump": [
+          0.0009508668732817686,
+          0.18032457893694853
+        ],
+        "feedback_change": [
+          0.0007225686671979496,
+          0.004912979454872777
+        ],
+        "state_reference_effect": [
+          0.0007213377381299834,
+          0.004912979454872777
+        ],
+        "gain_effect": [
+          1.4000259353171729e-06,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.001514057018689525,
+          0.17895375909447023
+        ],
+        "applied_command_jump": [
+          0.0026300367188209846,
+          0.20186312205611937
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_straight-C": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.14530898513680676,
+          "vy": 0.05390099040372375,
+          "r": 0.023440116139694673,
+          "e_psi": 0.010497936008897785,
+          "s_abs": 0.0,
+          "e_y": 0.0032506969583872866
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.20933582131991674,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.64465807804599,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7398249941726589,
+          0.7397735474171302,
+          0.7397134981832828,
+          0.73965807804599,
+          0.739598590588812
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.432253154653875
+        ],
+        "state_jump": 0.013275843636328886,
+        "input_jump": 0.15043457058813942,
+        "desired_jump": 0.15327367718867027,
+        "applied_jump": 0.15320449919640777,
+        "mean_iterations": 12.857142857142858,
+        "mean_ready_s": 0.05737657112435305
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.006803202866909227,
+          "median_s": 0.006806750025134534,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006980417005252093,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03941974413880546,
+          "median_s": 0.0393297920236364,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04715379199478775,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006568339154390352,
+          "median_s": 0.006512166000902653,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00697716698050499,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.05737657112435305,
+          "median_s": 0.05709341604961082,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06602404097793624,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0024260837235487998,
+          "median_s": 0.0022482500644400716,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.002974916948005557,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.00041825020452961325,
+          "median_s": 0.00040945899672806263,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00045724998926743865,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.0034677961163066934,
+          0.0014444889392489762,
+          0.006804543480472593,
+          0.000500192902204774,
+          0.0009463244742871181,
+          0.0003424835149015755
+        ],
+        "nominal_input_jump": [
+          0.0008621603760775514,
+          0.15037279346738872
+        ],
+        "feedback_change": [
+          0.0027424393730482175,
+          0.0034677961163066934
+        ],
+        "state_reference_effect": [
+          0.0027406306449982657,
+          0.0034677961163066934
+        ],
+        "gain_effect": [
+          1.958825346593429e-06,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.003582568705314213,
+          0.15222335614395474
+        ],
+        "applied_command_jump": [
+          0.003610642622470936,
+          0.15213710944520412
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_straight-E": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.14530013028464728,
+          "vy": 0.05393610119469987,
+          "r": 0.023466426141603138,
+          "e_psi": 0.010513072869961207,
+          "s_abs": 0.0,
+          "e_y": 0.0032545622652759387
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.2092233245622077,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.644658182168843,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7398251289005393,
+          0.7397736716235612,
+          0.7397135918245829,
+          0.739658182168843,
+          0.7395987183877102
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.432275360012234
+        ],
+        "state_jump": 0.013175568617834607,
+        "input_jump": 0.15023277033463267,
+        "desired_jump": 0.15304735838579575,
+        "applied_jump": 0.15297777919520542,
+        "mean_iterations": 12.857142857142858,
+        "mean_ready_s": 0.057277958016909124
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.37024238333106e-05,
+          "median_s": 7.399998139590025e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 9.829195914790034e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.006709845304223043,
+          "median_s": 0.006697333068586886,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006977248995099217,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.0395512439842735,
+          "median_s": 0.03994612500537187,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04612875002203509,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006450362994136023,
+          "median_s": 0.006458542018663138,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006516499968711287,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.057277958016909124,
+          "median_s": 0.05746883200481534,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06412850000197068,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.002745768130158207,
+          "median_s": 0.0026591659989207983,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0032635839888826013,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004237499902956188,
+          "median_s": 0.00042233295971527696,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0004670419730246067,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.003460616137423882,
+          0.0014478632389832364,
+          0.0066859969476894395,
+          0.0004958526288675482,
+          0.0009455670122856086,
+          0.00034227473811394165
+        ],
+        "nominal_input_jump": [
+          0.0008505805864853326,
+          0.15017256107247368
+        ],
+        "feedback_change": [
+          0.0027128140771901722,
+          0.003460616137423882
+        ],
+        "state_reference_effect": [
+          0.0027110219115023906,
+          0.003460616137423882
+        ],
+        "gain_effect": [
+          1.9389790734952557e-06,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.0035412041312576654,
+          0.15201970510887494
+        ],
+        "applied_command_jump": [
+          0.003568788790869505,
+          0.15193352030296384
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_straight-F": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.1450611323333265,
+          "vy": 0.05393785695321067,
+          "r": 0.02345731677486059,
+          "e_psi": 0.010500183957531167,
+          "s_abs": 0.0,
+          "e_y": 0.0032520471562253734
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.20905580298351353,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6446604196469906,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7398283402683499,
+          0.739776387263791,
+          0.7397157275204943,
+          0.7396604196469907,
+          0.7396013163053556
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.43290743564187
+        ],
+        "state_jump": 0.013082213899781547,
+        "input_jump": 0.14654956478395526,
+        "desired_jump": 0.1493350829649846,
+        "applied_jump": 0.14926768669901008,
+        "mean_iterations": 13.0,
+        "mean_ready_s": 0.057648327284758646
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.063699220972402e-05,
+          "median_s": 7.18339579179883e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 9.091699030250311e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.0067210179986432195,
+          "median_s": 0.006696500990074128,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006963959021959454,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03984001786946984,
+          "median_s": 0.03983312501804903,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.045631583023350686,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006463208285692547,
+          "median_s": 0.0064454160165041685,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0065282920259051025,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.057648327284758646,
+          "median_s": 0.05758429103298113,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06367287499597296,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.002742333587126008,
+          "median_s": 0.0024658329784870148,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0034825000329874456,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004126668092794716,
+          "median_s": 0.0004116669879294932,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0004348750226199627,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.0032938428824930447,
+          0.0014424890896855725,
+          0.006786470983422931,
+          0.0004995347283403017,
+          0.0009300714920575001,
+          0.00034249408982889263
+        ],
+        "nominal_input_jump": [
+          0.0008584314411161618,
+          0.14648669675055576
+        ],
+        "feedback_change": [
+          0.00273798156903609,
+          0.0032938428824930447
+        ],
+        "state_reference_effect": [
+          0.002736352667942137,
+          0.0032938428824930447
+        ],
+        "gain_effect": [
+          1.7780724839845945e-06,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.003574201525067912,
+          0.14826191045111312
+        ],
+        "applied_command_jump": [
+          0.003602282594851519,
+          0.14817702688050055
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_straight-G": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.14505347772801064,
+          "vy": 0.053972784449151885,
+          "r": 0.023483733465745005,
+          "e_psi": 0.010515276574312447,
+          "s_abs": 0.0,
+          "e_y": 0.0032559139749845038
+        },
+        "saturation_or_rate_clamp_count": 0,
+        "max_utilization": 0.2089445226263698,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6446605189968851,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7398284615600186,
+          0.7397765025796226,
+          0.7397158194325878,
+          0.7396605189968852,
+          0.7396014376619531
+        ],
+        "pending_at_end": true,
+        "initial": [
+          5.916949193784423,
+          -0.004068023000394569,
+          0.034177886371251964,
+          0.0013616477222684331,
+          13.743621959630321,
+          0.0014015806205424064
+        ],
+        "progress_coverage_m": [
+          13.743621959630321,
+          17.432928160641026
+        ],
+        "state_jump": 0.012982342108452807,
+        "input_jump": 0.14635985521503778,
+        "desired_jump": 0.1491207186222048,
+        "applied_jump": 0.149052907657183,
+        "mean_iterations": 13.0,
+        "mean_ready_s": 0.058151981992913146
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.060713999505554e-05,
+          "median_s": 7.212499622255564e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 9.008299093693495e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.0067392078843632975,
+          "median_s": 0.006761708064004779,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006956081953831017,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.04022629770250725,
+          "median_s": 0.040259082976263016,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.045991791994310915,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006547981715162418,
+          "median_s": 0.006538207991980016,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006663250038400292,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.058151981992913146,
+          "median_s": 0.058242417057044804,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06418845994630828,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0026427798688278665,
+          "median_s": 0.0024590410757809877,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0035654990351758897,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004064585897140205,
+          "median_s": 0.0004085839609615505,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00042975001269951463,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.0032874102418794142,
+          0.001445884066497242,
+          0.006668591040868815,
+          0.0004952187143074959,
+          0.0009293658067015227,
+          0.0003422878746159443
+        ],
+        "nominal_input_jump": [
+          0.0008469110394526305,
+          0.14629858427492778
+        ],
+        "feedback_change": [
+          0.0027084859622206283,
+          0.0032874102418794142
+        ],
+        "state_reference_effect": [
+          0.002706874213340309,
+          0.0032874102418794142
+        ],
+        "gain_effect": [
+          1.7587613362450292e-06,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.0035330262315145565,
+          0.14807069886911636
+        ],
+        "applied_command_jump": [
+          0.0035606203837067535,
+          0.14798587379591005
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-A": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.4997570904499001,
+          "vy": 0.2756968765960792,
+          "r": 0.39736212183915515,
+          "e_psi": 0.032637750908521834,
+          "s_abs": 0.0,
+          "e_y": 0.04436082915678034
+        },
+        "saturation_or_rate_clamp_count": 36,
+        "max_utilization": 0.8719255799369662,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.645,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.757,
+          0.8,
+          0.8000000000000002,
+          0.8,
+          0.8
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.2495211071796
+        ],
+        "state_jump": 0.6039903496593712,
+        "input_jump": 0.3236814778876887,
+        "desired_jump": 0.38900650497068234,
+        "applied_jump": 0.28605038414662765,
+        "mean_iterations": 12.142857142857142,
+        "mean_ready_s": 0.06351992245929848
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.007501892853594784,
+          "median_s": 0.009806832997128367,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00994970800820738,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007184059450602425,
+          "median_s": 0.007154500053729862,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007731581979896873,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03783477370494178,
+          "median_s": 0.037193625001236796,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.043588750006165355,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006555267850801881,
+          "median_s": 0.006566583993844688,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006606874987483025,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.06351992245929848,
+          "median_s": 0.06229108403204009,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.07173237501410767,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0025173691184526043,
+          "median_s": 0.002485625969711691,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0029709580121561885,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 0,
+          "mean_s": null,
+          "median_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": null,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.002969494705789073,
+          0.01388112608800476,
+          0.1373860296778017,
+          0.04123096530031651,
+          0.0019279136561649699,
+          0.005062068337509749
+        ],
+        "nominal_input_jump": [
+          0.04937720050295022,
+          0.20932510812094327
+        ],
+        "feedback_change": [
+          0.10642253383043307,
+          0.002969494705789073
+        ],
+        "state_reference_effect": [
+          0.10623351696475217,
+          0.002969494705789073
+        ],
+        "gain_effect": [
+          0.00023766755248391032,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.06576197540336998,
+          0.2078704540950194
+        ],
+        "applied_command_jump": [
+          0.009999999999999993,
+          0.28164662659160905
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-B": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.503711912041905,
+          "vy": 0.27568537373659546,
+          "r": 0.39912850874460254,
+          "e_psi": 0.03245070053516694,
+          "s_abs": 0.0,
+          "e_y": 0.044421252747017546
+        },
+        "saturation_or_rate_clamp_count": 34,
+        "max_utilization": 0.8738593845488046,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.645,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.757,
+          0.8,
+          0.8000000000000002,
+          0.8,
+          0.8
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.252430696598186
+        ],
+        "state_jump": 0.39483094453447143,
+        "input_jump": 0.1916910688619474,
+        "desired_jump": 0.22340272872357422,
+        "applied_jump": 0.29518313154698655,
+        "mean_iterations": 12.142857142857142,
+        "mean_ready_s": 0.06316780318073663
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.007005118873036865,
+          "median_s": 0.008588291064370424,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.008886374009307474,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007195452261450035,
+          "median_s": 0.007081499032210559,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007827290915884078,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03790147614199668,
+          "median_s": 0.03617879096418619,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.045697374967858195,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006576744008011052,
+          "median_s": 0.006581583991646767,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006616792001295835,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.06316780318073663,
+          "median_s": 0.0613691660691984,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.07242800004314631,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0024519701338639216,
+          "median_s": 0.0023445840342901647,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.002847790950909257,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 0,
+          "mean_s": null,
+          "median_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": null,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.0026295887560271575,
+          0.006515012791098365,
+          0.08854219819602814,
+          0.026498893926710714,
+          0.0022579668807513283,
+          0.006089350342199452
+        ],
+        "nominal_input_jump": [
+          0.030956795699146306,
+          0.1130813241984227
+        ],
+        "feedback_change": [
+          0.057538985639544724,
+          0.0026295887560271575
+        ],
+        "state_reference_effect": [
+          0.0568055725530395,
+          0.0026295887560271575
+        ],
+        "gain_effect": [
+          0.0010249223968614057,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.03843404567401644,
+          0.11392709304344315
+        ],
+        "applied_command_jump": [
+          0.009566457209947808,
+          0.2912819142362627
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-C": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.5036769447835986,
+          "vy": 0.2788848374616562,
+          "r": 0.4381235272663233,
+          "e_psi": 0.03318591002363375,
+          "s_abs": 0.0,
+          "e_y": 0.04436675162921232
+        },
+        "saturation_or_rate_clamp_count": 39,
+        "max_utilization": 0.8881071926110566,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6441916466007532,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7393003474588545,
+          0.7392880886323734,
+          0.7393619953490643,
+          0.7391916466007533,
+          0.7390453519489151
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.252411717899253
+        ],
+        "state_jump": 0.4663228978041321,
+        "input_jump": 0.253027658316687,
+        "desired_jump": 0.20932024485687165,
+        "applied_jump": 0.1651558319383316,
+        "mean_iterations": 11.714285714285714,
+        "mean_ready_s": 0.05477025640097314
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007338666864338198,
+          "median_s": 0.007306166982743889,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007822001003660262,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.036415761727507094,
+          "median_s": 0.03434183303033933,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04261833301279694,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006484875422237175,
+          "median_s": 0.006455417023971677,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006648042006418109,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.05477025640097314,
+          "median_s": 0.052690374956000596,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06065137399127707,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0026201125916226636,
+          "median_s": 0.0022731239441782236,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.004442043020389974,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004159668111242354,
+          "median_s": 0.00040975003503262997,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0004407090018503368,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.008873983534392033,
+          0.009513866593300556,
+          0.23558592241423953,
+          0.026938286825587902,
+          0.0012296365825614551,
+          0.00898471307050238
+        ],
+        "nominal_input_jump": [
+          0.040729540915775,
+          0.15016859955723555
+        ],
+        "feedback_change": [
+          0.04164174744856103,
+          0.008873983534392033
+        ],
+        "state_reference_effect": [
+          0.03877173231692738,
+          0.008873983534392033
+        ],
+        "gain_effect": [
+          0.0031031419963032003,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.027473570124061458,
+          0.15793998392711597
+        ],
+        "applied_command_jump": [
+          0.009999999999999993,
+          0.15740536465839544
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-E": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.5037429169529426,
+          "vy": 0.27833242380244066,
+          "r": 0.4367096487394897,
+          "e_psi": 0.03279580545646678,
+          "s_abs": 0.0,
+          "e_y": 0.04458499608625888
+        },
+        "saturation_or_rate_clamp_count": 39,
+        "max_utilization": 0.8873203265985536,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6441872442674487,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7393006323155091,
+          0.7392879132880157,
+          0.7393605226683798,
+          0.7391872442674488,
+          0.7390348699906912
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.252203044646706
+        ],
+        "state_jump": 0.46991179588769866,
+        "input_jump": 0.25675450564807034,
+        "desired_jump": 0.21218553604246732,
+        "applied_jump": 0.17000017948185603,
+        "mean_iterations": 11.571428571428571,
+        "mean_ready_s": 0.054864577699585686
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.26248586683401e-05,
+          "median_s": 7.349997758865356e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 8.98329890333116e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007289392873644829,
+          "median_s": 0.007225083012599498,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007783126027788967,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03641164299499776,
+          "median_s": 0.034757208020891994,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04331145901232958,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006504375279681491,
+          "median_s": 0.006502832984551787,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006589457974769175,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.054864577699585686,
+          "median_s": 0.053282082022633404,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06165216688532382,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0024765414418652654,
+          "median_s": 0.0024255410535261035,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.002632208983413875,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004303583991713822,
+          "median_s": 0.00041679199784994125,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.000490417005494237,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.008890341904343456,
+          0.009356416033303885,
+          0.23377749092981856,
+          0.0273044538085023,
+          0.0012331732602328684,
+          0.009053236518554022
+        ],
+        "nominal_input_jump": [
+          0.040906021771918044,
+          0.15521053682166414
+        ],
+        "feedback_change": [
+          0.042705959786825995,
+          0.008890341904343456
+        ],
+        "state_reference_effect": [
+          0.03978169442588578,
+          0.008890341904343456
+        ],
+        "gain_effect": [
+          0.003137831957443219,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.027172130994768253,
+          0.1629864538411339
+        ],
+        "applied_command_jump": [
+          0.009999999999999993,
+          0.16248095588056857
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-F": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.5037878838176459,
+          "vy": 0.27881350079242206,
+          "r": 0.43788367577030013,
+          "e_psi": 0.033121657050972426,
+          "s_abs": 0.0,
+          "e_y": 0.04440395709473817
+        },
+        "saturation_or_rate_clamp_count": 40,
+        "max_utilization": 0.8880931044360891,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6441969388391066,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7393016061960346,
+          0.7392883677736453,
+          0.7393622376661485,
+          0.7391969388391066,
+          0.7390572488825844
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.252448358388918
+        ],
+        "state_jump": 0.46623118515729983,
+        "input_jump": 0.24822724820981779,
+        "desired_jump": 0.20334747422417673,
+        "applied_jump": 0.1585152351577561,
+        "mean_iterations": 11.714285714285714,
+        "mean_ready_s": 0.054985255136021545
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.26845714130572e-05,
+          "median_s": 7.20410025678575e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 9.191699791699648e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007335553286663655,
+          "median_s": 0.0072414170717820525,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007776874990668148,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.03642892257942419,
+          "median_s": 0.034332375042140484,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04275200003758073,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.00656437486343618,
+          "median_s": 0.00654608296463266,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00666745804483071,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.054985255136021545,
+          "median_s": 0.05286345788044855,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.06106929114321247,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.002754423443028437,
+          "median_s": 0.0024496260448358953,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0046800008858554065,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.0004155831993557513,
+          "median_s": 0.00040604197420179844,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.00046087498776614666,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.008604650623058775,
+          0.009466765358035154,
+          0.23437966905840876,
+          0.02698478449889536,
+          0.0012192306252649663,
+          0.008985357872708965
+        ],
+        "nominal_input_jump": [
+          0.04051494182244964,
+          0.14345819593842138
+        ],
+        "feedback_change": [
+          0.04182511333251629,
+          0.008604650623058775
+        ],
+        "state_reference_effect": [
+          0.03896905102465674,
+          0.008604650623058775
+        ],
+        "gain_effect": [
+          0.0030738478747826324,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.0272492968862005,
+          0.1509539358663589
+        ],
+        "applied_command_jump": [
+          0.009999999999999993,
+          0.15042300281911244
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    },
+    "G2G10_braking-G": {
+      "metrics": {
+        "tracking_rms": {
+          "vx": 0.5038576478417098,
+          "vy": 0.2782708781514241,
+          "r": 0.4365060947350623,
+          "e_psi": 0.03274011980796941,
+          "s_abs": 0.0,
+          "e_y": 0.04461883621210807
+        },
+        "saturation_or_rate_clamp_count": 39,
+        "max_utilization": 0.8871823747135957,
+        "boundary_violation_count": 0,
+        "minimum_reserve_s": 0.6441927496835439,
+        "planner_misses": 0,
+        "codriver_misses": 0,
+        "fallbacks": 0,
+        "handoffs_attempted": 5,
+        "handoffs_accepted": 5,
+        "remaining_horizon_s": [
+          0.7393018881941745,
+          0.7392882123109246,
+          0.7393608233730941,
+          0.739192749683544,
+          0.7390472526658682
+        ],
+        "pending_at_end": true,
+        "initial": [
+          4.16120599057209,
+          0.19491417048094836,
+          -1.2613548273491473,
+          -0.0342865304281843,
+          20.023226018811627,
+          0.10049213750612794
+        ],
+        "progress_coverage_m": [
+          20.023226018811627,
+          22.252246314244797
+        ],
+        "state_jump": 0.4697913507017288,
+        "input_jump": 0.2517731385326589,
+        "desired_jump": 0.20602834138019938,
+        "applied_jump": 0.16310761372863036,
+        "mean_iterations": 11.571428571428571,
+        "mean_ready_s": 0.0548610890816365
+      },
+      "timing": {
+        "predictor": {
+          "count": 7,
+          "mean_s": 0.0,
+          "median_s": 0.0,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "continuity_preparation": {
+          "count": 7,
+          "mean_s": 7.305358303710818e-05,
+          "median_s": 7.595802890136838e-05,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 9.395903907716274e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "common_preparation": {
+          "count": 7,
+          "mean_s": 0.007346844699765954,
+          "median_s": 0.007233831973280758,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.007881041034124792,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "solver_invocation": {
+          "count": 7,
+          "mean_s": 0.036372821553543745,
+          "median_s": 0.03470379195641726,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.04335912497481331,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_construction": {
+          "count": 7,
+          "mean_s": 0.006492988297915352,
+          "median_s": 0.006494875007774681,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.006538334011565894,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "complete_solution_ready": {
+          "count": 7,
+          "mean_s": 0.0548610890816365,
+          "median_s": 0.05324070790084079,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0616709569003433,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "evidence_only": {
+          "count": 7,
+          "mean_s": 0.0026138574882809606,
+          "median_s": 0.0024795419885776937,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.003049460123293102,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "actual_clipping": {
+          "count": 5,
+          "mean_s": 0.000421475013718009,
+          "median_s": 0.00041304202750325203,
+          "p95_s": null,
+          "p99_s": null,
+          "maximum_s": 0.0004521249793469906,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "channel_jump_rms": {
+        "nominal_state_jump": [
+          0.008615408096080563,
+          0.009314073520513083,
+          0.23262024626566064,
+          0.027345647911821706,
+          0.001222408230488819,
+          0.009052881692909784
+        ],
+        "nominal_input_jump": [
+          0.040697735711119044,
+          0.14826351873027668
+        ],
+        "feedback_change": [
+          0.042874866093849225,
+          0.008615408096080563
+        ],
+        "state_reference_effect": [
+          0.039965963955926415,
+          0.008615408096080563
+        ],
+        "gain_effect": [
+          0.003108462956210802,
+          0.0
+        ],
+        "desired_command_jump": [
+          0.0269721316216051,
+          0.15575711972987377
+        ],
+        "applied_command_jump": [
+          0.009999999999999993,
+          0.15525493118174405
+        ]
+      },
+      "handoff_count": 5,
+      "preparation_count": 7,
+      "physical_samples": 130,
+      "tracking_last_sample_time": 0.645,
+      "coverage": {
+        "handoff_diagnostics": 5,
+        "native_applications": 5,
+        "censored_jumps": 0,
+        "final_pending_plan": 6,
+        "reason": "No handoff after termination; excluded, not extrapolated"
+      }
+    }
+  },
+  "selection": {
+    "E": {
+      "viable": false,
+      "hard": true,
+      "comparisons": {
+        "state_jump": {
+          "status": "PASS",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.3324084020619857,
+          "relative_improvement": -0.007683909089958256
+        },
+        "input_jump": {
+          "status": "PASS",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.21034823680388132,
+          "relative_improvement": -0.01055668488645927
+        },
+        "desired_jump": {
+          "status": "PASS",
+          "baseline": 0.18344997277987998,
+          "candidate": 0.18499485886707692,
+          "relative_improvement": -0.008421293630011244
+        },
+        "applied_jump": {
+          "status": "PASS",
+          "baseline": 0.15929229014184043,
+          "candidate": 0.1617131131840586,
+          "relative_improvement": -0.01519736479438246
+        },
+        "mean_iterations": {
+          "status": "PASS",
+          "baseline": 12.285714285714285,
+          "candidate": 12.214285714285715,
+          "relative_improvement": 0.005813953488371928
+        },
+        "mean_ready_s": {
+          "status": "PASS",
+          "baseline": 0.056073413762663095,
+          "candidate": 0.056071267858247405,
+          "relative_improvement": 3.826955185523317e-05
+        },
+        "tracking_vx": {
+          "status": "PASS",
+          "baseline": 0.37067854393532745,
+          "candidate": 0.3707216302301463,
+          "relative_improvement": -0.00011623627944966461
+        },
+        "tracking_vy": {
+          "status": "PASS",
+          "baseline": 0.20085077711141266,
+          "candidate": 0.2004719944927799,
+          "relative_improvement": 0.0018858907298260836
+        },
+        "tracking_r": {
+          "status": "PASS",
+          "baseline": 0.31024318218852703,
+          "candidate": 0.3092458491702256,
+          "relative_improvement": 0.0032146815000608335
+        },
+        "tracking_e_psi": {
+          "status": "PASS",
+          "baseline": 0.02461210357266956,
+          "candidate": 0.024352510719713588,
+          "relative_improvement": 0.010547365534583433
+        },
+        "tracking_e_y": {
+          "status": "PASS",
+          "baseline": 0.031456125642261495,
+          "candidate": 0.031610236091733614,
+          "relative_improvement": -0.004899219033671136
+        }
+      },
+      "benefits": {
+        "state_jump": {
+          "status": "FAIL",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.3324084020619857,
+          "relative_improvement": -0.007683909089958256
+        },
+        "input_jump": {
+          "status": "FAIL",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.21034823680388132,
+          "relative_improvement": -0.01055668488645927
+        }
+      },
+      "baseline": {
+        "state_jump": 0.3298736826731554,
+        "input_jump": 0.20815085383113854,
+        "desired_jump": 0.18344997277987998,
+        "applied_jump": 0.15929229014184043,
+        "mean_iterations": 12.285714285714285,
+        "mean_ready_s": 0.056073413762663095,
+        "tracking_rms": {
+          "vx": 0.37067854393532745,
+          "vy": 0.20085077711141266,
+          "r": 0.31024318218852703,
+          "e_psi": 0.02461210357266956,
+          "s_abs": 0.0,
+          "e_y": 0.031456125642261495
+        }
+      },
+      "candidate": {
+        "state_jump": 0.3324084020619857,
+        "input_jump": 0.21034823680388132,
+        "desired_jump": 0.18499485886707692,
+        "applied_jump": 0.1617131131840586,
+        "mean_iterations": 12.214285714285715,
+        "mean_ready_s": 0.056071267858247405,
+        "tracking_rms": {
+          "vx": 0.3707216302301463,
+          "vy": 0.2004719944927799,
+          "r": 0.3092458491702256,
+          "e_psi": 0.024352510719713588,
+          "s_abs": 0.0,
+          "e_y": 0.031610236091733614
+        }
+      }
+    },
+    "F": {
+      "viable": false,
+      "hard": true,
+      "comparisons": {
+        "state_jump": {
+          "status": "PASS",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.32980498960271964,
+          "relative_improvement": 0.00020824052976617467
+        },
+        "input_jump": {
+          "status": "PASS",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.2038302500761175,
+          "relative_improvement": 0.020757079183187605
+        },
+        "desired_jump": {
+          "status": "PASS",
+          "baseline": 0.18344997277987998,
+          "candidate": 0.17839725653371333,
+          "relative_improvement": 0.02754274732016104
+        },
+        "applied_jump": {
+          "status": "PASS",
+          "baseline": 0.15929229014184043,
+          "candidate": 0.15396090748886962,
+          "relative_improvement": 0.03346918201893845
+        },
+        "mean_iterations": {
+          "status": "PASS",
+          "baseline": 12.285714285714285,
+          "candidate": 12.357142857142858,
+          "relative_improvement": -0.005813953488372218
+        },
+        "mean_ready_s": {
+          "status": "PASS",
+          "baseline": 0.056073413762663095,
+          "candidate": 0.0563167912103901,
+          "relative_improvement": -0.0043403358453816656
+        },
+        "tracking_vx": {
+          "status": "PASS",
+          "baseline": 0.37067854393532745,
+          "candidate": 0.3707053843655962,
+          "relative_improvement": -7.240891254126749e-05
+        },
+        "tracking_vy": {
+          "status": "PASS",
+          "baseline": 0.20085077711141266,
+          "candidate": 0.20080620089632562,
+          "relative_improvement": 0.0002219369809175461
+        },
+        "tracking_r": {
+          "status": "PASS",
+          "baseline": 0.31024318218852703,
+          "candidate": 0.3100744742931813,
+          "relative_improvement": 0.0005437924345528812
+        },
+        "tracking_e_psi": {
+          "status": "PASS",
+          "baseline": 0.02461210357266956,
+          "candidate": 0.024569269717924322,
+          "relative_improvement": 0.0017403573253609928
+        },
+        "tracking_e_y": {
+          "status": "PASS",
+          "baseline": 0.031456125642261495,
+          "candidate": 0.03148243332699731,
+          "relative_improvement": -0.0008363294652049703
+        }
+      },
+      "benefits": {
+        "state_jump": {
+          "status": "FAIL",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.32980498960271964,
+          "relative_improvement": 0.00020824052976617467
+        },
+        "input_jump": {
+          "status": "FAIL",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.2038302500761175,
+          "relative_improvement": 0.020757079183187605
+        }
+      },
+      "baseline": {
+        "state_jump": 0.3298736826731554,
+        "input_jump": 0.20815085383113854,
+        "desired_jump": 0.18344997277987998,
+        "applied_jump": 0.15929229014184043,
+        "mean_iterations": 12.285714285714285,
+        "mean_ready_s": 0.056073413762663095,
+        "tracking_rms": {
+          "vx": 0.37067854393532745,
+          "vy": 0.20085077711141266,
+          "r": 0.31024318218852703,
+          "e_psi": 0.02461210357266956,
+          "s_abs": 0.0,
+          "e_y": 0.031456125642261495
+        }
+      },
+      "candidate": {
+        "state_jump": 0.32980498960271964,
+        "input_jump": 0.2038302500761175,
+        "desired_jump": 0.17839725653371333,
+        "applied_jump": 0.15396090748886962,
+        "mean_iterations": 12.357142857142858,
+        "mean_ready_s": 0.0563167912103901,
+        "tracking_rms": {
+          "vx": 0.3707053843655962,
+          "vy": 0.20080620089632562,
+          "r": 0.3100744742931813,
+          "e_psi": 0.024569269717924322,
+          "s_abs": 0.0,
+          "e_y": 0.03148243332699731
+        }
+      }
+    },
+    "G": {
+      "viable": false,
+      "hard": true,
+      "comparisons": {
+        "state_jump": {
+          "status": "PASS",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.33231946557550285,
+          "relative_improvement": -0.007414301385087306
+        },
+        "input_jump": {
+          "status": "PASS",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.20592586105823654,
+          "relative_improvement": 0.010689328109636374
+        },
+        "desired_jump": {
+          "status": "PASS",
+          "baseline": 0.18344997277987998,
+          "candidate": 0.17983974279101764,
+          "relative_improvement": 0.019679643088277965
+        },
+        "applied_jump": {
+          "status": "PASS",
+          "baseline": 0.15929229014184043,
+          "candidate": 0.15623838026763592,
+          "relative_improvement": 0.019171736883719735
+        },
+        "mean_iterations": {
+          "status": "PASS",
+          "baseline": 12.285714285714285,
+          "candidate": 12.285714285714285,
+          "relative_improvement": 0.0
+        },
+        "mean_ready_s": {
+          "status": "PASS",
+          "baseline": 0.056073413762663095,
+          "candidate": 0.05650653553727482,
+          "relative_improvement": -0.007724191297589964
+        },
+        "tracking_vx": {
+          "status": "PASS",
+          "baseline": 0.37067854393532745,
+          "candidate": 0.3707512917641495,
+          "relative_improvement": -0.0001962558394929463
+        },
+        "tracking_vy": {
+          "status": "PASS",
+          "baseline": 0.20085077711141266,
+          "candidate": 0.20043420752002303,
+          "relative_improvement": 0.0020740252907190124
+        },
+        "tracking_r": {
+          "status": "PASS",
+          "baseline": 0.31024318218852703,
+          "candidate": 0.3091027794103001,
+          "relative_improvement": 0.003675835098719165
+        },
+        "tracking_e_psi": {
+          "status": "PASS",
+          "baseline": 0.02461210357266956,
+          "candidate": 0.024315493892521235,
+          "relative_improvement": 0.012051374612192665
+        },
+        "tracking_e_y": {
+          "status": "PASS",
+          "baseline": 0.031456125642261495,
+          "candidate": 0.03163417077098296,
+          "relative_improvement": -0.005660109917740823
+        }
+      },
+      "benefits": {
+        "state_jump": {
+          "status": "FAIL",
+          "baseline": 0.3298736826731554,
+          "candidate": 0.33231946557550285,
+          "relative_improvement": -0.007414301385087306
+        },
+        "input_jump": {
+          "status": "FAIL",
+          "baseline": 0.20815085383113854,
+          "candidate": 0.20592586105823654,
+          "relative_improvement": 0.010689328109636374
+        }
+      },
+      "baseline": {
+        "state_jump": 0.3298736826731554,
+        "input_jump": 0.20815085383113854,
+        "desired_jump": 0.18344997277987998,
+        "applied_jump": 0.15929229014184043,
+        "mean_iterations": 12.285714285714285,
+        "mean_ready_s": 0.056073413762663095,
+        "tracking_rms": {
+          "vx": 0.37067854393532745,
+          "vy": 0.20085077711141266,
+          "r": 0.31024318218852703,
+          "e_psi": 0.02461210357266956,
+          "s_abs": 0.0,
+          "e_y": 0.031456125642261495
+        }
+      },
+      "candidate": {
+        "state_jump": 0.33231946557550285,
+        "input_jump": 0.20592586105823654,
+        "desired_jump": 0.17983974279101764,
+        "applied_jump": 0.15623838026763592,
+        "mean_iterations": 12.285714285714285,
+        "mean_ready_s": 0.05650653553727482,
+        "tracking_rms": {
+          "vx": 0.3707512917641495,
+          "vy": 0.20043420752002303,
+          "r": 0.3091027794103001,
+          "e_psi": 0.024315493892521235,
+          "s_abs": 0.0,
+          "e_y": 0.03163417077098296
+        }
+      }
+    }
+  },
+  "configurations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "heldout": "Not triggered: no20% continuity benefit",
+  "source_scope": "No solver calls or plant evolution in this audit"
+}
