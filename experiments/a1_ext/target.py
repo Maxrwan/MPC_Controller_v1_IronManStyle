@@ -1,0 +1,92 @@
+"""Future Pi dispatch. This module confers no authorization to execute it."""
+
+import json
+import os
+import shutil
+import sys
+
+from experiments.a1_ext.authority import OUTPUT, ROOT, digest, verify, write
+from experiments.a1_ext.cli import environment
+
+
+def launch(args, manifest, authorization):
+    from physics_refinement_v2.run import preflight
+
+    from experiments.a1.supervision import supervise
+
+    limits = manifest["proposed_future_resource_limits"]
+    if authorization.get("resource_limits") != limits:
+        raise PermissionError(
+            "Future resource disposition must approve the prepared limits explicitly"
+        )
+    checked = preflight(ROOT, aggregate_limit=3 * 2**30)
+    sources = verify()
+    if shutil.disk_usage(ROOT).free < limits["dispatch_free_bytes"]:
+        raise OSError("Pi dispatch disk reservation unavailable")
+    folder = args.output or OUTPUT / ("pi_" + args.mode)
+    if not folder.resolve().is_relative_to(OUTPUT.resolve()) or folder.exists() or folder == OUTPUT:
+        raise ValueError("Fresh output below computational_a1_ext required")
+    folder.mkdir(parents=True)
+    guard = OUTPUT / "MEASURED_ACTIVE"
+    marker = json.dumps(
+        dict(owner_pid=os.getpid(), authorization_sha256=digest(args.authorization))
+    )
+    with guard.open("x") as stream:
+        stream.write(marker)
+    try:
+        write(
+            folder / "invocation.json",
+            dict(
+                sources=sources,
+                preflight=checked,
+                authorization=authorization,
+                manifest=manifest,
+                mode=args.mode,
+                counts=dict(
+                    preparation=args.repetitions,
+                    solve=args.solve_repetitions,
+                    complete=args.solve_repetitions,
+                    warmups=args.warmups,
+                ),
+            ),
+        )
+        command = [
+            sys.executable,
+            "-m",
+            "experiments.a1_ext.cli",
+            args.mode,
+            "--worker",
+            "--output",
+            str(folder),
+            "--repetitions",
+            str(args.repetitions),
+            "--solve-repetitions",
+            str(args.solve_repetitions),
+            "--warmups",
+            str(args.warmups),
+        ]
+        status = supervise(
+            command,
+            folder=folder,
+            timeout=limits["wall_s"],
+            cwd=ROOT,
+            env=environment(),
+            output_root=folder,
+            aggregate_limit=limits["output_bytes"],
+            minimum_free_bytes=limits["minimum_free_bytes"],
+        )
+        write(
+            folder / "exit.json",
+            dict(
+                supervisor=status,
+                scope=(
+                    "Task observations are in benchmark_summary.json; resource exit is "
+                    "not adoption or scientific acceptance."
+                ),
+            ),
+        )
+        return status["returncode"] or (0 if status["reason"] == "worker_exit" else 1)
+    finally:
+        if guard.read_text() != marker:
+            raise RuntimeError("Guard ownership changed")
+        guard.unlink()

@@ -1,0 +1,26 @@
+{
+  "schema": "apex.a1-ext.source/1",
+  "accepted_parent": "ddba668076656de56d70a39b80121091a47697ab",
+  "files": {
+    "docs/computation/a1_ext/AUDIT.md": "6bc03a32659f0afbe9d7ea6e3cc35bba6d95bd4a141b208b8eb739a96603a1c0",
+    "docs/computation/a1_ext/MATH.md": "12ec2bbcb39fae1a033f1836c343c0731d0f47c3346256c777d2341a315ce6f0",
+    "docs/computation/a1_ext/PLAN.json": "67bdeb9a601fac250eaaf3d8911f95ef336bf5925bea6ee21cab4b42ef9a188c",
+    "docs/computation/a1_ext/PRIMARY_AUTHORIZATION.md": "eaf138f9a8fb2a0d127228e59d2d166f9350038f8bc78f0963c66cb1d906d57b",
+    "docs/computation/a1_ext/RESEARCH_BACKLOG.md": "2ae1f468145ec12e5e11da5ba110152d7a2fc58afccc35ad37be028057549d9f",
+    "experiments/a1_ext/__init__.py": "c1d5bce71d336064693b923eae5121e3c43103a84960ff02a96191fc3bd2e3ed",
+    "experiments/a1_ext/analysis.py": "3eaa34c0b3878d51347574a6c4e4d756e8a70e77eaf01711aca13cbeee782c9b",
+    "experiments/a1_ext/authority.py": "8b027195746bedc8815677ebd6580ad0a0185345dad80fdbe847704544c29fa0",
+    "experiments/a1_ext/benchmark.py": "6d18388ca3a32ae9441bc07252cb14bb535a53ff52080c700ba3d7b6c501a5ee",
+    "experiments/a1_ext/cli.py": "39c3ba63be21432f00eb28f113446e9f5333fdcacb10e9cf38c57e8b403f0681",
+    "experiments/a1_ext/continuity.py": "d2013a50666c6232cc1345909c35279d293d33811795d7e438c324d2795bd8f1",
+    "experiments/a1_ext/pipeline.py": "cac2acdc9c50fc506cc590b73ac97778b100deddc18c358ab5b39dab9ec6666f",
+    "experiments/a1_ext/screen.py": "483e518998fc6cdc066ae0f6f71142ad351f05d521ff8d498bd5b02b280a2876",
+    "experiments/a1_ext/target.py": "4959087becde295801044df6913aec4c212fbc4c349be825d5c27de15104fe6a",
+    "experiments/a1_pi/benchmark.py": "7ce6383fe93fbcfac77edd4da0041478af0d018a86dee42dc94e5e0864a3715b",
+    "tests/unit/test_a1_ext.py": "634bd8208736fc59fbf8b279aac6830823b6a42c2a4b2bd7a19a4600eb6c9890",
+    "tools/a1_ext.sh": "572ad27cc499f4e3d2f0fb49ad552d68cf8ee3053328736b44a802bfe144ce71"
+  },
+  "historical_pi_manifest_sha256": "0ef15f8befa0836cd08b920bc2b3d261b753af630b5cbdda0e52fad311355972",
+  "frozen_manifest_sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc",
+  "authorized_existing_source_delta": "experiments/a1_pi/benchmark.py"
+}

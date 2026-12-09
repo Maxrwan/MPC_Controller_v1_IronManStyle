@@ -1,3 +1,16 @@
+# A1-EXT — authorized WORK in progress
+
+Primary accepted A1-Pi implementation5211673 and Verificationddba668 within the
+experimental scope and authorized bounded A1-EXT. The new isolated continuity
+objective, recorder correction and54 focused passes are ready for the pinned
+twelve-case short screen. No scientific source/default changes, Pi execution,
+adoption, duplicate D or full ASAP-MPC are included. See
+[A1-EXT](computation/a1_ext/README.md) and its prospective PLAN.json.
+
+The sections below preserve historical dispositions as issued.
+
+---
+
 # A1-Pi — VERIFIED_AWAITING_ACCEPTANCE
 
 Independent Engineering Review PASS and focused formal Verification cover exact

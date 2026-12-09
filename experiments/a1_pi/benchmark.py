@@ -167,19 +167,37 @@ class BackendClock:
 
     def __call__(self, **kwargs):
         self.last = dict(answer=None)
+        self.evidence_wall_s, self.evidence_cpu_s = 0.0, 0.0
         w, cpu = perf_counter(), process_time()
         try:
             answer = self.backend(**kwargs)
-        except RuntimeError as error:
+        except BaseException as error:
             self.last.update(
-                wall_s=perf_counter() - w, cpu_s=process_time() - cpu, error=str(error)
+                wall_s=perf_counter() - w,
+                cpu_s=process_time() - cpu,
+                error=str(error),
+                exception_type=type(error).__name__,
             )
+            try:
+                self._record(kwargs, None)
+            except BaseException as recording_error:
+                # Evidence failure must not replace the original backend exception.
+                self.last["request_serialization_error"] = repr(recording_error)
             raise
         self.last.update(wall_s=perf_counter() - w, cpu_s=process_time() - cpu)
         # Evidence copying is after both invocation clocks.
-        self.last["answer"] = {k: wire(v) for k, v in answer.items()}
-        self.last["request"] = {k: wire(v) for k, v in kwargs.items()}
+        self._record(kwargs, answer)
         return answer
+
+    def _record(self, request, answer):
+        w, cpu = perf_counter(), process_time()
+        try:
+            self.last["request"] = {k: wire(v) for k, v in request.items()}
+            if answer is not None:
+                self.last["answer"] = {k: wire(v) for k, v in answer.items()}
+        finally:
+            self.evidence_wall_s = perf_counter() - w
+            self.evidence_cpu_s = process_time() - cpu
 
 
 def solve(snapshots, out, repetitions=3):

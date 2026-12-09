@@ -1,5 +1,20 @@
 # Architectural decisions
 
+## 2026-12-10 — Experimental inter-trajectory continuity on prediction-free C
+
+A1-EXT wraps an independently constructed accepted NLP, appending causal old-plan
+parameters and localized state/input soft costs only. E/F/G are settings of the
+same implementation; disabling both returns the original C problem object.
+The existing88 decisions,386 V2 constraint rows, dynamics, objective weights,
+limits and solver options remain intact. Measured initialization, full TVLQR
+gain construction, progress clipping and original packet authority continue.
+Release-known time alignment and eventual progress alignment are distinct and
+measured. A shared real pipeline supplies local screening and future complete
+Pi computation timing; evidence serialization clocks are separated explicitly.
+The accepted historical Pi source seal stays immutable, with an EXT gate for the
+one authorized recorder delta. No adoption or full ASAP-MPC implementation.
+See [A1-EXT](computation/a1_ext/README.md).
+
 Tasks 001–006; accepted unless explicitly marked provisional.
 
 ## ADR-001 — Python simulation-first architecture
