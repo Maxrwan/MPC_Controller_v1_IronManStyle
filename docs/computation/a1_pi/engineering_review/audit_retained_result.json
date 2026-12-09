@@ -1,0 +1,213 @@
+{
+  "scope": "Read-only stdlib raw-data audit; no optimizer, forecast, plant or numerical-library import",
+  "assumptions": [
+    "Use recorded original-to-active-suffix mapping, not historical wall-time packet trimming",
+    "Absolute progress is canonical unwrapped s_abs; no modulo alignment",
+    "Four chronology cases are inherited controlled software checks, not new scientific evidence"
+  ],
+  "setup_failure": {
+    "revision": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+    "phase": "ExecutionEvidence construction before runner.run",
+    "optimizer_invocations": 0,
+    "physical_steps": 0,
+    "preserved": true
+  },
+  "smoke": {
+    "revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+    "reconciled_counts": {
+      "states": 130,
+      "controls": 65,
+      "plans": 4,
+      "packets": 4,
+      "triggers": 0,
+      "fallbacks": 0,
+      "handoffs": 2,
+      "releases": 3,
+      "misses": 0,
+      "reserves": 130,
+      "codriver_misses": 0
+    },
+    "journal_records": 24,
+    "control_rows_reconciled": 65,
+    "plans": [
+      {
+        "plan_id": 0,
+        "release_time": 0,
+        "completion_time": 0.0,
+        "completed": null,
+        "source_is_authoritative": true,
+        "initial_request_is_source": true,
+        "previous_input_is_applied": true
+      },
+      {
+        "plan_id": 1,
+        "release_time": 0.2,
+        "completion_time": 0.26,
+        "completed": true,
+        "source_is_authoritative": true,
+        "initial_request_is_source": true,
+        "previous_input_is_applied": true
+      },
+      {
+        "plan_id": 2,
+        "release_time": 0.4,
+        "completion_time": 0.46,
+        "completed": true,
+        "source_is_authoritative": true,
+        "initial_request_is_source": true,
+        "previous_input_is_applied": true
+      },
+      {
+        "plan_id": 3,
+        "release_time": 0.6,
+        "completion_time": 0.6599999999999999,
+        "completed": false,
+        "source_is_authoritative": true,
+        "initial_request_is_source": true,
+        "previous_input_is_applied": true
+      }
+    ],
+    "alignments": [
+      {
+        "plan_id": 1,
+        "segment": 0,
+        "fraction": 0.5990939584840081,
+        "clipped_duration_s": 0.059909395848400826,
+        "retained_horizon_s": 0.7400906041515991,
+        "six_channel_errors": [
+          0.00024410358139359545,
+          0.0007082329693015271,
+          0.004831351361276659,
+          0.0007449716065239939,
+          0.0,
+          -0.001025383218852302
+        ]
+      },
+      {
+        "plan_id": 2,
+        "segment": 0,
+        "fraction": 0.5979974326363628,
+        "clipped_duration_s": 0.05979974326363624,
+        "retained_horizon_s": 0.7402002567363639,
+        "six_channel_errors": [
+          -0.0002282806309406027,
+          -0.0025425034458769497,
+          -0.024975980753506655,
+          0.0022906266198314262,
+          0.0,
+          -0.0005016136846507924
+        ]
+      }
+    ],
+    "resource_wrapper_original_false_preserved": true,
+    "task_disposition_reconciled": true,
+    "scope": "Mechanics only, low utilization, two handoffs, 0.65 s. No comparative/operational qualification."
+  },
+  "retained_environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "hardware_identity": {},
+    "python": "3.12.14",
+    "cpu_count": 8,
+    "cpu_affinity": null,
+    "process_threads": 1,
+    "threadpools": [],
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "versions": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "casadi": "3.8.1",
+      "pandas": "3.0.6",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "sysfs": {},
+    "vcgencmd": {
+      "measure_temp": null,
+      "get_throttled": null
+    },
+    "thermal_scope": "Sampled before/after each preparation fixture and each mode; not continuous maxima."
+  },
+  "fixtures": {
+    "count": 6,
+    "rows": [
+      {
+        "id": "CE5_straight",
+        "source_case": "CE5-A",
+        "source_plan_id": 23,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      },
+      {
+        "id": "CE5_corner_entry",
+        "source_case": "CE5-A",
+        "source_plan_id": 207,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      },
+      {
+        "id": "CE5_braking",
+        "source_case": "CE5-A",
+        "source_plan_id": 48,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      },
+      {
+        "id": "G2G10_straight",
+        "source_case": "G2G10-A",
+        "source_plan_id": 24,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      },
+      {
+        "id": "G2G10_corner_entry",
+        "source_case": "G2G10-A",
+        "source_plan_id": 215,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      },
+      {
+        "id": "G2G10_braking",
+        "source_case": "G2G10-A",
+        "source_plan_id": 36,
+        "context_seed_packet_handoff_equal_to_retained_source": true
+      }
+    ],
+    "selection": "A-only first-lap feature selection; no B/C outcome filtering, as implemented at fixtures.py:46-69"
+  },
+  "inherited_chronology": {
+    "receipt": "checks/software02_result.json",
+    "exact_recovered_test_revision": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+    "recovered_test_module_sha256": "7f7269c046f26ef60a7accba91c56d516df4702626c3b5ed5b6cee59ee44606a",
+    "current_body_and_guard_equal": true,
+    "current_body_sha256": "e4f103a7ba5030c130a5b86474028bef0fef6afd38c68cd533ea450ac20e4d9d",
+    "unchanged_dependencies": [
+      "experiments/a1_pi/handoff.py",
+      "experiments/a1_pi/preparation.py",
+      "tests/conftest.py",
+      "src/apex/control/mpc/controller.py",
+      "src/apex/control/mpc/problem.py",
+      "src/apex/control/trajectory/planner.py",
+      "src/apex/control/trajectory/packet.py",
+      "src/apex/control/trajectory/tracker.py",
+      "src/apex/simulation/asynchronous.py",
+      "src/apex/physics_v2/plant.py",
+      "src/apex/physics_v2/symbolic.py",
+      "src/apex/physics_v2/tire.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "native": {
+      "requested_ceiling": 1,
+      "set_status": 0,
+      "blas_threading_mode": 1,
+      "mode_name": "single",
+      "exact_active_thread_count_available": false
+    },
+    "preflight_passed": true,
+    "current_versions_record": "audit_current_result.json",
+    "scope": "Four inherited controlled chronology cases: zero/injected/measured latency and skipped fixed deadline. No fresh physical reproduction."
+  },
+  "elapsed_s": 4.093730833
+}

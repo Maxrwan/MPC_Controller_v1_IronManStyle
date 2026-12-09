@@ -1,0 +1,9 @@
+{
+  "result": "AUDIT_ASSUMPTION_REJECTED",
+  "elapsed_tool_s": 0.082470792,
+  "assertion": "experiments/a1/*.py contains all eight original A1 execution-source bindings",
+  "resolution": "The glob contains seven files. The authoritative eight-file readiness mapping additionally includes experiments/__init__.py. Use that exact retained mapping; all eight are unchanged. This was an audit inventory assumption, not a source-preservation failure.",
+  "followup": "audit_applicability.py uses campaign_20261208/readiness/receipt.json execution_source_sha256 directly.",
+  "numerical_imports": false,
+  "scientific_execution": false
+}

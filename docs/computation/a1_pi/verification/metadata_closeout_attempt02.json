@@ -1,0 +1,5 @@
+{
+  "phase": "local report link check",
+  "result": "STOP: evidence_identity.json was checked before its scheduled generation",
+  "disposition": "Generate the identity manifest first, then check links and hashes; no source/data audit or numerical test repeated."
+}

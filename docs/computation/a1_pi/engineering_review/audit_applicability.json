@@ -1,0 +1,112 @@
+{
+  "frozen_tags": {
+    "physics-refinement-v2": [
+      "6cda06648c240cd869eb7c0a7c09501713c75110",
+      "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0"
+    ],
+    "performance-synthetic-v1": [
+      "76d9eaa65af02efb0263916adc75d5247a0e778f",
+      "48adbdf64d492592d15e23c917aca71fa58aa8a5"
+    ]
+  },
+  "original_A1_sources": {
+    "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
+    "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "experiments/a1/campaign.py": "bf1d112f77316985521c3145a8dff148fb610fb65bf60eea4f58f52a754d2c25",
+    "experiments/a1/runtime.py": "b1d582b2c7c54e8f7fe3fe84baa5c80b0afdb7a63d654ce4e90b8e21e022c789",
+    "experiments/a1/analysis.py": "a4601da19a59e60cd91af4ac3810fc9a499ddc70a1369002e58a59779b595081",
+    "experiments/a1/metrics.py": "4b971420d8ea82aa107652016a2792d2b9d719a7fc8e8d8aaf062b34896dadd2",
+    "experiments/a1/supervision.py": "9846f15a5775ea1cf164a86f5503bef2f55551a58dc42d0a4b39833c1cc54c1d"
+  },
+  "scope": "No numerical import or execution",
+  "smoke_manifest": {
+    "revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+    "sha256": "92e575405628ff0526b8c77cce07ef6db8248e084b8b2547a1a667574095448d",
+    "files": {
+      "docs/computation/a1/PROTOCOL.md": "4b7e4cc3d60b18886c9296ad1fe821efdfa1e8c7a3bae1532fca9cdb2c0205d6",
+      "docs/computation/a1/campaign_20261208/verification/verification_record.json": "42af389e28dfce9e6560f60a41147935f16ab2f12242730b725f28e1fc2e4cc3",
+      "docs/computation/a1/execution_proposal.json": "d9022b38c5b912edfbcbba7b2beb9cce5ea9da04b80a79c3d60f159e3f1ab88f",
+      "docs/computation/a1_pi/PRIMARY_AUTHORIZATION.txt": "7627e3c4b71c931bcf16a980d26f7fec4e840103bbd1d73bde1429ad24eb8941",
+      "docs/computation/a1_pi/fixtures/manifest.json": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
+      "docs/computation/a1_pi/fixtures/reference_final.json": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
+      "docs/computation/a1_pi/fixtures/snapshots.json": "f4299c3dbd9895d2814a2ea0ec22c376a4e52baa73d68460407b08f8644b2c5e",
+      "docs/computation/a1_pi/requirements.lock": "f9774d6d32cad972a0c5fc86ff7d7b07ce48aa3959903eed2e654dc7153766e5",
+      "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
+      "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+      "experiments/a1/analysis.py": "a4601da19a59e60cd91af4ac3810fc9a499ddc70a1369002e58a59779b595081",
+      "experiments/a1/campaign.py": "bf1d112f77316985521c3145a8dff148fb610fb65bf60eea4f58f52a754d2c25",
+      "experiments/a1/metrics.py": "4b971420d8ea82aa107652016a2792d2b9d719a7fc8e8d8aaf062b34896dadd2",
+      "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+      "experiments/a1/runtime.py": "b1d582b2c7c54e8f7fe3fe84baa5c80b0afdb7a63d654ce4e90b8e21e022c789",
+      "experiments/a1/supervision.py": "9846f15a5775ea1cf164a86f5503bef2f55551a58dc42d0a4b39833c1cc54c1d",
+      "experiments/a1_pi/__init__.py": "a7f11526a983d07504bc2157e1b525115d9a393a6487febf6488247155caf20a",
+      "experiments/a1_pi/benchmark.py": "a73fbea82c2c22203c7ba4bb8a7e598732e960b400d3f80d3124fb85645a6430",
+      "experiments/a1_pi/cli.py": "71af34d1da3201373bb3cf21e412192bf75ba1d00f522c6e24b79d81b5159aca",
+      "experiments/a1_pi/fixtures.py": "91b6c199c537fc2d169952cd153b9397c4759a69f2b4e9efd40aa46b52b80cc0",
+      "experiments/a1_pi/handoff.py": "5eca8e1610b92632390f7244d505a8350eda164923f5b0a2d6e49d0c73680e5c",
+      "experiments/a1_pi/manifest.py": "a81313632e7490cb451eeb323ae15c38bc7e31100ea2dd21f4f4b2fd519affef",
+      "experiments/a1_pi/preparation.py": "72c34d1139822f7653211aba23e473fe646792a6620f792fbb3217ec2243fcc6",
+      "experiments/a1_pi/support.py": "c0d50a724e6f6b1446c6ed160c61434fbf0994b412949b6c1a7e69531bd69c98",
+      "experiments/a1_pi/synthetic.py": "75ed966b896435b2bd03c6ef0a285f799ced0432ae66357d1595b3705bef0494",
+      "pyproject.toml": "c8ea69a3a486c9794b6cf88ac26566211c6f1bb7b7286d86dbaa36a191353d41",
+      "tests/unit/test_a1_pi.py": "c46c4586086a1a0ca9194861ecf05069c9e464c0e4607bd265dff858fc535648",
+      "tools/a1_pi.sh": "6bdd4637b3ae10d6446c75d11b02bd0712c728f86642af37dc25e1b3cd8d8bdd",
+      "uv.lock": "8cf85868a456415a898643dbb226d146b0b90e5c98982136cf2abf2465fa16ec"
+    }
+  },
+  "smoke_to_current_binding_changes": [
+    "experiments/a1_pi/cli.py",
+    "tests/unit/test_a1_pi.py"
+  ],
+  "numerical_versions": {
+    "current": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "casadi": "3.8.1",
+      "pandas": "3.0.6",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0",
+      "pytest": "9.1.1"
+    },
+    "retained_smoke": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "casadi": "3.8.1",
+      "pandas": "3.0.6",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "all_common_versions_equal": true,
+    "accepted_prior_readiness": {
+      "python": "3.12.14",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "casadi": "3.8.1",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "dependency_applicability": {
+    "receipt02_hash_matches_current": [
+      "experiments/a1_pi/handoff.py",
+      "docs/computation/a1_pi/fixtures/snapshots.json",
+      "docs/computation/a1_pi/fixtures/reference_final.json"
+    ],
+    "exact_test_snapshot": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+    "chronology_body_and_guard": "Exact AST comparison preserved in audit_retained_result.json",
+    "changed_preparation_module": "Earlier receipt02 differs in benchmark measurement/profiling; those functions are not called by chronology, which builds its own controller directly. Current preparation tests independently reproduced.",
+    "transitive_dependencies": "All src, scripts, configs and tests/conftest.py unchanged from prior A1 base. Check current467 hashes plus audit_retained_result dependency list.",
+    "post_smoke_changes": "CLI task-disposition adapter and added tests/documents only; C, planner, preparation and backend benchmark computations unchanged."
+  },
+  "established_Pi_lock_matches": [
+    {
+      "revision": "ae3444e82cb98489412868e8c705eddd6322e32f",
+      "path": "exports/pi_compute_benchmark_v0/requirements.lock",
+      "sha256": "f9774d6d32cad972a0c5fc86ff7d7b07ce48aa3959903eed2e654dc7153766e5"
+    }
+  ],
+  "elapsed_s": 0.23957841600000002
+}

@@ -1,0 +1,22 @@
+{
+  "reviewed_candidate": "5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3",
+  "paper": "https://arxiv.org/html/2402.06263v2",
+  "paper_version": "v2,13March2024",
+  "sections": [
+    "III-D",
+    "III-E",
+    "Algorithm3"
+  ],
+  "assessment_sha256": "8af82fd3acc04985be541697029bc00186f938706853ea4ae8fb7d2e99c72db8",
+  "conclusion": "Previous A1 Candidate B implements D state initialization at the same intended future target. Reuse code/evidence; full ASAP timing/merging/release equivalence is not established.",
+  "source_files_sha256": {
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "src/apex/control/trajectory/planner.py": "7974456599fadbd885937fb9199cc263a65a0f4281378f2bbc1c2c657943de44",
+    "src/apex/control/mpc/controller.py": "006f37294199f7cf699b35e0382726bb859ffdc11fe7b15097e10bdd65790560",
+    "src/apex/control/trajectory/prediction.py": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+    "src/apex/simulation/asynchronous.py": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+  },
+  "source_edits": false,
+  "numerical_execution": false,
+  "D_implementation": false
+}

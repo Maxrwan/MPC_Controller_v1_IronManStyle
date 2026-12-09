@@ -1,3 +1,32 @@
+# A1-Pi — VERIFIED_AWAITING_ACCEPTANCE
+
+Independent Engineering Review PASS and focused formal Verification cover exact
+candidate `5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3`; retained smoke source is
+`d5b0992597ce6b1444c7b86c298270a89119c1fd`. See the
+[Verification report](computation/a1_pi/verification/REPORT.md),
+[independent review](computation/a1_pi/engineering_review/REVIEW.md) and
+[bound record](computation/a1_pi/verification/verification_record.json).
+All467 scientific,29 Pi source/fixture and8 original A1 bindings remain unchanged.
+The independent current30 optimizer-free passes and4 applicable retained chronology
+cases were reused; no successful smoke, solver, plant or Pi campaign was rerun.
+
+One nonblocking recorder limitation remains: raised backend RuntimeError paths
+omit the serialized request, while preserving elapsed/error. Returned smoke answers
+are unaffected; the report specifies the minimal future correction without source
+changes here. The raw supervisor fields and actual nested smoke disposition are
+explicitly reconciled. Original failures and packet-to-suffix mappings remain.
+
+[ASAP-MPC assessment](computation/a1_pi/asap_assessment/ASSESSMENT.md): previous
+nominal-only Candidate B already supplies D's future nominal initial state for the
+same intended target. Reuse its implementation/results; input, target timing,
+merge and release semantics differ from the full paper scheme. Current Pi B is
+previous error-corrected C. No D or A1-EXT work was implemented.
+
+Stop for Primary acceptance. No Pi run, broader comparison, regularization,
+operational adoption or new source change is authorized by this disposition.
+
+---
+
 # A1-Pi — WORK_COMPLETE_PENDING_REVIEW
 
 Primary authorizes Pi benchmark preparation, an isolated prediction-free handoff

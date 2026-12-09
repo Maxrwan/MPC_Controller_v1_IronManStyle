@@ -1,0 +1,115 @@
+"""Focused formal Verification on pinned A1-Pi; stdlib evidence checks only."""
+import hashlib
+import importlib.metadata
+import json
+import platform
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from time import monotonic
+
+START=monotonic()
+ROOT=Path('/private/tmp/apex-a1-lightweight-20261207')
+DOC=ROOT/'docs/computation/a1_pi'
+REVIEW=DOC/'engineering_review'
+OUT=DOC/'verification'
+CANDIDATE='5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3'
+
+def read(p):return json.loads(p.read_text())
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as stream:
+  for block in iter(lambda:stream.read(1024*1024),b''):h.update(block)
+ return h.hexdigest()
+def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
+def hashes(mapping,base):
+ for rel,value in mapping.items():
+  p=base/rel;expected=value['sha256'] if isinstance(value,dict) else value
+  assert sha(p)==expected,('sha256',p)
+  if isinstance(value,dict) and 'bytes' in value:assert p.stat().st_size==value['bytes'],('size',p)
+ return len(mapping)
+
+assert git('rev-parse','HEAD')==CANDIDATE
+assert git('branch','--show-current')=='codex/lightweight-handoff-prediction'
+assert git('remote','get-url','origin')=='https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle.git'
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+checked=preflight(ROOT,aggregate_limit=3*2**30)
+native=configure_accelerate(1)
+assert native['mode_name']=='single' and 'numpy' not in sys.modules
+
+receipt=read(REVIEW/'receipt.json')
+assert receipt['disposition']=='PASS' and receipt['reviewed_candidate']==CANDIDATE
+assert receipt['reviewer_independent_of_implementation'] and not receipt['source_mutations']
+assert not receipt['unresolved_consequential_findings']
+review_count=hashes(receipt['audit_artifacts'],REVIEW)
+science=receipt['scientific_bindings'];manifest=ROOT/science['manifest']
+assert sha(manifest)==science['manifest_sha256']
+assert hashes(read(manifest)['execution_source_sha256'],ROOT)==467
+assert sha(DOC/'source_manifest.json')==receipt['current_source_manifest_sha256']
+assert hashes(receipt['source_and_fixture_bindings']['files'],ROOT)==29
+assert hashes(receipt['original_A1_execution_bindings'],ROOT)==8
+assert not git('diff','--name-only',receipt['prior_A1_verification_base'],CANDIDATE,'--',
+               'src','scripts','configs','tests/conftest.py','pyproject.toml','uv.lock')
+tag_records={}
+for name,obj,target in [('physics-refinement-v2','6cda06648c240cd869eb7c0a7c09501713c75110','b8d3324fd0135022ab5cc4ea2ad8aba5432061b0'),('performance-synthetic-v1','76d9eaa65af02efb0263916adc75d5247a0e778f','48adbdf64d492592d15e23c917aca71fa58aa8a5')]:
+ assert [git('rev-parse',name),git('rev-parse',name+'^{}')]==[obj,target]
+ tag_records[name]=dict(object=obj,target=target)
+assert sha(DOC/'comparison_contract.json')==receipt['comparison_contract_sha256']
+assert read(DOC/'comparison_contract.json')['execution_enabled'] is False
+evidence_count=hashes(receipt['evidence_identities'],DOC/'evidence')
+assert not receipt['comparison_contract_enabled']
+
+fresh=read(REVIEW/'audit_current_result.json')
+assert sha(REVIEW/'audit_current_result.json')==receipt['fresh_check']['receipt_sha256']
+assert fresh['exit_code']==0 and receipt['fresh_check']['passed']==30
+assert receipt['fresh_check']['deselected_physical_chronology']==4
+assert fresh['actual_process_threads']==1
+for _,entry in fresh['imported_repository_sources'].items():
+ p=Path(entry['path']);p=p if p.is_absolute() else ROOT/p
+ assert p.is_relative_to(ROOT) and sha(p)==entry['sha256']
+versions={name:importlib.metadata.version(name) for name in fresh['versions']}
+assert versions==fresh['versions']
+assert platform.python_version()==receipt['fresh_check']['versions'].get('python',platform.python_version())
+reused=receipt['reused_chronology']
+snapshot=git('show',reused['exact_recovered_test_revision']+':tests/unit/test_a1_pi.py')+'\n'
+assert hashlib.sha256(snapshot.encode()).hexdigest()==reused['recovered_test_module_sha256']
+assert reused['current_body_and_guard_equal']
+assert receipt['retained_smoke_audit']['journal_records']==24
+assert receipt['retained_smoke_audit']['reconciled_counts']['states']==130
+assert receipt['retained_smoke_audit']['reconciled_counts']['controls']==65
+assert receipt['retained_smoke_audit']['reconciled_counts']['plans']==4
+assert receipt['retained_smoke_audit']['reconciled_counts']['handoffs']==2
+assert receipt['retained_smoke_audit']['original_and_suffix_mapping_reconciled']
+assert receipt['actual_smoke_source']=='d5b0992597ce6b1444c7b86c298270a89119c1fd'
+overlay=read(DOC/'evidence/supervisor_reconciliation.json')
+assert overlay['disposition']['task_disposition']['scientific_pass']
+assert not overlay['disposition']['scientific_pass']  # Preserved generic resource wrapper.
+assert not overlay['disposition']['task_disposition']['evidence_status']['unavailable_in_flight_data']
+assert receipt['nonblocking_limitations']
+
+assessment=read(DOC/'asap_assessment/assessment_record.json')
+assert assessment['reviewed_candidate']==CANDIDATE and not assessment['source_edits']
+assert not assessment['numerical_execution'] and not assessment['D_implementation']
+assert sha(DOC/'asap_assessment/ASSESSMENT.md')==assessment['assessment_sha256']
+hashes(assessment['source_files_sha256'],ROOT)
+
+def size(path):return sum(p.stat().st_size for p in path.rglob('*') if p.is_file())
+gc={k:int(v) for k,v in (line.split(': ',1) for line in git('count-objects','-v').splitlines())}
+components=dict(all_A1_raw=size(ROOT/'results/computational_a1'),all_A1_Pi_raw=size(ROOT/'results/computational_a1_pi'),all_A1_docs=size(ROOT/'docs/computation/a1'),all_A1_Pi_docs=size(DOC),all_shared_historical_gitobjects_overcount=1024*(gc['size']+gc['size-pack']+gc['size-garbage']),temporary_bytecode_and_final_metadata_reserve=64*2**20)
+upper=sum(components.values());assert upper<3*2**30
+assert shutil.disk_usage(ROOT).free>=2**30
+elapsed=monotonic()-START
+resources=receipt['resource_accounting']
+admin=30.;closeout=5.
+shared=resources['cumulative_shared_charged_s']+admin+elapsed+closeout
+total=resources['cumulative_total_charged_s']+admin+elapsed+closeout
+assert shared<1200 and total<5700
+assert 'numpy' not in sys.modules and 'casadi' not in sys.modules
+OUT.mkdir(exist_ok=False)
+record=dict(schema='apex.a1-pi.focused-verification/1',status='VERIFIED_AWAITING_ACCEPTANCE',reviewed_candidate=CANDIDATE,actual_smoke_source=receipt['actual_smoke_source'],independent_review_receipt_sha256=sha(REVIEW/'receipt.json'),review_artifacts_rechecked=review_count,evidence_artifacts_rechecked=evidence_count,scientific_bindings_rechecked=467,source_fixture_bindings_rechecked=29,previous_A1_bindings_rechecked=8,protected_tags=tag_records,source_config_operational_defaults_unchanged=True,fresh_current_tests_reused=dict(passed=30,excluded_physical=4,receipt_sha256=sha(REVIEW/'audit_current_result.json'),versions=versions,scope='Independent current-revision optimizer-free result reused without another run'),controlled_chronology_reused=reused,retained_smoke_audit=receipt['retained_smoke_audit'],nonblocking_limitations=receipt['nonblocking_limitations'],asap_assessment_record_sha256=sha(DOC/'asap_assessment/assessment_record.json'),asap_disposition='Reuse previous nominal-only Candidate B for the D state initialization at the same intended target. Full ASAP-MPC timing/input/merge/release equivalence is not established.',comparison_contract_enabled=False,Pi_execution=False,scientific_experiment_rerun=False,new_optimizer_call=False,new_plant_evolution=False,new_forecast_campaign=False,candidate_modified=False,new_D_implementation=False,objective_regularization_implementation=False,numerical_libraries_imported=False,preflight=checked,native=native,formal_audit_elapsed_s=elapsed,resource_ledger=dict(through_independent_review=resources,own_readonly_assessment_admin_allowance_s=admin,formal_audit_s=elapsed,metadata_closeout_allowance_s=closeout,final_shared_charged_s=shared,shared_limit_s=1200,final_total_charged_s=total,total_limit_s=5700,aggregate_components=components,aggregate_upper_bytes=upper,aggregate_limit_bytes=3*2**30,free_bytes=shutil.disk_usage(ROOT).free),scope='Bounded experimental source, retained evidence and benchmark preparation only. No Pi performance, comparative/operational suitability or scientific adoption.',stop='Await Primary acceptance. No A1-EXT implementation, broader matrix, objective changes or consolidated Pi execution started.')
+(OUT/'verification_record.json').write_text(json.dumps(record,indent=2)+'\n')
+shutil.copyfile(__file__,OUT/'AUDIT_SOURCE.py.txt')
+print(json.dumps({k:record[k] for k in ('status','reviewed_candidate','actual_smoke_source','review_artifacts_rechecked','evidence_artifacts_rechecked','formal_audit_elapsed_s')},indent=2))
+print(json.dumps({k:record['resource_ledger'][k] for k in ('final_shared_charged_s','final_total_charged_s','aggregate_upper_bytes')},indent=2))

@@ -1,0 +1,14 @@
+{
+  "stage": "mandatory_preflight_before_numerical_import_or_pytest",
+  "exit_code": 1,
+  "error": "PermissionError: [Errno 1] Operation not permitted (originated from sysctl() malloc 1/3)",
+  "origin": "psutil.process_iter -> psutil.pids -> _psosx.pids -> cext.pids",
+  "script_sha256": "5e9c70de70dced1fa3470e50589f87054e4d73e189ad1dd46bfff917143fbfa8",
+  "tests_executed": 0,
+  "numerical_imports_executed": false,
+  "solver_calls": 0,
+  "physical_steps": 0,
+  "tool_session_id": 2470,
+  "observed_initial_tool_wait_s": 1.002675208,
+  "disposition": "Preserved setup failure. Same exact authorized command requires process-inventory sandbox permission; no scientific outcome was retried."
+}

@@ -1,0 +1,16 @@
+{
+  "result": "AUDIT_ASSUMPTION_REJECTED",
+  "source_sha256": "6ad965f74d31705fd2569a9a09c9f3d1a889100be97f790723aa820354507fe7",
+  "elapsed_tool_s": 0.008457708,
+  "assertion": "predicted_previous_control equals latest final raw control with application_time <= release",
+  "observed_prior_applied_steering": 0.0686161801393712,
+  "incorrectly_selected_same_timestamp_later_latch": 0.06689776634328741,
+  "resolution": "Raw final history loses within-timestamp event phase. At release, a new zero-delay request is still pending and latches only in the next runner loop at the same time. Use strictly earlier applied row for these smoke releases, which all record pending_application_time == release_time. C uses the correct prior applied command. No implementation defect or scientific rerun.",
+  "source_references": [
+    "src/apex/simulation/asynchronous.py:440-449",
+    "src/apex/simulation/asynchronous.py:642-662",
+    "experiments/a1_pi/handoff.py:162-165"
+  ],
+  "numerical_imports": false,
+  "scientific_execution": false
+}

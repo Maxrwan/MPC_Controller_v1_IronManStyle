@@ -1,0 +1,387 @@
+{
+  "reviewed_revision": "5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3",
+  "scientific": {
+    "manifest": "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json",
+    "manifest_sha256": "060bb464863046e1db830ce8d665caa3b8a06c13dc88a10481ef97d7024550cc",
+    "count": 467,
+    "mismatches": []
+  },
+  "source": {
+    "manifest": "docs/computation/a1_pi/source_manifest.json",
+    "manifest_sha256": "0ef15f8befa0836cd08b920bc2b3d261b753af630b5cbdda0e52fad311355972",
+    "count": 29,
+    "mismatches": []
+  },
+  "archives": {
+    "retained_work.tar.gz": {
+      "members": 34,
+      "uncompressed_bytes": 1198719,
+      "member_hashes": {
+        "host_readiness01/SUMMARY.md": "04d22e3850b1508f73d89b3b3458100a6ac327925531a115ccd84449ced8602b",
+        "host_readiness01/exit.json": "5cb83f29ade87bdabcff302bf763613f355647cbe917056a5b1033cfe3cdfa83",
+        "host_readiness01/invocation.json": "1ba69e5cb26feac7bb79a1a43925208744da157a125dc96a1ae4fdaabd477de1",
+        "host_readiness01/summary.json": "d4f40fdc003ca6eaebdff961c49a2e17b089612f9ca351470b2b4a5828f0d93d",
+        "host_readiness01/worker.supervisor.json": "5cb83f29ade87bdabcff302bf763613f355647cbe917056a5b1033cfe3cdfa83",
+        "host_readiness01/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host_readiness02/SUMMARY.md": "04d22e3850b1508f73d89b3b3458100a6ac327925531a115ccd84449ced8602b",
+        "host_readiness02/exit.json": "d57fd3f26d1882786dd96e4b54815687c2f89c5145862c56ee2752f3f1e7097e",
+        "host_readiness02/invocation.json": "19dc984317e1c06704a48a20cc35fa01b9aef0c5a144c7c456219fdfc3c025b3",
+        "host_readiness02/summary.json": "a2f949be308a9a50dc3e7a18e708411b24ad11878ea9512490bdde192cd07477",
+        "host_readiness02/worker.supervisor.json": "d57fd3f26d1882786dd96e4b54815687c2f89c5145862c56ee2752f3f1e7097e",
+        "host_readiness02/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "smoke_20261209/exit.json": "fbd82029defd700679c2cfb7f8ac2f8371be5492e89c0be2742919279b8f5038",
+        "smoke_20261209/invocation.json": "5a15dafdfb90badb4e5e54d4d662613282bcc375b88fe8276ae11979c0cd7319",
+        "smoke_20261209/worker.supervisor.json": "fbd82029defd700679c2cfb7f8ac2f8371be5492e89c0be2742919279b8f5038",
+        "smoke_20261209/worker.worker.log": "cb9130e1769a4442e02c52c8d2e7f6f1e55fda9e6c7e1e2e696c486fc1c21e2e",
+        "smoke_20261209_execution/SUMMARY.md": "12197c3df3476a08f3b7fc86a46407758352a32550c3012c61bf052a792add04",
+        "smoke_20261209_execution/alignments.json": "575233487c34fed90b2ef8bdf8250d7c0c580c82bf61b05d08a03ab236019539",
+        "smoke_20261209_execution/evidence/evidence_reconciliation.json": "c5ec6b2b48d323dbd2782492c07c8f2c26e5702a885740af89ddea6e73f65ea3",
+        "smoke_20261209_execution/evidence/evidence_status.json": "be6dd108a0157b20bac02f30969cf4d2c14faa5cf2ccfc0bec3b5fd1b8eb9304",
+        "smoke_20261209_execution/evidence/execution.jsonl": "0a97d23295296a9d959ba32c83987d6a1282d0bad9527ebf6e95d2643ee9277b",
+        "smoke_20261209_execution/evidence/raw.json": "5c745fc37e0345b51cd496dc8c2f4d7e97dd4c6630dc72df126a51dbfaa443b8",
+        "smoke_20261209_execution/exit.json": "3dcf9fbe204ac488bf32e01037f87ffc0e501347ef0e03222c2b248661b7b09e",
+        "smoke_20261209_execution/invocation.json": "5cf60e4b664ffbd6317db679d4ad548f760d8981db056ccd5e075a5688055433",
+        "smoke_20261209_execution/segment_summary.json": "0f27426439d24e7da2a64818d42ea8c8126bebd36f2318b2fe163c9018618661",
+        "smoke_20261209_execution/summary.json": "c8e640e33b618008cf357bc5c5fa23c47acdaef702cf8c4c3e62ecea43eb5fbb",
+        "smoke_20261209_execution/worker.supervisor.json": "3dcf9fbe204ac488bf32e01037f87ffc0e501347ef0e03222c2b248661b7b09e",
+        "smoke_20261209_execution/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "software01/result.json": "417d05d4616ef679675f98174c8d7cab32f491b12f74bcbcd91fccb6c10c8787",
+        "software02/result.json": "4e34ea1ff7619f3e5a02faf04965792449830c5bc3833ba93ee8d5b82cbcb99b",
+        "software03/result.json": "e2eb051a86655b6ff29f65e7a9730ec2944361d91dd09ccff40aad62d15ecc6a",
+        "software04/result.json": "e5e67f93e8bb93b6b98f4174e251db4046f3c1fe8e7dc71bb02d0704d98d31c9",
+        "software05/result.json": "b017a56a115fec4a9cfc5cb6a92be377c8f20758c2d41f56cdedccdfa1113943",
+        "software06/result.json": "14a5fa1143cb2036a2001b8a5e59a07ed5a6b75456e9fc16d2eb5cfdada1b3cd"
+      }
+    },
+    "retained_work_final.tar.gz": {
+      "members": 35,
+      "uncompressed_bytes": 1215592,
+      "member_hashes": {
+        "host_readiness01/SUMMARY.md": "04d22e3850b1508f73d89b3b3458100a6ac327925531a115ccd84449ced8602b",
+        "host_readiness01/exit.json": "5cb83f29ade87bdabcff302bf763613f355647cbe917056a5b1033cfe3cdfa83",
+        "host_readiness01/invocation.json": "1ba69e5cb26feac7bb79a1a43925208744da157a125dc96a1ae4fdaabd477de1",
+        "host_readiness01/summary.json": "d4f40fdc003ca6eaebdff961c49a2e17b089612f9ca351470b2b4a5828f0d93d",
+        "host_readiness01/worker.supervisor.json": "5cb83f29ade87bdabcff302bf763613f355647cbe917056a5b1033cfe3cdfa83",
+        "host_readiness01/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host_readiness02/SUMMARY.md": "04d22e3850b1508f73d89b3b3458100a6ac327925531a115ccd84449ced8602b",
+        "host_readiness02/exit.json": "d57fd3f26d1882786dd96e4b54815687c2f89c5145862c56ee2752f3f1e7097e",
+        "host_readiness02/invocation.json": "19dc984317e1c06704a48a20cc35fa01b9aef0c5a144c7c456219fdfc3c025b3",
+        "host_readiness02/summary.json": "a2f949be308a9a50dc3e7a18e708411b24ad11878ea9512490bdde192cd07477",
+        "host_readiness02/worker.supervisor.json": "d57fd3f26d1882786dd96e4b54815687c2f89c5145862c56ee2752f3f1e7097e",
+        "host_readiness02/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "smoke_20261209/exit.json": "fbd82029defd700679c2cfb7f8ac2f8371be5492e89c0be2742919279b8f5038",
+        "smoke_20261209/invocation.json": "5a15dafdfb90badb4e5e54d4d662613282bcc375b88fe8276ae11979c0cd7319",
+        "smoke_20261209/worker.supervisor.json": "fbd82029defd700679c2cfb7f8ac2f8371be5492e89c0be2742919279b8f5038",
+        "smoke_20261209/worker.worker.log": "cb9130e1769a4442e02c52c8d2e7f6f1e55fda9e6c7e1e2e696c486fc1c21e2e",
+        "smoke_20261209_execution/SUMMARY.md": "12197c3df3476a08f3b7fc86a46407758352a32550c3012c61bf052a792add04",
+        "smoke_20261209_execution/alignments.json": "575233487c34fed90b2ef8bdf8250d7c0c580c82bf61b05d08a03ab236019539",
+        "smoke_20261209_execution/evidence/evidence_reconciliation.json": "c5ec6b2b48d323dbd2782492c07c8f2c26e5702a885740af89ddea6e73f65ea3",
+        "smoke_20261209_execution/evidence/evidence_status.json": "be6dd108a0157b20bac02f30969cf4d2c14faa5cf2ccfc0bec3b5fd1b8eb9304",
+        "smoke_20261209_execution/evidence/execution.jsonl": "0a97d23295296a9d959ba32c83987d6a1282d0bad9527ebf6e95d2643ee9277b",
+        "smoke_20261209_execution/evidence/raw.json": "5c745fc37e0345b51cd496dc8c2f4d7e97dd4c6630dc72df126a51dbfaa443b8",
+        "smoke_20261209_execution/exit.json": "3dcf9fbe204ac488bf32e01037f87ffc0e501347ef0e03222c2b248661b7b09e",
+        "smoke_20261209_execution/invocation.json": "5cf60e4b664ffbd6317db679d4ad548f760d8981db056ccd5e075a5688055433",
+        "smoke_20261209_execution/segment_summary.json": "0f27426439d24e7da2a64818d42ea8c8126bebd36f2318b2fe163c9018618661",
+        "smoke_20261209_execution/summary.json": "c8e640e33b618008cf357bc5c5fa23c47acdaef702cf8c4c3e62ecea43eb5fbb",
+        "smoke_20261209_execution/worker.supervisor.json": "3dcf9fbe204ac488bf32e01037f87ffc0e501347ef0e03222c2b248661b7b09e",
+        "smoke_20261209_execution/worker.worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "software01/result.json": "417d05d4616ef679675f98174c8d7cab32f491b12f74bcbcd91fccb6c10c8787",
+        "software02/result.json": "4e34ea1ff7619f3e5a02faf04965792449830c5bc3833ba93ee8d5b82cbcb99b",
+        "software03/result.json": "e2eb051a86655b6ff29f65e7a9730ec2944361d91dd09ccff40aad62d15ecc6a",
+        "software04/result.json": "e5e67f93e8bb93b6b98f4174e251db4046f3c1fe8e7dc71bb02d0704d98d31c9",
+        "software05/result.json": "b017a56a115fec4a9cfc5cb6a92be377c8f20758c2d41f56cdedccdfa1113943",
+        "software06/result.json": "14a5fa1143cb2036a2001b8a5e59a07ed5a6b75456e9fc16d2eb5cfdada1b3cd",
+        "software07/result.json": "6ce392004e204d6e9ca316e8cc138aa6b193916034723e6354e462c6f00eeb39"
+      }
+    }
+  },
+  "evidence_files": {
+    "WORK_RECORD_initial.json": {
+      "bytes": 22190,
+      "sha256": "825ccebff85b438d7fb48d0abcc111da5c3fb74c6c76612b27098f6f6688ca8e"
+    },
+    "derived_active_suffixes.json": {
+      "bytes": 71384,
+      "sha256": "f092d652362be745ee96719f524faa8e5b0779df6737285e03f7d7bde95d3681"
+    },
+    "manifest.json": {
+      "bytes": 834,
+      "sha256": "507c8efb846ee4832e1a491cd8ea4a295d71c229a0c0fe1bbe11077cda874170"
+    },
+    "retained_work.tar.gz": {
+      "bytes": 257702,
+      "sha256": "bc8dc9d43bca2b49f299875c645c057a99ed4667ffabac62859c18bba370d5fe"
+    },
+    "retained_work_final.tar.gz": {
+      "bytes": 257997,
+      "sha256": "6f4b93bc732b4ec5740dc437a3c9a37645d4cc7ff57fb17c86b5cbe354aef02a"
+    },
+    "smoke_analysis.json": {
+      "bytes": 3660,
+      "sha256": "cb2305c1e20e18bcf384da6b14a0c9156a90be45c889c3526da0c9e0b3c62472"
+    },
+    "supervisor_reconciliation.json": {
+      "bytes": 5545,
+      "sha256": "18e3d5fe26c950d869a52d4e3ec74db36f061568f55af17290a5608aae9659cc"
+    }
+  },
+  "inherited_checks": {
+    "software01_result.json": {
+      "base_revision": "27fb682c3b7bfb98a6e8d376e3d275f39bc916d8",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py",
+        "tests/unit/test_async_chronology.py",
+        "tests/unit/test_trajectory_tracker.py",
+        "-k",
+        "not gain_failure_discards_successful_nominal_packet"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "417d05d4616ef679675f98174c8d7cab32f491b12f74bcbcd91fccb6c10c8787",
+      "current_content_mismatches": [
+        "experiments/a1_pi/synthetic.py",
+        "experiments/a1_pi/benchmark.py",
+        "experiments/a1_pi/cli.py",
+        "experiments/a1_pi/preparation.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "bf69281fb2dbb74a560a3ca4a462a452c8cfd75ee0d506286c7420fa9f43cec5"
+    },
+    "software02_result.json": {
+      "base_revision": "27fb682c3b7bfb98a6e8d376e3d275f39bc916d8",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_C_chronology_with_unchanged_runner",
+        "tests/unit/test_a1_pi.py::test_actual_preparation_reaches_solver_without_solving_or_mutating_source"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "4e34ea1ff7619f3e5a02faf04965792449830c5bc3833ba93ee8d5b82cbcb99b",
+      "current_content_mismatches": [
+        "experiments/a1_pi/synthetic.py",
+        "experiments/a1_pi/benchmark.py",
+        "experiments/a1_pi/cli.py",
+        "experiments/a1_pi/preparation.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "a14d9da32f6f79c0c6bea4b93a7629e86e25e761577b0ec4f1d30ab26df7de4b"
+    },
+    "software03_result.json": {
+      "base_revision": "27fb682c3b7bfb98a6e8d376e3d275f39bc916d8",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_actual_preparation_reaches_solver_without_solving_or_mutating_source"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "e2eb051a86655b6ff29f65e7a9730ec2944361d91dd09ccff40aad62d15ecc6a",
+      "current_content_mismatches": [
+        "experiments/a1_pi/synthetic.py",
+        "experiments/a1_pi/cli.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "b0e8e8f82cb7d36e06b736577334a859c28d809ad472cd539891ee1066914b24"
+    },
+    "software04_result.json": {
+      "base_revision": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_segment_creates_evidence_directory_before_recording_or_physical_start"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "e5e67f93e8bb93b6b98f4174e251db4046f3c1fe8e7dc71bb02d0704d98d31c9",
+      "current_content_mismatches": [
+        "experiments/a1_pi/cli.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "b6705fcf746fbed0a1823feea9d1f7a07c692dc85d551d65703fd3fd6a53fcc4"
+    },
+    "software05_result.json": {
+      "base_revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed"
+      ],
+      "exit_code": 1,
+      "receipt_sha256": "b017a56a115fec4a9cfc5cb6a92be377c8f20758c2d41f56cdedccdfa1113943",
+      "current_content_mismatches": [
+        "experiments/a1_pi/cli.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "7fb43888c52a387431751c91a53174ebd3cec3728f9713578d82bb344afbf4cb"
+    },
+    "software06_result.json": {
+      "base_revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "14a5fa1143cb2036a2001b8a5e59a07ed5a6b75456e9fc16d2eb5cfdada1b3cd",
+      "current_content_mismatches": [
+        "experiments/a1_pi/cli.py",
+        "tests/unit/test_a1_pi.py"
+      ],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "b7b3aa92344a38bedb2ba74f765049f69319b8af87f14816cc3a4df38eeb870a"
+    },
+    "software07_result.json": {
+      "base_revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_pi.py::test_supervisor_resource_fields_do_not_override_actual_nested_smoke_evidence"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "6ce392004e204d6e9ca316e8cc138aa6b193916034723e6354e462c6f00eeb39",
+      "current_content_mismatches": [],
+      "preflight_passed": true,
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "log_sha256": "c3015b35bbe497af98bf5a2b3ceb02f809f7f7feb0377d20d0fae299787ed553"
+    }
+  },
+  "evidence_manifest_mismatches": [],
+  "base_to_candidate_changed_paths": [
+    "docs/CODEX_HANDOFF.md",
+    "docs/DECISIONS.md",
+    "docs/computation/a1_pi/PRIMARY_AUTHORIZATION.txt",
+    "docs/computation/a1_pi/README.md",
+    "docs/computation/a1_pi/REVIEW_HANDOFF.md",
+    "docs/computation/a1_pi/WORK_RECORD.json",
+    "docs/computation/a1_pi/checks/FINAL_CHECKS.json",
+    "docs/computation/a1_pi/checks/REPORTING_SOURCE.py.txt",
+    "docs/computation/a1_pi/checks/fixture_extraction_attempt01.json",
+    "docs/computation/a1_pi/checks/reporting_attempt01/SOURCE.py.txt",
+    "docs/computation/a1_pi/checks/reporting_attempt01/derived_active_suffixes.json",
+    "docs/computation/a1_pi/checks/reporting_attempt01/failed.log",
+    "docs/computation/a1_pi/checks/reporting_attempt01/retained_work.tar.gz",
+    "docs/computation/a1_pi/checks/reporting_attempt01/smoke_analysis.json",
+    "docs/computation/a1_pi/checks/smoke_setup_failure.json",
+    "docs/computation/a1_pi/checks/software01_pytest.log",
+    "docs/computation/a1_pi/checks/software01_result.json",
+    "docs/computation/a1_pi/checks/software02_pytest.log",
+    "docs/computation/a1_pi/checks/software02_result.json",
+    "docs/computation/a1_pi/checks/software03_pytest.log",
+    "docs/computation/a1_pi/checks/software03_result.json",
+    "docs/computation/a1_pi/checks/software04_pytest.log",
+    "docs/computation/a1_pi/checks/software04_result.json",
+    "docs/computation/a1_pi/checks/software05_pytest.log",
+    "docs/computation/a1_pi/checks/software05_result.json",
+    "docs/computation/a1_pi/checks/software06_pytest.log",
+    "docs/computation/a1_pi/checks/software06_result.json",
+    "docs/computation/a1_pi/checks/software07_pytest.log",
+    "docs/computation/a1_pi/checks/software07_result.json",
+    "docs/computation/a1_pi/comparison_contract.json",
+    "docs/computation/a1_pi/evidence/WORK_RECORD_initial.json",
+    "docs/computation/a1_pi/evidence/derived_active_suffixes.json",
+    "docs/computation/a1_pi/evidence/manifest.json",
+    "docs/computation/a1_pi/evidence/retained_work.tar.gz",
+    "docs/computation/a1_pi/evidence/retained_work_final.tar.gz",
+    "docs/computation/a1_pi/evidence/smoke_analysis.json",
+    "docs/computation/a1_pi/evidence/supervisor_reconciliation.json",
+    "docs/computation/a1_pi/fixtures/manifest.json",
+    "docs/computation/a1_pi/fixtures/reference_final.json",
+    "docs/computation/a1_pi/fixtures/snapshots.json",
+    "docs/computation/a1_pi/requirements.lock",
+    "docs/computation/a1_pi/source_manifest.json",
+    "experiments/a1_pi/__init__.py",
+    "experiments/a1_pi/benchmark.py",
+    "experiments/a1_pi/cli.py",
+    "experiments/a1_pi/fixtures.py",
+    "experiments/a1_pi/handoff.py",
+    "experiments/a1_pi/manifest.py",
+    "experiments/a1_pi/preparation.py",
+    "experiments/a1_pi/support.py",
+    "experiments/a1_pi/synthetic.py",
+    "tests/unit/test_a1_pi.py",
+    "tools/a1_pi.sh"
+  ],
+  "smoke_to_candidate_changed_paths": [
+    "docs/CODEX_HANDOFF.md",
+    "docs/computation/a1_pi/README.md",
+    "docs/computation/a1_pi/REVIEW_HANDOFF.md",
+    "docs/computation/a1_pi/WORK_RECORD.json",
+    "docs/computation/a1_pi/checks/FINAL_CHECKS.json",
+    "docs/computation/a1_pi/checks/REPORTING_SOURCE.py.txt",
+    "docs/computation/a1_pi/checks/reporting_attempt01/SOURCE.py.txt",
+    "docs/computation/a1_pi/checks/reporting_attempt01/derived_active_suffixes.json",
+    "docs/computation/a1_pi/checks/reporting_attempt01/failed.log",
+    "docs/computation/a1_pi/checks/reporting_attempt01/retained_work.tar.gz",
+    "docs/computation/a1_pi/checks/reporting_attempt01/smoke_analysis.json",
+    "docs/computation/a1_pi/checks/software05_pytest.log",
+    "docs/computation/a1_pi/checks/software05_result.json",
+    "docs/computation/a1_pi/checks/software06_pytest.log",
+    "docs/computation/a1_pi/checks/software06_result.json",
+    "docs/computation/a1_pi/checks/software07_pytest.log",
+    "docs/computation/a1_pi/checks/software07_result.json",
+    "docs/computation/a1_pi/comparison_contract.json",
+    "docs/computation/a1_pi/evidence/WORK_RECORD_initial.json",
+    "docs/computation/a1_pi/evidence/derived_active_suffixes.json",
+    "docs/computation/a1_pi/evidence/manifest.json",
+    "docs/computation/a1_pi/evidence/retained_work.tar.gz",
+    "docs/computation/a1_pi/evidence/retained_work_final.tar.gz",
+    "docs/computation/a1_pi/evidence/smoke_analysis.json",
+    "docs/computation/a1_pi/evidence/supervisor_reconciliation.json",
+    "docs/computation/a1_pi/source_manifest.json",
+    "experiments/a1_pi/cli.py",
+    "tests/unit/test_a1_pi.py"
+  ],
+  "elapsed_s": 0.155653
+}

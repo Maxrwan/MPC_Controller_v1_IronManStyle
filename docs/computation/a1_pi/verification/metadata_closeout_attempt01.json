@@ -1,0 +1,8 @@
+{
+  "phase": "metadata version readback",
+  "interpreter": "system python3",
+  "actual_python": "3.9.6",
+  "expected_python": "3.12.14",
+  "result": "ASSERTION_STOP_BEFORE_WRITES",
+  "disposition": "Closeout used the system interpreter. The successful formal audit used the fixed3.12.14 venv. Repeat only stdlib metadata closeout with that exact interpreter; no audit/scientific test is repeated."
+}
