@@ -1,4 +1,4 @@
-# A1-Pi experimental WORK — minimal smoke pending
+# A1-Pi — WORK_COMPLETE_PENDING_ENGINEERING_REVIEW
 
 Primary authorizes Pi benchmark preparation, an isolated prediction-free handoff
 and focused checks on the existing A1 branch. A uses the production predictor;
@@ -9,10 +9,17 @@ retained fixtures and limits. The broader nine-segment comparison remains
 disabled pending Primary acceptance. No Pi experiment, production adoption,
 scientific source change or previous-campaign repeat is authorized/performed here.
 
-Focused initial62 checks passed; new/affected7 and final preparation3 rechecks
-passed with overlapping selections. Host launcher readiness is checked without
-solver calls. The single 0.65 s C smoke is the remaining authorized WORK gate.
-All467 accepted scientific bindings and existing A1 evidence remain preserved.
+Focused initial62 checks passed; new/affected7 and final preparation3 rechecks,
+startup-directory and solve-driver checks passed with overlapping selections.
+Host launcher readiness passed without solver calls. The actual single 0.65 s C
+smoke passed at `d5b0992597ce6b1444c7b86c298270a89119c1fd`: two accepted handoffs,
+about60 ms clipped each, about740 ms retained; no rejection/fallback/deadline miss.
+The failed pre-execution directory setup, test-fixture failure and partial report
+remain preserved. No scientific outcome was retried. All467 bindings and previous
+A1 evidence remain unchanged. See [review handoff](computation/a1_pi/REVIEW_HANDOFF.md),
+[WORK record](computation/a1_pi/WORK_RECORD.json) and [evidence](computation/a1_pi/evidence/manifest.json).
+Stop for Primary Engineering Review; this new A1-Pi delivery is not yet independently
+reviewed or formally verified. Actual Pi timing, broad comparison and adoption remain deferred.
 
 ---
 

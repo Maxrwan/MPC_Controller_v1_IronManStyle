@@ -16,6 +16,36 @@ from experiments.a1_pi.support import DOC, ROOT, verify, write
 OUTPUT = ROOT / "results/computational_a1_pi"
 
 
+def task_disposition(status, output, mode):
+    """Keep generic resource-supervisor fields; resolve the actual task evidence path."""
+    result = dict(status)
+    result["supervisor_scope"] = (
+        "Resource guard only; generic scientific_pass/persisted_evidence describe "
+        "the worker subdirectory, not A1-Pi task admission."
+    )
+    result["task_disposition"] = dict(mode=mode, scientific_pass=None)
+    if mode == "smoke":
+        summary = output / "segment_summary.json"
+        evidence = output / "evidence/evidence_status.json"
+        task = json.loads(summary.read_text()) if summary.exists() else {}
+        boundary = json.loads(evidence.read_text()) if evidence.exists() else {}
+        result["task_disposition"].update(
+            scientific_pass=bool(
+                status["reason"] == "worker_exit"
+                and status["returncode"] == 0
+                and task.get("pass_gate")
+                and boundary.get("raw_result_reconciled")
+            ),
+            evidence_directory="evidence",
+            evidence_status=boundary,
+        )
+    else:
+        result["task_disposition"]["scope"] = (
+            "Component/software measurements; no scientific admission"
+        )
+    return result
+
+
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=("preparation", "solve", "all", "check", "smoke"))
@@ -221,7 +251,7 @@ def main():
             output_root=OUTPUT,
             aggregate_limit=64 * 2**20,
         )
-        write(args.output / "exit.json", status)
+        write(args.output / "exit.json", task_disposition(status, args.output, args.mode))
         print(args.output)
         return status["returncode"] or (0 if status["reason"] == "worker_exit" else 1)
     finally:

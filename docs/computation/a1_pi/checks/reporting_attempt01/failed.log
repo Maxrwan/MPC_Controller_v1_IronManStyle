@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/private/tmp/a1_pi_deliver_20261209.py", line 44, in <module>
+    for name,record in software.items():assert record['exit_code']==0
+                                               ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

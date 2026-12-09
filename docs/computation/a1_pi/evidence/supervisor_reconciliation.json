@@ -1,0 +1,214 @@
+{
+  "original_exit_sha256": "3dcf9fbe204ac488bf32e01037f87ffc0e501347ef0e03222c2b248661b7b09e",
+  "scope": "Retained-data reporting reconciliation; original generic supervisor fields and all raw evidence preserved.",
+  "disposition": {
+    "reason": "worker_exit",
+    "error": null,
+    "command": [
+      "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.venv/bin/python",
+      "-m",
+      "experiments.a1_pi.cli",
+      "smoke",
+      "--worker",
+      "--output",
+      "/private/tmp/apex-a1-lightweight-20261207/results/computational_a1_pi/smoke_20261209_execution",
+      "--repetitions",
+      "100",
+      "--solve-repetitions",
+      "3",
+      "--warmups",
+      "3"
+    ],
+    "returncode": 0,
+    "forced_kill": false,
+    "wall_s": 9.546962000022177,
+    "wall_limit_s": 90,
+    "aggregate_output_limit_bytes": 67108864,
+    "minimum_free_disk_bytes": 1073741824,
+    "disk_free_observations": [
+      {
+        "wall_s": 0.0011345419916324317,
+        "free_bytes": 11119448064
+      },
+      {
+        "wall_s": 0.2540253340266645,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 0.5069232500391081,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 0.7611593340407126,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 1.013321292004548,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 1.263982875039801,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 1.5173540840041824,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 1.7702559170429595,
+        "free_bytes": 11119439872
+      },
+      {
+        "wall_s": 2.0232802919927053,
+        "free_bytes": 11119276032
+      },
+      {
+        "wall_s": 2.276152042031754,
+        "free_bytes": 11119431680
+      },
+      {
+        "wall_s": 2.5290075420052744,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 2.781790084030945,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 3.0345900839893147,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 3.2853799170115963,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 3.538358416990377,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 3.7912612500367686,
+        "free_bytes": 11119411200
+      },
+      {
+        "wall_s": 4.045677791989874,
+        "free_bytes": 11119407104
+      },
+      {
+        "wall_s": 4.298581874987576,
+        "free_bytes": 11119407104
+      },
+      {
+        "wall_s": 4.551365791994613,
+        "free_bytes": 11119407104
+      },
+      {
+        "wall_s": 4.804540709010325,
+        "free_bytes": 11119398912
+      },
+      {
+        "wall_s": 5.057368042005692,
+        "free_bytes": 11119398912
+      },
+      {
+        "wall_s": 5.310137583990581,
+        "free_bytes": 11119394816
+      },
+      {
+        "wall_s": 5.562755458988249,
+        "free_bytes": 11119394816
+      },
+      {
+        "wall_s": 5.815534666995518,
+        "free_bytes": 11119394816
+      },
+      {
+        "wall_s": 6.0683169169933535,
+        "free_bytes": 11119374336
+      },
+      {
+        "wall_s": 6.321160749997944,
+        "free_bytes": 11119476736
+      },
+      {
+        "wall_s": 6.573960834008176,
+        "free_bytes": 11119501312
+      },
+      {
+        "wall_s": 6.827600167016499,
+        "free_bytes": 11119501312
+      },
+      {
+        "wall_s": 7.080443792045116,
+        "free_bytes": 11119493120
+      },
+      {
+        "wall_s": 7.333300833997782,
+        "free_bytes": 11119493120
+      },
+      {
+        "wall_s": 7.586111167038325,
+        "free_bytes": 11119493120
+      },
+      {
+        "wall_s": 7.838873166998383,
+        "free_bytes": 11119493120
+      },
+      {
+        "wall_s": 8.09166204201756,
+        "free_bytes": 11119489024
+      },
+      {
+        "wall_s": 8.345345417037606,
+        "free_bytes": 11119357952
+      },
+      {
+        "wall_s": 8.598266584041994,
+        "free_bytes": 11119255552
+      },
+      {
+        "wall_s": 8.85169516701717,
+        "free_bytes": 11119157248
+      },
+      {
+        "wall_s": 9.104638750024606,
+        "free_bytes": 11118960640
+      },
+      {
+        "wall_s": 9.359370000020135,
+        "free_bytes": 11118649344
+      },
+      {
+        "wall_s": 9.546859792026225,
+        "free_bytes": 11118424064
+      }
+    ],
+    "minimum_observed_free_disk_bytes": 11118424064,
+    "shutdown_reserve_s": 1.0,
+    "persisted_evidence": {
+      "journal_retained": false,
+      "checkpoint_inspection_deferred_to_analysis": true,
+      "unavailable_in_flight_data": true
+    },
+    "scientific_pass": false,
+    "shared_export_allowance_s": null,
+    "export_phase_observed": false,
+    "evidence_log": "/private/tmp/apex-a1-lightweight-20261207/results/computational_a1_pi/smoke_20261209_execution/worker.worker.log",
+    "supervisor_scope": "Resource guard only; generic scientific_pass/persisted_evidence describe the worker subdirectory, not A1-Pi task admission.",
+    "task_disposition": {
+      "mode": "smoke",
+      "scientific_pass": true,
+      "evidence_directory": "evidence",
+      "evidence_status": {
+        "last_complete_sequence": 23,
+        "last_persisted_checkpoint_sequence": 21,
+        "last_confirmed_physical_time": 0.65,
+        "torn_final_record": false,
+        "unavailable_in_flight_data": false,
+        "reason": "runner_returned",
+        "raw_result_reconciled": true,
+        "evidence_write_wall_s": 0.020607833052054048
+      }
+    }
+  }
+}

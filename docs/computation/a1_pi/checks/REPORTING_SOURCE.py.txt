@@ -1,0 +1,61 @@
+import hashlib,json,math,shutil,subprocess,tarfile,time
+from dataclasses import replace
+from pathlib import Path
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+
+start=time.monotonic();root=Path.cwd();doc=root/'docs/computation/a1_pi';base=root/'results/computational_a1_pi';out=doc/'evidence';out.mkdir(exist_ok=False)
+checked=preflight(root,aggregate_limit=3*2**30);native=configure_accelerate(1)
+import numpy as np
+from task007d.forensics import packet_from_record
+from apex.coordinates.angles import wrap_angle
+from experiments.a1.runtime import inputs
+
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+read=lambda p:json.loads(p.read_text())
+smoke=base/'smoke_20261209_execution';summary=read(smoke/'segment_summary.json');raw=read(smoke/'evidence/raw.json');exit=read(smoke/'exit.json');invocation=read(smoke/'invocation.json')
+assert summary['pass_gate'] and exit['returncode']==0 and not exit['forced_kill']
+assert invocation['revision']=='d5b0992597ce6b1444c7b86c298270a89119c1fd'
+assert read(smoke/'evidence/evidence_reconciliation.json')['passed']
+assert len(raw['plans'])==4 and len(raw['handoffs'])==2 and all(h['accepted'] for h in raw['handoffs'])
+packets={p['plan_id']:p for p in raw['packets']};suffixes=[];errors=[]
+for row,handoff in zip(summary['alignments'],raw['handoffs']):
+ p=packet_from_record(packets[row['plan_id']]);q=p.trim(row['original_nominal_time']);q=replace(q,timestamps=q.timestamps+row['retiming_offset_s'],gain_times=q.gain_times+row['retiming_offset_s'])
+ np.testing.assert_array_equal(q.states[0],row['nominal_state'])
+ e=np.asarray(handoff['physical_state'])-q.sample(row['time'])[0];e[3]=wrap_angle(e[3]);expected=[handoff['error_'+k] for k in ('vx','vy','r','e_psi','s_abs','e_y')];np.testing.assert_allclose(e,expected,rtol=0,atol=1e-12)
+ errors.append(e.tolist());suffixes.append(dict(plan_id=row['plan_id'],derivation='Exact retained original packet trim/translation using recorded handoff mapping; no propagation, nominal reset or new gain generation.',original_packet=packets[row['plan_id']],alignment=row,derived_active_suffix=q.as_dict()))
+(out/'derived_active_suffixes.json').write_text(json.dumps(suffixes,indent=2)+'\n')
+p,tire,track,source,reference,initial=inputs('CE5',cache_path=doc/'fixtures/reference_final.json')
+assert raw['initial_state']==initial.tolist()
+tracking=[];clearances=[]
+for r in raw['states']:
+ ref=reference.sample(r['s_abs']);tracking.append([r['e_y']-ref['e_y_ref_m'],wrap_angle(r['e_psi']-ref['e_psi_ref_rad']),r['vx']-ref['v_ref_mps']]);g=track.sample(r['s_abs']%track.length);clearances.append(min(g.left_width-r['e_y'],g.right_width+r['e_y']))
+controls=raw['controls'];rates=[abs(b['delta']-a['delta'])/(b['application_time']-a['application_time']) for a,b in zip(controls,controls[1:]) if b['application_time']-a['application_time']>1e-10]
+assert max(rates)<=1+1e-9
+assert min(clearances)>0
+report=dict(scope='One minimal C smoke, not comparison or Pi evidence',source_revision=invocation['revision'],pass_gate=True,physical_duration_s=raw['end_time'],preparations=len(raw['plans']),accepted_recurring_handoffs=len(raw['handoffs']),pending_at_end=raw['pending_at_end'],handoff_state_order=['vx','vy','r','e_psi','s_abs','e_y'],handoff_errors=errors,handoff_rms=np.sqrt(np.mean(np.square(errors),axis=0)).tolist(),tracking_order=['e_y_m','e_psi_rad','vx_mps'],tracking_rms=np.sqrt(np.mean(np.square(tracking),axis=0)).tolist(),max_abs_application_steering_rate_radps=max(rates),minimum_center_clearance_m=min(clearances),maximum_recorded_tire_utilization=max(max(r['front_utilization'],r['rear_utilization']) for r in raw['states']),minimum_reserve_s=min(r['reserve'] for r in raw['reserves']),planner_misses=len(raw['misses']),tracker_misses=len(raw['codriver_misses']),fallbacks=len(raw['fallbacks']),saturation_or_rate_clamp_count=summary['correction_saturation_or_rate_clamp_count'],alignment=summary['alignments'],original_nominal_packet_times_preserved=True,historical_reader_compatibility='C retimes the active suffix; old accepted_packets(raw) must not blindly trim C at wall time. Use recorded alignment mapping and derived_active_suffixes.json. No historical reader/source is changed.')
+(out/'smoke_analysis.json').write_text(json.dumps(report,indent=2)+'\n')
+archive=out/'retained_work.tar.gz'
+with tarfile.open(archive,'w:gz') as tf:
+ for path in sorted(base.rglob('*')):
+  if path.is_file():tf.add(path,arcname=str(path.relative_to(base)),recursive=False)
+software={f'software{i:02}':read(base/f'software{i:02}/result.json') for i in range(1,7)}
+launcher={k:{s:read(base/k/'exit.json')[s] for s in ('wall_s','returncode','reason','forced_kill')} for k in ('host_readiness01','host_readiness02','smoke_20261209','smoke_20261209_execution')}
+for name,record in software.items():
+ assert record['exit_code']==(1 if name=='software05' else 0)
+for k in ('host_readiness01','host_readiness02'):assert launcher[k]['returncode']==0
+assert launcher['smoke_20261209']['returncode']==1
+previous=read(root/'docs/computation/a1/campaign_20261208/verification/verification_record.json')['resource_ledger']
+new_charge=sum(r['wall_s'] for r in software.values())+sum(r['wall_s'] for r in launcher.values())+4.18996675+3.9974782909848727+1.532838041+30+10
+elapsed=time.monotonic()-start;closeout=10.;charge=new_charge+elapsed+closeout
+size=lambda p:sum(x.stat().st_size for x in p.rglob('*') if x.is_file())
+gc={k:int(v) for k,v in (l.split(': ',1) for l in subprocess.check_output(['git','count-objects','-v'],text=True,stderr=subprocess.DEVNULL).splitlines())}
+components=dict(all_A1_raw_bytes=size(root/'results/computational_a1'),all_A1_Pi_raw_bytes=size(base),all_A1_documents_bytes=size(root/'docs/computation/a1'),all_A1_Pi_documents_bytes=size(doc),all_shared_historical_gitobjects_overcount_bytes=1024*(gc['size']+gc['size-pack']+gc['size-garbage']),temporary_bytecode_final_docs_and_git_reserve_bytes=32*2**20)
+upper=sum(components.values());shared=previous['final_shared_analysis_export_charged_s']+charge;total=previous['final_total_numerical_analysis_wall_charged_s']+charge
+assert upper<3*2**30 and shared<1200 and total<5700 and shutil.disk_usage(root).free>=2**30
+record=dict(status='WORK_COMPLETE_PENDING_ENGINEERING_REVIEW',implementation_revision='cd4961fad949dce072cdc73f3064105f8b388b5f',executed_corrected_revision=invocation['revision'],prior_A1_revision='27fb682c3b7bfb98a6e8d376e3d275f39bc916d8',original_science_unchanged=True,previous_A1_sources_unchanged=True,all467_bindings_preserved=True,focused_checks=dict(initial_set='62passed,1solver-drivingtest deliberately deselected',new_and_affected='7passed,overlaps3initial',final_preparation='3passed,overlap',evidence_startup='1passed',solve_driver='1passed after test-double config correction; original failure retained',distinct_total_not_summed=True),launcher_checks=launcher,minimal_smoke=report,Pi_benchmarks_executed=False,broader_comparison_executed=False,broader_contract_enabled=False,preflight=checked,native=native,resource_ledger=dict(inherits_existing_limits_conservatively=True,prior_shared_analysis_export_s=previous['final_shared_analysis_export_charged_s'],all_new_software_launcher_smoke_setup_and_extraction_work_charged_s=new_charge,new_export_analysis_s=elapsed,final_metadata_allowance_s=closeout,final_shared_analysis_export_charged_s=shared,shared_limit_s=1200,final_total_numerical_analysis_wall_s=total,total_limit_s=5700,aggregate_components=components,conservative_aggregate_upper_bytes=upper,aggregate_limit_bytes=3*2**30,current_free_bytes=shutil.disk_usage(root).free),unresolved_limitations=['No Raspberry Pi measurements or computational winner','No broad comparative C qualification','C requires authoritative unwrapped progress and unique advancing nominal progress','Full-horizon gains remain an unavoidable cost in this implementation','Historical accepted-packet readers need the explicit C retiming mapping'],next_gate='Primary Engineering Review; no operational adoption, broad experiment or hardware deployment')
+(doc/'WORK_RECORD.json').write_text(json.dumps(record,indent=2)+'\n')
+shutil.copyfile(__file__,doc/'checks/REPORTING_SOURCE.py.txt')
+files=[x for x in out.iterdir() if x.is_file()]
+(out/'manifest.json').write_text(json.dumps({x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in files},indent=2)+'\n')
+print(json.dumps(dict(smoke=report,ledger=record['resource_ledger'],archive_bytes=archive.stat().st_size),indent=2))

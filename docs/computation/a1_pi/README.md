@@ -1,4 +1,4 @@
-# A1-Pi — experimental WORK
+# A1-Pi — WORK_COMPLETE_PENDING_ENGINEERING_REVIEW
 
 Primary [authorization](PRIMARY_AUTHORIZATION.txt) extends the verified A1 delivery
 `27fb682c3b7bfb98a6e8d376e3d275f39bc916d8`. This work prepares Pi measurements;
@@ -6,6 +6,9 @@ it does not adopt a predictor or repeat the consumed six-case campaign. No Pi
 measurements are available from this delivery. The exact delivery SHA is supplied
 after commit. [Source manifest](source_manifest.json) binds executable/fixture
 contents; all 467 accepted scientific bindings are checked before dispatch.
+See the [review handoff](REVIEW_HANDOFF.md) and [WORK record](WORK_RECORD.json)
+for scoped checks, the retained setup failure and the successful single actual
+C smoke at `d5b0992597ce6b1444c7b86c298270a89119c1fd`.
 
 ## Configurations and retained comparator decision
 
@@ -185,6 +188,11 @@ Support for genuine complete Pi timing replay rejects wrong source/configuration
 missing phase coverage and trace exhaustion; no Pi values are invented or
 constructed by adding component quantiles. Measured preparation and actual
 handoff eligibility/release times remain separate.
+
+The short C smoke passed two recurring handoffs and retained one final pending
+packet. It does not qualify C. Original packet times and complete raw observations
+are in the [evidence archive](evidence/manifest.json); the recorded C retiming map
+and derived suffixes must accompany any future historical packet analysis.
 
 WORK, Engineering Review, formal Verification and Primary acceptance remain
 distinct. This delivery grants no broader comparison, production change, research

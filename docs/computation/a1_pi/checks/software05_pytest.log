@@ -1,0 +1,68 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed ____
+
+snapshots = [{'id': 'CE5_straight', 'point': 'CE5', 'feature': {'pid': 23, 'abs_curvature': 0.0014048470325946864, 'curvature_chan...s': 7.200000000118223e-05}, 'second_capture': {'wall_s': 5.508301546797156e-05, 'cpu_s': 5.500000000147054e-05}}, ...}]
+tmp_path = PosixPath('/private/var/folders/rf/cx0rw_k56hg9rz_v10glp1k40000gn/T/pytest-of-marwansaber/pytest-75/test_solve_driver_records_fail0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fd73350>
+
+    def test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed(
+        snapshots, tmp_path, monkeypatch
+    ):
+        """Driver/serialization fixture only: no numerical optimizer is constructed."""
+        from types import SimpleNamespace
+    
+        from experiments.a1_pi import benchmark
+    
+        snapshot = snapshots[-1]
+        preceding = snapshot["preceding_release"]["context"]["state"][4]
+    
+        class DummyController:
+            def __init__(self):
+                self.problem = SimpleNamespace(lbx=np.zeros(88), lbg=np.zeros(386))
+    
+            def reset(self):
+                self.solution = None
+    
+            def compute_control(self, state, context):
+                self.solver.backend(x0=np.zeros(88), p=np.asarray(state))
+                self.last = dict(success=state[4] != preceding, iterations=0, status="driver_fixture")
+    
+            def diagnostics(self):
+                return self.last.copy()
+    
+        class DummySolver:
+            def __init__(self, problem, options):
+                self.options = options
+                self.backend = lambda **kw: {"x": np.array([np.nan, -0.0]), "g": np.zeros(1)}
+    
+        monkeypatch.setattr(benchmark, "controller", lambda *a: (DummyController(), None, None))
+        monkeypatch.setattr(benchmark, "IpoptSolver", DummySolver)
+>       result = benchmark.solve([snapshot], tmp_path, repetitions=1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_a1_pi.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/a1_pi/benchmark.py:231: in solve
+    run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+release = {'context': {'plan_id': 36, 'state': [4.16120599057209, 0.19491417048094836, -1.2613548273491473, -0.0342865304281843,..., 'cpu_s': 7.200000000118223e-05}, 'second_capture': {'wall_s': 5.508301546797156e-05, 'cpu_s': 5.500000000147054e-05}}
+phase = 'cold_first_invocation', repetition = 0
+
+    def run(release, phase, repetition):
+        context = release["context"]
+        c.compute_control(
+            context["state"],
+            {
+>               "dt": c.config.dt,
+                      ^^^^^^^^
+                "previous_control": context["prefix"]["applied_control"],
+            },
+        )
+E       AttributeError: 'DummyController' object has no attribute 'config'
+
+experiments/a1_pi/benchmark.py:210: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_a1_pi.py::test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed
+1 failed in 1.53s

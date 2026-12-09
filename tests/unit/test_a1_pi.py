@@ -270,6 +270,30 @@ def test_statistics_never_invent_tail_precision_or_discard_failures():
         distribution([np.nan])
 
 
+def test_supervisor_resource_fields_do_not_override_actual_nested_smoke_evidence(tmp_path):
+    from experiments.a1_pi.cli import task_disposition
+
+    status = dict(
+        reason="worker_exit",
+        returncode=0,
+        scientific_pass=False,
+        persisted_evidence={"unavailable_in_flight_data": True},
+    )
+    (tmp_path / "evidence").mkdir()
+    (tmp_path / "evidence/evidence_status.json").write_text(
+        json.dumps({"raw_result_reconciled": True, "unavailable_in_flight_data": False})
+    )
+    (tmp_path / "segment_summary.json").write_text(json.dumps({"pass_gate": True}))
+    d = task_disposition(status, tmp_path, "smoke")
+    assert d["task_disposition"]["scientific_pass"]
+    assert not d["scientific_pass"]  # Original generic report remains preserved.
+    assert not d["task_disposition"]["evidence_status"]["unavailable_in_flight_data"]
+    assert (
+        task_disposition(status, tmp_path, "preparation")["task_disposition"]["scientific_pass"]
+        is None
+    )
+
+
 def test_segment_creates_evidence_directory_before_recording_or_physical_start(
     rig, tmp_path, monkeypatch
 ):
@@ -313,6 +337,50 @@ def test_measured_trace_requires_actual_source_and_complete_Pi_timing(tmp_path):
         measured_timing(p, "C", "other-source")
     with pytest.raises(ValueError):
         t.planner_delay(4)
+
+
+def test_solve_driver_records_failed_seed_and_never_uses_foreign_warm_seed(
+    snapshots, tmp_path, monkeypatch
+):
+    """Driver/serialization fixture only: no numerical optimizer is constructed."""
+    from types import SimpleNamespace
+
+    from experiments.a1_pi import benchmark
+
+    snapshot = snapshots[-1]
+    preceding = snapshot["preceding_release"]["context"]["state"][4]
+
+    class DummyController:
+        def __init__(self):
+            self.problem = SimpleNamespace(lbx=np.zeros(88), lbg=np.zeros(386))
+            self.config = SimpleNamespace(dt=0.1)
+
+        def reset(self):
+            self.solution = None
+
+        def compute_control(self, state, context):
+            self.solver.backend(x0=np.zeros(88), p=np.asarray(state))
+            self.last = dict(success=state[4] != preceding, iterations=0, status="driver_fixture")
+
+        def diagnostics(self):
+            return self.last.copy()
+
+    class DummySolver:
+        def __init__(self, problem, options):
+            self.options = options
+            self.backend = lambda **kw: {"x": np.array([np.nan, -0.0]), "g": np.zeros(1)}
+
+    monkeypatch.setattr(benchmark, "controller", lambda *a: (DummyController(), None, None))
+    monkeypatch.setattr(benchmark, "IpoptSolver", DummySolver)
+    result = benchmark.solve([snapshot], tmp_path, repetitions=1)
+    rows = [
+        json.loads(line) for line in (tmp_path / "solve_samples.jsonl").read_text().splitlines()
+    ]
+    assert result["optimizer_invocations"] == 4
+    assert sum(r["phase"] == "warm_not_run" for r in rows) == 2
+    assert not any(r["phase"] == "warm_successive_release" for r in rows)
+    raw = next(r["invocation"]["answer"]["x"] for r in rows if "invocation" in r)
+    assert raw["values"][0] is None and raw["float64_le_hex"]
 
 
 @pytest.mark.parametrize(

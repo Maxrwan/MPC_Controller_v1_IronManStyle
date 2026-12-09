@@ -1,0 +1,300 @@
+{
+  "status": "WORK_COMPLETE_PENDING_ENGINEERING_REVIEW",
+  "implementation_revision": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+  "executed_corrected_revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+  "prior_A1_revision": "27fb682c3b7bfb98a6e8d376e3d275f39bc916d8",
+  "original_science_unchanged": true,
+  "previous_A1_sources_unchanged": true,
+  "all467_bindings_preserved": true,
+  "focused_checks": {
+    "initial_set": "62passed,1solver-drivingtest deliberately deselected",
+    "new_and_affected": "7passed,overlaps3initial",
+    "final_preparation": "3passed,overlap",
+    "evidence_startup": "1passed",
+    "solve_driver": "1passed after test-double config correction; original failure retained",
+    "distinct_total_not_summed": true
+  },
+  "launcher_checks": {
+    "host_readiness01": {
+      "wall_s": 8.607929458026774,
+      "returncode": 0,
+      "reason": "worker_exit",
+      "forced_kill": false
+    },
+    "host_readiness02": {
+      "wall_s": 9.141666584007908,
+      "returncode": 0,
+      "reason": "worker_exit",
+      "forced_kill": false
+    },
+    "smoke_20261209": {
+      "wall_s": 8.607432542019524,
+      "returncode": 1,
+      "reason": "worker_exit",
+      "forced_kill": false
+    },
+    "smoke_20261209_execution": {
+      "wall_s": 9.546962000022177,
+      "returncode": 0,
+      "reason": "worker_exit",
+      "forced_kill": false
+    }
+  },
+  "minimal_smoke": {
+    "scope": "One minimal C smoke, not comparison or Pi evidence",
+    "source_revision": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+    "pass_gate": true,
+    "physical_duration_s": 0.65,
+    "preparations": 4,
+    "accepted_recurring_handoffs": 2,
+    "pending_at_end": true,
+    "handoff_state_order": [
+      "vx",
+      "vy",
+      "r",
+      "e_psi",
+      "s_abs",
+      "e_y"
+    ],
+    "handoff_errors": [
+      [
+        0.00024410358139359545,
+        0.0007082329693015271,
+        0.004831351361276659,
+        0.0007449716065242029,
+        0.0,
+        -0.001025383218852302
+      ],
+      [
+        -0.0002282806309406027,
+        -0.0025425034458769497,
+        -0.024975980753506655,
+        0.0022906266198314817,
+        0.0,
+        -0.0005016136846507924
+      ]
+    ],
+    "handoff_rms": [
+      0.00023632457014857695,
+      0.0018662686986473602,
+      0.017988073417901717,
+      0.001703225323615148,
+      0.0,
+      0.0008071638724982841
+    ],
+    "tracking_order": [
+      "e_y_m",
+      "e_psi_rad",
+      "vx_mps"
+    ],
+    "tracking_rms": [
+      0.0011703515879768636,
+      0.0019082324957081136,
+      0.020654157848996737
+    ],
+    "max_abs_application_steering_rate_radps": 0.9999999999999993,
+    "minimum_center_clearance_m": 0.43298246978124266,
+    "maximum_recorded_tire_utilization": 0.16781736292586033,
+    "minimum_reserve_s": 0.545,
+    "planner_misses": 0,
+    "tracker_misses": 0,
+    "fallbacks": 0,
+    "saturation_or_rate_clamp_count": 3,
+    "alignment": [
+      {
+        "plan_id": 1,
+        "accepted_alignment": true,
+        "time": 0.26,
+        "original_segment": 0,
+        "segment_fraction": 0.5990939584840081,
+        "original_nominal_time": 0.25990939584840084,
+        "original_nominal_origin": 0.2,
+        "clipped_duration_s": 0.059909395848400826,
+        "retained_horizon_s": 0.7400906041515991,
+        "solution_age_s": 0.06,
+        "retiming_offset_s": 9.060415159917179e-05,
+        "actual_state": [
+          2.5524845742617797,
+          0.0019409228887393808,
+          0.5836434656181441,
+          -0.0063117413434325975,
+          0.662242255684947,
+          -0.11690441769272832
+        ],
+        "nominal_state": [
+          2.552240470680386,
+          0.0012326899194378537,
+          0.5788121142568674,
+          -0.007056712949956591,
+          0.662242255684947,
+          -0.11587903447387601
+        ],
+        "gains": "full original horizon, then clipped and translated with the states/inputs",
+        "alignment_wall_s": 0.0003284999984316528
+      },
+      {
+        "plan_id": 2,
+        "accepted_alignment": true,
+        "time": 0.46,
+        "original_segment": 0,
+        "segment_fraction": 0.5979974326363628,
+        "original_nominal_time": 0.45979974326363626,
+        "original_nominal_origin": 0.4,
+        "clipped_duration_s": 0.05979974326363624,
+        "retained_horizon_s": 0.7402002567363639,
+        "solution_age_s": 0.06,
+        "retiming_offset_s": 0.00020025673636375751,
+        "actual_state": [
+          2.627771648063037,
+          -0.005152072278819484,
+          0.41935465337791084,
+          0.054276370394835904,
+          1.1742988879369636,
+          -0.10343301989434578
+        ],
+        "nominal_state": [
+          2.6279999286939777,
+          -0.002609568832942534,
+          0.4443306341314175,
+          0.05198574377500448,
+          1.1742988879369636,
+          -0.10293140620969499
+        ],
+        "gains": "full original horizon, then clipped and translated with the states/inputs",
+        "alignment_wall_s": 0.0003306659637019038
+      }
+    ],
+    "original_nominal_packet_times_preserved": true,
+    "historical_reader_compatibility": "C retimes the active suffix; old accepted_packets(raw) must not blindly trim C at wall time. Use recorded alignment mapping and derived_active_suffixes.json. No historical reader/source is changed."
+  },
+  "Pi_benchmarks_executed": false,
+  "broader_comparison_executed": false,
+  "broader_contract_enabled": false,
+  "preflight": {
+    "passed": true,
+    "worktrees_checked": [
+      "/Users/marwansaber/.codex/worktrees/control-theory-ct1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/nmpc-weight-m0/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-int-p0-plan/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/pre-sid-r0-w1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/safety-s0/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/sim-ready-v1/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/sirl-w2-a/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/.codex/worktrees/workbench-frequency-study/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle",
+      "/Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle_FC1_c99b9df",
+      "/private/tmp/apex-a1-lightweight-20261207",
+      "/private/tmp/apex-v2-final-contract-20261204"
+    ],
+    "explicit_inactive_fixtures": [
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl2/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl3/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl4/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_supervisor_owned_lifecycl5/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-003-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-003-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-004-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-004-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_owned_inactive_fixture_gu0/owned/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_supervisor_owned_lifecycl0/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_supervisor_owned_lifecycl1/work/MEASURED_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/verification/20261104T215320Z/software-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-001-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-002-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-003-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/correction-20261104T160319Z/software-004-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-005-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-007-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-008-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-010-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE",
+      "/Users/marwansaber/.codex/worktrees/pre-int-w1/MPC_Controller_v1_IronManStyle/results/preintegration/w1/work-20261103T123702Z-532aa226/software-012-tmp/test_owned_inactive_fixture_gu0/D3_ACTIVE"
+    ],
+    "task_output_bytes": 0,
+    "aggregate_output_limit_bytes": 3221225472,
+    "free_bytes": 10457006080,
+    "competing_processes": []
+  },
+  "native": {
+    "requested_ceiling": 1,
+    "set_status": 0,
+    "blas_threading_mode": 1,
+    "mode_name": "single",
+    "exact_active_thread_count_available": false
+  },
+  "resource_ledger": {
+    "inherits_existing_limits_conservatively": true,
+    "prior_shared_analysis_export_s": 673.2098529601246,
+    "all_new_software_launcher_smoke_setup_and_extraction_work_charged_s": 157.14781295810525,
+    "new_export_analysis_s": 10.191263457993045,
+    "final_metadata_allowance_s": 10.0,
+    "final_shared_analysis_export_charged_s": 850.548929376223,
+    "shared_limit_s": 1200,
+    "final_total_numerical_analysis_wall_s": 1895.0569157911677,
+    "total_limit_s": 5700,
+    "aggregate_components": {
+      "all_A1_raw_bytes": 1132050873,
+      "all_A1_Pi_raw_bytes": 1198719,
+      "all_A1_documents_bytes": 235335119,
+      "all_A1_Pi_documents_bytes": 1640942,
+      "all_shared_historical_gitobjects_overcount_bytes": 1237512192,
+      "temporary_bytecode_final_docs_and_git_reserve_bytes": 33554432
+    },
+    "conservative_aggregate_upper_bytes": 2641292277,
+    "aggregate_limit_bytes": 3221225472,
+    "current_free_bytes": 10456440832
+  },
+  "unresolved_limitations": [
+    "No Raspberry Pi measurements or computational winner",
+    "No broad comparative C qualification",
+    "C requires authoritative unwrapped progress and unique advancing nominal progress",
+    "Full-horizon gains remain an unavoidable cost in this implementation",
+    "Historical accepted-packet readers need the explicit C retiming mapping"
+  ],
+  "next_gate": "Primary Engineering Review; no operational adoption, broad experiment or hardware deployment"
+}
