@@ -1,0 +1,77 @@
+import csv,hashlib,json,os,shutil,tarfile
+from pathlib import Path
+from time import monotonic
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+root=Path.cwd(); run=root/'results/computational_a1/numerical_20261208'; out=root/'docs/computation/a1/campaign_20261208/results'
+start=monotonic(); checked=preflight(root,aggregate_limit=3*2**30);native=configure_accelerate(1)
+import pandas as pd
+from task007c_resume.physics import prediction_errors
+out.mkdir(exist_ok=False)
+a=json.loads((run/'analysis/analysis.json').read_text());c=json.loads((run/'campaign_exit.json').read_text());identity=json.loads((run/'identity.json').read_text())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def f(v):return 'unavailable' if v is None else f'{v:.6g}'
+def change(x,y):return 100*(y/x-1) if x else None
+for p in (run/'analysis').glob('*_evidence.tar.gz'):shutil.copyfile(p,out/p.name)
+for name in ('analysis.json','compute.png','tracking_prediction.png','six_channel_handoff.png','archives.json'):
+ shutil.copyfile(run/'analysis'/name,out/name)
+allrows=[]
+for name in a['cases']:
+ raw=json.loads((run/name/'raw.json').read_text());err=prediction_errors(pd.DataFrame(raw['states']),raw['packets'])
+ status={h['plan_id']:('accepted' if h['accepted'] else 'rejected') for h in raw['handoffs']}
+ if raw['startup_packet_accepted']:status[0]='accepted'
+ err['packet_status']=err.plan_id.map(status).fillna('pending');err.to_csv(run/'analysis'/(name+'_all_prepared_future_errors.csv'),index=False)
+ case=a['cases'][name]
+ selected=err[(err.packet_status=='accepted')&(err.step==4)]
+ assert len(selected)==case['prediction']['eligible_fourth_step_count']
+ for point in case['prediction']['individual_six_channel_errors']:
+  row=selected[selected.plan_id==point['plan_id']].iloc[0]
+  assert all(row[k]==point[k] for k in ('vx','vy','r','e_psi','s_abs','e_y'))
+ for method in 'ABC':
+  item=a['paired_summaries'][name][method]
+  allrows.append(dict(source_case=name,method=method,count=item['count'],eligible=item['eligible_count'],invalid=item['forecast_failures'],**item['errors']))
+with (out/'paired_population_rms.csv').open('w') as s:
+ w=csv.DictWriter(s,fieldnames=list(allrows[0]));w.writeheader();w.writerows(allrows)
+criteria=[]
+for point,methods in a['decisions'].items():
+ for method,d in methods.items():
+  for key,v in d['criteria'].items():criteria.append(dict(point=point,method=method,criterion=key,**v))
+fields=['point','method','criterion',*sorted({k for r in criteria for k in r}-{'point','method','criterion'})]
+with (out/'criteria.csv').open('w') as s:
+ w=csv.DictWriter(s,fieldnames=fields);w.writeheader();w.writerows(criteria)
+text=['# A1 numerical evidence — pending independent Engineering Review','','Neither B nor C qualifies under the approved two-operating-point adoption policy. Five cases completed both reconciled crossings; G2G10-B stopped once at the unchanged continuity gate. No case was retried. No production predictor is selected.','',f"Exact executable: `{identity['executable_revision']}`. Dispatch delivery: `{identity['delivery_revision']}`. Accepted Physics V2 science remains `2d8697ed5ccb0decc8ec02979328808ae48e1c74`; all467 bindings are preserved.",'','## Native whole-run results','', 'Costs are against experimentally instrumented A. They include required capture, private copies, validation, input preview, NLP/admission and gains, excluding explicitly timed evidence spans. These are descriptive host observations, not production savings, Pi timing or WCET. Native stages retain in-span recording overhead; exclusive backend and full cold/evidence clocks are separate in analysis.json.','', '| Case | Gate / laps | Complete mean wall/CPU [ms] | p95 wall/CPU [ms] | ey / heading / vx tracking RMS [SI] | Original step4 ey RMS [m] | Mean iterations |','|---|---|---|---|---|---|---|']
+for name,x in a['cases'].items():
+ w=x['windows']['whole'];text.append(f"| {name} | {'PASS' if x['pass_gate'] else 'STOP'} / {len(x['lap_times'])} | {f(1000*w['complete']['wall']['mean'])} / {f(1000*w['complete']['cpu']['mean'])} | {f(1000*w['complete']['wall']['p95'])} / {f(1000*w['complete']['cpu']['p95'])} | {' / '.join(f(v) for v in w['tracking'])} | {f(w['prediction_rms']['e_y'])} | {f(w['iterations']['mean'])} |")
+text+=['','Tracking units are m, rad, m/s respectively; heading errors are wrapped. G2G10-B values cover only its4.555s failed prefix and are not a matched full-lap comparison. Whole, lap1, lap2, median/max/p05/p95 and all sector/first-later/delay/target-kind/uncontaminated strata are retained in analysis.json.','', '## Complete strategy findings','']
+for point in ('CE5','G2G10'):
+ base=a['cases'][point+'-A']['windows']['whole']
+ for m in 'BC':
+  x=a['cases'][point+'-'+m];w=x['windows']['whole'];d=a['decisions'][point][m]
+  text.append(f"- {point}-{m}: **{d['disposition']}**. "+(f"Complete mean wall/CPU changed {change(base['complete']['wall']['mean'],w['complete']['wall']['mean']):+.3f}% / {change(base['complete']['cpu']['mean'],w['complete']['cpu']['mean']):+.3f}%; selected prediction RMS changed {change(base['prediction_rms']['e_y'],w['prediction_rms']['e_y']):+.3f}%." if x['pass_gate'] else 'Failed continuity; no full-lap adoption comparison is available.'))
+text+=['','B discards the measured release error when sampling the active nominal state. At gamma-2, its rejected packet had physical-minus-nominal heading error **-0.2007293781rad**, beyond the unchanged0.20rad limit, at4.555s. The other five continuity channels remained within their envelopes; actual force/corridor observations before the stop did not indicate a physical-domain breach. The failed NLP packet, all raw answers, admitted decisions and histories are retained. This is a strategy/handoff failure, not proof of global physical infeasibility.','','C retains current all-six state error and passed both physical cases. It improved several handoff channels relative to B on common A contexts, but remained much less accurate than A in multiple channels. Conservative complete preparation improved about8.1%, while its selected prediction RMS degraded about13.4%. At gamma-2 the complete mean improvement was about4.0%, below5%; lateral tracking RMS degraded about43.8% and selected prediction RMS about49.9%. It also introduced two deferred urgent releases and two busy triggers versus zero for A. Thus useful point-specific compute savings do not establish global adoption.','','Both B/C use different known-pending input treatment from A and ideal zero unknown future tracker latency. The comparison concerns complete predictor strategies. The data do not isolate state approximation from preceding-input effects, or prove a unique cause of downstream tracking differences. No extra ablation or predictor change was made.','', '## Matched A-source handoff/input RMS','', 'Each row uses identical recorded release contexts within its point:596 conservative and623 gamma-2. All source-case populations, including the failed B prefix as supplementary evidence, remain in paired.jsonl and paired_population_rms.csv. Error is forecast minus recorded truth at the intended target; heading is wrapped. Actual readiness/acceptance offsets and interpolation brackets remain separate.','', '| Point/method | vx [m/s] | vy [m/s] | r [rad/s] | heading [rad] | s_abs [m] | ey [m] | delta [rad] | a_cmd [m/s²] |','|---|---|---|---|---|---|---|---|---|']
+for point in ('CE5','G2G10'):
+ for m,x in a['paired_summaries'][point+'-A'].items():text.append('| '+point+'/'+m+' | '+' | '.join(f(x['errors'][k]) for k in ('vx','vy','r','e_psi','s_abs','e_y','delta','a_cmd'))+' |')
+text+=['','## Predictor costs on the same A-source contexts','','| Point/method | Mean wall/CPU [ms] | p95 wall/CPU [ms] |','|---|---|---|']
+for point in ('CE5','G2G10'):
+ for m,x in a['paired_summaries'][point+'-A'].items():text.append(f"| {point}/{m} | {f(1000*x['wall']['mean'])} / {f(1000*x['cpu']['mean'])} | {f(1000*x['wall']['p95'])} / {f(1000*x['cpu']['p95'])} |")
+text+=['','The prospective25% predictor and5% complete mean improvements,10% degradation limits,90% positive-margin retention, no-additional-event and coverage/sample-count rules are unchanged. Each criterion is exported individually in criteria.csv. No near-zero error floor, unavailable-metric substitution, favorable intersection or retrospective threshold change was used.','', '## Prediction coverage, events and physical observations','','Original accepted startup plan0 is included. The scalar uses actual-minus-original-nominal node4 at original origin+0.4s, not acceptance time or renumbered trimmed nodes. All available original nodes/all six channels, including rejected/pending packet status, are in the supplementary all-prepared CSVs. No extrapolated or terminal-substituted truth is used. This is realized closed-loop prediction including replanning/tracking.','', '| Case | Prepared / accepted / eligible4 | Exclusions | 8-bin counts | min center clearance / reserve | urgent immediate/deferred; busy; planner/tracker misses |','|---|---|---|---|---|---|']
+for name,x in a['cases'].items():
+ p=x['prediction'];w=x['windows']['whole'];reasons={reason:sum(r['reason']==reason for r in p['excluded_predictions']) for reason in sorted({r['reason'] for r in p['excluded_predictions']})}
+ text.append(f"| {name} | {x['attempts']} / {p['accepted_packet_count']} / {p['eligible_fourth_step_count']} | {reasons} | {w['bins']} | {f(w['min_clearance'])}m / {f(w['min_reserve'])}s | {w['urgent_immediate']}/{w['urgent_deferred']}; {w['busy']}; {w['misses']}/{w['codriver_misses']} |")
+text+=['','All cases retained one observed native thread. Original/admitted float64 decisions, solver quality, state/control/slack and original NLP stage/node constraint activity, tire utilization, force balance, axle loads, domain/input/rate observations and lap/sector histories are retained in the raw and analysis archives. Center clearance is not swept-body safety.',[''][0],f"One paired pass produced **{a['paired_forecasts']} forecasts**. Campaign wall was {c['wall_s']:.3f}s of5700s; shared replay/analysis/export charged {c['total_analysis_export_charged_s']:.3f}s of1200s before supplementary reporting. Original run output was {c['output_bytes']:,}bytes of3GiB. The final resource/retention manifest includes copied archives, added reporting and the remaining analysis ledger. No hardware, physical SID, real-time, stability, deployment, GUI or integration claim is made.",'','![Mean compute](compute.png)','','![Tracking and accepted original-node4 errors](tracking_prediction.png)','','![Six-channel matched handoff RMS](six_channel_handoff.png)']
+(out/'REPORT.md').write_text('\n'.join(text)+'\n')
+# Retain all analysis exports and every individual paired row without recomputing a forecast.
+with tarfile.open(out/'analysis_exports.tar.gz','w:gz') as t:
+ for p in sorted((run/'analysis').iterdir()):
+  if p.is_file() and not p.name.endswith('_evidence.tar.gz'):t.add(p,arcname='analysis/'+p.name)
+with tarfile.open(out/'execution_support.tar.gz','w:gz') as t:
+ for p in sorted(run.iterdir()):
+  if p.is_file():t.add(p,arcname=p.name)
+ t.add(root/'results/computational_a1/campaign_dispatch_20261208.log',arcname='campaign_dispatch_20261208.log')
+manifest=dict(status='RETAINED_PENDING_INDEPENDENT_ENGINEERING_REVIEW',execution_identity=identity,case_outcomes=c['cases'],campaign_wall_s=c['wall_s'],original_analysis_export_charged_s=c['total_analysis_export_charged_s'],supplementary_reporting_wall_s=monotonic()-start,preflight=checked,native=native,artifacts={p.name:dict(bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(out.iterdir()) if p.is_file()},no_case_or_paired_forecast_repeated=True)
+manifest['aggregate_outputs_including_staging_bytes']=sum(p.stat().st_size for p in run.rglob('*') if p.is_file())+sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+assert manifest['aggregate_outputs_including_staging_bytes']<3*2**30
+assert manifest['original_analysis_export_charged_s']+manifest['supplementary_reporting_wall_s']<1200
+assert shutil.disk_usage(root).free>=2**30
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print(json.dumps({k:manifest[k] for k in ('campaign_wall_s','original_analysis_export_charged_s','supplementary_reporting_wall_s','aggregate_outputs_including_staging_bytes')},indent=2))

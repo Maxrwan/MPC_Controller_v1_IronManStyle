@@ -1,0 +1,42 @@
+{
+  "status": "EXECUTION_CONSUMED_NO_RETRY",
+  "executable_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+  "dispatch_delivery": "7736b79888aa28f05ad3461b31a9f252829280bb",
+  "cases": {
+    "CE5-A": {
+      "pass_gate": true,
+      "supervisor": "worker_exit",
+      "returncode": 0
+    },
+    "CE5-B": {
+      "pass_gate": true,
+      "supervisor": "worker_exit",
+      "returncode": 0
+    },
+    "CE5-C": {
+      "pass_gate": true,
+      "supervisor": "worker_exit",
+      "returncode": 0
+    },
+    "G2G10-A": {
+      "pass_gate": true,
+      "supervisor": "worker_exit",
+      "returncode": 0
+    },
+    "G2G10-B": {
+      "pass_gate": false,
+      "supervisor": "worker_exit",
+      "returncode": 2
+    },
+    "G2G10-C": {
+      "pass_gate": true,
+      "supervisor": "worker_exit",
+      "returncode": 0
+    }
+  },
+  "paired_forecasts": 9249,
+  "preparation_attempts": 3089,
+  "no_more_execution_authorized": true,
+  "retained_evidence": "results/manifest.json",
+  "next_gate": "Independent Engineering Review, then explicitly authorized focused formal Verification; no production adoption"
+}

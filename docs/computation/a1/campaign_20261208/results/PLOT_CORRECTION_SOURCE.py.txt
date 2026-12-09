@@ -1,0 +1,40 @@
+import json,hashlib,shutil
+from pathlib import Path
+from time import monotonic
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+root=Path.cwd();run=root/'results/computational_a1/numerical_20261208';out=root/'docs/computation/a1/campaign_20261208/results';start=monotonic()
+preflight(root,aggregate_limit=3*2**30);native=configure_accelerate(1)
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+report=json.load(open(out/'analysis.json'));colors=dict(A='tab:blue',B='tab:orange',C='tab:green')
+for name in ('compute','tracking_prediction','six_channel_handoff'):shutil.copyfile(out/(name+'.png'),out/(name+'_original_producer.png'))
+fig,axes=plt.subplots(2,2,figsize=(11,7),constrained_layout=True)
+for i,point in enumerate(('CE5','G2G10')):
+ for m in 'ABC':
+  case=report['cases'][point+'-'+m];w=case['windows']['whole'];label=m if case['pass_gate'] else m+'\npartial STOP'
+  axes[i,0].bar(label,1000*w['complete']['wall']['mean'],color=colors[m],hatch='//' if not case['pass_gate'] else None)
+  p=report['paired_summaries'][point+'-A'][m]['wall'];axes[i,1].bar(m,1000*p['mean'],color=colors[m])
+ axes[i,0].set_title(point+' native complete preparation');axes[i,1].set_title(point+' paired forecasts on A contexts')
+ for ax in axes[i]:ax.set_ylabel('Mean wall time [ms]')
+fig.savefig(out/'compute.png',dpi=140);plt.close(fig)
+fig,axes=plt.subplots(2,2,figsize=(12,7),constrained_layout=True)
+for i,point in enumerate(('CE5','G2G10')):
+ for m in 'ABC':
+  name=point+'-'+m;raw=json.load(open(run/name/'raw.json'));case=report['cases'][name];label=m if case['pass_gate'] else m+' (stopped4.555s)'
+  axes[i,0].plot([r['s_abs'] for r in raw['states']],[r['e_y'] for r in raw['states']],color=colors[m],label=label)
+  e=case['prediction']['individual_six_channel_errors'];axes[i,1].plot([r['actual_s_abs'] for r in e],[r['e_y'] for r in e],color=colors[m],label=label)
+ axes[i,0].set_title(point+' recorded lateral position');axes[i,1].set_title(point+' accepted original node4 error')
+ for ax in axes[i]:ax.set_xlabel('Absolute progress [m]');ax.set_ylabel('Lateral [m]');ax.legend()
+fig.savefig(out/'tracking_prediction.png',dpi=140);plt.close(fig)
+fig,axes=plt.subplots(2,3,figsize=(12,7),constrained_layout=True)
+for key,unit,ax in zip(('vx','vy','r','e_psi','s_abs','e_y'),('m/s','m/s','rad/s','rad','m','m'),axes.ravel()):
+ for j,point in enumerate(('CE5','G2G10')):
+  for k,m in enumerate('ABC'):ax.bar(j+(k-1)*.2,report['paired_summaries'][point+'-A'][m]['errors'][key],width=.2,color=colors[m],label=m if j==0 else None)
+ ax.set_title(key+' handoff RMS ['+unit+']');ax.set_xticks([0,1],['CE5','G2G10']);ax.legend()
+fig.suptitle('Matched A-source contexts; all source populations retained in tables');fig.savefig(out/'six_channel_handoff.png',dpi=140);plt.close(fig)
+meta=dict(kind='presentation-only',native=native,wall_s=monotonic()-start,numerical_values_changed=False,changes=['consistent A/B/C colors across point groups','explicit partial STOP gamma2-B labeling','explicit per-channel SI units'],original_figures_preserved=True)
+(out/'plot_correction.json').write_text(json.dumps(meta,indent=2)+'\n')
+p=out/'REPORT.md';p.write_text(p.read_text()+'\nPresentation-only reconciliation: figures use consistent method colors, explicit SI units and a partial STOP label for G2G10-B. Original producer figures are preserved; numerical analysis is unchanged.\n')
+print(json.dumps(meta,indent=2))

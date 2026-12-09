@@ -1,3 +1,21 @@
+# A1 numerical WORK complete — pending independent Engineering Review
+
+Exact executable8c293fc793a0c215f41a8b8147a8fa22a2bf9d24 ran the six approved
+cases once. Five completed two crossings; G2G10-B stopped at4.555s when heading
+continuity error-0.2007293781rad exceeded0.20rad. No retry. One paired pass
+produced9249 forecasts; all original and admitted optimizer outputs, partial
+history and failure evidence are retained. Neither B nor C qualifies under the
+complete prospective adoption policy. See [report](computation/a1/campaign_20261208/results/REPORT.md)
+and [evidence manifest](computation/a1/campaign_20261208/results/manifest.json).
+
+All467 accepted scientific bindings, original af86589 protocol/candidates,
+Physics V2 acceptance, historical V1 and independent SIM_READY_V2 work remain
+unchanged. No operational/default or hardware action. Independent review must
+audit the complete retained evidence; upon PASS, focused formal Verification
+will reuse applicable checks and stop VERIFIED_AWAITING_ACCEPTANCE.
+
+---
+
 # A1 independent readiness PASS — bounded campaign authorized
 
 Fresh-context independent PASS binds exact executable

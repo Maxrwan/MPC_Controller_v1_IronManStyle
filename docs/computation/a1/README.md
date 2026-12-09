@@ -1,3 +1,19 @@
+# A1 numerical WORK complete — independent review pending
+
+The authorized one-shot campaign is consumed: five scientific/completion passes,
+one retained G2G10-B continuity stop,9249 paired forecasts. Neither lightweight
+strategy qualifies under the full prospective policy. See the
+[comparative report](campaign_20261208/results/REPORT.md),
+[retained evidence](campaign_20261208/results/manifest.json) and
+[consumption record](campaign_20261208/EXECUTION_CONSUMED.json).
+No retry or production adoption is authorized. The original protocol/proposal
+remain preserved as reviewed; Primary authority and readiness are separate records.
+
+---
+
+Historical af86589 WORK handoff follows. Its no-execution statements describe that
+pre-authorization stage.
+
 # A1 lightweight handoff prediction
 
 **A1_WORK_READY_FOR_NUMERICAL_AUTHORIZATION** — implementation and non-driving
