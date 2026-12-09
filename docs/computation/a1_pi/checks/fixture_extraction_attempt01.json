@@ -1,0 +1,7 @@
+{
+  "command": "python3 -m experiments.a1_pi.fixtures",
+  "exit_code": 1,
+  "elapsed_s": 4.18996675,
+  "error": "StopIteration selecting retained_cache.json: archive member is at root, not under a directory",
+  "disposition": "Bounded extractor correction uses the member basename; the failed attempt created an empty fixture directory only. No solver, forecast or physical evolution occurred."
+}

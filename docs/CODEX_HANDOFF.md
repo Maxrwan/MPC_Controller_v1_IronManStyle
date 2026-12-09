@@ -1,3 +1,21 @@
+# A1-Pi experimental WORK — minimal smoke pending
+
+Primary authorizes Pi benchmark preparation, an isolated prediction-free handoff
+and focused checks on the existing A1 branch. A uses the production predictor;
+B explicitly selects previous experimental C with its outstanding adoption
+failures; new C uses current solve-start state and a progress-aligned suffix.
+The [A1-Pi guide](computation/a1_pi/README.md) documents exact semantics, setup,
+retained fixtures and limits. The broader nine-segment comparison remains
+disabled pending Primary acceptance. No Pi experiment, production adoption,
+scientific source change or previous-campaign repeat is authorized/performed here.
+
+Focused initial62 checks passed; new/affected7 and final preparation3 rechecks
+passed with overlapping selections. Host launcher readiness is checked without
+solver calls. The single 0.65 s C smoke is the remaining authorized WORK gate.
+All467 accepted scientific bindings and existing A1 evidence remain preserved.
+
+---
+
 # A1 — VERIFIED_AWAITING_ACCEPTANCE
 
 Independent Engineering Review PASS binds result revision

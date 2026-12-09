@@ -1,0 +1,233 @@
+# PRIMARY APEX — A1-Pi: Predictor Cost and Prediction-Free Handoff Investigation
+
+**Decision: AUTHORIZE BOUNDED EXPERIMENTAL WORK AND RASPBERRY PI BENCHMARK PREPARATION**
+
+Repository: `Maxrwan/MPC_Controller_v1_IronManStyle`
+
+Existing branch: `codex/lightweight-handoff-prediction`
+
+Latest reported verified revision: `27fb682c3b7bfb98a6e8d376e3d275f39bc916d8`
+
+## 1. Primary disposition
+
+Primary APEX acknowledges the latest independent Engineering Review and Verification results.
+
+Neither lightweight predictor candidate is authorized for operational adoption. Preserve all existing evidence, including the G2G10-B continuity-limit termination.
+
+Do not repeat the previous campaign.
+
+The investigation remains open because development-machine results are insufficient to establish the computational benefit on our target Raspberry Pi. Previous Pi observations indicated preparation duration approaching actual NMPC solve duration.
+
+We now wish to investigate both the implementation cost of preparation and whether explicit handoff-state prediction is necessary at all.
+
+## 2. Required configurations
+
+Establish three experimental configurations using the same Physics Refinement V2 NMPC formulation, solver settings, TVLQR implementation and common operating parameters wherever technically compatible.
+
+**Configuration A — Original predictor**
+
+Use the original production handoff-state prediction implementation as the baseline.
+
+**Configuration B — Best previously investigated lightweight predictor**
+
+Inspect retained evidence from the latest campaign and select the lightweight candidate with the strongest overall performance considering:
+
+- Closed-loop completion.
+- Constraint satisfaction and continuity.
+- Tracking performance.
+- Computational cost.
+- Handoff reliability.
+
+Do not select solely on prediction speed.
+
+Identify the exact candidate, implementation and supporting evidence. Explicitly document its outstanding adoption failures.
+
+If neither candidate is scientifically suitable for even an experimental comparison, report the limitation and use the most informative candidate without representing it as accepted.
+
+**Configuration C — Prediction-free, progress-aligned handoff**
+
+Implement an experimental mode that does not perform explicit forward handoff-state prediction before NMPC optimization.
+
+Use the latest authoritative state estimate available when starting the solve as the NMPC initial condition.
+
+During the solve, retain the existing command authority and previous trajectory tracking behavior.
+
+When the new trajectory becomes eligible for handoff:
+
+1. Obtain the latest authoritative state estimate.
+2. Identify the appropriate point on the newly optimized trajectory using actual vehicle progress.
+3. Discard the obsolete prefix.
+4. Supply TVLQR with the remaining nominal state trajectory, input sequence and consistently aligned gains and timing information.
+5. Allow the existing TVLQR feedback law to correct the remaining state mismatch.
+6. Preserve existing continuity, feasibility, constraint, freshness, remaining-horizon and fallback protections.
+
+Use a simple, bounded, forward-consistent progress alignment mechanism. Handle track wrapping and ambiguous progress appropriately.
+
+Do not arbitrarily reset the nominal trajectory state to the measured state, since this would invalidate the nominal dynamics and associated linearizations.
+
+Reuse the existing trajectory indexing, interpolation, buffering and TVLQR machinery wherever possible.
+
+Document whether gains are generated before clipping or computed for the retained suffix, and the associated computational implications.
+
+Do not introduce a new predictor disguised as clipping.
+
+The intention is to remove the explicit handoff-state prediction operation, not the NMPC horizon prediction or essential solver preparation.
+
+Preserve the existing scheduled release policy for the initial comparison. Report solution-ready latency separately from actual release latency.
+
+## 3. Raspberry Pi preparation benchmark
+
+Prepare a directly executable benchmark entry point for our Raspberry Pi.
+
+Reuse the existing Pi benchmark infrastructure and environment where possible.
+
+The preparation benchmark must execute actual controller preparation code rather than simplified surrogate implementations.
+
+Use a compact set of representative, retained controller snapshots covering ordinary motion and dynamically demanding conditions.
+
+Include all necessary state, active trajectory, input history, reference and timing context required by the production preparation functions.
+
+Measure A, B and C on matched inputs.
+
+The primary benchmark must not require repeated NMPC solves or a full closed-loop simulation.
+
+Separately time the relevant actual operations, including where applicable:
+
+- Explicit handoff-state prediction.
+- Predictor internal model and feedback evaluations.
+- Reference and parameter preparation.
+- Warm-start preparation.
+- Solver parameter and initial-condition updates.
+- Data conversion, copying and allocation.
+- Other preparation overhead.
+
+Identify which operations are unavoidable even when explicit handoff-state prediction is removed.
+
+Benchmark Configuration C's progress alignment and clipping using retained solution trajectories and representative handoff states, reporting this as a separate post-solve cost.
+
+Report wall-clock timing distributions, including median, p95, p99 where sample counts justify it, maximum, sample counts and deadline implications.
+
+Exclude initialization and warm-up from steady-state statistics while reporting their costs separately.
+
+Use sufficiently repeated measurements to characterize variability, without creating an excessive campaign.
+
+Record relevant Pi environment information, CPU configuration, thread settings, thermal conditions and software versions where available.
+
+Keep instrumentation overhead small and distinguish it from measured operations.
+
+## 4. Physics Refinement V2 solve benchmark
+
+Prepare a separate, lightweight Pi benchmark mode comparing:
+
+- The previous accepted NMPC physical formulation.
+- Physics Refinement V2.
+
+Use matched representative scenarios, equivalent operating conditions and equivalent solver settings wherever compatible.
+
+Document unavoidable formulation differences.
+
+Measure actual NMPC solver invocation duration, independently of explicit handoff prediction and unrelated preparation.
+
+Additionally report solver iterations, termination status, feasibility and residual information available from the existing implementation.
+
+Retain both cold-start and representative warm-start results separately.
+
+The purpose is to establish whether Physics Refinement V2 has materially increased computational cost or degraded numerical behavior on the target hardware.
+
+Do not optimize or alter the mathematical formulation during this task.
+
+Do not claim physical-model correctness or hardware readiness based solely on solver timing.
+
+## 5. Focused synthetic investigation of Configuration C
+
+Prepare a small, source-isolated closed-loop comparison of A, B and C.
+
+Reuse existing scenarios and controller infrastructure.
+
+Select representative conditions covering:
+
+- Straight-line motion.
+- Corner entry or changing curvature.
+- A demanding braking or high-grip-utilization segment.
+
+Avoid repeating the complete previous campaign.
+
+Use the same plant, references, initial conditions, release schedule and applicable acceptance limits across configurations.
+
+Use controlled, explicitly documented simulated computation delays for behavioral comparisons. Do not couple development-machine wall-clock variability to synthetic vehicle time.
+
+Include at least one matched-delay comparison to isolate the consequences of removing handoff prediction.
+
+Prepare support for a subsequent comparison using measured Raspberry Pi timing, but do not invent Pi measurements.
+
+Record:
+
+- Handoff state errors by component.
+- Progress-alignment indices and clipped horizon duration.
+- Remaining usable trajectory horizon.
+- TVLQR correction magnitude and saturation.
+- Command continuity and input-rate behavior.
+- Tracking error and vehicle progress.
+- Track, tire and other existing constraint activity.
+- Solver feasibility and renewal success.
+- Rejected handoffs and fallback events.
+- Existing termination conditions.
+
+Preserve failure observations. Do not relax limits, retune weights or silently change control behavior to make Configuration C pass.
+
+Perform focused implementation tests and a minimal synthetic smoke test within existing authorized resource limits.
+
+Prepare the focused comparative numerical execution contract for Primary acceptance before running any broader qualified comparison.
+
+## 6. Deliverables
+
+Provide one straightforward Pi benchmark launcher, with separate modes for preparation, solve comparison and all benchmarks.
+
+Supply:
+
+1. Exact Pi setup and execution instructions using the established benchmark environment.
+2. Required source revision, dependencies and input fixtures.
+3. Machine-readable timing results and a compact human-readable summary.
+4. Experimental Configuration C implementation and focused tests.
+5. Evidence supporting selection of Configuration B.
+6. A concise description of the prediction-free handoff mathematics and authority semantics.
+7. Focused synthetic comparison configuration and execution contract.
+8. Explicit identification of any unresolved issues or incompatible assumptions.
+
+Make the benchmark easy to transfer to the Pi through our existing repository workflow. Do not require manual assembly of multiple scripts or large dependencies unnecessarily.
+
+No actuator access, live vehicle operation or physical deployment is authorized.
+
+## 7. Boundaries
+
+Preserve all frozen scientific baselines and the previously verified 467 scientific bindings.
+
+Experimental modifications must be explicitly isolated and must not alter operational defaults.
+
+Do not introduce architectural redesigns unrelated to this comparison.
+
+Do not change the NMPC objective, horizon, vehicle dynamics, solver tolerances, TVLQR weights or acceptance limits to improve experimental outcomes.
+
+Do not repeat already completed numerical experiments.
+
+Use the established WORK → Engineering Review → Verification workflow, with proportional evidence appropriate to this bounded investigation.
+
+## 8. Acceptance and stopping conditions
+
+This task is successful when:
+
+- The Pi preparation benchmark is executable and meaningfully separates predictor cost from other preparation costs.
+- The Physics V2 solve benchmark is executable and provides a scientifically interpretable comparison.
+- Configuration C is implemented without compromising existing authority or safety contracts.
+- Focused tests establish correct trajectory clipping, indexing, gain alignment and failure handling.
+- The selected lightweight comparator is supported by retained evidence.
+- The focused synthetic comparison is ready for execution.
+- Existing operational behavior and frozen evidence remain preserved.
+
+Stop for Primary review after implementation, focused testing and applicable review and Verification.
+
+Do not claim a computational winner until Raspberry Pi measurements are available.
+
+Do not adopt any experimental predictor or prediction-free configuration without subsequent scientific acceptance.
+
+The objective is to determine whether we can simplify APEX while retaining the performance and reliability of the existing NMPC/TVLQR architecture.

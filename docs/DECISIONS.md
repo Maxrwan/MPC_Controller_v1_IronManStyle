@@ -1312,3 +1312,18 @@ and event regressions; select no production predictor. Accepted mathematics,
 operational defaults and independent integration work remain unchanged. Status is
 VERIFIED_AWAITING_ACCEPTANCE, with Primary acceptance still required. See the
 [Verification report](computation/a1/campaign_20261208/verification/REPORT.md).
+
+## 2026-12-09 — Isolate prediction-free handoff and target-side cost preparation
+
+For the authorized A1-Pi investigation, retain the original production predictor
+as A and use previous experimental C as comparator B, with its adoption failures
+explicit. New C optimizes from the solve-start authoritative state, then clips the
+unchanged nominal solution at unique forward absolute progress and translates
+state/input/gain timing together. Full original gains are generated before
+clipping. An opt-in pending packet proxy feeds the original handoff checks and
+hands an ordinary immutable packet to the buffer; no production module/default
+changes. A solver-boundary sentinel exercises actual preparation without solves.
+Separate Pi backend timing compares frozen legacy and V2 formulations under
+matched inputs/settings and own-formulation warm seeds. Source/fixture binding,
+thread/resource guards and a disabled focused comparison contract keep this
+separate from adoption and broader execution. See [A1-Pi](computation/a1_pi/README.md).
