@@ -1,4 +1,4 @@
-# A1-Pi — WORK_COMPLETE_PENDING_ENGINEERING_REVIEW
+# A1-Pi — WORK_COMPLETE_PENDING_REVIEW
 
 Primary [authorization](PRIMARY_AUTHORIZATION.txt) extends the verified A1 delivery
 `27fb682c3b7bfb98a6e8d376e3d275f39bc916d8`. This work prepares Pi measurements;

@@ -1,4 +1,4 @@
-# A1-Pi — WORK_COMPLETE_PENDING_ENGINEERING_REVIEW
+# A1-Pi — WORK_COMPLETE_PENDING_REVIEW
 
 Primary [authorization](PRIMARY_AUTHORIZATION.txt) is implemented on
 `codex/lightweight-handoff-prediction`. Initial implementation is

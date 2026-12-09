@@ -1,4 +1,4 @@
-# A1-Pi — WORK_COMPLETE_PENDING_ENGINEERING_REVIEW
+# A1-Pi — WORK_COMPLETE_PENDING_REVIEW
 
 Primary authorizes Pi benchmark preparation, an isolated prediction-free handoff
 and focused checks on the existing A1 branch. A uses the production predictor;
