@@ -154,7 +154,7 @@ def main():
     args.output = args.output.resolve()
     if not args.output.is_relative_to(OUTPUT) or args.output == OUTPUT:
         raise ValueError("Use a fresh directory below results/computational_a1_pi")
-    if args.mode == "smoke" and args.output != OUTPUT / "smoke_20261209":
+    if args.mode == "smoke" and args.output != OUTPUT / "smoke_20261209_execution":
         raise PermissionError("Only the single authorized smoke identity is admitted")
     if args.output.exists():
         raise FileExistsError("Consumed output identity; never retry/overwrite")

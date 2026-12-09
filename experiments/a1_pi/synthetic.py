@@ -50,6 +50,7 @@ def run_segment(
     c.solver = IpoptSolver(c.problem, {"ipopt.warm_start_init_point": "yes"})
     initial = default_initial if initial is None else np.array(initial, copy=True)
     authority = AuthoritativeState(initial)
+    (out / "evidence").mkdir(exist_ok=False)
     evidence = ExecutionEvidence(
         out / "evidence",
         dict(

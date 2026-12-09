@@ -1,0 +1,11 @@
+{
+  "source_revision": "cd4961fad949dce072cdc73f3064105f8b388b5f",
+  "identity": "results/computational_a1_pi/smoke_20261209",
+  "returncode": 1,
+  "wall_s": 8.607432542019524,
+  "phase": "ExecutionEvidence construction: missing evidence subdirectory",
+  "optimizer_invocations": 0,
+  "physical_steps": 0,
+  "source_proof": "run_segment constructs ExecutionEvidence before backend observation, planner construction and runner.run; the constructor failed opening its first execution.jsonl. NLP/backend construction occurred, but no solve was invoked.",
+  "disposition": "Retain the consumed setup identity. Correct directory initialization and add a startup integration check. The existing WORK authorization permits completing the requested minimal smoke, using a distinct smoke_20261209_execution identity. This is no retry of a numerical outcome or previous campaign."
+}

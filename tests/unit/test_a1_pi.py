@@ -270,6 +270,28 @@ def test_statistics_never_invent_tail_precision_or_discard_failures():
         distribution([np.nan])
 
 
+def test_segment_creates_evidence_directory_before_recording_or_physical_start(
+    rig, tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+
+    from experiments.a1_pi import synthetic
+
+    class RecordedOrigin(BaseException):
+        pass
+
+    def evidence(folder, identity):
+        assert folder.is_dir()
+        assert identity["duration"] == 0.65
+        raise RecordedOrigin()
+
+    monkeypatch.setattr(synthetic, "controller", lambda point: rig)
+    monkeypatch.setattr(synthetic, "IpoptSolver", lambda *a, **k: SimpleNamespace())
+    monkeypatch.setattr(synthetic, "ExecutionEvidence", evidence)
+    with pytest.raises(RecordedOrigin):
+        synthetic.run_segment("C", tmp_path, point="G2G10")
+
+
 def test_measured_trace_requires_actual_source_and_complete_Pi_timing(tmp_path):
     p = tmp_path / "trace.json"
     p.write_text(
