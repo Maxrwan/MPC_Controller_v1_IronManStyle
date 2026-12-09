@@ -1,0 +1,22 @@
+{
+  "status": "WORK_COMPLETE_PENDING_ENGINEERING_REVIEW",
+  "checked_delivery": "5a277a03d758ddbd27edb76cf059ed2209e076af",
+  "executed_smoke_source": "d5b0992597ce6b1444c7b86c298270a89119c1fd",
+  "scope": "Focused WORK checks, source/evidence reconciliation and documentation validation; no independent review or formal Verification claim.",
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS",
+  "source_bindings_unchanged": 467,
+  "original_A1_sources_unchanged": 8,
+  "A1_Pi_source_fixture_bindings": 29,
+  "tag_objects_and_targets_preserved": true,
+  "evidence_hashes": "PASS",
+  "documentation_links": "PASS",
+  "git_diff_check": {
+    "source_and_documents": "PASS",
+    "verbatim_evidence_exception": "docs/computation/a1_pi/checks/software05_pytest.log",
+    "reason": "Original pytest traceback contains11 trailing-whitespace lines. The raw failed log is preserved byte for byte; no scientific evidence is normalized.",
+    "sha256": "7fb43888c52a387431751c91a53174ebd3cec3728f9713578d82bb344afbf4cb"
+  },
+  "numerical_experiments_repeated": false,
+  "actual_Pi_benchmark_executed": false
+}
