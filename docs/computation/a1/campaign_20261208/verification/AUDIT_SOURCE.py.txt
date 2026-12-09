@@ -1,0 +1,212 @@
+"""Focused retained-evidence Verification; never dispatches, solves or forecasts."""
+import hashlib
+import importlib.metadata
+import json
+import platform
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from time import monotonic
+
+START = monotonic()
+ROOT = Path('/private/tmp/apex-a1-lightweight-20261207')
+BASE = ROOT / 'docs/computation/a1/campaign_20261208'
+OUT = BASE / 'verification'
+RAW = ROOT / 'results/computational_a1/numerical_20261208'
+REVIEWED = '04c8fb60ea94af939bf98391f3099854a3f512b5'
+EXECUTED = '8c293fc793a0c215f41a8b8147a8fa22a2bf9d24'
+
+def read(p):
+    return json.loads(p.read_text())
+
+def digest(p):
+    h = hashlib.sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
+
+def check_hashes(mapping, base):
+    for name, value in mapping.items():
+        p = base / name
+        expected = value['sha256'] if isinstance(value, dict) else value
+        assert digest(p) == expected, ('hash mismatch', p)
+        if isinstance(value, dict) and 'bytes' in value:
+            assert p.stat().st_size == value['bytes'], ('size mismatch', p)
+    return len(mapping)
+
+assert git('rev-parse', 'HEAD') == REVIEWED
+assert git('branch', '--show-current') == 'codex/lightweight-handoff-prediction'
+assert git('remote', 'get-url', 'origin') == 'https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle.git'
+
+from physics_refinement_v2.run import preflight
+from threading_study.config import configure_accelerate
+
+checked = preflight(ROOT, aggregate_limit=3 * 2**30)
+native = configure_accelerate(1)
+assert native['mode_name'] == 'single'
+assert 'numpy' not in sys.modules and 'casadi' not in sys.modules
+
+receipt = read(BASE / 'independent_review/receipt.json')
+assert receipt['disposition'] == 'PASS'
+assert receipt['reviewed_result_revision'] == REVIEWED
+assert receipt['executed_source_revision'] == EXECUTED
+assert receipt['independent_of_implementation']
+assert not receipt['unresolved_consequential_findings']
+assert digest(BASE / 'independent_review/REVIEW.md') == receipt['review_sha256']
+review_artifacts = check_hashes(receipt['audit_artifacts'], BASE / 'independent_review')
+reconciliation = read(BASE / 'independent_review/audit_reconciliation.json')
+assert reconciliation['disposition'] == 'PASS' and not reconciliation['unresolved']
+
+freeze = ROOT / receipt['scientific_bindings']['path']
+assert digest(freeze) == receipt['scientific_bindings']['sha256']
+science_count = check_hashes(read(freeze)['execution_source_sha256'], ROOT)
+assert science_count == 467
+source_count = check_hashes(receipt['execution_source_sha256'], ROOT)
+approved_count = check_hashes(receipt['approved_files_sha256'], ROOT)
+assert digest(BASE / 'binding.json') == receipt['execution_binding_sha256']
+assert digest(BASE / 'readiness/receipt.json') == receipt['readiness_receipt_sha256']
+readiness = read(BASE / 'readiness/receipt.json')
+assert readiness['disposition'] == 'PASS' and readiness['reviewed_revision'] == EXECUTED
+assert readiness['execution_source_sha256'] == receipt['execution_source_sha256']
+changed_after_execution = git('diff', '--name-only', EXECUTED, REVIEWED).splitlines()
+assert all(p.startswith('docs/') for p in changed_after_execution)
+tags = {
+    'physics-refinement-v2': ['6cda06648c240cd869eb7c0a7c09501713c75110', 'b8d3324fd0135022ab5cc4ea2ad8aba5432061b0'],
+    'performance-synthetic-v1': ['76d9eaa65af02efb0263916adc75d5247a0e778f', '48adbdf64d492592d15e23c917aca71fa58aa8a5'],
+}
+for name, expected in tags.items():
+    assert [git('rev-parse', name), git('rev-parse', name + '^{}')] == expected
+
+manifest = read(BASE / 'results/manifest.json')
+assert digest(BASE / 'results/manifest.json') == receipt['result_manifest_sha256']
+assert manifest['artifacts'] == receipt['evidence_artifacts']
+artifact_count = check_hashes(manifest['artifacts'], BASE / 'results')
+data_audit = read(BASE / 'independent_review/audit_data.json')
+raw_count = sum(check_hashes(items, RAW / name) for name, items in data_audit['evidence_hashes'].items())
+assert digest(RAW / 'identity.json') == receipt['execution_identity_sha256']
+
+test_provenance = receipt['retained_software_checks']
+for name, key in [('checks_correction/04_result.json', '04_result_sha256'),
+                  ('checks_correction/04_pytest.log', '04_log_sha256'),
+                  ('checks_residual/result.json', 'residual_result_sha256'),
+                  ('checks_residual/pytest.log', 'residual_log_sha256')]:
+    assert digest(BASE / name) == test_provenance[key]
+residual = read(BASE / 'checks_residual/result.json')
+assert residual['exit_code'] == 0
+check_hashes(residual['source_sha256'], ROOT)
+imports = residual['actual_environment']['imported_repository_modules']
+for name, info in imports.items():
+    path = Path(info['path'])
+    assert path.is_relative_to(ROOT) and digest(path) == info['sha256'], name
+current_versions = {n: importlib.metadata.version(n) for n in readiness['environment_versions'] if n != 'python'}
+assert current_versions == residual['actual_environment']['versions']
+assert platform.python_version() == readiness['environment_versions']['python']
+unchanged_predictor_inputs = git('diff', '--name-only', 'e7e0df0b5a523ec8919b7dbf27abbe408ec0187a', REVIEWED, '--',
+    'experiments/a1/predictors.py', 'tests/unit/test_a1_prediction.py', 'src', 'scripts', 'configs',
+    'tests/conftest.py', 'pyproject.toml', 'uv.lock')
+assert not unchanged_predictor_inputs
+
+proposal = read(ROOT / 'docs/computation/a1/execution_proposal.json')
+analysis = read(BASE / 'results/analysis.json')
+consumed = read(BASE / 'EXECUTION_CONSUMED.json')
+assert consumed['status'] == 'EXECUTION_CONSUMED_NO_RETRY' and consumed['no_more_execution_authorized']
+expected_attempts = {'CE5-A': 597, 'CE5-B': 597, 'CE5-C': 597, 'G2G10-A': 624, 'G2G10-B': 47, 'G2G10-C': 627}
+expected_predictions = {'CE5-A': (597,595), 'CE5-B': (597,595), 'CE5-C': (597,595),
+    'G2G10-A': (624,620), 'G2G10-B': (46,42), 'G2G10-C': (626,623)}
+assert [c['id'] for c in proposal['cases']] == list(expected_attempts)
+cases = {}
+for name, attempts in expected_attempts.items():
+    summary = read(RAW / name / 'summary.json')
+    supervisor = read(RAW / (name + '.supervisor.json'))
+    claim = read(RAW / (name + '.claim.json'))
+    pf = read(RAW / (name + '.preflight.json'))
+    state = read(RAW / name / 'evidence_status.json')
+    valid = name != 'G2G10-B'
+    assert claim['executable_revision'] == EXECUTED
+    assert supervisor['returncode'] == (0 if valid else 2)
+    assert supervisor['reason'] == 'worker_exit' and not supervisor['forced_kill']
+    assert supervisor['wall_s'] <= supervisor['wall_limit_s'] == (900 if name.startswith('CE5') else 600)
+    assert pf['passed'] and pf['free_bytes'] >= 8 * 2**30
+    assert supervisor['minimum_observed_free_disk_bytes'] >= 2**30
+    assert summary['pass_gate'] == valid and summary['preparation_count'] == attempts
+    assert not state['torn_final_record'] and not state['unavailable_in_flight_data'] and state['raw_result_reconciled']
+    assert (RAW / name / 'execution.jsonl').stat().st_size < 512 * 2**20
+    c = analysis['cases'][name]
+    assert c['attempts'] == attempts and c['pass_gate'] == valid and c['observed_threads'] == [1]
+    pred = c['prediction']
+    assert (pred['accepted_packet_count'], pred['eligible_fourth_step_count']) == expected_predictions[name]
+    cases[name] = dict(attempts=attempts, scientific_completion_pass=valid, worker_wall_s=supervisor['wall_s'],
+        accepted_packets=pred['accepted_packet_count'], eligible_original_node4=pred['eligible_fourth_step_count'],
+        exclusions=pred['excluded_predictions'])
+assert sum(expected_attempts.values()) == 3089
+assert analysis['paired_forecasts'] == consumed['paired_forecasts'] == data_audit['total_forecasts'] == 9249
+assert receipt['population']['recurring_contexts'] == 3083
+assert receipt['population']['native_A_exact_reproductions'] == 1219
+assert analysis['global_decision'] == receipt['global_adoption'] == {'B':'NO_GLOBAL_QUALIFICATION','C':'NO_GLOBAL_QUALIFICATION'}
+criteria_counts = {p:{m:len(d['criteria']) for m,d in methods.items()} for p,methods in analysis['decisions'].items()}
+
+def bytes_under(path):
+    return sum(p.stat().st_size for p in path.rglob('*') if p.is_file())
+
+counts = {}
+for line in git('count-objects', '-v').splitlines():
+    k, v = line.split(': ',1)
+    counts[k] = int(v)
+git_bytes = 1024 * (counts['size'] + counts['size-pack'] + counts['size-garbage'])
+temporary_bytes = sum(p.stat().st_size for p in Path('/private/tmp').glob('a1_*') if p.is_file())
+components = dict(all_a1_results_bytes=bytes_under(ROOT / 'results/computational_a1'),
+    versioned_a1_documents_bytes=bytes_under(ROOT / 'docs/computation/a1'),
+    named_temporary_a1_files_bytes=temporary_bytes,
+    conservative_all_shared_git_object_storage_bytes=git_bytes,
+    final_documents_git_and_closeout_reserve_bytes=4 * 2**20)
+upper_bytes = sum(components.values())
+assert upper_bytes < 3 * 2**30
+free = shutil.disk_usage(ROOT).free
+assert free >= 2**30
+elapsed = monotonic() - START
+admin_allowance = 30.0
+final_closeout_allowance = 5.0
+shared_charged = receipt['shared_charged_through_review_s'] + admin_allowance + elapsed + final_closeout_allowance
+campaign = read(RAW / 'campaign_exit.json')
+campaign_wall = manifest['campaign_wall_s']
+total_charged = campaign_wall + (shared_charged - manifest['original_analysis_export_charged_s'])
+assert shared_charged < 1200 and total_charged < 5700
+assert 'numpy' not in sys.modules and 'casadi' not in sys.modules
+
+OUT.mkdir(exist_ok=False)
+record = dict(schema='apex.a1.focused-verification/1',status='VERIFIED_AWAITING_ACCEPTANCE',
+    reviewed_result_revision=REVIEWED, executed_source_revision=EXECUTED,
+    dispatch_metadata_revision=receipt['dispatch_metadata_revision'],
+    independent_review_receipt_sha256=digest(BASE/'independent_review/receipt.json'),
+    result_manifest_sha256=receipt['result_manifest_sha256'],
+    analysis_sha256=digest(BASE/'results/analysis.json'),
+    verification_plan_sha256=digest(BASE/'VERIFICATION_PLAN.md'),
+    source_preservation=dict(scientific_bindings=science_count,execution_sources=source_count,
+        approved_files=approved_count,tags=tags,post_execution_changes='documentation only'),
+    identities_rechecked=dict(result_artifacts=artifact_count,raw_case_files=raw_count,
+        independent_review_artifacts=review_artifacts,actual_imported_repository_modules=len(imports)),
+    cases=cases,population=receipt['population'],criteria_counts=criteria_counts,global_adoption=analysis['global_decision'],
+    retained_software_checks=dict(scope=test_provenance,versions=current_versions,
+        current_residual_source_hashes_match=True,unchanged_predictor_transitive_inputs=True,
+        new_pytest_execution=False,overlapping_selections=True),
+    numerical_audit_reuse=dict(independent_data_audit_sha256=digest(BASE/'independent_review/audit_data.json'),
+        reconciled_audit_sha256=digest(BASE/'independent_review/audit_reconciliation.json'),
+        original_audit_assumptions_preserved=True,unresolved_consequential_findings=[]),
+    native=native,preflight=checked,numerical_libraries_imported=False,new_cases=0,new_forecasts=0,
+    formal_audit_elapsed_s=elapsed,resource_ledger=dict(components=components,
+        conservative_aggregate_upper_bytes=upper_bytes,aggregate_limit_bytes=3*2**30,current_free_bytes=free,
+        original_campaign_wall_s=campaign_wall,original_analysis_export_charged_s=manifest['original_analysis_export_charged_s'],
+        shared_through_independent_review_s=receipt['shared_charged_through_review_s'],
+        parent_administrative_inspection_allowance_s=admin_allowance,
+        formal_audit_elapsed_s=elapsed,final_metadata_closeout_allowance_s=final_closeout_allowance,
+        final_shared_analysis_export_charged_s=shared_charged,shared_limit_s=1200,
+        final_total_numerical_analysis_wall_charged_s=total_charged,total_limit_s=5700),
+    stop='Await Primary acceptance. No production predictor adoption or next-stage authorization.')
+(OUT/'verification_record.json').write_text(json.dumps(record,indent=2)+'\n')
+shutil.copyfile(__file__, OUT/'AUDIT_SOURCE.py.txt')
+print(json.dumps({k:record[k] for k in ('status','reviewed_result_revision','executed_source_revision','identities_rechecked','formal_audit_elapsed_s','resource_ledger')},indent=2))

@@ -1,13 +1,21 @@
-# A1 numerical WORK complete — independent review pending
+# A1 — VERIFIED_AWAITING_ACCEPTANCE
+
+Independent Engineering Review PASS and focused formal Verification cover exact
+result revision `04c8fb60ea94af939bf98391f3099854a3f512b5`, executed source
+`8c293fc793a0c215f41a8b8147a8fa22a2bf9d24` and all retained evidence. See the
+[Verification report](campaign_20261208/verification/REPORT.md) and
+[independent review](campaign_20261208/independent_review/REVIEW.md).
 
 The authorized one-shot campaign is consumed: five scientific/completion passes,
-one retained G2G10-B continuity stop,9249 paired forecasts. Neither lightweight
+one retained G2G10-B continuity stop, 9249 paired forecasts. Neither lightweight
 strategy qualifies under the full prospective policy. See the
 [comparative report](campaign_20261208/results/REPORT.md),
 [retained evidence](campaign_20261208/results/manifest.json) and
 [consumption record](campaign_20261208/EXECUTION_CONSUMED.json).
-No retry or production adoption is authorized. The original protocol/proposal
-remain preserved as reviewed; Primary authority and readiness are separate records.
+No case or forecast was repeated for review/Verification. Stop for Primary
+acceptance; no retry, production adoption or further task is authorized. The
+original protocol/proposal and producer reports remain preserved as reviewed;
+their stage labels are historical, with authority and readiness recorded separately.
 
 ---
 

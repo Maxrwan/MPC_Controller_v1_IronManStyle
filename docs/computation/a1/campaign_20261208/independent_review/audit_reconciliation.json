@@ -1,0 +1,206 @@
+{
+  "disposition": "PASS",
+  "unresolved": [],
+  "superseded_audit_assumptions": {
+    "audit_data.json": "Exact equality of all six optimized initial states was stronger than accepted1e-6 equality tolerance; all six flags were startup vy roundoff <=6.015e-31. The NLP parameter states were exact and progress restoration was exact.",
+    "audit_reconciliation_initial.json": "Audit used mean for RollingDelay; accepted prediction.py lines50-60 uses median of the last10 completed delays, clipped to[0,.3]."
+  },
+  "comparisons": 14666,
+  "rolling_delay": {
+    "CE5-A": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 596,
+      "max_absolute_discrepancy_s": 0.0
+    },
+    "CE5-B": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 596,
+      "max_absolute_discrepancy_s": 0.0
+    },
+    "CE5-C": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 596,
+      "max_absolute_discrepancy_s": 0.0
+    },
+    "G2G10-A": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 623,
+      "max_absolute_discrepancy_s": 0.0
+    },
+    "G2G10-B": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 46,
+      "max_absolute_discrepancy_s": 0.0
+    },
+    "G2G10-C": {
+      "completed_history_only": true,
+      "checked_recurring_releases": 626,
+      "max_absolute_discrepancy_s": 0.0
+    }
+  },
+  "constraint_activity": {
+    "CE5-A": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 597,
+      "all_stage_node_activity_rows_reconciled": true
+    },
+    "CE5-B": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 597,
+      "all_stage_node_activity_rows_reconciled": true
+    },
+    "CE5-C": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 597,
+      "all_stage_node_activity_rows_reconciled": true
+    },
+    "G2G10-A": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 624,
+      "all_stage_node_activity_rows_reconciled": true
+    },
+    "G2G10-B": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 47,
+      "all_stage_node_activity_rows_reconciled": true
+    },
+    "G2G10-C": {
+      "original_constraints_per_answer": 386,
+      "raw_answers": 627,
+      "all_stage_node_activity_rows_reconciled": true
+    }
+  },
+  "secondary_audit_checks": 27048,
+  "initial_startup_records": [
+    {
+      "case": "CE5-A",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -7.350712033910013e-33,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 7.350712033910013e-33,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    },
+    {
+      "case": "CE5-B",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -7.350712033910013e-33,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 7.350712033910013e-33,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    },
+    {
+      "case": "CE5-C",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -7.350712033910013e-33,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 7.350712033910013e-33,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    },
+    {
+      "case": "G2G10-A",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -6.014916170498113e-31,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 6.014916170498113e-31,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    },
+    {
+      "case": "G2G10-B",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -6.014916170498113e-31,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 6.014916170498113e-31,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    },
+    {
+      "case": "G2G10-C",
+      "plan_id": 0,
+      "parameter_state_equals_predictor_exactly": true,
+      "optimized_initial_minus_parameter": [
+        0.0,
+        -6.014916170498113e-31,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_absolute_error": 6.014916170498113e-31,
+      "exact_progress_restored": true,
+      "accepted_constraint_tolerance": 1e-06,
+      "disposition": "AUDIT_ASSUMPTION_SUPERSEDED_NOT_EVIDENCE_DEFECT"
+    }
+  ],
+  "verified_archives": {
+    "analysis_exports.tar.gz": 32,
+    "execution_support.tar.gz": 39
+  },
+  "dispatch_order": [
+    "CE5-A",
+    "CE5-B",
+    "CE5-C",
+    "G2G10-A",
+    "G2G10-B",
+    "G2G10-C"
+  ],
+  "preserved_tags": {
+    "physics-refinement-v2": {
+      "object": "6cda06648c240cd869eb7c0a7c09501713c75110",
+      "peeled": "b8d3324fd0135022ab5cc4ea2ad8aba5432061b0"
+    },
+    "performance-synthetic-v1": {
+      "object": "76d9eaa65af02efb0263916adc75d5247a0e778f",
+      "peeled": "48adbdf64d492592d15e23c917aca71fa58aa8a5"
+    }
+  },
+  "source_sha256": {
+    "src/apex/control/mpc/admission.py": "20de01da04042cd61800b575da029dc306582aa058ca6a13fa32c186f549cb6b",
+    "src/apex/control/trajectory/prediction.py": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+    "src/apex/simulation/asynchronous.py": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7"
+  },
+  "elapsed_s": 7.808840000012424
+}

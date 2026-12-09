@@ -1,0 +1,51 @@
+{
+  "phases_actual_elapsed_s": {
+    "audit_inventory.json": 3.2644658330245875,
+    "audit_data.json": 37.606952417001594,
+    "audit_reconciliation_initial.json": 3.283253874978982,
+    "audit_reconciliation.json": 7.808840000012424,
+    "resource_audit": 0.11024875001749024
+  },
+  "actual_data_audit_elapsed_s": 52.07376087503508,
+  "closeout_export_allowance_s": 1.0,
+  "charged_review_audit_export_s": 53.07376087503508,
+  "previous_charged_s": 579.4288759600497,
+  "shared_allocation_s": 1200.0,
+  "aggregate_allocation_bytes": 3221225472,
+  "components": {
+    "campaign_root_bytes": 1131761411,
+    "versioned_campaign_bytes_including_review": 235181465,
+    "temporary_a1_named_files_bytes": 39883,
+    "conservative_all_shared_git_object_storage_bytes": 1237467136
+  },
+  "temporary_files": {
+    "/private/tmp/a1_write_records_20261207.py": 9989,
+    "/private/tmp/a1_readiness_checks_20261208.py": 1230,
+    "/private/tmp/a1_readiness_checks_20261208_03.py": 1326,
+    "/private/tmp/a1_readiness_checks_20261208_02.py": 1326,
+    "/private/tmp/a1_plot_correction_20261209.py": 3474,
+    "/private/tmp/a1_readiness_checks_20261208_05.py": 1383,
+    "/private/tmp/a1_readiness_checks_20261208_04.py": 1326,
+    "/private/tmp/a1_final_audit_20261207.py": 5962,
+    "/private/tmp/a1_software_check_20261207.py": 1484,
+    "/private/tmp/a1_report_20261208.py": 12383
+  },
+  "git_count_objects": {
+    "count": 5251,
+    "size": 1208464,
+    "in-pack": 0,
+    "packs": 0,
+    "size-pack": 0,
+    "prune-packable": 0,
+    "garbage": 1,
+    "size-garbage": 0
+  },
+  "git_warning_preserved": "warning: garbage found: /Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.git/worktrees/apex-a1-lightweight-20261207/refs",
+  "git_method": "Intentionally overcount all shared historical Git object storage, including unrelated work. No Git storage changed.",
+  "review_output_bytes_before_report_receipt": 165930,
+  "final_report_receipt_byte_reserve": 1048576,
+  "formal_verification_admin_allowance_s": "Parent will add30s administrative inspection allowance plus its actual formal audit; excluded here to avoid double charge.",
+  "shared_charged_through_review_s": 632.5026368350848,
+  "conservative_aggregate_upper_bytes": 2605498471,
+  "within_limits": true
+}

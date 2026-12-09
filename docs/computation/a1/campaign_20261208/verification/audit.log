@@ -1,0 +1,35 @@
+warning: garbage found: /Users/marwansaber/Grad_proj/The_Project_PREP/MPC_Controller_v1_IronManStyle/.git/worktrees/apex-a1-lightweight-20261207/refs
+{
+  "status": "VERIFIED_AWAITING_ACCEPTANCE",
+  "reviewed_result_revision": "04c8fb60ea94af939bf98391f3099854a3f512b5",
+  "executed_source_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+  "identities_rechecked": {
+    "result_artifacts": 23,
+    "raw_case_files": 36,
+    "independent_review_artifacts": 11,
+    "actual_imported_repository_modules": 85
+  },
+  "formal_audit_elapsed_s": 5.707216125039849,
+  "resource_ledger": {
+    "components": {
+      "all_a1_results_bytes": 1132049476,
+      "versioned_a1_documents_bytes": 235285731,
+      "named_temporary_a1_files_bytes": 52407,
+      "conservative_all_shared_git_object_storage_bytes": 1237467136,
+      "final_documents_git_and_closeout_reserve_bytes": 4194304
+    },
+    "conservative_aggregate_upper_bytes": 2609049054,
+    "aggregate_limit_bytes": 3221225472,
+    "current_free_bytes": 11011260416,
+    "original_campaign_wall_s": 1601.9811748329666,
+    "original_analysis_export_charged_s": 557.4731884180219,
+    "shared_through_independent_review_s": 632.5026368350848,
+    "parent_administrative_inspection_allowance_s": 30.0,
+    "formal_audit_elapsed_s": 5.707216125039849,
+    "final_metadata_closeout_allowance_s": 5.0,
+    "final_shared_analysis_export_charged_s": 673.2098529601246,
+    "shared_limit_s": 1200,
+    "final_total_numerical_analysis_wall_charged_s": 1717.7178393750694,
+    "total_limit_s": 5700
+  }
+}

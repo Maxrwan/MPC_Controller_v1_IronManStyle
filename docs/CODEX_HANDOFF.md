@@ -1,18 +1,29 @@
-# A1 numerical WORK complete — pending independent Engineering Review
+# A1 — VERIFIED_AWAITING_ACCEPTANCE
 
-Exact executable8c293fc793a0c215f41a8b8147a8fa22a2bf9d24 ran the six approved
-cases once. Five completed two crossings; G2G10-B stopped at4.555s when heading
-continuity error-0.2007293781rad exceeded0.20rad. No retry. One paired pass
-produced9249 forecasts; all original and admitted optimizer outputs, partial
-history and failure evidence are retained. Neither B nor C qualifies under the
-complete prospective adoption policy. See [report](computation/a1/campaign_20261208/results/REPORT.md)
-and [evidence manifest](computation/a1/campaign_20261208/results/manifest.json).
+Independent Engineering Review PASS binds result revision
+`04c8fb60ea94af939bf98391f3099854a3f512b5`; focused formal Verification is complete.
+Exact executed code is `8c293fc793a0c215f41a8b8147a8fa22a2bf9d24`, dispatch
+metadata `7736b79888aa28f05ad3461b31a9f252829280bb`. See the
+[Verification report](computation/a1/campaign_20261208/verification/REPORT.md),
+[record](computation/a1/campaign_20261208/verification/verification_record.json)
+and [independent review](computation/a1/campaign_20261208/independent_review/REVIEW.md).
 
-All467 accepted scientific bindings, original af86589 protocol/candidates,
+Six cases ran once: five completed two crossings; G2G10-B stopped at 4.555 s when
+heading continuity error -0.2007293781 rad exceeded 0.20 rad. One paired pass
+produced 9249 forecasts. All original/admitted optimizer outputs and partial/failure
+evidence remain. Neither B nor C qualifies under the complete prospective policy.
+The [producer report](computation/a1/campaign_20261208/results/REPORT.md) and
+[original manifest](computation/a1/campaign_20261208/results/manifest.json) retain
+their original stage labels and are superseded by this Verification disposition.
+
+All 467 accepted scientific bindings, original af86589 protocol/candidates,
 Physics V2 acceptance, historical V1 and independent SIM_READY_V2 work remain
-unchanged. No operational/default or hardware action. Independent review must
-audit the complete retained evidence; upon PASS, focused formal Verification
-will reuse applicable checks and stop VERIFIED_AWAITING_ACCEPTANCE.
+unchanged. Applicable scoped software checks and the independent full data audit
+were reused; no case, forecast or pytest run was repeated. Charged shared
+analysis/export 673.210/1200 s, total 1717.718/5700 s; conservative output upper
+2,609,049,054/3,221,225,472 bytes includes all shared historical Git objects.
+No unresolved blocker, operational/default or hardware action. Stop for Primary
+acceptance; no predictor adoption, promotion, merge or further experiment.
 
 ---
 

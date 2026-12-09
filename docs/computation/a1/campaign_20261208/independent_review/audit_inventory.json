@@ -1,0 +1,1818 @@
+{
+  "head": "04c8fb60ea94af939bf98391f3099854a3f512b5",
+  "checks": {
+    "checks/result.json": {
+      "kind": "non-driving focused readiness software checks",
+      "base_revision": "af86589dc9c4bc6f6d58e13de1db758a38dc4a87",
+      "python": "3.12.14",
+      "source_sha256": "dict:9",
+      "selection": "list:4",
+      "preflight": "dict:7",
+      "native": "dict:5",
+      "exit_code": 0
+    },
+    "checks_correction/04_result.json": {
+      "kind": "non-driving focused readiness software checks",
+      "base_revision": "0d922b6cea1c3c0d7578f8baa2517bdbedadcd7c",
+      "python": "3.12.14",
+      "source_sha256": "dict:9",
+      "selection": "list:4",
+      "preflight": "dict:7",
+      "native": "dict:5",
+      "exit_code": 0,
+      "actual_environment": "dict:7"
+    },
+    "checks_residual/result.json": {
+      "kind": "non-driving focused readiness software checks",
+      "base_revision": "e7e0df0b5a523ec8919b7dbf27abbe408ec0187a",
+      "python": "3.12.14",
+      "source_sha256": "dict:10",
+      "selection": "list:4",
+      "preflight": "dict:7",
+      "native": "dict:5",
+      "exit_code": 0,
+      "actual_environment": "dict:7"
+    },
+    "readiness/audit_8c293fc.json": {
+      "reviewed_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+      "result": "../checks_residual/result.json",
+      "result_sha256": "9e4aedd3228e5f46acd12f4e88eaedfe8f6c0fadbbd4fd752105423a3301e8ed",
+      "pytest_log_sha256": "d77969beb615e7d0ba40b71d3817295adc200b67d8aca373742b1b198c124d06",
+      "reported_affected_passes": 33,
+      "source_hash_checks": "dict:10",
+      "imported_module_checks": "dict:85",
+      "environment_versions": "dict:8",
+      "native": "dict:5",
+      "observed_threads": 1,
+      "all467_match": true,
+      "scientific_dependency_diff": "list:0",
+      "approved_protocol_candidate_diff": "list:0",
+      "new_pytest_executed_by_reviewer": false,
+      "genuine_execution_performed": false
+    },
+    "results/manifest.json": {
+      "status": "WORK_COMPLETE_PENDING_INDEPENDENT_ENGINEERING_REVIEW",
+      "execution_identity": "dict:7",
+      "case_outcomes": "dict:6",
+      "campaign_wall_s": 1601.9811748329666,
+      "original_analysis_export_charged_s": 557.4731884180219,
+      "supplementary_reporting_wall_s": 15.525460375007242,
+      "preflight": "dict:7",
+      "native": "dict:5",
+      "artifacts": "dict:23",
+      "no_case_or_paired_forecast_repeated": true,
+      "aggregate_outputs_including_staging_bytes": 1366433018,
+      "presentation_correction": "dict:6",
+      "analysis_export_charged_s_before_independent_review": 579.4288759600497
+    }
+  },
+  "root": {
+    "identity.json": {
+      "executable_revision": "8c293fc793a0c215f41a8b8147a8fa22a2bf9d24",
+      "delivery_revision": "7736b79888aa28f05ad3461b31a9f252829280bb",
+      "readiness": "dict:10",
+      "binding_sha256": "61372b1b89ffe664a3c56807609f7d8f2efffc47a630414d6ead150a7cdc7f71",
+      "proposal_sha256": "d9022b38c5b912edfbcbba7b2beb9cce5ea9da04b80a79c3d60f159e3f1ab88f",
+      "resources": "dict:11",
+      "initial_preflight": "dict:7"
+    },
+    "campaign_exit.json": {
+      "cases": "dict:6",
+      "analysis": "dict:17",
+      "wall_s": 1601.9811748329666,
+      "output_bytes": 1126167563,
+      "case_export_analysis_charged_s": 107.45998608402442,
+      "total_analysis_export_charged_s": 557.4731884180219
+    },
+    "progress.json": {
+      "CE5-A": "dict:3",
+      "CE5-B": "dict:3",
+      "CE5-C": "dict:3",
+      "G2G10-A": "dict:3",
+      "G2G10-B": "dict:3",
+      "G2G10-C": "dict:3"
+    }
+  },
+  "CE5-A": {
+    "raw": {
+      "states": "list:23858",
+      "controls": "list:11929",
+      "plans": "list:597",
+      "packets": "list:597",
+      "triggers": "list:0",
+      "fallbacks": "list:0",
+      "handoffs": "list:596",
+      "releases": "list:596",
+      "misses": "list:0",
+      "reserves": "list:23858",
+      "codriver_misses": "list:0",
+      "failure": null,
+      "stop_reason": "target_laps",
+      "lap_times": "list:2",
+      "end_time": 119.28999999994971,
+      "pending_at_end": false,
+      "initial_state": "list:6",
+      "terminal_state": "dict:2",
+      "startup_packet_accepted": true,
+      "pending_actuator_at_end": null
+    },
+    "state": {
+      "time": 0.0,
+      "vx": 2.63476525459,
+      "vy": 0.0,
+      "r": 0.5565047719611866,
+      "e_psi": -0.09678921322589984,
+      "s_abs": 0.0,
+      "e_y": -0.0815680079953,
+      "delta": 0.06753537486871411,
+      "a_cmd": -0.5073083097315281,
+      "plan_id": 0,
+      "mode": "trajectory",
+      "front_utilization": 0.16781736292586033,
+      "rear_utilization": 0.152991030282891,
+      "boundary_violation": false
+    },
+    "plan": {
+      "preview_geometry_time": 0.006810749066062272,
+      "reference_generation_time": 0.00034591800067573786,
+      "preview_time": 0.007175042002927512,
+      "warm_start_preparation_time": 3.825000021606684e-05,
+      "parameter_update_time": 1.95419997908175e-05,
+      "solver_adapter_time": 0.03010529198218137,
+      "success": true,
+      "status": "Solve_Succeeded",
+      "warm_start": true,
+      "solve_time": 0.02998658298747614,
+      "iterations": 9,
+      "objective": 0.03677321159318028,
+      "primal_infeasibility": 6.835199073407239e-11,
+      "reference_speed": 2.557281640232163,
+      "vy_ref": 0.0026664653244979747,
+      "r_ref": 0.5866391688872231,
+      "delta_feedforward": 0.06881074924653396,
+      "curvature": 0.09060730222800821,
+      "fallback": false,
+      "max_slack": 9.091528484835579e-11,
+      "slack_sum": 1.6364721428702454e-09,
+      "nonzero_slack": true,
+      "optimizer_output_admission": {
+        "contract": "initial-progress-restoration/1",
+        "accepted": true,
+        "restoration_applied": false,
+        "original_shape": [
+          88
+        ],
+        "original_float64_le_hex": "f68ee836e84a0440895fdeee380f433f07e1ba1492b9e23f32113098b91e96bf3cda99bd52b8e13f06e4f3e99c8cbdbfd1403b7cab9504407d62b0b647b55d3f010dc3c61818e23fd5c71e176962893faea06d3f39cfe93feb015d6028cebdbf494feef2fded04409463c0a41b5d50bf20d45db36331e03f5fb20847a9a1a53fbe41a91a9f03f13fadb819ec15fabbbfd06b9152cf450540a8543fa2fe6e72bf8c07994e364cd93f6ab14a12cd38b03f84d7cacb8a31f53fb7f763da007bb8bfdcdf83b75e9c05404c862a7605517abf8881a83f49cfd03f77ac3a5e30acb23f35f0b16fb871f93fd1fa0a20aef0b3bf296993b3d9f10540c8a90c8c48f079bf9a232c9f13d9c13f3b5620db023bb23f1fe165b0adc4fd3f9dd6fa8f7025aebf46ab564d5a460640c3afb2894f3373bf313764ceac5da93fe39a8cb18e3caf3fc403671660150140711ae22bef0da5bf28062929ef990640e126a2d0644664bf9430bbe8383e573f72c89c739fc4a73fa50f95a5e351034057da817c22039bbff73e7bccb7ec064050b22bda198f46bfe0917defb8688cbfd1e21a874fe59f3f1b9265c29597054065961c28fbb28fbf427dd024f3ebb03fd76341d67851d73fb803617c5db6ad3fe4d64a6be99fdb3f624438caeea9a63ffd8765972b93db3f1f88a27f34519d3f6c1fc0821c33db3fa6a1ea0ac1088e3f1f8269658cceda3f96317ff371ea733ff08ce7a9d370da3f82a42ed661dd20bf49e4fa9bb11fda3fa3d0950b5e6f59bf109d4ef47aded93f00ed312898fdd83d00d6355b91fdd83d001bff2b98fdd83d0030cf5091fdd83d00a1b30898fdd83d00ab7cae91fdd83d001f6ac497fdd83d0014cf5292fdd83d00f6a76897fdd83d0099231293fdd83d00f1a80197fdd83d0017c1c893fdd83d00b2b39c96fdd83d00e5b86194fdd83d0050144596fdd83d00b1b3d594fdd83d00155f0196fdd83d0043692695fdd83d",
+        "original_decision": [
+          2.536575726482506,
+          0.0005816486352498855,
+          0.5851526646502244,
+          -0.02160158149128328,
+          0.55375039130633,
+          -0.11542683326469225,
+          2.5730809884626997,
+          0.001813240082588901,
+          0.5654415018147178,
+          0.012394734399865751,
+          0.8065458525498082,
+          -0.11642696716899763,
+          2.6162070254303313,
+          -0.000998761172928496,
+          0.5060289862873368,
+          0.04224900238145745,
+          1.063384155411867,
+          -0.10928475393459065,
+          2.6590868425969134,
+          -0.004500384009550697,
+          0.3952766196781503,
+          0.06336671539856345,
+          1.3245952568663322,
+          -0.09562688190268785,
+          2.7013525330657853,
+          -0.006424924215623639,
+          0.2626517411863678,
+          0.07293989468114313,
+          1.590263782795785,
+          -0.07789123804375754,
+          2.7430910138474656,
+          -0.006332667719826941,
+          0.13943715355005964,
+          0.0712129387832982,
+          1.860517205290371,
+          -0.05887939221922276,
+          2.78435192509406,
+          -0.004687605566839839,
+          0.049542808717986005,
+          0.06100889127110578,
+          2.1354371786296458,
+          -0.04112193499263562,
+          2.8251631942410036,
+          -0.002474972633596959,
+          0.001418643546389685,
+          0.0464219883564433,
+          2.4149849830736962,
+          -0.026379145478552548,
+          2.865584943305176,
+          -0.0006884456855381169,
+          -0.01387161713473345,
+          0.03114818822970983,
+          2.699016112065022,
+          -0.015478098069773691,
+          0.066100307929891,
+          0.3643476574266606,
+          0.05803196090028656,
+          0.43163524129646036,
+          0.044265234169991854,
+          0.4308575609667285,
+          0.028630085268226076,
+          0.424994590459838,
+          0.014665134568830517,
+          0.41885671523599116,
+          0.004862256166188314,
+          0.4131364020560815,
+          -0.00012866801543268488,
+          0.40818443519998887,
+          -0.0015524309549990532,
+          0.40420411928285294,
+          9.091528402404053e-11,
+          9.09149065081561e-11,
+          9.091528484835579e-11,
+          9.091490425280515e-11,
+          9.091527719500945e-11,
+          9.091492456590923e-11,
+          9.091526238759636e-11,
+          9.09149601975446e-11,
+          9.091524249065677e-11,
+          9.091500168565842e-11,
+          9.091522015692251e-11,
+          9.091504128401857e-11,
+          9.091519826514754e-11,
+          9.091507445366335e-11,
+          9.091517926502724e-11,
+          9.091509960274653e-11,
+          9.091516458320995e-11,
+          9.091511710377733e-11
+        ],
+        "raw_feasibility": {
+          "objective": 0.03677321159318028,
+          "constraint_violation": 6.835199073407239e-11,
+          "variable_violation": 0.0,
+          "initial_equality_violation": 0.0,
+          "initial_progress_equality_violation": 0.0,
+          "passed": true
+        },
+        "original_initial_progress": 0.55375039130633,
+        "known_initial_progress": 0.55375039130633,
+        "progress_discrepancy_m": 0.0,
+        "restored_feasibility": {
+          "objective": 0.03677321159318028,
+          "constraint_violation": 6.835199073407239e-11,
+          "variable_violation": 0.0,
+          "initial_equality_violation": 0.0,
+          "initial_progress_equality_violation": 0.0,
+          "passed": true
+        },
+        "reason": "accepted",
+        "downstream_domain_passed": true
+      },
+      "objective_components": {
+        "state_tracking": 0.01730263072943042,
+        "input_reference": 0.015704639407864943,
+        "input_increment": 0.003284068822137102,
+        "terminal_tracking": 0.0004655079123042336,
+        "slack_linear": 1.6364721428702453e-05,
+        "slack_quadratic": 1.487800596886661e-14,
+        "progress_reward": 0.0,
+        "total": 0.03677321159318028
+      },
+      "postprocessing_time": 0.003959333000238985,
+      "total_compute_time": 0.041320040996652097,
+      "optimizer_stage_success": true,
+      "original_solver_statistics": {
+        "solve_time": 0.02998658298747614,
+        "success": true,
+        "status": "Solve_Succeeded",
+        "iterations": 9,
+        "objective": 0.03677321159318028,
+        "primal_infeasibility": 6.835199073407239e-11,
+        "ipopt_statistics": {
+          "iter_count": 9,
+          "iterations": {
+            "alpha_du": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.7539722828036468,
+              1.0,
+              0.9646484682596879,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha_pr": [
+              0.0,
+              0.18028829420318662,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "d_norm": [
+              0.0,
+              7.250966906450706,
+              0.6644767848781264,
+              0.14602073627625758,
+              0.590474118022563,
+              0.2852562941245353,
+              0.11904302928122067,
+              0.01368946437655138,
+              0.007586368081099896,
+              0.00013415111074671139
+            ],
+            "inf_du": [
+              119.99899978181818,
+              90.16379070808064,
+              0.0034778840390571886,
+              0.0007598959558432344,
+              0.6091810181900001,
+              4.769958731326183e-05,
+              0.001744596911521512,
+              3.487538940772153e-07,
+              6.433017692890688e-08,
+              1.590235418797185e-11
+            ],
+            "inf_pr": [
+              0.29155336720279634,
+              0.23898841259444625,
+              0.0014743124782253814,
+              0.00019708559717036833,
+              0.0006433736867305084,
+              0.000182236569032046,
+              5.181258212635237e-05,
+              7.310636429558315e-07,
+              1.7825636222656982e-07,
+              6.835199073407239e-11
+            ],
+            "mu": [
+              0.1,
+              0.1,
+              0.1,
+              0.020000000000000004,
+              0.002828427124746191,
+              0.002828427124746191,
+              0.00015042412372345582,
+              0.00015042412372345582,
+              1.8449144625279508e-06,
+              9.09090909090909e-09
+            ],
+            "obj": [
+              1985.4880416886394,
+              24.14656131342039,
+              1742.2247892353566,
+              239.9514088534254,
+              11.199079330553115,
+              5.252086049027879,
+              0.31178240615349756,
+              0.30773590519301436,
+              0.040084764698815036,
+              0.03677321159318028
+            ],
+            "regularization_size": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "n_call_callback_fun": 0,
+          "n_call_nlp_f": 10,
+          "n_call_nlp_g": 11,
+          "n_call_nlp_grad": 0,
+          "n_call_nlp_grad_f": 11,
+          "n_call_nlp_hess_l": 9,
+          "n_call_nlp_jac_g": 11,
+          "return_status": "Solve_Succeeded",
+          "success": true,
+          "t_proc_callback_fun": 0.0,
+          "t_proc_nlp_f": 6.699999999999999e-05,
+          "t_proc_nlp_g": 0.000746,
+          "t_proc_nlp_grad": 0.0,
+          "t_proc_nlp_grad_f": 0.00010900000000000002,
+          "t_proc_nlp_hess_l": 0.014862000000000002,
+          "t_proc_nlp_jac_g": 0.006608000000000001,
+          "t_wall_callback_fun": 0.0,
+          "t_wall_nlp_f": 6.6832e-05,
+          "t_wall_nlp_g": 0.0007395419999999999,
+          "t_wall_nlp_grad": 0.0,
+          "t_wall_nlp_grad_f": 0.000107207,
+          "t_wall_nlp_hess_l": 0.014872248000000001,
+          "t_wall_nlp_jac_g": 0.006615748,
+          "unified_return_status": "SOLVER_RET_SUCCESS"
+        }
+      },
+      "solver_attempted": true,
+      "plan_id": 1,
+      "release_time": 0.2,
+      "estimated_delay": 0.017,
+      "predicted_completion_time": 0.21700000000000003,
+      "prediction_time": 0.006826791970524937,
+      "gain_time": 0.006350125011522323,
+      "evidence_write_time": 0.0004116670461371541,
+      "preparation_failure": null,
+      "planner_total_time": 0.05509858299046755,
+      "planner_cpu_time": 0.05476999999999954,
+      "preparation": "prepared",
+      "source_state": [
+        2.539462074358215,
+        0.0003301877743001765,
+        0.5907845484529713,
+        -0.02772223368171689,
+        0.511086731241764,
+        -0.11437109136422229
+      ],
+      "predicted_state": [
+        2.536575726482506,
+        0.0005816486352498855,
+        0.5851526646502244,
+        -0.02160158149128328,
+        0.55375039130633,
+        -0.11542683326469225
+      ],
+      "predicted_previous_control": [
+        0.06754482503170306,
+        0.22301419462763575
+      ],
+      "prediction_mode": "legacy",
+      "a1_method": "A",
+      "completion_time": 0.26,
+      "physical_delay": 0.06,
+      "startup": false,
+      "urgent": false,
+      "delay_estimation_error": 0.043,
+      "prediction_architecture": "A",
+      "release_command_pending": true,
+      "pending_application_time": 0.2,
+      "completed": true,
+      "actual_state": [
+        2.5524845742617797,
+        0.0019409228887393808,
+        0.5836434656181441,
+        -0.0063117413434325975,
+        0.662242255684947,
+        -0.11690441769272832
+      ],
+      "prediction_error": [
+        0.015908847779273483,
+        0.0013592742534894952,
+        -0.001509199032080355,
+        0.015289840147850509,
+        0.10849186437861702,
+        -0.001477584428036069
+      ],
+      "active_reserve_at_completion": 0.54,
+      "new_reserve_at_completion": 0.7570000000000001
+    },
+    "packet": {
+      "plan_id": 0,
+      "planner_release_time": 0,
+      "planner_sample_time": 0,
+      "intended_handoff_time": 0,
+      "actual_completion_time": 0.0,
+      "timestamps": "list:9",
+      "states": "list:9",
+      "controls": "list:8",
+      "source_sampled_state": "list:6",
+      "predicted_handoff_state": "list:6",
+      "solver_status": "Solve_Succeeded",
+      "solve_duration": 0.07883120799669996,
+      "total_computation_duration": 0.09794574999250472,
+      "gain_times": "list:80",
+      "gains": "list:80",
+      "curvatures": "list:9",
+      "valid": true,
+      "validation_reason": "solver_and_model_valid",
+      "horizon_end_time": 0.8,
+      "remaining_reserve_at_completion": 0.8
+    },
+    "journal_examples": {
+      "identity": {
+        "case": "dict:5",
+        "point": "dict:9",
+        "native": "dict:5",
+        "parameters": "dict:17",
+        "configuration": "dict:12",
+        "nlp_bounds": "dict:4",
+        "constraint_labels": "list:386"
+      },
+      "runtime_provenance": {
+        "imported_repository_modules": "dict:75",
+        "imported_dependency_origins": "dict:4",
+        "native": "dict:5",
+        "numpy_config": "dict:5",
+        "observed_threads": 1,
+        "threadpools": "list:0",
+        "versions": "dict:7"
+      },
+      "cold_setup": {
+        "wall_s": 6.984845375001896,
+        "cpu_s": 6.835087000000001
+      },
+      "checkpoint": {
+        "physical_time": 0.0,
+        "physical_state": "list:6",
+        "applied_control": "list:2",
+        "active_plan_id": null,
+        "lap_times": "list:0",
+        "pending_preparation": null,
+        "pending_actuator": null,
+        "records": "dict:11",
+        "fixed_handoff_cycles": null
+      },
+      "preparation_started": {
+        "plan_id": 0,
+        "physical_time": 0,
+        "method": "A"
+      },
+      "backend_output": {
+        "plan_id": 0,
+        "answer": "dict:6",
+        "call": "dict:2",
+        "request": "dict:6"
+      },
+      "optimizer_output": {
+        "plan_id": 0,
+        "release_time": 0,
+        "diagnostics": "dict:28",
+        "admitted_decision": "dict:3",
+        "admitted_states_controls_slacks": "list:3"
+      },
+      "a1_preparation": {
+        "plan_id": 0,
+        "release_time": 0,
+        "startup": true,
+        "method": "A",
+        "event": "dict:45",
+        "error": null,
+        "cost": "dict:10",
+        "candidate": "dict:20",
+        "observed_threads": 1
+      },
+      "release_context": {
+        "context": "dict:9",
+        "tracker_previous": "list:2",
+        "first_capture": "dict:2",
+        "second_capture": "dict:2"
+      },
+      "preparation_completion": {
+        "preview_geometry_time": 0.006810749066062272,
+        "reference_generation_time": 0.00034591800067573786,
+        "preview_time": 0.007175042002927512,
+        "warm_start_preparation_time": 3.825000021606684e-05,
+        "parameter_update_time": 1.95419997908175e-05,
+        "solver_adapter_time": 0.03010529198218137,
+        "success": true,
+        "status": "Solve_Succeeded",
+        "warm_start": true,
+        "solve_time": 0.02998658298747614,
+        "iterations": 9,
+        "objective": 0.03677321159318028,
+        "primal_infeasibility": 6.835199073407239e-11,
+        "reference_speed": 2.557281640232163,
+        "vy_ref": 0.0026664653244979747,
+        "r_ref": 0.5866391688872231,
+        "delta_feedforward": 0.06881074924653396,
+        "curvature": 0.09060730222800821,
+        "fallback": false,
+        "max_slack": 9.091528484835579e-11,
+        "slack_sum": 1.6364721428702454e-09,
+        "nonzero_slack": true,
+        "optimizer_output_admission": "dict:13",
+        "objective_components": "dict:8",
+        "postprocessing_time": 0.003959333000238985,
+        "total_compute_time": 0.041320040996652097,
+        "optimizer_stage_success": true,
+        "original_solver_statistics": "dict:7",
+        "solver_attempted": true,
+        "plan_id": 1,
+        "release_time": 0.2,
+        "estimated_delay": 0.017,
+        "predicted_completion_time": 0.21700000000000003,
+        "prediction_time": 0.006826791970524937,
+        "gain_time": 0.006350125011522323,
+        "evidence_write_time": 0.0004116670461371541,
+        "preparation_failure": null,
+        "planner_total_time": 0.05509858299046755,
+        "planner_cpu_time": 0.05476999999999954,
+        "preparation": "prepared",
+        "source_state": "list:6",
+        "predicted_state": "list:6",
+        "predicted_previous_control": "list:2",
+        "prediction_mode": "legacy",
+        "a1_method": "A",
+        "completion_time": 0.26,
+        "physical_delay": 0.06,
+        "startup": false,
+        "urgent": false,
+        "delay_estimation_error": 0.043,
+        "prediction_architecture": "A",
+        "release_command_pending": true,
+        "pending_application_time": 0.2,
+        "completed": true,
+        "actual_state": "list:6",
+        "prediction_error": "list:6",
+        "active_reserve_at_completion": 0.54,
+        "new_reserve_at_completion": 0.7570000000000001
+      },
+      "handoff": {
+        "event": "dict:19",
+        "candidate": "dict:20"
+      },
+      "termination": {
+        "stop_reason": "target_laps",
+        "failure": null,
+        "physical_time": 119.28999999994971,
+        "pending_at_end": false
+      },
+      "worker_exit": {
+        "reason": "runner_returned",
+        "reconciled": true
+      }
+    }
+  },
+  "G2G10-B": {
+    "raw": {
+      "states": "list:911",
+      "controls": "list:456",
+      "plans": "list:47",
+      "packets": "list:47",
+      "triggers": "list:1",
+      "fallbacks": "list:0",
+      "handoffs": "list:46",
+      "releases": "list:46",
+      "misses": "list:0",
+      "reserves": "list:911",
+      "codriver_misses": "list:0",
+      "failure": "A1 rejected handoff: handoff_mismatch",
+      "stop_reason": "model_or_control_validity_failure",
+      "lap_times": "list:0",
+      "end_time": 4.554999999999924,
+      "pending_at_end": false,
+      "initial_state": "list:6",
+      "terminal_state": "dict:2",
+      "startup_packet_accepted": true,
+      "pending_actuator_at_end": null
+    },
+    "state": {
+      "time": 0.0,
+      "vx": 5.26953050918,
+      "vy": 0.0,
+      "r": 1.1130095439223733,
+      "e_psi": -0.09678921322589984,
+      "s_abs": 0.0,
+      "e_y": -0.0815680079953,
+      "delta": 0.09999998848844724,
+      "a_cmd": 0.1514276231462974,
+      "plan_id": 0,
+      "mode": "trajectory",
+      "front_utilization": 0.3058745212636239,
+      "rear_utilization": 0.14498583125512296,
+      "boundary_violation": false
+    },
+    "plan": {
+      "preview_geometry_time": 0.006593956961296499,
+      "reference_generation_time": 0.000283371948171407,
+      "preview_time": 0.006893125013448298,
+      "warm_start_preparation_time": 3.841595025733113e-05,
+      "parameter_update_time": 1.8542050383985043e-05,
+      "solver_adapter_time": 0.03958933299873024,
+      "success": true,
+      "status": "Solve_Succeeded",
+      "warm_start": true,
+      "solve_time": 0.03946083300979808,
+      "iterations": 12,
+      "objective": 19.65961293849395,
+      "primal_infeasibility": 4.115003948701457e-09,
+      "reference_speed": 5.131920457791324,
+      "vy_ref": 0.0,
+      "r_ref": 1.1677651822650974,
+      "delta_feedforward": 0.06815906164829542,
+      "curvature": 0.08975762944291679,
+      "fallback": false,
+      "max_slack": 9.091529343221746e-11,
+      "slack_sum": 1.6364714250256913e-09,
+      "nonzero_slack": true,
+      "optimizer_output_admission": {
+        "contract": "initial-progress-restoration/1",
+        "accepted": true,
+        "restoration_applied": false,
+        "original_shape": [
+          88
+        ],
+        "original_float64_le_hex": "828931aff0041540846bcec5b7c4dabf2a1c280c6c0af93f006a6155ef72863f949f171c5075e33f34311c8e163ac1bf3d0d7908fb0c15405d531f1869cde3bff61723131a0af53fbb343d092826bb3f0c0783b2fe11f23fb15ad21d1707c4bfc90463c5273e1540fe26d1bfb9b0e1bfe9504dbfc867db3ffbc412bd844fc23f76dd935af278fa3f6de6612aa201c3bf1fa6e7606993154086b12fd918b5d3bf162f88f617f341bf09d9ada8ca7bbf3fbaa53cb8037c0140dd6b7025d65cbebf284e42cd33e515405edc9478acf2bcbf7a56338948b0c1bf173cf56b6370b53f5e98af95f1cc0540346368172e08b5bf745d8dc40827164042361de6ce108fbf832a419ee96ab8bf23c4c87fbb5fa93fec9ed55bc72f0a408dc3dc15c33baabf92c8186b62571640169f0995b7af913fef2a8ada25f8b0bffcc82c8b91119c3f8f034858c7a00e40258e6beb4a3c9ebf1f5d0bb45f7616407accb9faf1e1a03fbc98d794d7dfb9bffd5ce51b8da48b3f38f8c5dc958d1140a4adae7b15a88fbfc9f0bbcc538616401fdb8227981cac3f20c4e55e53bac4bf4dd7dfa0bac1703f2bd3514268cd1340d17c98fb677478bf43fbf9e202acb23ffa9d3953a0d3ea3fe18fccd9a0497c3fff85877cc746ef3f5423206b1a1374bf5da73701cb41ed3ffb11418f5c8681bf43e09a239e0ee93f8e9e9dbec24b71bfb97a8dbd395ce43fe55e9ecb8db669bf2de3eb5f703cde3fa034cca40ae178bf5bce206e6e82d33f000d8d4accec83bfb1018d198cb6c43f0015d3f997fdd83d0012d5ea8ffdd83d0024955398fdd83d00b792a78efdd83d00ac893398fdd83d0027b7228ffdd83d0063f4b397fdd83d00cbc2bd90fdd83d003daf0597fdd83d00d64d5d92fdd83d0041c35e96fdd83d0086168593fdd83d00cc37dd95fdd83d0014f53b94fdd83d0035128395fdd83d00d926a994fdd83d0091364395fdd83d00741def94fdd83d",
+        "original_decision": [
+          5.2548243879304,
+          -0.4182567054464743,
+          1.565044448363333,
+          0.010961408417803575,
+          0.6080704258611029,
+          -0.13458520831080423,
+          5.262676365269098,
+          -0.6188245268955189,
+          1.3149662730734213,
+          0.10605097032130832,
+          1.1293932889097418,
+          -0.15646637874734418,
+          5.310698589485761,
+          -0.5528229471612744,
+          0.42820948297345623,
+          0.14305171234222044,
+          1.6545280016124173,
+          -0.14848734921888554,
+          5.3939566747081065,
+          -0.3079282875976549,
+          -0.0005477778441344862,
+          0.12298266046659391,
+          2.185553969717799,
+          -0.11860407270471236,
+          5.473830420658068,
+          -0.11307790702709172,
+          -0.13819224070782693,
+          0.08374616037075132,
+          2.7250701612675092,
+          -0.08215606757620436,
+          5.538119383934248,
+          -0.015168777844929985,
+          -0.09538135636936755,
+          0.049558505390799,
+          3.273329465347947,
+          -0.051237198275322894,
+          5.585336373698867,
+          0.017271870109111985,
+          -0.0662864359420998,
+          0.02741076862293655,
+          3.8285052201249026,
+          -0.029526873225121392,
+          5.615599454110707,
+          0.032973825317548625,
+          -0.10107180961458345,
+          0.01349745026952442,
+          4.388266992171388,
+          -0.015457313382134803,
+          5.631179045649511,
+          0.054905657599581874,
+          -0.16193620809238585,
+          0.0040910043880922455,
+          4.950593029255098,
+          -0.005970388586802503,
+          0.07293718377512186,
+          0.8383332849015794,
+          0.00690615494093902,
+          0.9773900444235436,
+          -0.004901030728441242,
+          0.9142813705231948,
+          -0.008557055589457177,
+          0.7830343909654477,
+          -0.004222641678871887,
+          0.6362580015373488,
+          -0.0031388062897795715,
+          0.47243890158965735,
+          -0.006073991372216231,
+          0.3048358989210322,
+          -0.009729000115504594,
+          0.16182090041730882,
+          9.091527396904476e-11,
+          9.091482662891253e-11,
+          9.091529343221746e-11,
+          9.091475653324692e-11,
+          9.091528648360914e-11,
+          9.091478323548413e-11,
+          9.091525881842452e-11,
+          9.09148723667627e-11,
+          9.091522102961791e-11,
+          9.091496247331699e-11,
+          9.091518483421924e-11,
+          9.09150266112341e-11,
+          9.091515674367849e-11,
+          9.091506626470433e-11,
+          9.091513719619955e-11,
+          9.091508994246812e-11,
+          9.091512334920933e-11,
+          9.091510511334106e-11
+        ],
+        "raw_feasibility": {
+          "objective": 19.65961293849395,
+          "constraint_violation": 4.115003948701457e-09,
+          "variable_violation": 0.0,
+          "initial_equality_violation": 0.0,
+          "initial_progress_equality_violation": 0.0,
+          "passed": true
+        },
+        "original_initial_progress": 0.6080704258611029,
+        "known_initial_progress": 0.6080704258611029,
+        "progress_discrepancy_m": 0.0,
+        "restored_feasibility": {
+          "objective": 19.65961293849395,
+          "constraint_violation": 4.115003948701457e-09,
+          "variable_violation": 0.0,
+          "initial_equality_violation": 0.0,
+          "initial_progress_equality_violation": 0.0,
+          "passed": true
+        },
+        "reason": "accepted",
+        "downstream_domain_passed": true
+      },
+      "objective_components": {
+        "state_tracking": 15.07758950810772,
+        "input_reference": 3.9289297223203516,
+        "input_increment": 0.020436480003773183,
+        "terminal_tracking": 0.6326408633478366,
+        "slack_linear": 1.6364714250256915e-05,
+        "slack_quadratic": 1.4877992916305156e-14,
+        "progress_reward": 0.0,
+        "total": 19.65961293849395
+      },
+      "postprocessing_time": 0.00414945901138708,
+      "total_compute_time": 0.050710916984826326,
+      "optimizer_stage_success": true,
+      "original_solver_statistics": {
+        "solve_time": 0.03946083300979808,
+        "success": true,
+        "status": "Solve_Succeeded",
+        "iterations": 12,
+        "objective": 19.65961293849395,
+        "primal_infeasibility": 4.115003948701457e-09,
+        "ipopt_statistics": {
+          "iter_count": 12,
+          "iterations": {
+            "alpha_du": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.6221080979976624,
+              0.4841051538768048,
+              0.8618491498736152,
+              0.9449441910694246,
+              0.8838773453879277,
+              1.0,
+              0.9834557659964742,
+              1.0,
+              1.0
+            ],
+            "alpha_pr": [
+              0.0,
+              0.06348608488323017,
+              0.23384343131268287,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "d_norm": [
+              0.0,
+              41.55333009330576,
+              1.4586261041192794,
+              1.284108876736804,
+              0.5842194631884149,
+              2.0751088895939023,
+              2.0294256943221023,
+              0.5837934742160221,
+              0.7318979107001333,
+              0.22768256183322058,
+              0.10859440062484856,
+              0.01227095182946048,
+              0.0011309057653219362
+            ],
+            "inf_du": [
+              119.99899978181818,
+              103.01139480505417,
+              42.448764103986186,
+              0.06077603690248945,
+              1.1543711803713137,
+              0.6455019065018206,
+              0.08932433379088422,
+              0.004912274179446285,
+              0.00628791241466331,
+              0.0001880958742357723,
+              8.250359234523752e-05,
+              5.531961127552717e-07,
+              4.331757781263387e-09
+            ],
+            "inf_pr": [
+              0.5551682573836274,
+              0.5199254034546041,
+              0.3983442372276378,
+              0.03225490009978704,
+              0.00905515794850733,
+              0.026321975857680383,
+              0.010546610716564708,
+              0.0011658752537725414,
+              0.0012112208623786258,
+              0.00024702320838976277,
+              4.766714150772344e-05,
+              4.800137489713308e-07,
+              4.115003948701457e-09
+            ],
+            "mu": [
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.002828427124746191,
+              0.002828427124746191,
+              0.002828427124746191,
+              0.002828427124746191,
+              0.00015042412372345582,
+              0.00015042412372345582,
+              1.8449144625279508e-06,
+              1.8449144625279508e-06,
+              9.09090909090909e-09
+            ],
+            "obj": [
+              2002.0613278522792,
+              1327.2485284399122,
+              96.87597981745617,
+              452.74822583793014,
+              132.74655852235657,
+              73.35441823127869,
+              42.862426755720136,
+              32.50806054294353,
+              20.998825829622554,
+              20.070931237462556,
+              19.66231225193906,
+              19.662901515735896,
+              19.65961293849395
+            ],
+            "regularization_size": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "n_call_callback_fun": 0,
+          "n_call_nlp_f": 13,
+          "n_call_nlp_g": 14,
+          "n_call_nlp_grad": 0,
+          "n_call_nlp_grad_f": 14,
+          "n_call_nlp_hess_l": 12,
+          "n_call_nlp_jac_g": 14,
+          "return_status": "Solve_Succeeded",
+          "success": true,
+          "t_proc_callback_fun": 0.0,
+          "t_proc_nlp_f": 8.999999999999997e-05,
+          "t_proc_nlp_g": 0.000994,
+          "t_proc_nlp_grad": 0.0,
+          "t_proc_nlp_grad_f": 0.000132,
+          "t_proc_nlp_hess_l": 0.020435000000000002,
+          "t_proc_nlp_jac_g": 0.008735999999999999,
+          "t_wall_callback_fun": 0.0,
+          "t_wall_nlp_f": 9.0124e-05,
+          "t_wall_nlp_g": 0.0009907089999999998,
+          "t_wall_nlp_grad": 0.0,
+          "t_wall_nlp_grad_f": 0.0001355,
+          "t_wall_nlp_hess_l": 0.020449876,
+          "t_wall_nlp_jac_g": 0.008756583,
+          "unified_return_status": "SOLVER_RET_SUCCESS"
+        }
+      },
+      "solver_attempted": true,
+      "plan_id": 1,
+      "release_time": 0.1,
+      "estimated_delay": 0.017,
+      "predicted_completion_time": 0.117,
+      "prediction_time": 0.00522929202998057,
+      "gain_time": 0.00669920799555257,
+      "evidence_write_time": 0.0004080830258317292,
+      "preparation_failure": null,
+      "planner_total_time": 0.0632412499981001,
+      "planner_cpu_time": 0.06319099999999978,
+      "preparation": "prepared",
+      "source_state": [
+        5.25532731568989,
+        -0.38151742553574775,
+        1.5768921694502542,
+        -0.0038733393897034674,
+        0.5198201631690076,
+        -0.12950420697186266
+      ],
+      "predicted_state": [
+        5.2548243879304,
+        -0.4182567054464743,
+        1.565044448363333,
+        0.010961408417803575,
+        0.6080704258611029,
+        -0.13458520831080423
+      ],
+      "predicted_previous_control": [
+        0.08600412296495669,
+        0.698190713322372
+      ],
+      "prediction_mode": "legacy",
+      "a1_method": "B",
+      "completion_time": 0.135,
+      "physical_delay": 0.035,
+      "startup": false,
+      "urgent": false,
+      "delay_estimation_error": 0.018000000000000002,
+      "prediction_architecture": "A",
+      "release_command_pending": true,
+      "pending_application_time": 0.10500000000000001,
+      "completed": true,
+      "actual_state": [
+        5.253277566404017,
+        -0.49037656173928745,
+        1.5158101640143977,
+        0.03409819344304044,
+        0.7016889523245282,
+        -0.1420409225220699
+      ],
+      "prediction_error": [
+        -0.0015468215263831908,
+        -0.07211985629281314,
+        -0.04923428434893529,
+        0.02313678502523686,
+        0.09361852646342528,
+        -0.007455714211265674
+      ],
+      "active_reserve_at_completion": 0.665,
+      "new_reserve_at_completion": 0.782
+    },
+    "packet": {
+      "plan_id": 0,
+      "planner_release_time": 0,
+      "planner_sample_time": 0,
+      "intended_handoff_time": 0,
+      "actual_completion_time": 0.0,
+      "timestamps": "list:9",
+      "states": "list:9",
+      "controls": "list:8",
+      "source_sampled_state": "list:6",
+      "predicted_handoff_state": "list:6",
+      "solver_status": "Solve_Succeeded",
+      "solve_duration": 0.07497433398384601,
+      "total_computation_duration": 0.09343862504465505,
+      "gain_times": "list:80",
+      "gains": "list:80",
+      "curvatures": "list:9",
+      "valid": true,
+      "validation_reason": "solver_and_model_valid",
+      "horizon_end_time": 0.8,
+      "remaining_reserve_at_completion": 0.8
+    },
+    "journal_examples": {
+      "identity": {
+        "case": "dict:5",
+        "point": "dict:9",
+        "native": "dict:5",
+        "parameters": "dict:17",
+        "configuration": "dict:12",
+        "nlp_bounds": "dict:4",
+        "constraint_labels": "list:386"
+      },
+      "runtime_provenance": {
+        "imported_repository_modules": "dict:76",
+        "imported_dependency_origins": "dict:4",
+        "native": "dict:5",
+        "numpy_config": "dict:5",
+        "observed_threads": 1,
+        "threadpools": "list:0",
+        "versions": "dict:7"
+      },
+      "cold_setup": {
+        "wall_s": 6.906594500003848,
+        "cpu_s": 6.893879
+      },
+      "checkpoint": {
+        "physical_time": 0.0,
+        "physical_state": "list:6",
+        "applied_control": "list:2",
+        "active_plan_id": null,
+        "lap_times": "list:0",
+        "pending_preparation": null,
+        "pending_actuator": null,
+        "records": "dict:11",
+        "fixed_handoff_cycles": null
+      },
+      "preparation_started": {
+        "plan_id": 0,
+        "physical_time": 0,
+        "method": "B"
+      },
+      "backend_output": {
+        "plan_id": 0,
+        "answer": "dict:6",
+        "call": "dict:2",
+        "request": "dict:6"
+      },
+      "optimizer_output": {
+        "plan_id": 0,
+        "release_time": 0,
+        "diagnostics": "dict:28",
+        "admitted_decision": "dict:3",
+        "admitted_states_controls_slacks": "list:3"
+      },
+      "a1_preparation": {
+        "plan_id": 0,
+        "release_time": 0,
+        "startup": true,
+        "method": "B",
+        "event": "dict:45",
+        "error": null,
+        "cost": "dict:10",
+        "candidate": "dict:20",
+        "observed_threads": 1
+      },
+      "release_context": {
+        "context": "dict:9",
+        "tracker_previous": "list:2",
+        "first_capture": "dict:2",
+        "second_capture": "dict:2"
+      },
+      "preparation_completion": {
+        "preview_geometry_time": 0.006593956961296499,
+        "reference_generation_time": 0.000283371948171407,
+        "preview_time": 0.006893125013448298,
+        "warm_start_preparation_time": 3.841595025733113e-05,
+        "parameter_update_time": 1.8542050383985043e-05,
+        "solver_adapter_time": 0.03958933299873024,
+        "success": true,
+        "status": "Solve_Succeeded",
+        "warm_start": true,
+        "solve_time": 0.03946083300979808,
+        "iterations": 12,
+        "objective": 19.65961293849395,
+        "primal_infeasibility": 4.115003948701457e-09,
+        "reference_speed": 5.131920457791324,
+        "vy_ref": 0.0,
+        "r_ref": 1.1677651822650974,
+        "delta_feedforward": 0.06815906164829542,
+        "curvature": 0.08975762944291679,
+        "fallback": false,
+        "max_slack": 9.091529343221746e-11,
+        "slack_sum": 1.6364714250256913e-09,
+        "nonzero_slack": true,
+        "optimizer_output_admission": "dict:13",
+        "objective_components": "dict:8",
+        "postprocessing_time": 0.00414945901138708,
+        "total_compute_time": 0.050710916984826326,
+        "optimizer_stage_success": true,
+        "original_solver_statistics": "dict:7",
+        "solver_attempted": true,
+        "plan_id": 1,
+        "release_time": 0.1,
+        "estimated_delay": 0.017,
+        "predicted_completion_time": 0.117,
+        "prediction_time": 0.00522929202998057,
+        "gain_time": 0.00669920799555257,
+        "evidence_write_time": 0.0004080830258317292,
+        "preparation_failure": null,
+        "planner_total_time": 0.0632412499981001,
+        "planner_cpu_time": 0.06319099999999978,
+        "preparation": "prepared",
+        "source_state": "list:6",
+        "predicted_state": "list:6",
+        "predicted_previous_control": "list:2",
+        "prediction_mode": "legacy",
+        "a1_method": "B",
+        "completion_time": 0.135,
+        "physical_delay": 0.035,
+        "startup": false,
+        "urgent": false,
+        "delay_estimation_error": 0.018000000000000002,
+        "prediction_architecture": "A",
+        "release_command_pending": true,
+        "pending_application_time": 0.10500000000000001,
+        "completed": true,
+        "actual_state": "list:6",
+        "prediction_error": "list:6",
+        "active_reserve_at_completion": 0.665,
+        "new_reserve_at_completion": 0.782
+      },
+      "handoff": {
+        "event": "dict:19",
+        "candidate": "dict:20"
+      },
+      "termination": {
+        "stop_reason": "model_or_control_validity_failure",
+        "failure": "A1 rejected handoff: handoff_mismatch",
+        "physical_time": 4.554999999999924,
+        "pending_at_end": false
+      },
+      "worker_exit": {
+        "reason": "runner_returned",
+        "reconciled": true
+      }
+    }
+  },
+  "report": {
+    "classification": "RETAINED_PENDING_INDEPENDENT_REVIEW",
+    "native": "dict:5",
+    "cases": "dict:6",
+    "paired_forecasts": 9249,
+    "paired_summaries": "dict:6",
+    "decisions": "dict:2",
+    "global_decision": "dict:2",
+    "interpretation": "Complete predictor strategies, including different pending-input estimates; descriptive host cost against instrumented A, not production savings, Pi or WCET."
+  },
+  "case_report": {
+    "windows": "dict:3",
+    "prediction": "dict:9",
+    "lap_times": "list:2",
+    "pass_gate": true,
+    "checks": "dict:8",
+    "stop_reason": "target_laps",
+    "scientific_startup_stop": false,
+    "failure": null,
+    "attempts": 597,
+    "failed_attempts": 0,
+    "partial": false,
+    "original_scientific_pass_gate": true,
+    "supervisor_exit": "dict:2",
+    "durable_evidence_boundary": "dict:5",
+    "native_cold_setup": "list:1",
+    "paired_cold_setup": "dict:4",
+    "optimizer_quality_and_stage_constraints": "dict:10",
+    "paired_populations": "dict:3",
+    "export_analysis_budget": "dict:3",
+    "timing_boundaries": "Complete preparation excludes explicitly measured evidence copying/serialization. Native stage fields retain in-span recording; backend_call reports the exclusive backend call. Postmeasurement recording and raw/reconcile/summary export are separate. Experimental A is not production timing.",
+    "physical": "dict:5",
+    "observed_threads": "list:1",
+    "native": "dict:5",
+    "known_scientific_failure": false,
+    "whole_worker_evidence_clocks": "dict:2",
+    "constraint_activity": "dict:3"
+  },
+  "paired_row": {
+    "plan_id": 1,
+    "release_time": 0.2,
+    "target": 0.21700000000000003,
+    "estimated_delay": 0.017,
+    "method": "A",
+    "forecast_success": true,
+    "error": null,
+    "eligible": true,
+    "release_phase": "first",
+    "lap": 1,
+    "spatial_bin": 0,
+    "sector": "long_straight",
+    "target_kind": "interior",
+    "wall_s": 0.007048999948892742,
+    "cpu_s": 0.007049000000000305,
+    "forecast_state": [
+      2.536575726482506,
+      0.0005816486352498855,
+      0.5851526646502244,
+      -0.02160158149128328,
+      0.55375039130633,
+      -0.11542683326469225
+    ],
+    "forecast_input": [
+      0.06754482503170306,
+      0.22301419462763575
+    ],
+    "kind": "recorded_interpolation",
+    "bracket_s": 0.0050000000000000044,
+    "contaminated": false,
+    "vx": -0.0065690371865305686,
+    "vy": -1.8779763323340643e-05,
+    "r": 0.002204629295709304,
+    "e_psi": 4.8465356333515786e-05,
+    "s_abs": -7.94693992141049e-05,
+    "e_y": 7.069766857770166e-07,
+    "delta": -0.0005185483228476034,
+    "a_cmd": 0.00661542989954178,
+    "actual_state": [
+      2.5431447636690367,
+      0.0006004283985732261,
+      0.5829480353545151,
+      -0.02165004684761688,
+      0.5538298607055441,
+      -0.11542754024137802
+    ],
+    "actual_input": [
+      0.06806337335455066,
+      0.21639876472809397
+    ],
+    "actual_readiness_offset_s": 0.04299999999999998,
+    "actual_acceptance_offset_s": 0.04299999999999998,
+    "A_exact_identity": true
+  },
+  "hash_audit": {
+    "docs/computation/a1/PROTOCOL.md": true,
+    "docs/computation/a1/execution_proposal.json": true,
+    "docs/computation/a1/source_identity.json": true,
+    "experiments/a1/predictors.py": true,
+    "docs/physics_refinement_v2/acceptance_20261207/primary_acceptance.json": true,
+    "docs/computation/a1/campaign_20261208/PRIMARY_AUTHORIZATION.txt": true,
+    "experiments/__init__.py": true,
+    "experiments/a1/__init__.py": true,
+    "experiments/a1/campaign.py": true,
+    "experiments/a1/runtime.py": true,
+    "experiments/a1/analysis.py": true,
+    "experiments/a1/metrics.py": true,
+    "experiments/a1/supervision.py": true
+  },
+  "frozen_bindings": {
+    "count": 467,
+    "mismatches": []
+  },
+  "artifact_mismatches": [],
+  "archive_members": {
+    "CE5-A_evidence.tar.gz": [
+      {
+        "name": "CE5-A",
+        "size": 0
+      },
+      {
+        "name": "CE5-A/evidence_reconciliation.json",
+        "size": 288
+      },
+      {
+        "name": "CE5-A/evidence_status.json",
+        "size": 316
+      },
+      {
+        "name": "CE5-A/execution.jsonl",
+        "size": 120053879
+      },
+      {
+        "name": "CE5-A/export_boundary.json",
+        "size": 73
+      },
+      {
+        "name": "CE5-A/raw.json",
+        "size": 50702098
+      },
+      {
+        "name": "CE5-A/summary.json",
+        "size": 1090
+      }
+    ],
+    "CE5-B_evidence.tar.gz": [
+      {
+        "name": "CE5-B",
+        "size": 0
+      },
+      {
+        "name": "CE5-B/evidence_reconciliation.json",
+        "size": 288
+      },
+      {
+        "name": "CE5-B/evidence_status.json",
+        "size": 316
+      },
+      {
+        "name": "CE5-B/execution.jsonl",
+        "size": 120036083
+      },
+      {
+        "name": "CE5-B/export_boundary.json",
+        "size": 73
+      },
+      {
+        "name": "CE5-B/raw.json",
+        "size": 50677042
+      },
+      {
+        "name": "CE5-B/summary.json",
+        "size": 1088
+      }
+    ],
+    "CE5-C_evidence.tar.gz": [
+      {
+        "name": "CE5-C",
+        "size": 0
+      },
+      {
+        "name": "CE5-C/evidence_reconciliation.json",
+        "size": 288
+      },
+      {
+        "name": "CE5-C/evidence_status.json",
+        "size": 316
+      },
+      {
+        "name": "CE5-C/execution.jsonl",
+        "size": 120048970
+      },
+      {
+        "name": "CE5-C/export_boundary.json",
+        "size": 73
+      },
+      {
+        "name": "CE5-C/raw.json",
+        "size": 50696776
+      },
+      {
+        "name": "CE5-C/summary.json",
+        "size": 1088
+      }
+    ],
+    "G2G10-A_evidence.tar.gz": [
+      {
+        "name": "G2G10-A",
+        "size": 0
+      },
+      {
+        "name": "G2G10-A/evidence_reconciliation.json",
+        "size": 287
+      },
+      {
+        "name": "G2G10-A/evidence_status.json",
+        "size": 304
+      },
+      {
+        "name": "G2G10-A/execution.jsonl",
+        "size": 111783132
+      },
+      {
+        "name": "G2G10-A/export_boundary.json",
+        "size": 73
+      },
+      {
+        "name": "G2G10-A/raw.json",
+        "size": 36648349
+      },
+      {
+        "name": "G2G10-A/summary.json",
+        "size": 1079
+      }
+    ],
+    "G2G10-B_evidence.tar.gz": [
+      {
+        "name": "G2G10-B",
+        "size": 0
+      },
+      {
+        "name": "G2G10-B/evidence_reconciliation.json",
+        "size": 278
+      },
+      {
+        "name": "G2G10-B/evidence_status.json",
+        "size": 315
+      },
+      {
+        "name": "G2G10-B/execution.jsonl",
+        "size": 8472826
+      },
+      {
+        "name": "G2G10-B/export_boundary.json",
+        "size": 72
+      },
+      {
+        "name": "G2G10-B/raw.json",
+        "size": 2747161
+      },
+      {
+        "name": "G2G10-B/summary.json",
+        "size": 1158
+      }
+    ],
+    "G2G10-C_evidence.tar.gz": [
+      {
+        "name": "G2G10-C",
+        "size": 0
+      },
+      {
+        "name": "G2G10-C/evidence_reconciliation.json",
+        "size": 287
+      },
+      {
+        "name": "G2G10-C/evidence_status.json",
+        "size": 305
+      },
+      {
+        "name": "G2G10-C/execution.jsonl",
+        "size": 112263515
+      },
+      {
+        "name": "G2G10-C/export_boundary.json",
+        "size": 73
+      },
+      {
+        "name": "G2G10-C/raw.json",
+        "size": 36766266
+      },
+      {
+        "name": "G2G10-C/summary.json",
+        "size": 1077
+      }
+    ],
+    "analysis_exports.tar.gz": [
+      {
+        "name": "analysis/CE5-A_all_prepared_future_errors.csv",
+        "size": 1073089
+      },
+      {
+        "name": "analysis/CE5-A_derived_physical.csv",
+        "size": 20964370
+      },
+      {
+        "name": "analysis/CE5-A_metrics.json",
+        "size": 1266186
+      },
+      {
+        "name": "analysis/CE5-A_original_future_errors.csv",
+        "size": 1024898
+      },
+      {
+        "name": "analysis/CE5-B_all_prepared_future_errors.csv",
+        "size": 1066462
+      },
+      {
+        "name": "analysis/CE5-B_derived_physical.csv",
+        "size": 20920994
+      },
+      {
+        "name": "analysis/CE5-B_metrics.json",
+        "size": 1265587
+      },
+      {
+        "name": "analysis/CE5-B_original_future_errors.csv",
+        "size": 1018271
+      },
+      {
+        "name": "analysis/CE5-C_all_prepared_future_errors.csv",
+        "size": 1071461
+      },
+      {
+        "name": "analysis/CE5-C_derived_physical.csv",
+        "size": 20958935
+      },
+      {
+        "name": "analysis/CE5-C_metrics.json",
+        "size": 1265938
+      },
+      {
+        "name": "analysis/CE5-C_original_future_errors.csv",
+        "size": 1023270
+      },
+      {
+        "name": "analysis/G2G10-A_all_prepared_future_errors.csv",
+        "size": 1076439
+      },
+      {
+        "name": "analysis/G2G10-A_derived_physical.csv",
+        "size": 10719491
+      },
+      {
+        "name": "analysis/G2G10-A_metrics.json",
+        "size": 1309504
+      },
+      {
+        "name": "analysis/G2G10-A_original_future_errors.csv",
+        "size": 1026205
+      },
+      {
+        "name": "analysis/G2G10-B_all_prepared_future_errors.csv",
+        "size": 73397
+      },
+      {
+        "name": "analysis/G2G10-B_derived_physical.csv",
+        "size": 786105
+      },
+      {
+        "name": "analysis/G2G10-B_metrics.json",
+        "size": 262090
+      },
+      {
+        "name": "analysis/G2G10-B_original_future_errors.csv",
+        "size": 69773
+      },
+      {
+        "name": "analysis/G2G10-C_all_prepared_future_errors.csv",
+        "size": 1077902
+      },
+      {
+        "name": "analysis/G2G10-C_derived_physical.csv",
+        "size": 10713614
+      },
+      {
+        "name": "analysis/G2G10-C_metrics.json",
+        "size": 1314084
+      },
+      {
+        "name": "analysis/G2G10-C_original_future_errors.csv",
+        "size": 1027249
+      },
+      {
+        "name": "analysis/REPORT.md",
+        "size": 631
+      },
+      {
+        "name": "analysis/analysis.json",
+        "size": 7605773
+      },
+      {
+        "name": "analysis/archives.json",
+        "size": 836
+      },
+      {
+        "name": "analysis/compute.png",
+        "size": 67901
+      },
+      {
+        "name": "analysis/paired.jsonl",
+        "size": 11147898
+      },
+      {
+        "name": "analysis/runtime_provenance.json",
+        "size": 20062
+      },
+      {
+        "name": "analysis/six_channel_handoff.png",
+        "size": 86120
+      },
+      {
+        "name": "analysis/tracking_prediction.png",
+        "size": 324021
+      }
+    ],
+    "execution_support.tar.gz": [
+      {
+        "name": "CE5-A.claim.json",
+        "size": 91
+      },
+      {
+        "name": "CE5-A.export_budget.json",
+        "size": 200
+      },
+      {
+        "name": "CE5-A.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "CE5-A.supervisor.json",
+        "size": 83002
+      },
+      {
+        "name": "CE5-A.worker.log",
+        "size": 0
+      },
+      {
+        "name": "CE5-B.claim.json",
+        "size": 91
+      },
+      {
+        "name": "CE5-B.export_budget.json",
+        "size": 198
+      },
+      {
+        "name": "CE5-B.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "CE5-B.supervisor.json",
+        "size": 81722
+      },
+      {
+        "name": "CE5-B.worker.log",
+        "size": 0
+      },
+      {
+        "name": "CE5-C.claim.json",
+        "size": 91
+      },
+      {
+        "name": "CE5-C.export_budget.json",
+        "size": 198
+      },
+      {
+        "name": "CE5-C.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "CE5-C.supervisor.json",
+        "size": 80772
+      },
+      {
+        "name": "CE5-C.worker.log",
+        "size": 0
+      },
+      {
+        "name": "G2G10-A.claim.json",
+        "size": 93
+      },
+      {
+        "name": "G2G10-A.export_budget.json",
+        "size": 199
+      },
+      {
+        "name": "G2G10-A.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "G2G10-A.supervisor.json",
+        "size": 53483
+      },
+      {
+        "name": "G2G10-A.worker.log",
+        "size": 0
+      },
+      {
+        "name": "G2G10-B.claim.json",
+        "size": 93
+      },
+      {
+        "name": "G2G10-B.export_budget.json",
+        "size": 199
+      },
+      {
+        "name": "G2G10-B.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "G2G10-B.supervisor.json",
+        "size": 7271
+      },
+      {
+        "name": "G2G10-B.worker.log",
+        "size": 0
+      },
+      {
+        "name": "G2G10-C.claim.json",
+        "size": 93
+      },
+      {
+        "name": "G2G10-C.export_budget.json",
+        "size": 200
+      },
+      {
+        "name": "G2G10-C.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "G2G10-C.supervisor.json",
+        "size": 52941
+      },
+      {
+        "name": "G2G10-C.worker.log",
+        "size": 0
+      },
+      {
+        "name": "analysis.claim.json",
+        "size": 72
+      },
+      {
+        "name": "analysis.preflight.json",
+        "size": 14920
+      },
+      {
+        "name": "analysis.supervisor.json",
+        "size": 140330
+      },
+      {
+        "name": "analysis.worker.log",
+        "size": 63
+      },
+      {
+        "name": "campaign_exit.json",
+        "size": 155098
+      },
+      {
+        "name": "identity.json",
+        "size": 17576
+      },
+      {
+        "name": "progress.json",
+        "size": 574
+      },
+      {
+        "name": "retained_cache.json",
+        "size": 276305
+      },
+      {
+        "name": "campaign_dispatch_20261208.log",
+        "size": 535
+      }
+    ]
+  },
+  "elapsed_s": 3.2644658330245875
+}

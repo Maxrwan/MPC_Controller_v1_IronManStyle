@@ -1301,3 +1301,14 @@ boundary lets the supervisor charge the entire post-run export/reconciliation
 window to the shared allocation. Bounded startup/timeout outcomes retain partial
 evidence and point-specific continuation; shared integrity failures halt.
 See [correction record](computation/a1/campaign_20261208/CORRECTIONS.md).
+
+## 2026-12-09 — A1 retained negative adoption evidence
+
+Independent numerical Engineering Review and focused formal Verification cover
+the six consumed cases and single paired pass without new experiments. Neither
+lightweight predictor qualifies under the original two-point criteria. Retain
+G2G10-B's continuity stop and C's point-specific compute savings with its quality
+and event regressions; select no production predictor. Accepted mathematics,
+operational defaults and independent integration work remain unchanged. Status is
+VERIFIED_AWAITING_ACCEPTANCE, with Primary acceptance still required. See the
+[Verification report](computation/a1/campaign_20261208/verification/REPORT.md).
