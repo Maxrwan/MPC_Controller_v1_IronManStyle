@@ -15,6 +15,8 @@ def launch(args, manifest, authorization):
     from experiments.a1.supervision import supervise
 
     limits = manifest["proposed_future_resource_limits"]
+    if authorization.get("mode") != args.mode:
+        raise PermissionError("Future authorization must identify this single target mode")
     if authorization.get("resource_limits") != limits:
         raise PermissionError(
             "Future resource disposition must approve the prepared limits explicitly"

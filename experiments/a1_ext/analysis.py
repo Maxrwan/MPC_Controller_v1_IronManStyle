@@ -20,7 +20,7 @@ def rms(values):
     return float(np.sqrt(np.mean(np.square(values)))) if values else None
 
 
-def summarize(folder):
+def summarize(folder, reference_context=None):
     summary = (
         json.loads((folder / "summary.json").read_text())
         if (folder / "summary.json").exists()
@@ -34,7 +34,10 @@ def summarize(folder):
     applied = []
     tracking = []
     if raw is not None:
-        p, _, _, _, reference, _ = inputs("G2G10")
+        if reference_context is None:
+            p, _, _, _, reference, _ = inputs("G2G10")
+        else:
+            p, reference = reference_context
         for row in raw["states"]:
             x = np.array([row[n] for n in STATE_NAMES])
             ref, _ = reference_state(reference, p, x[4])
@@ -227,12 +230,14 @@ def assess(base, candidate):
 
 def analyze(folder):
     p = plan()
+    parameters, _, _, _, reference, _ = inputs("G2G10")
+    context = (parameters, reference)
     rows = {}
     for segment in p["initial_segments"] + [p["heldout_segment"]]:
         for variant in p["variants"]:
             path = folder / (segment + "-" + variant)
             if path.exists():
-                rows[segment + "-" + variant] = summarize(path)
+                rows[segment + "-" + variant] = summarize(path, context)
 
     def initial(v):
         return [rows[s + "-" + v] for s in p["initial_segments"] if s + "-" + v in rows]

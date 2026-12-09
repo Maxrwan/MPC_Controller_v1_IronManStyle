@@ -347,3 +347,42 @@ def test_complete_benchmark_keeps_joint_samples_and_failed_attempts(tmp_path, mo
     assert trace[0]["records"][0]["complete_latency_s"] == 0.1
     assert trace[1]["records"][0]["success"] is False
     assert not trace[0]["replay_eligible"]
+
+
+def test_analysis_uses_one_unchanged_reference_for_all_case_populations(tmp_path, monkeypatch):
+    from experiments.a1_ext import analysis
+
+    reference = object()
+    parameters = object()
+    calls = []
+    seen = []
+
+    def inputs(point):
+        calls.append(point)
+        return parameters, None, None, None, reference, None
+
+    def summarize(folder, context):
+        seen.append(context)
+        return dict(
+            disposition=dict(pass_gate=False), metrics={}, diagnostic_coverage_complete=False
+        )
+
+    for segment in ("G2G10_straight", "G2G10_braking"):
+        for variant in "ABCEFG":
+            (tmp_path / (segment + "-" + variant)).mkdir()
+    monkeypatch.setattr(analysis, "inputs", inputs)
+    monkeypatch.setattr(analysis, "summarize", summarize)
+    result = analysis.analyze(tmp_path)
+    assert calls == ["G2G10"] and seen == [(parameters, reference)] * 12
+    assert result["pi_configurations"] == ["A", "B", "C"]
+
+
+def test_future_pi_dispatch_requires_the_authorized_mode(monkeypatch):
+    from types import SimpleNamespace
+
+    from experiments.a1_ext.target import launch
+
+    with pytest.raises(PermissionError, match="single target mode"):
+        launch(
+            SimpleNamespace(mode="all"), {"proposed_future_resource_limits": {}}, dict(mode="solve")
+        )
