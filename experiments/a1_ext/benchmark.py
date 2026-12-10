@@ -197,6 +197,7 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
     """
     records = []
     pipelines = {}
+    invocation_counts = {}
     initialization = {}
     jit_unavailable = None
     for s in snapshots:
@@ -231,6 +232,7 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     wall_s=perf_counter() - start,
                     jit=getattr(pipelines[key], "initialization", None),
                 )
+                invocation_counts[key] = 0
             pipeline = pipelines[key]
             setup = initialization[str(key)]["wall_s"]
             pipeline.evidence = evidence
@@ -286,10 +288,13 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     snapshot=s["id"],
                     variant=v,
                     repetition=i,
-                    partition="first_invocation" if i == 0 else "same_retained_warm_seed",
+                    partition="first_invocation"
+                    if invocation_counts[key] == 0
+                    else "same_retained_warm_seed",
                     setup_excluded_s=setup,
                     retained_source_release_id=context.plan_id,
                 )
+                invocation_counts[key] += 1
                 # Tracker and progress clip are causal-runtime operations measured
                 # separately on retained contexts, not added to release latency.
                 phase = perf_counter()
@@ -346,6 +351,26 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
         failures=sum(not r["success"] for r in records),
         initialization=initialization,
         optional_jit_unavailable=jit_unavailable,
+        summaries={
+            s["id"] + "/" + v + "/" + phase: dict(
+                attempted=len(rs),
+                failures=sum(not r["success"] for r in rs),
+                joint_ready=distribution([r["complete_latency_s"] for r in rs if r["success"]]),
+            )
+            for s in snapshots
+            for v in configurations
+            for phase in ("first_invocation", "same_retained_warm_seed")
+            for rs in [
+                [
+                    r
+                    for r in records
+                    if r["snapshot"] == s["id"]
+                    and r["variant"] == v
+                    and r.get("partition") == phase
+                ]
+            ]
+            if rs
+        },
         physical_evolution=0,
         latency_source="One real per-call exclusive preparation+solver+admission+gain span",
         replay="Prepared retained-context sequences require an explicit future replay policy.",

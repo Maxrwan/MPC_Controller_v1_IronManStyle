@@ -9,6 +9,19 @@ from experiments.a1_ext.authority import OUTPUT, ROOT, digest, verify, write
 from experiments.a1_ext.cli import environment
 
 
+def runtime_versions():
+    import importlib.metadata
+    import platform
+    import re
+
+    lock = ROOT / "docs/computation/a1_pi/requirements.lock"
+    expected = dict(re.findall(r"^([\w-]+)==([^\s]+)", lock.read_text(), re.M))
+    actual = {name: importlib.metadata.version(name) for name in expected}
+    if actual != expected or platform.python_version() != "3.12.14":
+        raise RuntimeError("Pinned Python/dependency versions are required for the Pi benchmark")
+    return dict(python=platform.python_version(), packages=actual)
+
+
 def launch(args, manifest, authorization):
     from physics_refinement_v2.run import preflight
 
@@ -28,6 +41,7 @@ def launch(args, manifest, authorization):
         raise PermissionError(
             "Future resource disposition must approve the prepared limits explicitly"
         )
+    versions = runtime_versions()
     checked = preflight(ROOT, aggregate_limit=3 * 2**30)
     sources = verify()
     if shutil.disk_usage(ROOT).free < limits["dispatch_free_bytes"]:
@@ -47,6 +61,7 @@ def launch(args, manifest, authorization):
             folder / "invocation.json",
             dict(
                 sources=sources,
+                runtime_versions=versions,
                 preflight=checked,
                 authorization=authorization,
                 manifest=manifest,

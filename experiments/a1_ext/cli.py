@@ -153,20 +153,9 @@ def worker(args):
             "Raspberry Pi" in v for v in before["hardware_identity"].values()
         )
         write(args.output / "benchmark_summary.json", result)
-        (args.output / "SUMMARY.md").write_text(
-            "# Consolidated A1 benchmark\n\n"
-            + "Configurations: "
-            + ", ".join(configurations)
-            + ".\n\n"
-            + "Machine results: benchmark_summary.json; inspect failure/unavailable counts "
-            "and initialization separately.\n\n"
-            + (
-                "Identified Raspberry Pi observations.\n"
-                if result["Raspberry_Pi_identified"]
-                else "No identified Pi claim.\n"
-            )
-            + "No adoption, physical or realtime qualification.\n"
-        )
+        from experiments.a1_ext.summary import render
+
+        (args.output / "SUMMARY.md").write_text(render(result))
         return 0
 
 
