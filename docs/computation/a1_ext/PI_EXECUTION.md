@@ -1,4 +1,17 @@
-# One consolidated Pi benchmark — prepared, not executed
+# Consolidated Pi benchmark — final instructions
+
+The current instructions, authorization specification, compiler disposition and
+required return files are in [final_readiness/PI_EXECUTION.md](final_readiness/PI_EXECUTION.md).
+They supersede the earlier instructions below, which are retained as historical
+preparation context. The original A1-EXT delivery remains immutable at ffe3174.
+
+Selected configurations are A/B/C. C-JIT is deferred after the one bounded
+compile timeout, with no parity solve or retry. The current target gate also
+binds configuration/count selections and rejects pinned dependency drift.
+
+---
+
+# Earlier preparation instructions
 
 No Pi run is authorized by A1-EXT. After Engineering Review, Verification and
 Primary's separate Pi authorization, use the delivered branch/revision and

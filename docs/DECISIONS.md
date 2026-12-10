@@ -1,5 +1,19 @@
 # Architectural decisions
 
+## A1 final target benchmark — preserve algorithms and isolate optional compilation
+
+Keep one experimental A1 launcher for A/B/C component and joint measurements,
+including separate profiles and full-gain/clipping costs. Reuse one backend per
+operating point/configuration while restoring each retained warm seed outside
+the measured call; identify the actual first backend invocation once. Bind target
+source, configurations, counts, dependency versions and resource disposition.
+Preserve frozen mathematics and all operational defaults. Optional C-JIT adds
+only supported compiled evaluation options to the unchanged IPOPT NLP and uses
+a bounded compiler adapter; the single compile hit its prospective watchdog,
+so C-JIT is unavailable and excluded without delaying A/B/C. No original RK4
+predictor optimization, Fatrop reformulation or full ASAP-MPC implementation.
+See [final target instructions](computation/a1_ext/final_readiness/PI_EXECUTION.md).
+
 ## 2026-12-10 — Experimental inter-trajectory continuity on prediction-free C
 
 A1-EXT wraps an independently constructed accepted NLP, appending causal old-plan

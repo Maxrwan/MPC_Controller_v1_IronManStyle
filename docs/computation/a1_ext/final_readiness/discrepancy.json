@@ -1,0 +1,155 @@
+{
+  "historical_review_revision": "ae3444e82cb98489412868e8c705eddd6322e32f",
+  "historical_review_sha256": "1f7f9f61e5668324dbcd35a37771344302bc301fde5e7ea46464eee695bb1c45",
+  "historical_source": "48adbdf64d492592d15e23c917aca71fa58aa8a5",
+  "current_science": "2d8697ed5ccb0decc8ec02979328808ae48e1c74",
+  "historical_plans_sha256": {
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-curvature_transition/plans.json": "990dd448fc385649f562003673d52b91257db171767268ad6b7ac92f09af8a9d",
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-high_curvature/plans.json": "cdc9ad23bd382479c04401555114463e2caa82b9d07ed20664d4cf00937f1329",
+    "/Users/marwansaber/Grad_proj/The_Project_PREP/pi5_results/run-20261128T193742Z-hOs9LP/rep-01-straight/plans.json": "bb19fcb7e2c31a7fcfa0456dcf1940b1e5e638d99e3e00702e3e4cdb660079fa"
+  },
+  "local_raw_sha256": "ac7ec62b8b8f03b54ea7f2c96eab6b4ea59654a4c6135046eb3d740ba32607dd",
+  "historical": {
+    "all": {
+      "count": 26,
+      "prediction_mean_s": 0.07929095038461863,
+      "solver_mean_s": 0.07577497280769527,
+      "ready_mean_s": 0.19946647376921278,
+      "forecast_duration_mean_s": 0.14453818684614209,
+      "predictor_RK4_steps_mean": 29.384615384615383,
+      "predictor_RK4_steps": [
+        0,
+        4,
+        28,
+        33,
+        38,
+        38,
+        39,
+        40,
+        42,
+        0,
+        4,
+        28,
+        34,
+        39,
+        40,
+        42,
+        43,
+        0,
+        4,
+        29,
+        35,
+        40,
+        40,
+        41,
+        41,
+        42
+      ]
+    },
+    "recurring": {
+      "count": 23,
+      "prediction_mean_s": 0.08963286017391826,
+      "solver_mean_s": 0.07200718999999738,
+      "ready_mean_s": 0.2059401879130242,
+      "forecast_duration_mean_s": 0.16339099382607367,
+      "predictor_RK4_steps_mean": 33.21739130434783,
+      "predictor_RK4_steps": [
+        4,
+        28,
+        33,
+        38,
+        38,
+        39,
+        40,
+        42,
+        4,
+        28,
+        34,
+        39,
+        40,
+        42,
+        43,
+        4,
+        29,
+        35,
+        40,
+        40,
+        41,
+        41,
+        42
+      ]
+    },
+    "startup": {
+      "count": 3,
+      "prediction_mean_s": 2.9753333213496567e-06,
+      "solver_mean_s": 0.10466130766671237,
+      "ready_mean_s": 0.14983466533332526,
+      "forecast_duration_mean_s": 0,
+      "predictor_RK4_steps_mean": 0,
+      "predictor_RK4_steps": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "matched_historical_files": 63,
+  "local": {
+    "all": {
+      "count": 7,
+      "prediction_mean_s": 0.006993089004286698,
+      "solver_mean_s": 0.04142958927799815,
+      "ready_mean_s": 0.06665682157368533,
+      "forecast_duration_mean_s": 0.04528571428571428,
+      "predictor_RK4_steps_mean": 9.142857142857142,
+      "predictor_RK4_steps": [
+        0,
+        4,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "exclusive_solver_mean_s": 0.03945028586479436,
+      "exclusive_ready_mean_s": 0.06422730945217024,
+      "reported_forward_predictor_mean_s": 0.006992952149760511
+    },
+    "recurring": {
+      "count": 6,
+      "prediction_mean_s": 0.008158444174720595,
+      "solver_mean_s": 0.03873768049137046,
+      "ready_mean_s": 0.06472433349699713,
+      "forecast_duration_mean_s": 0.05283333333333333,
+      "predictor_RK4_steps_mean": 10.666666666666666,
+      "predictor_RK4_steps": [
+        4,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "exclusive_solver_mean_s": 0.036735347336313375,
+      "exclusive_ready_mean_s": 0.062283562360486634,
+      "reported_forward_predictor_mean_s": 0.008158444174720595
+    },
+    "startup": {
+      "count": 1,
+      "prediction_mean_s": 9.579816833138466e-07,
+      "solver_mean_s": 0.05758104199776426,
+      "ready_mean_s": 0.07825175003381446,
+      "forecast_duration_mean_s": 0,
+      "predictor_RK4_steps_mean": 0,
+      "predictor_RK4_steps": [
+        0
+      ],
+      "exclusive_solver_mean_s": 0.055739917035680264,
+      "exclusive_ready_mean_s": 0.07588979200227186,
+      "reported_forward_predictor_mean_s": 0.0
+    }
+  },
+  "method": "Exact retained release times/delays through the unchanged at-most5ms predictor loop; four derivative evaluations and five stage domains per RK4 call. No model evaluation.",
+  "caution": "Historical outer complete-call means are206.083ms; stored planner_total_time is the native inner clock, about0.143ms lower. Local instrumented events are preserved; exclusive backend and ready clocks are reported separately.",
+  "wall_s": 0.0955730410059914
+}

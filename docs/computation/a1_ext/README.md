@@ -1,5 +1,12 @@
 # A1-EXT bounded continuity screening
 
+Final review and consolidated target-readiness work is recorded in
+[final_readiness](final_readiness/PI_EXECUTION.md). The original ffe3174 candidate
+has independent Review and scoped retained-evidence Verification PASS. The new
+launcher extension receives a separate final review. Selected configurations
+remain A/B/C; C-JIT is deferred after the retained compile timeout. No Pi run,
+continuity retuning or adoption has occurred.
+
 Primary accepted A1-Pi (implementation5211673, Verificationddba668) in its
 experimental scope. This assignment adds only an isolated configurable soft
 inter-trajectory objective to prediction-free C and corrects the experimental

@@ -1,8 +1,8 @@
 {
   "schema": "apex.a1-ext.pi/1",
-  "status": "PREPARED_NOT_AUTHORIZED",
+  "status": "PREPARED_AWAITING_PRIMARY_ACCEPTANCE",
   "accepted_parent": "ddba668076656de56d70a39b80121091a47697ab",
-  "implementation_revision": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+  "implementation_revision": "ad5e07c7268fb4c796463e98b22cd5262c4fd27e",
   "local_screen_revision": "625009831a9abd1f4dbfdc19507eda7ee4802070",
   "configurations": [
     "A",
@@ -11,7 +11,7 @@
   ],
   "continuity_variant": null,
   "selection": "None met the prospective20% benefit threshold; F pooled nominal-input improvement2.0757%. No retuning or heldout.",
-  "source_manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+  "source_manifest_sha256": "054fe9a4d02a5621188ac3d7db65a94b1612e56806ed089a7f5c068fca64d64a",
   "fixture_manifest_sha256": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
   "reference_final_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
   "names": {
@@ -24,6 +24,9 @@
     "preparation",
     "solve",
     "complete",
+    "gains",
+    "clipping",
+    "profile",
     "all"
   ],
   "selected_counts": {
@@ -57,5 +60,33 @@
     "dispatch_free_bytes": 8589934592
   },
   "permission": "Requires separate exact-source/manifest/mode/resource-bound Primary Pi authorization. No Pi execution in this WORK.",
-  "resource_note": "Preserves the existing8GiB pre-dispatch reservation. Prepared only; no Pi execution."
+  "resource_note": "Preserves the existing8GiB pre-dispatch reservation. Prepared only; no Pi execution.",
+  "optional_jit": {
+    "status": "DEFERRED_COMPILATION_TIMEOUT",
+    "locally_viable": false,
+    "selected": false,
+    "source": "c5fc7dadb3cb3abf990a971c262a91d9a01d7cec",
+    "optimizer_calls": 0,
+    "parity_available": false,
+    "compiler_timeout_s": 35,
+    "flags": [
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "reason": "Generated6.2MiB C; one compilation reached the prospective watchdog. No retry; A/B/C unaffected."
+  },
+  "detailed_profiles": true,
+  "per_configuration": true,
+  "compiler_required_for_selected_configurations": false,
+  "authorization_required_fields": [
+    "status",
+    "source_revision",
+    "manifest_sha256",
+    "mode",
+    "configurations",
+    "counts",
+    "resource_limits"
+  ],
+  "runtime_dependency_gate": "Python3.12.14 and all9 unchanged locked packages"
 }

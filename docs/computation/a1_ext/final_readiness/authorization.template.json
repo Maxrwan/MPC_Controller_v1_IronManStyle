@@ -1,0 +1,24 @@
+{
+  "schema": "apex.a1-pi.authorization/1",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "source_revision": "<Primary-accepted-final-delivery-SHA>",
+  "manifest_sha256": "864d2020c0cc135fb80d91fc411daa4ceb9176af8fcb77068c901156b59a03f2",
+  "mode": "all",
+  "configurations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "counts": {
+    "repetitions": 100,
+    "warmups": 3,
+    "solve_repetitions": 3
+  },
+  "resource_limits": {
+    "wall_s": 900,
+    "output_bytes": 268435456,
+    "minimum_free_bytes": 1073741824,
+    "dispatch_free_bytes": 8589934592
+  },
+  "scope": "Computational measurements only; no physical operation or adoption. Requires separate Primary target authorization."
+}
