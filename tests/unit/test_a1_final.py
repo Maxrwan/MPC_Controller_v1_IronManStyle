@@ -161,11 +161,13 @@ def test_complete_context_change_reuses_backend_but_marks_only_real_first_call(
             self.controller = SimpleNamespace(solution=None)
             self.inner = SimpleNamespace()
             self.preparations = []
+            self.backend_calls = 0
 
         def observe(self, *args):
             pass
 
         def prepare(self, pid, state, *args):
+            self.backend_calls += 1
             states.append(list(state))
             self.preparations.append(dict(plan_id=pid, solution_ready_controller=dict(wall_s=0.1)))
             return SimpleNamespace(original=lambda: packet), {}
@@ -186,3 +188,49 @@ def test_target_dependency_gate_rejects_version_drift(monkeypatch):
     monkeypatch.setattr(importlib.metadata, "version", lambda name: "wrong-version")
     with pytest.raises(RuntimeError, match="Pinned Python"):
         runtime_versions()
+
+
+@pytest.mark.parametrize("failure", ["before_first_backend", "next_fixture_same_pid"])
+def test_complete_pre_backend_failure_preserves_first_call_and_never_reuses_cost(
+    tmp_path, monkeypatch, failure
+):
+    from task007d.forensics import packet_from_record
+
+    from experiments.a1_ext import benchmark
+    from experiments.a1_pi.support import DOC
+
+    ss = json.loads((DOC / "fixtures/snapshots.json").read_text())["snapshots"][-2:]
+    packet = packet_from_record(ss[0]["gain_solution"])
+
+    class Fake:
+        def __init__(self, *args, **kwargs):
+            self.controller = SimpleNamespace(solution=None)
+            self.inner = SimpleNamespace()
+            self.preparations = []
+            self.backend_calls = 0
+            self.attempts = 0
+
+        def observe(self, *args):
+            pass
+
+        def prepare(self, pid, *args):
+            self.attempts += 1
+            if self.attempts == (1 if failure == "before_first_backend" else 2):
+                raise ValueError("retained pre-backend failure")
+            self.backend_calls += 1
+            self.preparations.append(dict(plan_id=pid, solution_ready_controller=dict(wall_s=0.1)))
+            return SimpleNamespace(original=lambda: packet), {}
+
+    monkeypatch.setattr(benchmark, "Pipeline", Fake)
+    benchmark.complete(
+        ss[:1] if failure == "before_first_backend" else ss,
+        tmp_path,
+        ["C"],
+        2 if failure == "before_first_backend" else 1,
+    )
+    rows = json.loads((tmp_path / "complete_samples.json").read_text())
+    failed = next(r for r in rows if not r["success"])
+    assert failed["cost"] is None and failed["partition"] == "no_backend_invocation"
+    actual = next(r for r in rows if r["success"])
+    assert actual["partition"] == "first_invocation"
+    assert actual["backend_calls_before"] == 0 and actual["backend_calls_after"] == 1

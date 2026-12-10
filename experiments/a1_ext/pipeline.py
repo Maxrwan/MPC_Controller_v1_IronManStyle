@@ -132,6 +132,7 @@ class Pipeline:
             else:
                 c.solver = IpoptSolver(c.problem, {"ipopt.warm_start_init_point": "yes"})
         self.backend_copy_wall, self.backend_copy_cpu = 0.0, 0.0
+        self.backend_calls = 0
         self.plan_id = None
         self.required_capture = dict(wall_s=0.0, cpu_s=0.0)
         self.release_packets = {}
@@ -159,6 +160,7 @@ class Pipeline:
 
             class Backend(BackendClock):
                 def __call__(self, **kwargs):
+                    owner.backend_calls += 1
                     try:
                         return super().__call__(**kwargs)
                     finally:

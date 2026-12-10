@@ -197,7 +197,6 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
     """
     records = []
     pipelines = {}
-    invocation_counts = {}
     initialization = {}
     jit_unavailable = None
     for s in snapshots:
@@ -232,7 +231,6 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     wall_s=perf_counter() - start,
                     jit=getattr(pipelines[key], "initialization", None),
                 )
-                invocation_counts[key] = 0
             pipeline = pipelines[key]
             setup = initialization[str(key)]["wall_s"]
             pipeline.evidence = evidence
@@ -259,6 +257,8 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     captured = context
                     first = dict(wall_s=0.0, cpu_s=0.0)
                 pipeline.observe(captured, tracker.previous, first)
+                preparation_start = len(pipeline.preparations)
+                backend_before = pipeline.backend_calls
                 try:
                     packet, _ = pipeline.prepare(
                         i,
@@ -268,7 +268,7 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                         buffer,
                         tracker,
                     )
-                    cost = pipeline.preparations[-1]
+                    cost = pipeline.preparations[preparation_start:][-1]
                     r = dict(
                         success=True,
                         cost=cost,
@@ -279,8 +279,8 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                         success=False,
                         error=repr(error),
                         cost=(
-                            pipeline.preparations[-1]
-                            if pipeline.preparations and pipeline.preparations[-1]["plan_id"] == i
+                            pipeline.preparations[preparation_start:][-1]
+                            if len(pipeline.preparations) > preparation_start
                             else None
                         ),
                     )
@@ -288,13 +288,18 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     snapshot=s["id"],
                     variant=v,
                     repetition=i,
-                    partition="first_invocation"
-                    if invocation_counts[key] == 0
-                    else "same_retained_warm_seed",
+                    partition=(
+                        "no_backend_invocation"
+                        if pipeline.backend_calls == backend_before
+                        else "first_invocation"
+                        if backend_before == 0
+                        else "same_retained_warm_seed"
+                    ),
+                    backend_calls_before=backend_before,
+                    backend_calls_after=pipeline.backend_calls,
                     setup_excluded_s=setup,
                     retained_source_release_id=context.plan_id,
                 )
-                invocation_counts[key] += 1
                 # Tracker and progress clip are causal-runtime operations measured
                 # separately on retained contexts, not added to release latency.
                 phase = perf_counter()
@@ -359,7 +364,7 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
             )
             for s in snapshots
             for v in configurations
-            for phase in ("first_invocation", "same_retained_warm_seed")
+            for phase in ("first_invocation", "same_retained_warm_seed", "no_backend_invocation")
             for rs in [
                 [
                     r

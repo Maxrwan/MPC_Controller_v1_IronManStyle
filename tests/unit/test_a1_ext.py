@@ -323,11 +323,13 @@ def test_complete_benchmark_keeps_joint_samples_and_failed_attempts(tmp_path, mo
             self.controller = SimpleNamespace(solution=None)
             self.inner = SimpleNamespace()
             self.preparations = []
+            self.backend_calls = 0
 
         def observe(self, *args):
             pass
 
         def prepare(self, pid, *args):
+            self.backend_calls += 1
             calls.append(self.variant)
             row = dict(
                 plan_id=pid,
