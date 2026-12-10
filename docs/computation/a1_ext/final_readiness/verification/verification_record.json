@@ -1,0 +1,110 @@
+{
+  "source": {
+    "scientific": 467,
+    "original_a1": 8,
+    "previous_pi_unchanged": 28,
+    "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+    "ext": 24,
+    "manifest_sha256": "4ceffec58ce9aa62bbad44abdcc1ac2ab35f4c78972d0e1a9007d9b01bdcc0f3",
+    "revision": "83e7c0ce86877416d39e862fe196c07353451f8c"
+  },
+  "retained_screen": {
+    "cases": 12,
+    "backend": 84,
+    "admitted": 84,
+    "handoffs": 60
+  },
+  "original_review": {
+    "revision": "ffe3174e2e1f9c663c116d78b44ab7876b0d630d",
+    "disposition": "PASS",
+    "sha256": "40c57ca9c277020da1f0526b12a4574e47d4e4797bb7efd230e794167a078680"
+  },
+  "extension_review": {
+    "revision": "83e7c0ce86877416d39e862fe196c07353451f8c",
+    "disposition": "PASS",
+    "findings_resolved": [
+      "R1",
+      "R2"
+    ]
+  },
+  "original_member_count": 147,
+  "original_archive": {
+    "file": "retained_work.tar.gz",
+    "sha256": "29d08b23c811c022a864cb3e51b7bf33a26c9de492c71aa4a2a45bb5c06f638c",
+    "bytes": 5694046
+  },
+  "original_archive_manifest_sha256": "77238c51376b8486c681c17d2c0df8a2307fca5045bc6043807ee45e22d4a0e7",
+  "reused_checks": {
+    "count": 40,
+    "receipt": {
+      "exit_code": 0,
+      "selection": [
+        "-ra",
+        "-q",
+        "tests/unit/test_a1_final.py",
+        "tests/unit/test_a1_ext.py"
+      ],
+      "source": {
+        "scientific": 467,
+        "original_a1": 8,
+        "previous_pi_unchanged": 28,
+        "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+        "ext": 24,
+        "manifest_sha256": "4ceffec58ce9aa62bbad44abdcc1ac2ab35f4c78972d0e1a9007d9b01bdcc0f3",
+        "revision": "9d2214c00dc3700b5036b35af15a87df8ef6d10a"
+      },
+      "native": {
+        "requested_ceiling": 1,
+        "set_status": 0,
+        "blas_threading_mode": 1,
+        "mode_name": "single",
+        "exact_active_thread_count_available": false
+      },
+      "observed_threads": 1,
+      "wall_s": 8.497950082994066
+    },
+    "log_sha256": "5651d2f879095944e367953468e52851c637baa7bd23242ad0791ce92fe120d1",
+    "receipt_sha256": "ac0b3542f872004af755ff4faca62ca1d6dbcc416a13f30b4e5d11a4096acc9f"
+  },
+  "pi_manifest_sha256": "e767491d077ff39d1007aa53aaf389a626b7b0ee4af0f4354efe3b700f3966d3",
+  "pi_authorization_template_sha256": "46eb5a6d1f470b4cb0525e19a077a1a3b3285aad20d920918348c1c6ba945fa2",
+  "optional_jit": {
+    "status": "DEFERRED_COMPILATION_TIMEOUT",
+    "revision": "c5fc7dadb3cb3abf990a971c262a91d9a01d7cec",
+    "compiler_wall_s": 35.01553320803214,
+    "optimizer_invocations": 0,
+    "numerical_parity": "UNAVAILABLE"
+  },
+  "status": "VERIFIED_AWAITING_ACCEPTANCE",
+  "scope": "A1-EXT retained screening and selected A/B/C computational benchmark readiness",
+  "tested_source_revision": "d0f3a7ff68fd5a6013a12485c653032eaf6e497b",
+  "verification_inputs_sha256": "b81afc1f3ceb94e896c649ab83c2bce02c1df285a844a3ba014cb6d9b11d4acc",
+  "evidence_manifest_sha256": "9471d8a8fc4d2abc9d7987e6254fa529a89348f7d4c232a98fe852cb9bd9e18f",
+  "final_archive": {
+    "file": "retained_final_readiness.tar.gz",
+    "sha256": "3c9b498eee4322bb722bfa42ed06c9928da62b52c792a954670ac7b242e5cf3c",
+    "bytes": 1394157
+  },
+  "final_archive_members": 48,
+  "closing_ledger_sha256": "0acfa51bebe98f7aa007e2a280ab9e4b25292aee13fc337f8a7194b955bf0cf1",
+  "storage": {
+    "free_before_bytes": 7503446016,
+    "free_after_bytes": 7501733888,
+    "floor_bytes": 1073741824
+  },
+  "resource_accounting": {
+    "case_s": 164.75572912395,
+    "shared_s": 158.92231004201895,
+    "total_s": 323.6780391659689,
+    "remaining_shared_s": 51.07768995798105,
+    "raw_bytes": 30719194,
+    "free_bytes": 7501996032
+  },
+  "inherited_shared_s": 1091.5864714593076,
+  "inherited_total_s": 2300.8501869982024,
+  "verification_wall_s": 1.6409285000409,
+  "additional_tests": 0,
+  "additional_optimizer_calls": 0,
+  "pi_executed": false,
+  "operational_adoption": false
+}

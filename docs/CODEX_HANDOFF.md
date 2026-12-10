@@ -1,4 +1,20 @@
-# A1-EXT — WORK_COMPLETE_PENDING_REVIEW
+# A1-EXT — VERIFIED_AWAITING_ACCEPTANCE
+
+Independent Engineering Review and scoped Verification passed for the original
+A1-EXT results and the corrected A/B/C Pi benchmark. The reviewed candidate is
+`83e7c0ce86877416d39e862fe196c07353451f8c`. The retained 40-pass source seal,
+all 467 scientific bindings, the original 12-segment archive and the final
+benchmark evidence were checked. C-JIT remains deferred after the bounded
+compiler timeout before any solve. The selected benchmark is A/B/C.
+
+The [Verification report](computation/a1_ext/final_readiness/verification/REPORT.md)
+binds the independent dispositions, retained evidence and final Pi instructions.
+Stop for Primary acceptance and separate target authorization. The Pi benchmark
+has not been executed and no configuration is adopted.
+
+---
+
+# A1-EXT — original WORK delivery
 
 Primary accepted A1-Pi implementation 5211673 and Verification ddba668 within the
 experimental scope. Bounded A1-EXT WORK is complete: one shared E/F/G soft
