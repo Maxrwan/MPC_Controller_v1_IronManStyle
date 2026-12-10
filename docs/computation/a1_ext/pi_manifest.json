@@ -2,7 +2,7 @@
   "schema": "apex.a1-ext.pi/1",
   "status": "PREPARED_AWAITING_PRIMARY_ACCEPTANCE",
   "accepted_parent": "ddba668076656de56d70a39b80121091a47697ab",
-  "implementation_revision": "ad5e07c7268fb4c796463e98b22cd5262c4fd27e",
+  "implementation_revision": "d0f3a7ff68fd5a6013a12485c653032eaf6e497b",
   "local_screen_revision": "625009831a9abd1f4dbfdc19507eda7ee4802070",
   "configurations": [
     "A",
@@ -11,7 +11,7 @@
   ],
   "continuity_variant": null,
   "selection": "None met the prospective20% benefit threshold; F pooled nominal-input improvement2.0757%. No retuning or heldout.",
-  "source_manifest_sha256": "054fe9a4d02a5621188ac3d7db65a94b1612e56806ed089a7f5c068fca64d64a",
+  "source_manifest_sha256": "4ceffec58ce9aa62bbad44abdcc1ac2ab35f4c78972d0e1a9007d9b01bdcc0f3",
   "fixture_manifest_sha256": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
   "reference_final_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
   "names": {
@@ -88,5 +88,10 @@
     "counts",
     "resource_limits"
   ],
-  "runtime_dependency_gate": "Python3.12.14 and all9 unchanged locked packages"
+  "runtime_dependency_gate": "Python3.12.14 and all9 unchanged locked packages",
+  "complete_partitions": [
+    "first_invocation",
+    "same_retained_warm_seed",
+    "no_backend_invocation"
+  ]
 }

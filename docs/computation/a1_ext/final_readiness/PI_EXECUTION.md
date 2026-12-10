@@ -52,6 +52,8 @@ fixture/configuration, the matched V1/V2 solver comparison, joint complete solut
 generation, and common full-horizon TVLQR/clipping measurements. Maximum108 solver
 calls (54 V1/V2 partitioned calls and54 A/B/C complete calls); no plant evolution.
 First backend invocation is distinguished from later same-retained-seed calls.
+Attempts that fail before calling the backend are labeled `no_backend_invocation`
+and cannot consume the first-call label or inherit another fixture's cost.
 Restore fixture and primal warm seed outside each measured call. Construction is
 separate; required B capture costs enter the joint clock, evidence serialization
 does not. Source-bound native execution is measured, not emulator/injected Pi timing.
