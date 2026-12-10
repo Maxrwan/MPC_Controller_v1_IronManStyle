@@ -321,6 +321,7 @@ def test_complete_benchmark_keeps_joint_samples_and_failed_attempts(tmp_path, mo
         def __init__(self, variant, point, authority, evidence):
             self.variant = variant
             self.controller = SimpleNamespace(solution=None)
+            self.inner = SimpleNamespace()
             self.preparations = []
 
         def observe(self, *args):

@@ -17,6 +17,13 @@ def launch(args, manifest, authorization):
     limits = manifest["proposed_future_resource_limits"]
     if authorization.get("mode") != args.mode:
         raise PermissionError("Future authorization must identify this single target mode")
+    selected = [args.configuration] if args.configuration else manifest["configurations"]
+    if authorization.get("configurations") != selected:
+        raise PermissionError("Future authorization must bind selected configurations")
+    if authorization.get("counts") != dict(
+        repetitions=args.repetitions, warmups=args.warmups, solve_repetitions=args.solve_repetitions
+    ):
+        raise PermissionError("Future authorization must bind actual bounded counts")
     if authorization.get("resource_limits") != limits:
         raise PermissionError(
             "Future resource disposition must approve the prepared limits explicitly"
@@ -67,6 +74,8 @@ def launch(args, manifest, authorization):
             "--warmups",
             str(args.warmups),
         ]
+        if args.configuration:
+            command += ["--configuration", args.configuration]
         status = supervise(
             command,
             folder=folder,

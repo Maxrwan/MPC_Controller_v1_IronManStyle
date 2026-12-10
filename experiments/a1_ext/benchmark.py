@@ -46,7 +46,7 @@ def continuity_preparation(c, engines, snapshot, method):
     )
 
 
-def preparation(snapshots, out, configurations, repetitions=100, warmups=3):
+def preparation(snapshots, out, configurations, repetitions=100, warmups=3, *, profile=True):
     rows = []
     setup = {}
     with (out / "preparation_samples.jsonl").open("x") as stream:
@@ -62,7 +62,11 @@ def preparation(snapshots, out, configurations, repetitions=100, warmups=3):
                 engines[v] = Strategies(c.problem.model, track)
             setup[point] = perf_counter() - start
             for s in (s for s in snapshots if s["point"] == point):
-                for phase, count in [("warmup", warmups), ("steady", repetitions)]:
+                for phase, count in [
+                    ("warmup", warmups),
+                    ("steady", repetitions),
+                    ("profile", int(profile)),
+                ]:
                     for i in range(count):
                         order = (
                             configurations[i % len(configurations) :]
@@ -73,8 +77,19 @@ def preparation(snapshots, out, configurations, repetitions=100, warmups=3):
                                 r = (
                                     continuity_preparation(controllers[v], engines[v], s, v)
                                     if v in "EFG"
-                                    else measure_preparation(controllers[v], engines[v], s, v)
+                                    else measure_preparation(
+                                        controllers[v],
+                                        engines[v],
+                                        s,
+                                        "C" if v == "C-JIT" else v,
+                                        detailed=phase == "profile",
+                                    )
                                 )
+                                r["configuration"] = v
+                                r["estimated_forecast_duration_s"] = (
+                                    s["release"]["context"]["estimated_delay"] if v in "AB" else 0.0
+                                )
+                                r["stage_profile_is_nested"] = phase == "profile"
                                 r["success"] = True
                             except (ValueError, np.linalg.LinAlgError) as error:
                                 r = dict(
@@ -85,31 +100,6 @@ def preparation(snapshots, out, configurations, repetitions=100, warmups=3):
                                 )
                             r.update(phase=phase, repetition=i)
                             rows.append(r)
-                            stream.write(json.dumps(safe(r), allow_nan=False) + "\n")
-                            stream.flush()
-                packet = packet_from_record(s["clip_solution"])
-                original = packet_from_record(s["gain_solution"])
-                gains = TVLQR(controllers["C"].problem.model, track)
-                for phase, count in [("warmup", warmups), ("steady", repetitions)]:
-                    for i in range(count):
-                        for operation in ("full_original_gains", "retained_progress_clip"):
-                            w, cpu = perf_counter(), process_time()
-                            try:
-                                if operation == "full_original_gains":
-                                    gains.compute(original)
-                                else:
-                                    align_progress(packet, s["clip_actual_state"], s["clip_time"])
-                                r = dict(success=True)
-                            except (ValueError, np.linalg.LinAlgError) as error:
-                                r = dict(success=False, error=repr(error))
-                            r.update(
-                                operation=operation,
-                                snapshot=s["id"],
-                                phase=phase,
-                                repetition=i,
-                                wall_s=perf_counter() - w,
-                                cpu_s=process_time() - cpu,
-                            )
                             stream.write(json.dumps(safe(r), allow_nan=False) + "\n")
                             stream.flush()
     summaries = {}
@@ -139,6 +129,65 @@ def preparation(snapshots, out, configurations, repetitions=100, warmups=3):
     )
 
 
+def postprocessing(snapshots, out, repetitions=100, warmups=3, operations=("gains", "clipping")):
+    rows = []
+    builders = {}
+    with (out / "postprocessing_samples.jsonl").open("x") as stream:
+        for s in snapshots:
+            packet = packet_from_record(s["clip_solution"])
+            original = packet_from_record(s["gain_solution"])
+            if "gains" in operations and s["point"] not in builders:
+                c, track, _ = controller(s["point"])
+                builders[s["point"]] = TVLQR(c.problem.model, track)
+            for phase, count in [("warmup", warmups), ("steady", repetitions)]:
+                for i in range(count):
+                    for op in operations:
+                        w, cpu = perf_counter(), process_time()
+                        try:
+                            if op == "gains":
+                                builders[s["point"]].compute(original)
+                            else:
+                                align_progress(packet, s["clip_actual_state"], s["clip_time"])
+                            r = dict(success=True)
+                        except (ValueError, np.linalg.LinAlgError) as error:
+                            r = dict(success=False, error=repr(error))
+                        r.update(
+                            operation=op,
+                            snapshot=s["id"],
+                            phase=phase,
+                            repetition=i,
+                            wall_s=perf_counter() - w,
+                            cpu_s=process_time() - cpu,
+                        )
+                        rows.append(r)
+                        stream.write(json.dumps(safe(r), allow_nan=False) + "\n")
+                        stream.flush()
+    return dict(
+        summaries={
+            s["id"] + "/" + op: dict(
+                attempted=len(rs),
+                failures=sum(not r["success"] for r in rs),
+                wall=distribution([r["wall_s"] for r in rs if r["success"]]),
+            )
+            for s in snapshots
+            for op in operations
+            for rs in [
+                [
+                    r
+                    for r in rows
+                    if r["snapshot"] == s["id"] and r["operation"] == op and r["phase"] == "steady"
+                ]
+            ]
+        },
+        scope=(
+            "Common real full-horizon TVLQR and retained progress-clipping operations; "
+            "measured once, not duplicated for each predictor"
+        ),
+        optimizer_invocations=0,
+        physical_evolution=0,
+    )
+
+
 def complete(snapshots, out, configurations, repetitions=3, source=None, hardware=None):
     """Genuine joint release cost; never a sum of independent component quantiles.
 
@@ -147,6 +196,9 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
     context-indexed compute-only sequence, not a physical online campaign.
     """
     records = []
+    pipelines = {}
+    initialization = {}
+    jit_unavailable = None
     for s in snapshots:
         for v in configurations:
             context = decode(s["release"])
@@ -154,9 +206,36 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
             folder = out / (s["id"] + "-" + v)
             folder.mkdir()
             evidence = Evidence(folder, dict(snapshot=s["id"], variant=v, source=source))
-            start = perf_counter()
-            pipeline = Pipeline(v, s["point"], authority, evidence)
-            setup = perf_counter() - start
+            key = (s["point"], v)
+            if v == "C-JIT" and jit_unavailable:
+                records.append(
+                    dict(snapshot=s["id"], variant=v, success=False, unavailable=jit_unavailable)
+                )
+                continue
+            if key not in pipelines:
+                start = perf_counter()
+                try:
+                    kwargs = {"jit_directory": out / ("jit_" + s["point"])} if v == "C-JIT" else {}
+                    pipelines[key] = Pipeline(v, s["point"], authority, evidence, **kwargs)
+                except RuntimeError as error:
+                    if v != "C-JIT":
+                        raise
+                    jit_unavailable = repr(error)
+                    records.append(
+                        dict(
+                            snapshot=s["id"], variant=v, success=False, unavailable=jit_unavailable
+                        )
+                    )
+                    continue
+                initialization[str(key)] = dict(
+                    wall_s=perf_counter() - start,
+                    jit=getattr(pipelines[key], "initialization", None),
+                )
+            pipeline = pipelines[key]
+            setup = initialization[str(key)]["wall_s"]
+            pipeline.evidence = evidence
+            pipeline.authority = authority
+            pipeline.inner.authority = authority
             for i in range(repetitions):
                 buffer, tracker = context.forecast_inputs()
                 tracker.previous[:] = s["release"]["tracker_previous"]
@@ -219,7 +298,7 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                     r["tracker_wall_s"] = perf_counter() - phase
                 except ValueError as error:
                     r["tracker_error"] = repr(error)
-                if r["success"] and v in "CEFG":
+                if r["success"] and v in ("C", "E", "F", "G", "C-JIT"):
                     phase = perf_counter()
                     try:
                         original = packet.original()
@@ -265,10 +344,71 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
         mode="complete",
         attempts=len(records),
         failures=sum(not r["success"] for r in records),
+        initialization=initialization,
+        optional_jit_unavailable=jit_unavailable,
         physical_evolution=0,
         latency_source="One real per-call exclusive preparation+solver+admission+gain span",
         replay="Prepared retained-context sequences require an explicit future replay policy.",
     )
 
 
-__all__ = ["preparation", "solve", "complete"]
+def jit_solver(snapshots, out, repetitions=3):
+    """Match existing V2 solver-only cold/own-seed/warm partitions, no gains."""
+    from experiments.a1_ext.jit import JITUnavailable, make_solver
+    from experiments.a1_pi.benchmark import BackendClock
+
+    c, _, _ = controller("G2G10")
+    try:
+        c.solver, setup = make_solver(c.problem, out / "jit_solver")
+    except JITUnavailable as error:
+        return dict(unavailable=str(error), optimizer_invocations=0)
+    clock = BackendClock(c.solver.backend)
+    c.solver.backend = clock
+    rows = []
+    with (out / "jit_solver_samples.jsonl").open("x") as stream:
+
+        def run(s, release, phase, index):
+            context = release["context"]
+            c.compute_control(
+                context["state"],
+                {"dt": c.config.dt, "previous_control": context["prefix"]["applied_control"]},
+            )
+            row = dict(
+                snapshot=s["id"],
+                phase=phase,
+                repetition=index,
+                invocation=clock.last,
+                diagnostics=c.diagnostics(),
+                formulation="V2",
+                configuration="C-JIT",
+            )
+            rows.append(row)
+            stream.write(json.dumps(safe(row), allow_nan=False) + "\n")
+            stream.flush()
+            return row["diagnostics"]["success"]
+
+        for s in (s for s in snapshots if s["point"] == "G2G10"):
+            for i in range(repetitions):
+                c.reset()
+                run(s, s["release"], "cold_first_invocation" if not rows else "cold", i)
+                c.reset()
+                if run(s, s["preceding_release"], "warm_seed", i):
+                    run(s, s["release"], "warm_successive_release", i)
+                else:
+                    row = dict(
+                        snapshot=s["id"],
+                        phase="warm_not_run",
+                        repetition=i,
+                        reason="Own-formulation preceding seed failed",
+                    )
+                    stream.write(json.dumps(row) + "\n")
+                    stream.flush()
+    return dict(
+        initialization=setup,
+        optimizer_invocations=len(rows),
+        failures=sum(not r["diagnostics"]["success"] for r in rows),
+        scope="Compare with ordinary V2 solver-only rows, not V1 foreign warm seeds",
+    )
+
+
+__all__ = ["preparation", "solve", "complete", "postprocessing", "jit_solver"]

@@ -1,0 +1,8 @@
+{
+  "status": "READER_PATH_ASSUMPTION_REJECTED",
+  "observed_tool_process_wall_s": 0.095814708,
+  "failure": "KeyError: filename screen_20261210/analysis.json not found",
+  "resolution": "Archive members have a computational_a1_ext/ root prefix. The immutable manifest keys are relative to that prefix. The review audit strips exactly the first path component before matching every member hash and size.",
+  "source_or_evidence_changed": false,
+  "numerical_imports_or_execution": false
+}

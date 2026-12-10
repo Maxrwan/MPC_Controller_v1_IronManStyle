@@ -1,0 +1,320 @@
+{
+  "schema": "apex.a1-ext.independent-original-review/1",
+  "disposition": "PASS",
+  "engineering_review": "PASS",
+  "scoped_retained_evidence_verification": "PASS",
+  "unresolved_consequential_findings": [],
+  "reviewed_candidate": "ffe3174e2e1f9c663c116d78b44ab7876b0d630d",
+  "executed_source": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+  "final_original_implementation": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+  "accepted_predecessor": {
+    "implementation": "5211673cf2d1533bcef0c6ff1f3d56e7b14e2ea3",
+    "verification_delivery": "ddba668076656de56d70a39b80121091a47697ab",
+    "primary_accepted": true
+  },
+  "scope": "Immutable original A1-EXT candidate only. Concurrent or later launcher/JIT changes excluded.",
+  "independent_of_A1_EXT_implementation": true,
+  "source_edits": false,
+  "tests_or_optimizer_calls_or_plant_propagation_performed": false,
+  "new_numerical_or_forecast_campaign": false,
+  "Pi_executed": false,
+  "commits_or_pushes": false,
+  "source_binding_sets": {
+    "science": 467,
+    "original_A1": 8,
+    "historical_Pi": 29,
+    "EXT": 17
+  },
+  "source_manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+  "exact_candidate_source_bindings": {
+    "docs/computation/a1_ext/AUDIT.md": "6bc03a32659f0afbe9d7ea6e3cc35bba6d95bd4a141b208b8eb739a96603a1c0",
+    "docs/computation/a1_ext/MATH.md": "12ec2bbcb39fae1a033f1836c343c0731d0f47c3346256c777d2341a315ce6f0",
+    "docs/computation/a1_ext/PLAN.json": "67bdeb9a601fac250eaaf3d8911f95ef336bf5925bea6ee21cab4b42ef9a188c",
+    "docs/computation/a1_ext/PRIMARY_AUTHORIZATION.md": "eaf138f9a8fb2a0d127228e59d2d166f9350038f8bc78f0963c66cb1d906d57b",
+    "docs/computation/a1_ext/RESEARCH_BACKLOG.md": "2ae1f468145ec12e5e11da5ba110152d7a2fc58afccc35ad37be028057549d9f",
+    "experiments/a1_ext/__init__.py": "c1d5bce71d336064693b923eae5121e3c43103a84960ff02a96191fc3bd2e3ed",
+    "experiments/a1_ext/analysis.py": "c4db7bda8e72655d91c174c3455ecb0fe24f38f383779941e53d9e83195198e0",
+    "experiments/a1_ext/authority.py": "8b027195746bedc8815677ebd6580ad0a0185345dad80fdbe847704544c29fa0",
+    "experiments/a1_ext/benchmark.py": "6d18388ca3a32ae9441bc07252cb14bb535a53ff52080c700ba3d7b6c501a5ee",
+    "experiments/a1_ext/cli.py": "39c3ba63be21432f00eb28f113446e9f5333fdcacb10e9cf38c57e8b403f0681",
+    "experiments/a1_ext/continuity.py": "d2013a50666c6232cc1345909c35279d293d33811795d7e438c324d2795bd8f1",
+    "experiments/a1_ext/pipeline.py": "cac2acdc9c50fc506cc590b73ac97778b100deddc18c358ab5b39dab9ec6666f",
+    "experiments/a1_ext/screen.py": "483e518998fc6cdc066ae0f6f71142ad351f05d521ff8d498bd5b02b280a2876",
+    "experiments/a1_ext/target.py": "58d64b7755f2deecf6c7e5e5bf7d1ae7196ff562246de51ad6286fada3513b05",
+    "experiments/a1_pi/benchmark.py": "7ce6383fe93fbcfac77edd4da0041478af0d018a86dee42dc94e5e0864a3715b",
+    "tests/unit/test_a1_ext.py": "2ed7df85f19451d7feea777d8f63892e37648187cf219fa24ec5d4a469f57f7e",
+    "tools/a1_ext.sh": "572ad27cc499f4e3d2f0fb49ad552d68cf8ee3053328736b44a802bfe144ce71"
+  },
+  "archive": {
+    "sha256": "29d08b23c811c022a864cb3e51b7bf33a26c9de492c71aa4a2a45bb5c06f638c",
+    "bytes": 5694046,
+    "members": 147,
+    "uncompressed_bytes": 23946746
+  },
+  "evidence_manifest_sha256": "77238c51376b8486c681c17d2c0df8a2307fca5045bc6043807ee45e22d4a0e7",
+  "actual_imported_sources": {
+    "experiments/__init__.py": "31dae2d9f9ed37a3643a0754eae486206c7ec32bc396e8fe169c43f9a40691ba",
+    "experiments/a1_ext/__init__.py": "c1d5bce71d336064693b923eae5121e3c43103a84960ff02a96191fc3bd2e3ed",
+    "experiments/a1_ext/authority.py": "8b027195746bedc8815677ebd6580ad0a0185345dad80fdbe847704544c29fa0",
+    "scripts/threading_study/config.py": "a50a73015c3ab739c35aa1fd715840364974213bf1c12666269b250264556fc3",
+    "scripts/physics_refinement_v2/__init__.py": "2a79c8789ebe0ffca8aa571c217b9beca4389ee58ebafded6f3aaaf9c2a22a17",
+    "scripts/physics_refinement_v2/evidence.py": "3e24a387b0bccc286995f1148782071f5d7f63ed51e06cd0feb7e048df6a8536",
+    "src/apex/__init__.py": "2dd176027291d40716c8c828e8a9994afbf247d22bea1426fac52c259cbbc33b",
+    "src/apex/models/__init__.py": "d530a05e192b5d6c8b815c3edb2599a88bc35acac91c83280cd8e22d31a1d0d2",
+    "src/apex/models/errors.py": "81baff4659f36bb6aea91e6a27327260b4d69e23de22963de6832199e7f1f916",
+    "src/apex/physics_v2/__init__.py": "663490cbd9e4c13b73b28a1f7326f6558234bb13def0f48ffdeccc6f1639b4ed",
+    "src/apex/models/constants.py": "1b485d45ad2d74aaa256c1aab00157d7c610db0bea9f744d75376b8e816534be",
+    "src/apex/models/frenet.py": "a8c6190bd6be9f2a284c83b5c31e5d6cb2d8ef1f791b49bbebdd3c110a36ee96",
+    "src/apex/models/vehicle/__init__.py": "ab6dddf29c21f198a84b17e28f3dcb8b4b1e6543e0ce5533d4166a062d549a9f",
+    "src/apex/coordinates/__init__.py": "1c443357b2a8e949a157c09b6fb3b50c170d98c908da8c0e8ebbd7e25f919555",
+    "src/apex/coordinates/angles.py": "2ed31ef5153e42083e727efc10b7875277f7f2641a5e16e9790e3f6073b33d05",
+    "src/apex/state.py": "b2b16555f8ae83f041ee821906305accc56010b643bb3fa514f90a8a17e66862",
+    "src/apex/models/integration.py": "02009193fb2d25e83560a2da37f216048dfa3ededcb3de8616b90e411473ad51",
+    "src/apex/models/tire/config.py": "73f7e47ae5768a6961a8ca65aa40a5da7ecd77e412ac6995a459e969daa83877",
+    "src/apex/models/tire/base.py": "da1b635a6da1de465ac7af61dcf3cad8d23ef406eb6dd7f45dad825bc3f60ccf",
+    "src/apex/models/tire/linear.py": "6ae5888b0000cd57a88788463977be1a90fa8e1f6a332f131c66623192ce9cf3",
+    "src/apex/models/tire/grip.py": "e91bab930ee0650578ede2964ef680f77663cfd34d26ab1682c232b34c6d8c90",
+    "src/apex/models/tire/__init__.py": "000e7ac305a2f5bb610e6ee9e066a6f8d82a0ac335c2b9253d292a2c3c96907f",
+    "src/apex/models/vehicle/force_allocation.py": "e77d8c87efdaa9c008ec45385ad4dad326cfa2e003798c08e29a5fb9a17647f8",
+    "src/apex/models/vehicle/parameters.py": "5cfce45b4a87577b17193b44cfa24f11c8e29c93082564a596f7ddf4e797fbb2",
+    "src/apex/models/vehicle/load_transfer.py": "e96c74199a7d8147866529cb4ecfffbfce74815cb57accb52ea54b407b873be1",
+    "src/apex/track/base.py": "c15e48dfa2a08bfd57040c80b1280a6f56234503361a38cb3cda6cb35e93cca1",
+    "src/apex/track/progress.py": "fef18ea7fe610cca1ff80f32acdecf5f756b6d26c1a47e47f0eb23b7ae8dc0d8",
+    "src/apex/track/centerline.py": "caf28a32f24198fbfd57a7d6a987822f9b4df88ff6b5f1bca5c1f57e2b79429f",
+    "src/apex/track/closed_track.py": "c14fb27c1a1182dec564a5a679832e67c6480fb382a15c05dd2c998b138a350e",
+    "src/apex/track/io.py": "ee2f5a27740684ddba2f1907c88e8893c6cf0c59150352d35845914d5fd30b65",
+    "src/apex/track/__init__.py": "95dd539a129d605aa979952c68c75d633738d520fa66e06a491b5bfb2ef7907c",
+    "src/apex/models/vehicle/dynamic_bicycle.py": "f98fb65312bab4594110eb0a950b0f045b5bea6d18cc081a57bce6978b90762d",
+    "src/apex/physics_v2/tire.py": "1cedb4b5004144026e15db06a3f124fa84aaf08e02872fb242120d08ed6b92a1",
+    "src/apex/physics_v2/plant.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+    "src/apex/simulation/__init__.py": "84069322b2562012fcfd863d27f6fc88a0f2d5eaba3a4040f10e896cffc4a513",
+    "src/apex/control/__init__.py": "12878dbd9e38ae415462ea0eccbfc315387856736233a7ea4b2f840b1a53e96a",
+    "src/apex/control/baseline/lqr.py": "68e191235e03dda744cc9894ca0981a8df8bd9f1bd0e6331f7872148014cf818",
+    "src/apex/control/baseline/references.py": "9fa0f4c67d8fdd4a535bca5fa43854cf85660d70b6246632ec711f469ad2b081",
+    "src/apex/control/baseline/speed.py": "5a41c32eaa491f5bf8fdec49827bac3d9aafd78924f10786fd4000d3a0ec941f",
+    "src/apex/control/baseline/controller.py": "1d738265c24e8ff6fc557ff8d4f82669978fe12e212dcd70dc45eb94cf438ec4",
+    "src/apex/control/baseline/__init__.py": "2759255fac566e141a1632b0ba734ef840ae4462054f20246ca958c175ea4398",
+    "src/apex/control/trajectory/__init__.py": "cea577e6cbeb9df27efdf9b96497e94b61c6e135717bdbbe2704312072b2a238",
+    "src/apex/control/trajectory/packet.py": "00830d2ced67321547add91a4e241664689cdeed57d57f0b9b2d95552b9fd704",
+    "src/apex/control/trajectory/prediction.py": "0013fd74299a68993dabbc381ca384837f09b862011956a94fd1d3b138b839ab",
+    "src/apex/simulation/diagnostic_timing.py": "373c20d762328880c7fa25856f474f49d534b50c176a72f0df97a2f3838bf23f",
+    "src/apex/simulation/fixed_handoff.py": "8f0bc766b6a7c446f36b6a49f6214864906acbb067c57c977469b54e3ff07c12",
+    "src/apex/control/trajectory/tracker.py": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27",
+    "src/apex/simulation/prediction_capture.py": "f8f4d7d840a73744aebbe85dc09d817b79e839022bd7298bbde792ee061d4a29",
+    "src/apex/simulation/asynchronous.py": "49fd073440ad26a2b0094ef85dbcb104fd397ce82cce0babecf89da71c2e28c7",
+    "experiments/a1/__init__.py": "93859a75b4c6c56e120a38b0dad14df10d41e19c39d8c39b5a91b43459170d4a",
+    "src/apex/control/trajectory/planner.py": "7974456599fadbd885937fb9199cc263a65a0f4281378f2bbc1c2c657943de44",
+    "src/apex/physics_v2/config.py": "6b67da04d5b2f7e55048d0490dbbede6122ab0b186b576b9528556bdb0a3c084",
+    "src/apex/physics_v2/reference.py": "d6ce233bf857dd818b88e47d0cd67f179ed41983c319e0c9d8b37e4b9d01aee2",
+    "src/apex/planning_reference/__init__.py": "a0bd2fea9b52abc64271cd57e2b26857c67b148246b2f6ce1baa988349b0899f",
+    "src/apex/planning_reference/reference.py": "d147a6eb193b37e3c7773261d19550c1383528b7aad6f204818f432325b327e3",
+    "src/apex/planning_reference/track.py": "a80943d00203e83b11557bf254df66394db466969462ec22a3ae370780a6543d",
+    "experiments/a1/campaign.py": "bf1d112f77316985521c3145a8dff148fb610fb65bf60eea4f58f52a754d2c25",
+    "src/apex/control/mpc/admission.py": "20de01da04042cd61800b575da029dc306582aa058ca6a13fa32c186f549cb6b",
+    "src/apex/control/mpc/cost.py": "1b8367af3a41c72fc24573a92d9dba526100e53985e33d2626084b1222c5623b",
+    "src/apex/control/mpc/preview.py": "9f16c3318576c0a15bc9a84a964c13696f201c83dd439cb5a09f0bd35b8e7c3d",
+    "src/apex/control/mpc/symbolic_model.py": "0ecd8514a786dd4ba96cafffd9893ba61c6fecd1d188b4af0cbc39cbe5433894",
+    "src/apex/control/mpc/problem.py": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6",
+    "src/apex/control/mpc/warm_start.py": "0faab03574394c3ecebe071a7c5f4e9e01d704a7d9b625fb6d0c122cc4cb34ed",
+    "src/apex/optimization/__init__.py": "3af529201789579819dc40831ba819d7651a18d5df5b905928aa3ebf9dc09a55",
+    "src/apex/optimization/base.py": "f4b2368f5055cc9283ed9eab481a8667f4152a751162a22d72f2ed44e87b942b",
+    "src/apex/control/mpc/controller.py": "006f37294199f7cf699b35e0382726bb859ffdc11fe7b15097e10bdd65790560",
+    "src/apex/control/mpc/__init__.py": "d91fd708ea7a53f7a8a23f558b5724832304b8508dd57828e4bfcaa946bac124",
+    "src/apex/physics_v2/symbolic.py": "927169f5f1b2c4b0a943ff2bf9f8bf296faa06e06d2fa5192092466f0aabfaa1",
+    "experiments/a1/predictors.py": "86e6f9c81626e372c715022d344ca0325577a2068424299ecdc0a40c83e398a9",
+    "experiments/a1/runtime.py": "b1d582b2c7c54e8f7fe3fe84baa5c80b0afdb7a63d654ce4e90b8e21e022c789",
+    "src/apex/optimization/solvers/__init__.py": "10e2109b93a14616b4c0f083fc40b374c4ad77cd73150e090b8c95f891d3e7a0",
+    "src/apex/optimization/solvers/ipopt.py": "3897eb4e5c2cf55b33b96e361e0c83e43ce783172e7095f59daf72785473c728",
+    "experiments/a1_ext/continuity.py": "d2013a50666c6232cc1345909c35279d293d33811795d7e438c324d2795bd8f1",
+    "experiments/a1_pi/__init__.py": "a7f11526a983d07504bc2157e1b525115d9a393a6487febf6488247155caf20a",
+    "scripts/task007d/diagnostics.py": "efcc422e7fe1b83ef5ff1312a1ae275f5576005a5e8173fcac306ebac533cfc6",
+    "scripts/task007d/sensitivity.py": "70ca7bb691829cde0822654979263dc3d35fb70fe776093f01ce8dea4e8ac279",
+    "scripts/task007d/forensics.py": "3a12c1c19d84461eb39d9c853900695efdfcb8ccb1ed9280f885aee56d5f5f4e",
+    "experiments/a1_pi/handoff.py": "5eca8e1610b92632390f7244d505a8350eda164923f5b0a2d6e49d0c73680e5c",
+    "scripts/task007d/metrics.py": "d4d8bc3c260f3e3701348da330b87cbe2172dc2d5d20882fb21bf480cdf56992",
+    "scripts/physics_refinement_v2/completion.py": "7b9e067e8cca186d29b8f5cb062e60de5a1bf62d29097e72dbcaacb8a6746e0f",
+    "scripts/physics_refinement_v2/metrics.py": "6f93ec926ffffe545ea779be5934c403c44366765edf09afd39d5612bc75e666",
+    "scripts/physics_refinement_v2/gamma2_metrics.py": "199fbeca451ac2387bcdafc676a9aaf054dfd63498a09c2e9ab815bb45f47c88",
+    "scripts/task007b/metrics.py": "49de6daf415a07a6cff056b1a12b71969457fd5d3e2e42dc827fa7ea392a2195",
+    "src/apex/config.py": "40227b4ed2a38e30ecfb9acc7f308cf9db31b54dc813bb28850b25800877e0ad",
+    "scripts/task007c_resume/physics.py": "53e6ea8cf0b58a0cf6c6af6a7c8cb7edfa5c36827ea28662e6a24017925f87f8",
+    "experiments/a1/metrics.py": "4b971420d8ea82aa107652016a2792d2b9d719a7fc8e8d8aaf062b34896dadd2",
+    "experiments/a1/analysis.py": "a4601da19a59e60cd91af4ac3810fc9a499ddc70a1369002e58a59779b595081",
+    "experiments/a1_pi/fixtures.py": "91b6c199c537fc2d169952cd153b9397c4759a69f2b4e9efd40aa46b52b80cc0",
+    "experiments/a1_pi/preparation.py": "72c34d1139822f7653211aba23e473fe646792a6620f792fbb3217ec2243fcc6",
+    "experiments/a1_pi/support.py": "c0d50a724e6f6b1446c6ed160c61434fbf0994b412949b6c1a7e69531bd69c98",
+    "experiments/a1_pi/benchmark.py": "7ce6383fe93fbcfac77edd4da0041478af0d018a86dee42dc94e5e0864a3715b",
+    "experiments/a1_ext/pipeline.py": "cac2acdc9c50fc506cc590b73ac97778b100deddc18c358ab5b39dab9ec6666f",
+    "experiments/a1_ext/screen.py": "483e518998fc6cdc066ae0f6f71142ad351f05d521ff8d498bd5b02b280a2876",
+    "src/apex/planning_reference/speed_polynomial.py": "a11d69b8dae53b62b4841ac522843decd7f54f5d78a63f4613c2d29478106ade"
+  },
+  "source_bound_test_reuse": {
+    "02": {
+      "revision": "625009831a9abd1f4dbfdc19507eda7ee4802070",
+      "result": {
+        "exit_code": 0,
+        "selection": [
+          "-ra",
+          "-q",
+          "tests/unit/test_a1_ext.py",
+          "tests/unit/test_a1_pi.py"
+        ],
+        "source": {
+          "scientific": 467,
+          "original_a1": 8,
+          "previous_pi_unchanged": 28,
+          "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+          "ext": 17,
+          "manifest_sha256": "13007201a01434e509cd6ca108ce08fdbbf1ce958950ea5f78b5d6f79704226e",
+          "revision": "ddba668076656de56d70a39b80121091a47697ab"
+        },
+        "native": {
+          "requested_ceiling": 1,
+          "set_status": 0,
+          "blas_threading_mode": 1,
+          "mode_name": "single",
+          "exact_active_thread_count_available": false
+        },
+        "observed_threads": 1,
+        "wall_s": 29.229862999985926
+      },
+      "log": "......................................................                   [100%]\n54 passed in 28.60s\n",
+      "seal_sha256": "13007201a01434e509cd6ca108ce08fdbbf1ce958950ea5f78b5d6f79704226e"
+    },
+    "03": {
+      "revision": "e26dbc3cc000d7047be27134b70d1dae78684e70",
+      "result": {
+        "exit_code": 0,
+        "selection": [
+          "-ra",
+          "--deselect=tests/unit/test_a1_pi.py",
+          "-q",
+          "tests/unit/test_a1_ext.py",
+          "tests/unit/test_a1_pi.py"
+        ],
+        "source": {
+          "scientific": 467,
+          "original_a1": 8,
+          "previous_pi_unchanged": 28,
+          "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+          "ext": 17,
+          "manifest_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf",
+          "revision": "625009831a9abd1f4dbfdc19507eda7ee4802070"
+        },
+        "native": {
+          "requested_ceiling": 1,
+          "set_status": 0,
+          "blas_threading_mode": 1,
+          "mode_name": "single",
+          "exact_active_thread_count_available": false
+        },
+        "observed_threads": 1,
+        "wall_s": 8.222075459023472
+      },
+      "log": "......................                                                   [100%]\n22 passed, 34 deselected in 7.62s\n",
+      "seal_sha256": "922898cdf8f68f209804c6299d48f239f29fedcccb3d4b945ff3737c92282abf"
+    }
+  },
+  "test_content_applicability": {
+    "old_test_bodies_unchanged": 17,
+    "added_test_bodies": [
+      "test_analysis_uses_one_unchanged_reference_for_all_case_populations",
+      "test_future_pi_dispatch_requires_the_authorized_mode"
+    ],
+    "Pi_test_bytes_unchanged": true,
+    "all_final_test_bytes_sealed": true
+  },
+  "audited_counts": {
+    "cases": 12,
+    "backend": 84,
+    "admitted": 84,
+    "handoffs": 60,
+    "states": 1560,
+    "controls": 780
+  },
+  "raw_constraint_violation_max": 9.56816808006522e-08,
+  "raw_variable_violation_max": 0,
+  "handoff_decomposition_residual_max": 4.7704895589362195e-17,
+  "negative_selection_recomputed": {
+    "E": {
+      "state_jump": -0.007683909089958256,
+      "input_jump": -0.01055668488645927
+    },
+    "F": {
+      "state_jump": 0.00020824052976617467,
+      "input_jump": 0.020757079183187605
+    },
+    "G": {
+      "state_jump": -0.007414301385087306,
+      "input_jump": 0.010689328109636374
+    }
+  },
+  "all_quality_checks_recomputed": true,
+  "all_solve_start_states_and_C_E_F_G_applied_inputs_audited": true,
+  "selected_Pi_configurations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "heldout_executed": false,
+  "failures_preserved": [
+    "Initial4failed/10passed development selection",
+    "Initial analysis timeout44.015539792s and returncode-15",
+    "Reviewer archive-prefix inventory KeyError; resolution retained"
+  ],
+  "nonblocking_limits": [
+    "Full symbolic dynamics/admission and periodic reference interpolation were not numerically re-evaluated; exact unchanged implementation, retained domain records and sealed tests were audited.",
+    "Tracking RMS was recomputed from all source-bound recorded error rows; raw handoff/input/admission/timing/selection arithmetic was independently reconstructed.",
+    "Future launcher/JIT changes after original candidate are outside this review.",
+    "Two deterministic0.65s contexts per variant do not establish global adoption, Pi cost, robustness, real-time qualification or physical safety.",
+    "Joint complete traces remain context-bound compute-only samples requiring a future replay context/partition policy.",
+    "Later launcher/JIT extension is outside this immutable original-candidate PASS."
+  ],
+  "original_future_execution_gates": "Prepared only. Separate exact source/manifest/mode/resource-bound Primary Pi authorization remains mandatory.",
+  "artifact_manifest": {
+    "REVIEW.md": {
+      "bytes": 8515,
+      "sha256": "877cb0a3ac0abfec17b7a3c395c5901f96aa8c0a231bc6c801d17b4ad9238130"
+    },
+    "audit_authority.py": {
+      "bytes": 4388,
+      "sha256": "0557557d8ba76823a976fea5da66618569b7a0dc24d99fe92d06aaba0d343daa"
+    },
+    "audit_authority_result.json": {
+      "bytes": 9367,
+      "sha256": "c40d6a71dd50d4ef40446824841505eb012f85232dec58ea92bca12328725a82"
+    },
+    "audit_inventory_attempt01.json": {
+      "bytes": 489,
+      "sha256": "10248464eaf1466823a623ff0994072acc3d96501b68190688cd0f7c93f4067a"
+    },
+    "audit_original.py": {
+      "bytes": 19871,
+      "sha256": "1ea00e4da1311b3bdfbcaf93620487a33d48b572093b254fd2fb546c440c94fb"
+    },
+    "audit_result.json": {
+      "bytes": 235073,
+      "sha256": "2437b3a789532f5097f689a3eacde6c0f1cc3b470af8025ab4454bd51f8d7846"
+    }
+  },
+  "resource_accounting": {
+    "actual_metered_process_phases": {
+      "immutable_retained_audit_s": 0.9655173749999999,
+      "authority_and_quality_audit_s": 0.592122,
+      "preserved_inventory_probe_tool_process_s": 0.095814708,
+      "receipt_validation_export_s": 0.043949041999999994
+    },
+    "process_cap_s": 20,
+    "initial_inherited_shared_s": 1045.8871188352396,
+    "initial_inherited_total_s": 2203.4889037071307,
+    "initial_EXT_shared_s": 113.22295741795097,
+    "free_disk_bytes": 6897315840,
+    "reasoning_and_readonly_source_inspection": "Unrestricted and not charged as numerical execution; no numerical-library import.",
+    "raw_archive_extracted_to_disk": false,
+    "actual_metered_process_total_s": 1.697403125,
+    "cumulative_inherited_shared_s": 1047.5845219602395,
+    "cumulative_inherited_total_s": 2205.186306832131,
+    "cumulative_EXT_shared_s": 114.92036054295096,
+    "review_output_bytes": 297801
+  }
+}

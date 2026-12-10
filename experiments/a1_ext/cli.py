@@ -13,6 +13,7 @@ from experiments.a1_ext.authority import (
     DOC,
     OUTPUT,
     ROOT,
+    bytes_used,
     check_budget,
     digest,
     git,
@@ -28,13 +29,28 @@ from experiments.a1_ext.authority import (
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "mode", choices=("tests", "screen", "analyze", "preparation", "solve", "complete", "all")
+        "mode",
+        choices=(
+            "tests",
+            "screen",
+            "analyze",
+            "jit-check",
+            "preparation",
+            "solve",
+            "complete",
+            "gains",
+            "clipping",
+            "profile",
+            "all",
+        ),
     )
     p.add_argument("--output", type=Path)
     p.add_argument("--authorization", type=Path)
     p.add_argument("--repetitions", type=int, default=100)
     p.add_argument("--solve-repetitions", type=int, default=3)
     p.add_argument("--warmups", type=int, default=3)
+    p.add_argument("--configuration", choices=("A", "B", "C", "C-JIT"))
+    p.add_argument("--final-readiness", action="store_true")
     p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--segment", help=argparse.SUPPRESS)
     p.add_argument("--variant", help=argparse.SUPPRESS)
@@ -55,7 +71,11 @@ def worker(args):
             import psutil
             import pytest
 
-            selected = ["-q", "tests/unit/test_a1_ext.py", "tests/unit/test_a1_pi.py"]
+            selected = (
+                ["-q", "tests/unit/test_a1_final.py", "tests/unit/test_a1_ext.py"]
+                if args.final_readiness
+                else ["-q", "tests/unit/test_a1_ext.py", "tests/unit/test_a1_pi.py"]
+            )
             start = monotonic()
             result = pytest.main(selected)
             write(
@@ -70,6 +90,10 @@ def worker(args):
                 ),
             )
             return result
+        if args.mode == "jit-check":
+            from experiments.a1_ext.final_check import parity
+
+            return parity(args.output, native)
         if args.mode == "screen":
             from experiments.a1_ext.screen import execute
 
@@ -88,26 +112,61 @@ def worker(args):
             (ROOT / "docs/computation/a1_pi/fixtures/snapshots.json").read_text()
         )["snapshots"]
         result = dict(mode=args.mode, source=verify(), environment_before=before, native=native)
-        if args.mode in ("preparation", "all"):
+        configurations = [args.configuration] if args.configuration else manifest["configurations"]
+        if any(v not in manifest["configurations"] for v in configurations):
+            raise ValueError("Configuration absent from the approved Pi manifest")
+        result["configurations"] = configurations
+        result["optional_jit_status"] = manifest.get("optional_jit")
+        if args.mode in ("preparation", "profile", "all"):
             result["preparation"] = benchmark.preparation(
-                snapshots, args.output, manifest["configurations"], args.repetitions, args.warmups
+                snapshots,
+                args.output,
+                configurations,
+                (1 if args.mode == "profile" else args.repetitions),
+                args.warmups,
             )
         if args.mode in ("solve", "all"):
             result["solve"] = benchmark.solve(snapshots, args.output, args.solve_repetitions)
+            if "C-JIT" in configurations:
+                result["jit_solve"] = benchmark.jit_solver(
+                    snapshots, args.output, args.solve_repetitions
+                )
         if args.mode in ("complete", "all"):
             result["complete"] = benchmark.complete(
                 snapshots,
                 args.output,
-                manifest["configurations"],
+                configurations,
                 args.solve_repetitions,
                 git("rev-parse", "HEAD"),
                 before["hardware_identity"],
+            )
+        if args.mode in ("gains", "clipping", "all"):
+            result["postprocessing"] = benchmark.postprocessing(
+                snapshots,
+                args.output,
+                args.repetitions,
+                args.warmups,
+                ("gains", "clipping") if args.mode == "all" else (args.mode,),
             )
         result["environment_after"] = environment()
         result["Raspberry_Pi_identified"] = any(
             "Raspberry Pi" in v for v in before["hardware_identity"].values()
         )
         write(args.output / "benchmark_summary.json", result)
+        (args.output / "SUMMARY.md").write_text(
+            "# Consolidated A1 benchmark\n\n"
+            + "Configurations: "
+            + ", ".join(configurations)
+            + ".\n\n"
+            + "Machine results: benchmark_summary.json; inspect failure/unavailable counts "
+            "and initialization separately.\n\n"
+            + (
+                "Identified Raspberry Pi observations.\n"
+                if result["Raspberry_Pi_identified"]
+                else "No identified Pi claim.\n"
+            )
+            + "No adoption, physical or realtime qualification.\n"
+        )
         return 0
 
 
@@ -144,8 +203,18 @@ def dispatch(args, folder, *, segment=None, variant=None, timeout=45, shared=Fal
         raise FileExistsError("Consumed execution identity: " + str(folder))
     checks = verify()
     checked = preflight(ROOT, aggregate_limit=3 * 2**30)
-    if shutil.disk_usage(ROOT).free < 8 * 2**30:
-        raise OSError("8GiB dispatch reserve unavailable")
+    final_check = (
+        args.final_readiness
+        and args.mode in ("tests", "jit-check")
+        and folder.name.startswith("final_")
+    )
+    if args.final_readiness and not final_check:
+        raise PermissionError(
+            "Local resource amendment is restricted to final_* correctness/JIT checks"
+        )
+    reservation = (4 if final_check else 8) * 2**30
+    if shutil.disk_usage(ROOT).free < reservation:
+        raise OSError("Approved dispatch reserve unavailable")
     folder.mkdir(parents=True)
     guard = OUTPUT / "MEASURED_ACTIVE"
     marker = json.dumps(dict(owner_pid=os.getpid(), mode=args.mode, output=str(folder)))
@@ -163,6 +232,10 @@ def dispatch(args, folder, *, segment=None, variant=None, timeout=45, shared=Fal
                 variant=variant,
                 mode=args.mode,
                 wall_limit_s=timeout,
+                dispatch_reservation_bytes=reservation,
+                resource_disposition_sha256=(
+                    digest(DOC / "final_readiness/RESOURCE_DISPOSITION.md") if final_check else None
+                ),
             ),
         )
         command = [
@@ -176,6 +249,8 @@ def dispatch(args, folder, *, segment=None, variant=None, timeout=45, shared=Fal
         ]
         if segment:
             command += ["--segment", segment, "--variant", variant]
+        if args.final_readiness:
+            command += ["--final-readiness"]
         # analysis writes into the immutable screen root, not its log directory.
         if args.mode == "analyze":
             command[command.index("--output") + 1] = str(OUTPUT / "screen_20261210")
@@ -195,7 +270,9 @@ def dispatch(args, folder, *, segment=None, variant=None, timeout=45, shared=Fal
             cwd=ROOT,
             env=environment(),
             output_root=OUTPUT,
-            aggregate_limit=64 * 2**20,
+            aggregate_limit=min(64 * 2**20, bytes_used() + 32 * 2**20)
+            if args.final_readiness
+            else 64 * 2**20,
             export_allowance_s=None if shared else 2.0,
         )
         boundary = folder / "export_boundary.json"
@@ -289,6 +366,25 @@ def run_screen(args):
     return 0
 
 
+def jit_preconditions(args):
+    if not args.final_readiness or args.output != OUTPUT / "final_jit01":
+        raise PermissionError("Only the single claimed final_jit01 identity is authorized")
+    current = verify()["manifest_sha256"]
+    receipts = [json.loads(p.read_text()) for p in OUTPUT.glob("final_software*/test_result.json")]
+    if not any(r["exit_code"] == 0 and r["source"]["manifest_sha256"] == current for r in receipts):
+        raise PermissionError("Current source-bound focused correctness PASS required")
+    if git(
+        "status",
+        "--porcelain",
+        "--",
+        "experiments",
+        "tests/unit/test_a1_final.py",
+        "tests/unit/test_a1_ext.py",
+        "docs/computation/a1_ext/source_manifest.json",
+    ):
+        raise PermissionError("Commit the exact JIT implementation before dispatch")
+
+
 def main():
     args = parser().parse_args()
     if (
@@ -302,13 +398,28 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     if args.mode == "screen":
         return run_screen(args)
-    if args.mode in ("tests", "analyze"):
+    if args.mode in ("tests", "analyze", "jit-check"):
+        if args.mode == "jit-check":
+            jit_preconditions(args)
         folder = args.output or OUTPUT / (
             "software02" if args.mode == "tests" else "analysis_manual"
         )
         if folder.parent.resolve() != OUTPUT.resolve():
             raise ValueError("Fixed output root required")
-        status = dispatch(args, folder, timeout=60 if args.mode == "tests" else 45, shared=True)
+        status = dispatch(
+            args,
+            folder,
+            timeout=(
+                90
+                if args.mode == "jit-check"
+                else 40
+                if args.final_readiness
+                else 60
+                if args.mode == "tests"
+                else 45
+            ),
+            shared=args.mode != "jit-check",
+        )
         return status["returncode"] or (0 if status["reason"] == "worker_exit" else 1)
     if not (platform.system() == "Linux" and platform.machine() in ("aarch64", "arm64")):
         raise PermissionError(

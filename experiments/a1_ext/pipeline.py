@@ -20,7 +20,7 @@ from experiments.a1_pi.benchmark import BackendClock
 from experiments.a1_pi.handoff import EligiblePacket, PredictionFreePlanner
 from experiments.a1_pi.preparation import controller
 
-VARIANTS = ("A", "B", "C", "E", "F", "G")
+VARIANTS = ("A", "B", "C", "E", "F", "G", "C-JIT")
 STATE_Q = np.array([4.0, 4.0, 1.0, 200.0, 0.0, 200.0])
 INPUT_R = np.array([25.0, 1.0])
 
@@ -97,7 +97,15 @@ class DiagnosticBuffer(TrajectoryBuffer):
 
 class Pipeline:
     def __init__(
-        self, variant, point, authority, evidence, *, solver=True, continuity_settings=None
+        self,
+        variant,
+        point,
+        authority,
+        evidence,
+        *,
+        solver=True,
+        continuity_settings=None,
+        jit_directory=None,
     ):
         if variant not in VARIANTS:
             raise ValueError("Unknown screening variant")
@@ -113,8 +121,16 @@ class Pipeline:
             c.problem = augment(
                 c.problem, continuity_settings or ContinuitySettings.variant(variant)
             )
+        self.initialization = None
         if solver:
-            c.solver = IpoptSolver(c.problem, {"ipopt.warm_start_init_point": "yes"})
+            if variant == "C-JIT":
+                from experiments.a1_ext.jit import make_solver
+
+                if jit_directory is None:
+                    raise ValueError("C-JIT needs an isolated artifact directory")
+                c.solver, self.initialization = make_solver(c.problem, jit_directory)
+            else:
+                c.solver = IpoptSolver(c.problem, {"ipopt.warm_start_init_point": "yes"})
         self.backend_copy_wall, self.backend_copy_cpu = 0.0, 0.0
         self.plan_id = None
         self.required_capture = dict(wall_s=0.0, cpu_s=0.0)
@@ -131,7 +147,7 @@ class Pipeline:
         )
         self.inner = (
             PredictionFreePlanner(c, self.track, authority, optimizer_observer=self.optimizer)
-            if variant in "CEFG"
+            if variant in ("C", "E", "F", "G", "C-JIT")
             else TrajectoryPlanner(c, self.track, optimizer_observer=self.optimizer)
         )
         self.adapter = None
@@ -238,7 +254,9 @@ class Pipeline:
             startup=bool(kwargs.get("startup")),
             required_capture=capture,
             forward_predictor_wall_s=predictor,
-            current_state_copy_wall_s=event["prediction_time"] if self.variant in "CEFG" else 0.0,
+            current_state_copy_wall_s=event["prediction_time"]
+            if self.variant in ("C", "E", "F", "G", "C-JIT")
+            else 0.0,
             continuity_preparation=dict(wall_s=cw, cpu_s=cc),
             solution_ready_controller=ready,
             instrumented_ready=dict(
