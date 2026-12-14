@@ -188,7 +188,17 @@ def postprocessing(snapshots, out, repetitions=100, warmups=3, operations=("gain
     )
 
 
-def complete(snapshots, out, configurations, repetitions=3, source=None, hardware=None):
+def complete(
+    snapshots,
+    out,
+    configurations,
+    repetitions=3,
+    source=None,
+    hardware=None,
+    *,
+    prepared=None,
+    retain_pipelines=None,
+):
     """Genuine joint release cost; never a sum of independent component quantiles.
 
     Restored fixture/cold construction and evidence are outside the exclusive
@@ -196,8 +206,8 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
     context-indexed compute-only sequence, not a physical online campaign.
     """
     records = []
-    pipelines = {}
-    initialization = {}
+    pipelines = {key: pair[0] for key, pair in (prepared or {}).items()}
+    initialization = {str(key): pair[1] for key, pair in (prepared or {}).items()}
     jit_unavailable = None
     for s in snapshots:
         for v in configurations:
@@ -325,6 +335,8 @@ def complete(snapshots, out, configurations, repetitions=3, source=None, hardwar
                 reconciled=False,
                 scope="No plant/history exists to reconcile; compute-only calls",
             )
+    if retain_pipelines is not None:
+        retain_pipelines.update(pipelines)
     write(out / "complete_samples.json", records)
     traces = []
     for v in configurations:

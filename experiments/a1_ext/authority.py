@@ -51,6 +51,7 @@ def build_manifest():
         ],
     ]
     paths += [DOC / "final_readiness" / n for n in ("CHECK_PLAN.json", "RESOURCE_DISPOSITION.md")]
+    paths.append(DOC / "JIT_RECOVERY_PLAN.md")
     files = {str(p.relative_to(ROOT)): digest(p) for p in sorted(paths)}
     payload = dict(
         schema="apex.a1-ext.source/1",

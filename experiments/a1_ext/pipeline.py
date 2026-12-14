@@ -106,6 +106,7 @@ class Pipeline:
         solver=True,
         continuity_settings=None,
         jit_directory=None,
+        jit_options=None,
     ):
         if variant not in VARIANTS:
             raise ValueError("Unknown screening variant")
@@ -128,7 +129,9 @@ class Pipeline:
 
                 if jit_directory is None:
                     raise ValueError("C-JIT needs an isolated artifact directory")
-                c.solver, self.initialization = make_solver(c.problem, jit_directory)
+                c.solver, self.initialization = make_solver(
+                    c.problem, jit_directory, **(jit_options or {})
+                )
             else:
                 c.solver = IpoptSolver(c.problem, {"ipopt.warm_start_init_point": "yes"})
         self.backend_copy_wall, self.backend_copy_cpu = 0.0, 0.0
