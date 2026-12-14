@@ -15,6 +15,7 @@ def vector(record):
 
 def records(folder):
     applied, result, status = {}, {}, {}
+    terminal = None
     with (folder / "execution.jsonl").open() as stream:
         for line in stream:
             entry = json.loads(line)
@@ -26,6 +27,25 @@ def records(folder):
                         command["a_cmd"],
                         command["plan_id"],
                     )
+            if entry["kind"] == "failed_preparation":
+                terminal = {
+                    key: payload.get(key)
+                    for key in (
+                        "plan_id",
+                        "release_time",
+                        "status",
+                        "iterations",
+                        "max_slack",
+                        "primal_infeasibility",
+                        "optimizer_stage_success",
+                        "solution_ready_wall_s",
+                        "gain_time",
+                    )
+                }
+                terminal["backend_wall_s"] = (payload.get("original_backend_invocation") or {}).get(
+                    "wall_s"
+                )
+                terminal["disposition"] = "failed scientific gate before publication"
             if entry["kind"] == "optimizer_output":
                 stats = payload["diagnostics"]
                 status[payload["plan_id"]] = (
@@ -43,12 +63,16 @@ def records(folder):
             near_lower = np.flatnonzero(~fixed & (g - lower <= 1e-6))
             near_upper = np.flatnonzero(~fixed & (upper - g <= 1e-6))
             result[payload["plan_id"]] = (near_lower.tolist(), near_upper.tolist())
-    return applied, {value[0]: (value[1:], result.get(pid)) for pid, value in status.items()}
+    return (
+        applied,
+        {value[0]: (value[1:], result.get(pid)) for pid, value in status.items()},
+        terminal,
+    )
 
 
 def pair(hz):
-    c, sc = records(OUT / f"C{hz}")
-    j, sj = records(OUT / f"C-JIT{hz}")
+    c, sc, terminal_c = records(OUT / f"C{hz}")
+    j, sj, terminal_jit = records(OUT / f"C-JIT{hz}")
     clock = sorted(c.keys() & j.keys())
     delta = np.array([np.array(j[t][:2]) - np.array(c[t][:2]) for t in clock])
     solves = sorted(sc.keys() & sj.keys())
@@ -66,6 +90,8 @@ def pair(hz):
         differing_iterations=sum(sc[t][0][1] != sj[t][0][1] for t in solves),
         differing_constraint_activity_count=len(activity),
         different_constraint_activity_time_s=activity,
+        terminal_preparation_c=terminal_c,
+        terminal_preparation_c_jit=terminal_jit,
         final_observed_c=sc[solves[-1]][0],
         final_observed_c_jit=sj[solves[-1]][0],
     )
