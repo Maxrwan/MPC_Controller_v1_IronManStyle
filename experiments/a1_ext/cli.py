@@ -50,6 +50,7 @@ def parser():
     p.add_argument("--solve-repetitions", type=int, default=3)
     p.add_argument("--warmups", type=int, default=3)
     p.add_argument("--configuration", choices=("A", "B", "C", "C-JIT"))
+    p.add_argument("--include-jit", action="store_true")
     p.add_argument("--final-readiness", action="store_true")
     p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--segment", help=argparse.SUPPRESS)

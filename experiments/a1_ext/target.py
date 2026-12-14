@@ -22,6 +22,22 @@ def runtime_versions():
     return dict(python=platform.python_version(), packages=actual)
 
 
+def optional_jit(args, manifest, authorization):
+    if not getattr(args, "include_jit", False):
+        if "native_jit" in authorization:
+            raise PermissionError("A native JIT authorization requires --include-jit")
+        return None
+    expected = manifest.get("optional_jit", {}).get("native_limits")
+    if (
+        not expected
+        or args.mode not in ("all", "complete")
+        or args.configuration
+        or authorization.get("native_jit") != expected
+    ):
+        raise PermissionError("Exact optional native JIT authorization is required")
+    return expected
+
+
 def launch(args, manifest, authorization):
     from physics_refinement_v2.run import preflight
 
@@ -41,6 +57,7 @@ def launch(args, manifest, authorization):
         raise PermissionError(
             "Future resource disposition must approve the prepared limits explicitly"
         )
+    native_limits = optional_jit(args, manifest, authorization)
     versions = runtime_versions()
     checked = preflight(ROOT, aggregate_limit=3 * 2**30)
     sources = verify()
@@ -101,10 +118,22 @@ def launch(args, manifest, authorization):
             aggregate_limit=limits["output_bytes"],
             minimum_free_bytes=limits["minimum_free_bytes"],
         )
+        base_ok = status["reason"] == "worker_exit" and status["returncode"] == 0
+        native_status = None
+        write(folder / "exit.json", dict(supervisor=status, optional_native_jit=None))
+        if native_limits and base_ok:
+            # Deliberately finish the accepted benchmark before the optional worker.
+            from experiments.a1_ext.target_jit import launch_optional
+
+            try:
+                native_status = launch_optional(folder, args.solve_repetitions, native_limits)
+            except (OSError, ValueError, RuntimeError) as error:
+                native_status = dict(outcome="unavailable", reason=repr(error))
         write(
             folder / "exit.json",
             dict(
                 supervisor=status,
+                optional_native_jit=native_status,
                 scope=(
                     "Task observations are in benchmark_summary.json; resource exit is "
                     "not adoption or scientific acceptance."

@@ -38,6 +38,7 @@ def build_manifest():
         ROOT / "experiments/a1_pi/benchmark.py",
         ROOT / "tests/unit/test_a1_ext.py",
         ROOT / "tests/unit/test_a1_final.py",
+        ROOT / "tests/unit/test_a1_jit_recovery.py",
         ROOT / "tools/a1_ext.sh",
         *[
             DOC / n
