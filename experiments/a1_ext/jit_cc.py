@@ -7,8 +7,37 @@ import signal
 import subprocess
 import sys
 import tempfile
+import traceback
+from datetime import datetime
 from pathlib import Path
 from time import monotonic, sleep
+
+
+def source_emission(arguments):
+    """Observe emitted bytes without assuming CasADi exposes its in-memory codegen clock."""
+    source = next((Path(arg) for arg in arguments if arg.endswith(".c")), None)
+    if source is None:
+        return dict(status="unavailable", reason="Compiler arguments contain no C source")
+    try:
+        birth = subprocess.check_output(
+            ["stat", "--format=%w", str(source)], text=True, timeout=2
+        ).strip()
+        date, clock, zone = birth.split()
+        whole, _, decimal = clock.partition(".")
+        birth_s = int(datetime.fromisoformat(f"{date}T{whole}{zone}").timestamp())
+        ns = birth_s * 10**9 + int(decimal.ljust(9, "0") or "0")
+        final = source.stat()
+        if final.st_mtime_ns < ns:
+            raise ValueError("Source modification precedes file creation")
+        return dict(
+            status="observed",
+            created_unix_ns=ns,
+            final_write_unix_ns=final.st_mtime_ns,
+            emission_wall_s=(final.st_mtime_ns - ns) / 1e9,
+            bytes=final.st_size,
+        )
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        return dict(status="unavailable", exception=repr(error), traceback=traceback.format_exc())
 
 
 def compile_call(arguments):
@@ -38,12 +67,24 @@ def compile_call(arguments):
     deadline = float(first.read_text()) + watchdog
     peak_rss = 0
     minimum_available = None
-    if watchdog == 300:
+    monitor_resources = watchdog in (300, 600)
+    phase = "compile" if "-c" in arguments else "link"
+    emission = None
+    if monitor_resources:
         import psutil
     reason = "returned"
+    diagnostic = None
     process = None
     with os.fdopen(fd, "wb") as log:
         try:
+            if watchdog == 600:
+                # Each stage is a fresh, one-use identity even if the subprocess fails.
+                with (root / f"retry-{phase}.claim").open("x") as claim:
+                    claim.write(str(start) + "\n")
+                if phase == "compile":
+                    emission = source_emission(arguments)
+                if monotonic() >= deadline:
+                    raise TimeoutError("Shared compiler/linker watchdog expired before dispatch")
             process = subprocess.Popen(
                 [cc, *arguments], stdout=log, stderr=log, start_new_session=True
             )
@@ -56,7 +97,7 @@ def compile_call(arguments):
                 if monotonic() >= deadline:
                     reason = "compiler_timeout"
                     break
-                if watchdog == 300:
+                if monitor_resources:
                     memory = psutil.virtual_memory()
                     minimum_available = min(minimum_available or memory.available, memory.available)
                     try:
@@ -78,6 +119,19 @@ def compile_call(arguments):
                     reason = "compiler_log_limit"
                     break
                 sleep(0.05)
+        except OSError as error:
+            if watchdog != 600:
+                raise
+            reason = "compiler_dispatch_blocked"
+            diagnostic = dict(
+                id="PI-JIT-CC-01",
+                module="CasADi compiler wrapper",
+                phase=phase,
+                expected="one fresh compiler or linker launch within the shared 600 s deadline",
+                actual=repr(error),
+                operation=f"{phase} generated NLP code",
+                traceback=traceback.format_exc(),
+            )
         finally:
             if process is not None and process.poll() is None:
                 os.killpg(process.pid, signal.SIGKILL)
@@ -88,11 +142,29 @@ def compile_call(arguments):
         reason=reason,
         returncode=None if process is None else process.returncode,
         worker_pid=worker,
-        phase="compile" if "-c" in arguments else "link",
+        phase=phase,
         since_build_start_s=start - build_start,
-        peak_tree_rss_bytes=peak_rss if watchdog == 300 else None,
+        peak_tree_rss_bytes=peak_rss if monitor_resources else None,
         minimum_available_memory_bytes=minimum_available,
     )
+    if watchdog == 600:
+        if reason != "returned" or record["returncode"] != 0:
+            record["diagnostic"] = diagnostic or dict(
+                id="PI-JIT-CC-02",
+                module="CasADi compiler wrapper",
+                phase=phase,
+                expected="exit code 0 within resource limits",
+                actual=dict(
+                    reason=reason,
+                    returncode=record["returncode"],
+                    available_memory_bytes=minimum_available,
+                    peak_tree_rss_bytes=peak_rss,
+                ),
+                operation=f"{phase} generated NLP code",
+                log=path.name,
+            )
+        if phase == "compile":
+            record["source_file_emission"] = emission
     path.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n")
     return record["returncode"] if reason == "returned" else 124
 

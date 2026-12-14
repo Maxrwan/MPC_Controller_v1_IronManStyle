@@ -1,0 +1,40 @@
+{
+  "schema": "apex.a1-pi-native-retry/1",
+  "accepted_benchmark_revision": "c4976f8b94eb28d651d95522d8dc8afdb42a6097",
+  "accepted_pi_manifest_sha256": "e2846c93cfac750eca74193d77331ac39364a3267c35d5b5dcc74a783b7c7daf",
+  "ext_source_manifest_sha256": "26c7b3836eb5f7f03a6e74eec4deea1b8cecf049684a3cbbf123994630bab052",
+  "fixture_manifest_sha256": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
+  "compiler_flags": [
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "source_sha256": {
+    "experiments/a1_pi_retry/contract.py": "d4a3d8c941dc367e0bfef45ffa04b6cbf9c4c33f804caa136fc8ee4131f4abd1",
+    "experiments/a1_pi_retry/launch.py": "919c7c8e8d8a203b4761c5a5466c04710cad11bc95f98dcd905da4e08189bc14",
+    "experiments/a1_pi_retry/worker.py": "70ecfee34cc0b4eff386b39ca786672ed94f73c867e6007196a9697dd4750f7f",
+    "tools/a1_pi_native_jit_retry.sh": "8bb9684e5b74d913b2e4a6710d577d5e1d4a8eebf013021f0145ac680b754074"
+  },
+  "mode": "jit-only",
+  "configurations": [
+    "C-JIT"
+  ],
+  "fixtures": [
+    "G2G10_straight",
+    "G2G10_braking",
+    "G2G10_corner_entry"
+  ],
+  "counts": {
+    "compile_attempts": 1,
+    "solution_repetitions_per_fixture": 3
+  },
+  "resource_limits": {
+    "compiler_watchdog_s": 600,
+    "setup_wall_s": 660,
+    "timing_wall_s": 180,
+    "output_bytes": 134217728,
+    "dispatch_free_bytes": 8589934592,
+    "minimum_free_bytes": 1073741824
+  },
+  "output_identity": "pi_native_jit_retry01"
+}

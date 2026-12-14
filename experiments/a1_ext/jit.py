@@ -56,7 +56,9 @@ def compilation_context(folder, watchdog_s=35):
 def make_solver(problem, folder, *, optimization="-O2", watchdog_s=35):
     from apex.optimization.solvers.ipopt import IpoptSolver
 
-    if optimization not in ("-O1", "-O2") or watchdog_s not in (35, 300):
+    valid_legacy = optimization in ("-O1", "-O2") and watchdog_s in (35, 300)
+    valid_retry = optimization == "-O2" and watchdog_s == 600
+    if not (valid_legacy or valid_retry):
         raise ValueError("Unsupported JIT recovery settings")
     flags = [optimization, *FLAGS[1:]]
     folder = Path(folder).resolve()

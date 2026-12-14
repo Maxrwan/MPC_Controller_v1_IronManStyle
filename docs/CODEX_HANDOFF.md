@@ -1,3 +1,12 @@
+# Pi native JIT-only retry preparation
+
+Primary accepted the completed A/B/C target measurements. The isolated
+[retry contract](computation/a1_ext/pi_native_retry/README.md) grants a longer
+native build budget to a single source-bound JIT-only output identity upon
+receipt of separate authorization. See the
+[persistent artifact recommendation](computation/a1_ext/pi_native_retry/PERSISTENT_ARTIFACT.md)
+for future installation-time compilation and fresh-process load qualification.
+
 # A1-JIT — VERIFIED_AWAITING_ACCEPTANCE
 
 Primary accepted A1-EXT at `b83f07f39387411b75041cf2af41d5a78b1750f0` and
