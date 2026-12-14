@@ -1,5 +1,9 @@
 # Final consolidated Raspberry Pi execution specification
 
+For the later A1-JIT delivery, use its [Pi instructions](../jit_recovery/PI_EXECUTION.md)
+and revision-specific authorization templates. The procedure below documents
+the accepted A1-EXT revision and its A/B/C-only run.
+
 Prepared for Primary acceptance and a separate target authorization. Do not run
 on the Pi under this assignment. Selected configurations are **A/B/C**. C-JIT is
 explicitly unavailable following the retained compile timeout; E/F/G are excluded

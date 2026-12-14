@@ -1,0 +1,34 @@
+{
+  "previous_ledgers_unchanged": true,
+  "allowed_local_worker_wall_s": 900,
+  "local_worker_wall_s": 118.04983120784163,
+  "per_worker": {
+    "O2": {
+      "wall_s": 99.42247937503271,
+      "minimum_free_bytes": 15542800384,
+      "returncode": 1
+    },
+    "readback": {
+      "wall_s": 9.2247658749111,
+      "minimum_free_bytes": 15539003392,
+      "returncode": 0
+    },
+    "software": {
+      "wall_s": 9.402585957897827,
+      "minimum_free_bytes": 15536238592,
+      "returncode": 0
+    }
+  },
+  "compiled_attempts": 1,
+  "compiler_watchdog_s": 300,
+  "compile_s": 75.66370354103856,
+  "link_s": 0.29402854095678777,
+  "raw_bytes": 16800989,
+  "archive_bytes": 4491410,
+  "artifact_limit_bytes": 536870912,
+  "packaging_verification_wall_s": 1.911951332935132,
+  "closing_free_bytes": 15528402944,
+  "independent_audit_and_export_wall_s": 0.5348777909791842,
+  "independent_output_bytes": 39439,
+  "accounted_total_wall_s": 120.49666033175595
+}

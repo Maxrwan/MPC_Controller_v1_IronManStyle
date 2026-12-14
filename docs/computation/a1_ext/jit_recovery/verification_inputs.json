@@ -1,0 +1,33 @@
+{
+  "reviewed": {
+    "scientific": 467,
+    "original_a1": 8,
+    "previous_pi_unchanged": 28,
+    "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+    "ext": 30,
+    "manifest_sha256": "7c9e12ea7fec9d04ef56bba14a5d6595878b9be177ab71a5ff234e2ba416ed68",
+    "revision": "0de41d9d043db8428cb222f4d948afd14483f1e1"
+  },
+  "archive": {
+    "file": "retained_jit_recovery.tar.gz",
+    "bytes": 4491410,
+    "sha256": "28ef46071035ea9e7ea24eca95b3223ef25724122b69bc906d6e0b98bd00f7d8"
+  },
+  "archive_members": 40,
+  "parity_pairs": 18,
+  "parity_pass": true,
+  "max_abs_differences": {
+    "objective_abs": 1.7763568394002505e-14,
+    "states_max_abs": 8.881784197001252e-16,
+    "inputs_max_abs": 9.992007221626409e-16,
+    "gains_max_abs": 4.657385588302532e-14
+  },
+  "optimizer_attempts": 36,
+  "compiler_attempts": 1,
+  "focused_checks": 43,
+  "software_invocation_sha256": "f8b914b5d05335a604802bde5bf0411306962487943151c4a0a3116e5de87c3b",
+  "software_log_sha256": "0b360f506a1fbb20e25d0f811aef27c89328660220102d10c4e2e2d3fb50ceaa",
+  "pi_manifest_sha256": "e2846c93cfac750eca74193d77331ac39364a3267c35d5b5dcc74a783b7c7daf",
+  "default_authorization_sha256": "38c88edf9f46e7c6e3c8a131bb5dcac8403201cfeab01ca1bcdd208f9f4dd2c4",
+  "optional_authorization_sha256": "ba994c039cc309553e4b673cc60bc939a05bc3b838a860d773a0aade79fb92ab"
+}

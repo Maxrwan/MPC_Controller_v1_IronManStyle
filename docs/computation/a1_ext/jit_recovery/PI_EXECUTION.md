@@ -18,7 +18,7 @@ revision and Pi manifest before running either command.
 git clone https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle.git MPC_A1_Pi
 cd MPC_A1_Pi
 git fetch origin --tags
-git switch -C codex/lightweight-handoff-prediction '<Primary-accepted-delivery-SHA>'
+git switch --create codex/lightweight-handoff-prediction '<Primary-accepted-delivery-SHA>'
 python3.12 -m venv .venv_a1pi
 .venv_a1pi/bin/python -m pip install --require-hashes --only-binary=:all: \
   -r docs/computation/a1_pi/requirements.lock

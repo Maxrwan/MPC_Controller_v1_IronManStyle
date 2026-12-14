@@ -1,5 +1,13 @@
 # Architectural decisions
 
+## A1-JIT optional native benchmark
+
+The recovery uses the same IPOPT problem with CasADi JIT oracle evaluation.
+The optional Pi worker follows the accepted A/B/C run. It binds its native
+build and timing allowance separately, checks the G2G10 oracles, and reuses
+one compiled backend for timing. The existing V1/V2 comparison remains in
+the accepted benchmark. See the [A1-JIT recovery report](computation/a1_ext/jit_recovery/REPORT.md).
+
 ## A1 final target benchmark — preserve algorithms and isolate optional compilation
 
 Keep one experimental A1 launcher for A/B/C component and joint measurements,

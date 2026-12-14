@@ -1,0 +1,41 @@
+{
+  "schema": "apex.a1-jit.verification/1",
+  "status": "VERIFIED_AWAITING_ACCEPTANCE",
+  "independent_engineering_review": "PASS",
+  "scope": "Local compiled oracle parity and optional native benchmark source readiness",
+  "reviewed_revision": "0de41d9d043db8428cb222f4d948afd14483f1e1",
+  "scientific_bindings": 467,
+  "source_manifest_sha256": "7c9e12ea7fec9d04ef56bba14a5d6595878b9be177ab71a5ff234e2ba416ed68",
+  "numeric_source": "1408012b68420a728685ef4cee4dacc070bc664b",
+  "readback_source": "07feff7989da5149edc94b5b3745fd152537fab4",
+  "verification_inputs_sha256": "d0d3ebedcd7a88fc1a9acdff69a9c7ff70171c33985945ef23510e7e05ed63bf",
+  "independent_audit_sha256": "6af65147b1b82379e38830f31afc0edf01186a0894a1d9045e77d82f7cd9942f",
+  "evidence_manifest_sha256": "0c02b5057717eb21add48d462103fb8f202bcf663f2219104d0d3dbb5f290d76",
+  "resources_sha256": "bd9b9708db3aa358b0e4612541dbebf5260598016691fa5198aac54e11c79f99",
+  "archive": {
+    "file": "retained_jit_recovery.tar.gz",
+    "bytes": 4491410,
+    "sha256": "28ef46071035ea9e7ea24eca95b3223ef25724122b69bc906d6e0b98bd00f7d8"
+  },
+  "presented_configurations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "optional_configuration": "C-JIT",
+  "optional_scope": "G2G10 straight, braking and corner entry",
+  "optional_acceptance": "PENDING_PRIMARY_AUTHORIZATION_FOR_TARGET_BENCHMARK",
+  "pi_manifest_sha256": "e2846c93cfac750eca74193d77331ac39364a3267c35d5b5dcc74a783b7c7daf",
+  "local_matched_pairs": 18,
+  "retained_optimizer_calls": 36,
+  "focused_checks_passed": 43,
+  "additional_verification_optimizer_calls": 0,
+  "additional_verification_compiles": 0,
+  "worker_wall_s": 118.04983120784163,
+  "packaging_verification_wall_s": 1.911951332935132,
+  "independent_audit_wall_s": 0.5348777909791842,
+  "accounted_total_wall_s": 120.49666033175595,
+  "pi_executed": false,
+  "adoption": false,
+  "independent_review_receipt_sha256": "3b1a444ee3e60bb35fc53ba1cb3213c4d4bddabaa4b11f8687ee71473df45efa"
+}

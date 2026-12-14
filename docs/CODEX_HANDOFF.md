@@ -1,4 +1,22 @@
-# A1-EXT — VERIFIED_AWAITING_ACCEPTANCE
+# A1-JIT — VERIFIED_AWAITING_ACCEPTANCE
+
+Primary accepted A1-EXT at `b83f07f39387411b75041cf2af41d5a78b1750f0` and
+authorized the final JIT recovery. One O2 compilation succeeded. Local parity
+passed on all 18 pairs from three retained G2G10 contexts. The original
+postprocessing failure is retained alongside the readback of the same 36
+preparations. The optional Pi stage has its own native build authorization and
+reuses one compiled backend for timing after the accepted A/B/C run.
+
+Independent review and focused Verification passed at candidate
+`0de41d9d043db8428cb222f4d948afd14483f1e1`. All 467 scientific bindings match.
+Stop for Primary acceptance and separate target authorization.
+[Recovery report](computation/a1_ext/jit_recovery/REPORT.md) ·
+[Verification record](computation/a1_ext/jit_recovery/verification_record.json) ·
+[Pi handoff](computation/a1_ext/jit_recovery/PI_EXECUTION.md)
+
+---
+
+# A1-EXT — historical Verification delivery
 
 Independent Engineering Review and scoped Verification passed for the original
 A1-EXT results and the corrected A/B/C Pi benchmark. The reviewed candidate is
