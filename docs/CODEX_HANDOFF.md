@@ -1,3 +1,10 @@
+# A1-CT bounded local study
+
+The accepted A1-JIT source is the base for a separate sustained validation and
+control-theory study. See [the prospective protocol](computation/a1_ct/PROTOCOL.md)
+and [the reproducible predispatch contract](computation/a1_ct/PREDISPATCH.md).
+Target timing, operational adoption and the Desktop handoff are outside this study.
+
 # A1-JIT — VERIFIED_AWAITING_ACCEPTANCE
 
 Primary accepted A1-EXT at `b83f07f39387411b75041cf2af41d5a78b1750f0` and
