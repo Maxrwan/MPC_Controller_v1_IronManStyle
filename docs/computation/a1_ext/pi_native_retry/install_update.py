@@ -180,7 +180,7 @@ def main():
         args.original_repository.resolve(),
         args.destination.resolve(),
         release,
-        args.python.resolve(),
+        args.python.absolute(),
     )
 
 

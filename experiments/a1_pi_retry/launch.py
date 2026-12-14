@@ -287,8 +287,19 @@ def main():
     args = parser.parse_args()
     try:
         if args.verify_source:
+            from experiments.a1_ext.target import runtime_versions
+
             source, manifest = source_contract()
-            print(json.dumps(dict(source=source, retry_manifest_sha256=manifest), indent=2))
+            print(
+                json.dumps(
+                    dict(
+                        source=source,
+                        retry_manifest_sha256=manifest,
+                        runtime=runtime_versions(),
+                    ),
+                    indent=2,
+                )
+            )
             return 0
         return bounded_run(args.authorization.resolve())
     except Exception as error:
