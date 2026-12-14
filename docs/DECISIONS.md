@@ -1364,3 +1364,19 @@ Separate Pi backend timing compares frozen legacy and V2 formulations under
 matched inputs/settings and own-formulation warm seeds. Source/fixture binding,
 thread/resource guards and a disabled focused comparison contract keep this
 separate from adoption and broader execution. See [A1-Pi](computation/a1_pi/README.md).
+
+
+## 2026-12-15 — Prepare A-JIT target qualification after computational closure
+
+Reuse the source-bound linked unrestricted IPOPT installation across local
+A-JIT and ASAP-JIT. A-JIT completed nominal and disturbed synthetic laps.
+ASAP-JIT committed future nominal packets before activation and stopped on the
+existing yaw-rate continuity limit on the 30th attempted recurring activation.
+The reserve graph exhausted its recovery compiler watchdog before linking.
+
+Prepare A-JIT alone for native Pi 5 installation, two compiler-blocked loading
+qualifications and one sustained retained-state replay in each proposed workload
+condition. Use external retained states for the computational test so it
+requires no local plant workload. Primary acceptance, target grants, timing-informed
+closed-loop validation and any operating decision remain distinct.
+[Closure report](computation/architecture_closure/REPORT.md)

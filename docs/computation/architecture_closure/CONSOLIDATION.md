@@ -1,9 +1,10 @@
 # Milestone 1 consolidation dependencies
 
 Consolidation remains gated by architecture acceptance and the separately
-qualified Pi measurements. A-JIT remains the scientific reference. The shared
-Mac compilation is evidence for the chosen loader mechanism, and no runtime
-architecture was selected from this partial qualification.
+qualified Pi measurements. A-JIT is the science reference and the sole candidate
+for prepared Pi qualification. The locally qualified Mac artifact supports the
+loader mechanism. A valid native ARM64 artifact and target measurements are
+required before the subsequent implementation work. [Local closure report](REPORT.md)
 
 | Input | Source to preserve | Subsequent responsibility |
 | --- | --- | --- |
@@ -30,6 +31,7 @@ the actual interface. Re-entry requires fresh validated state, known applied inp
 compatible profile and a qualified gated startup plan. A separate explicit decision
 governs any later SIRL enablement.
 
-The blocked compile is the first open computational prerequisite. Any remaining
-numerical, target or physical test needs its own scope and accepted evidence. No
-Milestone 1 port or merge was performed.
+The open computational prerequisite is the separately authorized installation
+and idle and departmental replay of A-JIT on the Pi. Timing-informed closed-loop
+validation, architecture acceptance and the subsequent Milestone 1 ports remain
+separate stages.

@@ -1,0 +1,106 @@
+{
+  "scope": "retained-only readback, no backend invocation, plant step or experimental replay",
+  "scientific_execution_revision": "3679d48c5d72b699e9182c62cd8a960ea74adf15",
+  "original_ledger_hashes": {
+    "ledger.json": "83790e14e1d65ca6b2082ff0bdf95a48d5ba8db29ff0cdd06a6781924ee6979b",
+    "reserve-ledger.json": "e17cdc5d40e02fa2e7e788b7cb61941ccb30dc02d0e7511ac16496f8b7736593"
+  },
+  "attempts": {
+    "A-JIT": {
+      "pinned_input_initial_state": [
+        5.26953050918,
+        0.0,
+        1.1130095439223733,
+        -0.09678921322589984,
+        0.0,
+        -0.0815680079953
+      ],
+      "sha256": {
+        "execution.jsonl": "8d78dbe2e421e9534851c9a3ff5ca43e93ab9f0631dbdf6b2e77a1279412f6f4",
+        "raw.json": "508a929276c25df0531eda4845c6b800ad1d4993a98bd487305883ed0365f72e",
+        "configuration.json": "73b592a58cc36a8418bbb5b39874b3a10847afd780d00486f11e2c0a5063620b"
+      },
+      "optimizer_requests_reconciled": 156,
+      "accepted_recurring": 155,
+      "recorded_handoff_denials_before_terminal": 0,
+      "physical_end_s": 31.189999999996978,
+      "recorded_startup_ready_s": 0.05545212503056973,
+      "common_elapsed_prefix_complete_recurring_preparations": 22,
+      "common_elapsed_prefix_recurring_s": {
+        "solution_ready_wall_s": 0.06640335998434405,
+        "prediction_time": 0.02665936755312776,
+        "gain_time": 0.00785249995533377,
+        "solve_time": 0.020914221515836703
+      }
+    },
+    "ASAP-JIT": {
+      "pinned_input_initial_state": [
+        5.26953050918,
+        0.0,
+        1.1130095439223733,
+        -0.09678921322589984,
+        0.0,
+        -0.0815680079953
+      ],
+      "sha256": {
+        "execution.jsonl": "d464b7bd5c768694848deb89633ba866e00d4ef7289b1099ec47c866785c6066",
+        "raw.json": "f3022de9c5e4cc4d1bcfc69719336ca2f83acddae8c2208dcfa2d0a533e73b8a",
+        "configuration.json": "2de6e35246af126e1bb15228167e3f13dbf986266ba89b47db89d86f6aa20b7b"
+      },
+      "optimizer_requests_reconciled": 32,
+      "accepted_recurring": 29,
+      "recorded_handoff_denials_before_terminal": 0,
+      "physical_end_s": 4.549999999999924,
+      "recorded_startup_ready_s": 0.06767295906320214,
+      "common_elapsed_prefix_complete_recurring_preparations": 30,
+      "common_elapsed_prefix_recurring_s": {
+        "solution_ready_wall_s": 0.04927198459239056,
+        "prediction_time": 0.00020478190466140708,
+        "gain_time": 0.017076537560205905,
+        "solve_time": 0.018738154089078307
+      }
+    },
+    "A-JIT-D": {
+      "pinned_input_initial_state": [
+        5.26953050918,
+        0.0,
+        1.1130095439223733,
+        -0.09678921322589984,
+        0.0,
+        -0.0815680079953
+      ],
+      "sha256": {
+        "execution.jsonl": "4592001a5b0e76f636656df2f9fa2456304dfe48b6879d608fd31a4d8c966d11",
+        "raw.json": "cf8b1668e2608770050074de8973e5bcc62b75e374cfbb1a035557dec2f9810b",
+        "configuration.json": "5a2c42d6ab44e760112326e798017b2559f670fd70878cf294b7ebd2a9b5e631"
+      },
+      "optimizer_requests_reconciled": 156,
+      "accepted_recurring": 154,
+      "recorded_handoff_denials_before_terminal": 0,
+      "physical_end_s": 31.12499999999699,
+      "recorded_startup_ready_s": 0.054950709105469286,
+      "common_elapsed_prefix_complete_recurring_preparations": 22,
+      "common_elapsed_prefix_recurring_s": {
+        "solution_ready_wall_s": 0.06749334463066506,
+        "prediction_time": 0.02869682954306799,
+        "gain_time": 0.00815486545484005,
+        "solve_time": 0.018449456388638777
+      }
+    }
+  },
+  "asap_atomic_terminal_disposition": {
+    "confirmed_time_s": 4.549999999999924,
+    "confirmed_progress_m": 23.102862472867827,
+    "rejected_activation_count": 1,
+    "rejected_plan": 30,
+    "retained_active_plan": 29,
+    "unapplied_future_plan": 31,
+    "yaw_error_rad_per_s": 1.2676205314381304,
+    "yaw_limit_rad_per_s": 1.0,
+    "remaining_active_horizon_s": 0.6500000000000075,
+    "qualified_prior_nominal_stitch": 1.4210854715202004e-14,
+    "original_summary_counter_semantics": "The original rejected field counts returned handoff events only. The terminal rejection resides in the diagnostic and original packet."
+  },
+  "budget_before_readback_s": 1547.6572640000097,
+  "readback_internal_wall_s": 10.410264041973278
+}

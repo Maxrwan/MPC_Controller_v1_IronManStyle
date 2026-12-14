@@ -1,3 +1,21 @@
+# Computational architecture closure recovery
+
+**VERIFIED_AWAITING_ACCEPTANCE** within the authorized local scope. A-JIT
+completed nominal and disturbed laps and is the only eligible candidate for the
+prepared Raspberry Pi qualification. ASAP-JIT stopped on the unchanged yaw-rate
+handoff limit. ASAP-R-JIT remains unavailable after its authorized 870 s
+compiler watchdog. The two unrestricted cases reused the accepted shared
+persistent artifact, and all 467 frozen scientific bindings passed.
+
+Local racing revision `3679d48c5d72b699e9182c62cd8a960ea74adf15`.
+Target package executable `7c46ecf4715eaeb6f2306b6c913a005ede699e1a`.
+The reviewed delivery retains all attempted outcomes. Primary acceptance and
+separate target grants are the next gates.
+[Results](computation/architecture_closure/REPORT.md) ·
+[Verification](computation/architecture_closure/VERIFICATION.md) ·
+[Pi runbook](computation/architecture_closure/PI_RUNBOOK.md) ·
+[Consolidation dependencies](computation/architecture_closure/CONSOLIDATION.md)
+
 # Computational architecture closure prerequisite
 
 **BLOCKED_STOP_FOR_PRIMARY.** The shared unrestricted IPOPT artifact loaded
