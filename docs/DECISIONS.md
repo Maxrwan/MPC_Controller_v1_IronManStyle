@@ -1174,3 +1174,29 @@ learning backend, QP solve, plant evaluation, controller trial or budget spendin
 All W2-A no-ops/evidence and both historical ledgers remain unchanged. Proposed numerical settings,
 V2 overlay admission and any subsequent implementation/execution require Primary review.
 See the [B0 report](sirl_w2_b0/WORK.md); stop at WORK_COMPLETE_PENDING_REVIEW.
+
+## ADR-169 — Isolate acceleration learning behind admitted reference and execution ports
+
+Primary SIRL-W2-B1 authorizes implementation and focused software checks, deferring all new
+controller trials until consolidated-controller review. Add an independent periodic-cubic
+acceleration channel with net body-longitudinal force/mass semantics. Reuse the squared-speed
+QP only as a disposable upstream-braking proposal; preserve Planning velocity in acceleration-only
+mode and preserve existing lateral/velocity learning mathematics. Apply continuous reconstructed
+correction/derivative/force-reference bounds and explicit admission/rollback.
+
+Source-independent arrays/polynomials and injectable QP solves remain separate from original
+reference validation, real-controller composition and authoritative recording adapters. V2
+enriched binding/hash/mathematical admission validates the unchanged nominal parent before
+attaching a distinct immutable advisory view; no physical certificate transfers to the view and
+acceleration-only changes require no parent-cache regeneration. Exact zero weights preserve
+the selected nominal object. Separate channel units/weights/identities, explicit basis resets,
+checkpoint reconstruction and evidence-based retention prevent silent reinterpretation.
+
+Expose narrow backend lifecycle/composition APIs for future Workbench use without editing its
+producers. The reusable experimental runner defaults to denial and requires a subsequently
+reviewed integrated revision, real execution/observation adapters and reviewed allocation.
+Fresh A/B/signed/C evidence is required for that source; historic baselines are not equivalent.
+No new controller trial or numerical spending occurred; all historical sources/evidence/ledgers
+remain unchanged. Focused legacy/V2 software checks support WORK completion only. Actual integrated
+compatibility, scientific efficacy, broad regression and independent Verification remain deferred.
+See the [B1 WORK report](sirl_w2_b1/WORK.md); stop at WORK_COMPLETE_PENDING_REVIEW.

@@ -1,3 +1,38 @@
+# SIRL-W2-B1 — modular acceleration backend; integrated execution deferred
+
+**WORK_COMPLETE_PENDING_REVIEW.** Reviewed B0 `dd803b3390913de335aa2aad5216f668b097b348`;
+branch `codex/sirl-w1`. Final containing delivery SHA/URL follows push; exact tested source
+SHA256 maps are in [machine results](sirl_w2_b1/results_summary.json).
+
+Implemented isolated `experiments/sirl/acceleration/`: reviewed periodic acceleration correction,
+disposable shadow squared-speed QP, continuous admission, immutable legacy/V2 advisory adapters,
+three-channel lifecycle/composition, checkpoint/reset/rollback and a default-denied numerical
+runner. Acceleration-only preserves Planning speed. Original V2 parent validates before composition;
+overlay inherits no physical certificate and triggers no cache regeneration. Existing lateral and
+velocity mathematics, frozen scientific sources and current Workbench producers are unchanged.
+
+Final legacy checks: **21 passed, 1 V2-only skipped**; final actual pinned V2 reference checks:
+**4 passed**. Earlier applicable combined selection: **53 passed, 1 skipped**, including unchanged
+lateral/velocity regression files; counts overlap. Full logs, setup/test failures, exact source
+maps and preservation checks are [archived](sirl_w2_b1/evidence.json). Ruff/format, whitespace and
+scoped artifact checks pass. NMPC/plant execution and cache regeneration were denied in software
+workers; fixture protocol receipts are not scientific results. Broad regression, actual integrated
+composition/execution and independent Verification remain deferred.
+
+New controller trials/W2 spending: **0**. W1 stays **1807.435470 s/13 attempts**; W2 stays
+**1123.260858 s/6 attempts**, remaining **2476.739142 s/8**. All four shared ledger/allocation
+files and historical evidence are unchanged. The prepared fresh integrated A/B/signed/C path
+needs ten attempts, with corrective full probes prospectively reused as C; allocation must be
+reassessed after measured integrated throughput. No historical baseline equivalence is assumed.
+
+Integration needs the subsequently reviewed consolidated revision/reference factory, existing
+admitted exporters and authoritative observation/execution adapter. Wire the supplied channel
+interfaces, then review compatibility and a new numerical decision. No controller branch merge,
+trial, Workbench change, physical deployment or real-time qualification is authorized here.
+See [implementation, entry points and prepared protocol](sirl_w2_b1/WORK.md).
+
+---
+
 # SIRL-W2-B0 — advisory acceleration formulation and retained-data diagnosis
 
 **WORK_COMPLETE_PENDING_REVIEW. Design/diagnosis only; zero new controller trials, QP solves,
