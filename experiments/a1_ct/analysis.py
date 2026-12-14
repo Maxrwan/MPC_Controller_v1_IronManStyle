@@ -115,6 +115,8 @@ def metrics_at_events(entries, rows, tvlqr, plant, model, case):
     anchor_bins = set()
 
     def valid(state, command, curvature):
+        if state[4] < 0:
+            return False  # Canonical absolute progress forbids a two-sided start stencil.
         if not (np.all(command > lower + 1e-6) and np.all(command < upper - 1e-6)):
             return False
         if np.max(np.abs(np.asarray(model.longitudinal_domain(command)))) >= 1 - 1e-6:
@@ -122,7 +124,13 @@ def metrics_at_events(entries, rows, tvlqr, plant, model, case):
         _, substates = step(state, command, curvature)
         for rk in np.asarray(substates).T:
             z = np.asarray(model.domain(rk, curvature)).ravel()
-            if not (np.isfinite(z).all() and z[0] > 0.5 + 1e-5 and z[1] > 0.01 + 1e-5):
+            if not (
+                np.isfinite(rk).all()
+                and np.isfinite(z).all()
+                and rk[4] >= 0
+                and z[0] > 0.5 + 1e-5
+                and z[1] > 0.01 + 1e-5
+            ):
                 return False
             try:
                 report = plant.diagnostics(rk, command)
@@ -296,6 +304,29 @@ def metrics_at_events(entries, rows, tvlqr, plant, model, case):
         if key not in anchor_bins:
             anchor_bins.add(key)
             fd = central_difference(step, x, u, curvature, valid)
+            if fd is None:
+                diagnostics.append(
+                    diagnostic(
+                        "CT-LIN-CENSOR-01",
+                        "derivative stencil",
+                        "symmetric physical-domain membership",
+                        "valid plus and minus perturbations for every channel and integrator stage",
+                        dict(
+                            nominal_state=x,
+                            nominal_command=u,
+                            preview_curvature=curvature,
+                            note="origin at s_abs=0"
+                            if x[4] == 0
+                            else "retained stencil reached a domain margin",
+                        ),
+                        case=case,
+                        time=times[j] + offset,
+                        packet=packet.plan_id,
+                        operation="report unavailable two-sided derivative",
+                        disposition="censored",
+                    )
+                )
+
             jade = np.c_[aa[j], bb[j]]
             error = None if fd is None else float(np.max(np.abs(fd - jade)))
             anchors.append(

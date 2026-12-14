@@ -154,7 +154,10 @@ def audit():
     checks = [audit_case(OUT / entry["case"]) for entry in ledger["cases"]]
     unexpected = [issue for row in checks for issue in row["issues"]]
     derived = [
-        issue for case in result["cases"].values() for issue in case.get("analysis_diagnostics", [])
+        issue
+        for case in result["cases"].values()
+        for issue in case.get("analysis_diagnostics", [])
+        if issue.get("disposition") != "censored"
     ]
     bytes_ = sum(path.stat().st_size for path in OUT.rglob("*") if path.is_file())
     consumed = [entry["case"] for entry in ledger["cases"]]
