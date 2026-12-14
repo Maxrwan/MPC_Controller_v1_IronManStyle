@@ -1,8 +1,8 @@
 {
   "schema": "apex.a1-ext.pi/1",
-  "status": "PREPARED_AWAITING_PRIMARY_ACCEPTANCE",
+  "status": "PREPARED_WITH_OPTIONAL_C_JIT_AWAITING_PRIMARY_ACCEPTANCE",
   "accepted_parent": "ddba668076656de56d70a39b80121091a47697ab",
-  "implementation_revision": "d0f3a7ff68fd5a6013a12485c653032eaf6e497b",
+  "implementation_revision": "3539ff1936f229b01ebb45712c99d72ddb8b122e",
   "local_screen_revision": "625009831a9abd1f4dbfdc19507eda7ee4802070",
   "configurations": [
     "A",
@@ -11,7 +11,7 @@
   ],
   "continuity_variant": null,
   "selection": "None met the prospective20% benefit threshold; F pooled nominal-input improvement2.0757%. No retuning or heldout.",
-  "source_manifest_sha256": "4ceffec58ce9aa62bbad44abdcc1ac2ab35f4c78972d0e1a9007d9b01bdcc0f3",
+  "source_manifest_sha256": "7c9e12ea7fec9d04ef56bba14a5d6595878b9be177ab71a5ff234e2ba416ed68",
   "fixture_manifest_sha256": "4891fc6b3e9961115344b23c1216ece8b765d1e9cfa29a00e17e61b6c5577a8a",
   "reference_final_sha256": "c069ccf05e2c54a1f5b428f1430653d573ae4b8b7c7ea084776fa9051706fff8",
   "names": {
@@ -60,21 +60,35 @@
     "dispatch_free_bytes": 8589934592
   },
   "permission": "Requires separate exact-source/manifest/mode/resource-bound Primary Pi authorization. No Pi execution in this WORK.",
-  "resource_note": "Preserves the existing8GiB pre-dispatch reservation. Prepared only; no Pi execution.",
+  "resource_note": "A/B/C retains the previously verified limits. Optional native JIT uses a separately authorized setup and timing allowance.",
   "optional_jit": {
-    "status": "DEFERRED_COMPILATION_TIMEOUT",
-    "locally_viable": false,
-    "selected": false,
-    "source": "c5fc7dadb3cb3abf990a971c262a91d9a01d7cec",
-    "optimizer_calls": 0,
-    "parity_available": false,
-    "compiler_timeout_s": 35,
-    "flags": [
+    "status": "LOCAL_PARITY_PASS_OPTIONAL_NATIVE_TARGET",
+    "locally_viable": true,
+    "selected_by_default": false,
+    "configuration": "C-JIT",
+    "point": "G2G10",
+    "fixtures": [
+      "G2G10_straight",
+      "G2G10_braking",
+      "G2G10_corner_entry"
+    ],
+    "mode": [
+      "all",
+      "complete"
+    ],
+    "native_limits": {
+      "compiler_watchdog_s": 300,
+      "setup_wall_s": 360,
+      "timing_wall_s": 180,
+      "output_bytes": 134217728
+    },
+    "compiler_flags": [
       "-O2",
       "-fno-fast-math",
-      "-ffp-contract=off"
+      "-ffp-contract=off",
+      "-fPIC"
     ],
-    "reason": "Generated6.2MiB C; one compilation reached the prospective watchdog. No retry; A/B/C unaffected."
+    "solver_calls_per_default_optional_stage": 9
   },
   "detailed_profiles": true,
   "per_configuration": true,
