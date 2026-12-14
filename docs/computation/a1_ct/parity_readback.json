@@ -1,0 +1,124 @@
+{
+  "common_configuration": true,
+  "jit_parity": {
+    "C-JIT10": true,
+    "C-JIT5": true,
+    "C-JIT5-D": true
+  },
+  "passed": true,
+  "comparisons": {
+    "10": {
+      "common_application_records": 2836,
+      "unmatched_application_records": 0,
+      "mismatched_packet_authorities": 0,
+      "common_application_rms": [
+        8.709355796240293e-07,
+        7.97845924205808e-05
+      ],
+      "common_application_absolute_max": [
+        5.428110314176227e-06,
+        0.0018982273932375837
+      ],
+      "largest_steer_difference_case": {
+        "time_s": 27.635,
+        "c": [
+          0.27373577728047555,
+          0.05615203615958622,
+          275
+        ],
+        "c_jit": [
+          0.2737412053907897,
+          0.05613131472826782,
+          275
+        ]
+      },
+      "matched_preparation_times": 285,
+      "differing_solver_status": 0,
+      "differing_iterations": 1,
+      "differing_constraint_activity_count": 0,
+      "different_constraint_activity_time_s": [],
+      "terminal_preparation_c": {
+        "plan_id": 284,
+        "release_time": 28.35999999999754,
+        "status": "Solve_Succeeded",
+        "iterations": 14,
+        "max_slack": 0.037581459160100444,
+        "primal_infeasibility": 4.581668378023096e-12,
+        "optimizer_stage_success": true,
+        "solution_ready_wall_s": 0.06877237604930997,
+        "gain_time": 0.007296500029042363,
+        "backend_wall_s": 0.048328333999961615,
+        "disposition": "failed scientific gate before publication"
+      },
+      "terminal_preparation_c_jit": {
+        "plan_id": 284,
+        "release_time": 28.35999999999754,
+        "status": "Solve_Succeeded",
+        "iterations": 14,
+        "max_slack": 0.03723109114996459,
+        "primal_infeasibility": 4.4300119128593e-12,
+        "optimizer_stage_success": true,
+        "solution_ready_wall_s": 0.033070498961023986,
+        "gain_time": 0.0065195419592782855,
+        "backend_wall_s": 0.013899625046178699,
+        "disposition": "failed scientific gate before publication"
+      },
+      "final_observed_c": [
+        "Solve_Succeeded",
+        14,
+        0.037581459160100444
+      ],
+      "final_observed_c_jit": [
+        "Solve_Succeeded",
+        14,
+        0.03723109114996459
+      ]
+    },
+    "5": {
+      "common_application_records": 3146,
+      "unmatched_application_records": 0,
+      "mismatched_packet_authorities": 0,
+      "common_application_rms": [
+        2.609432009003898e-10,
+        3.7210965382633487e-11
+      ],
+      "common_application_absolute_max": [
+        5.0732509998541175e-09,
+        5.549883330679961e-10
+      ],
+      "largest_steer_difference_case": {
+        "time_s": 24.855,
+        "c": [
+          -0.08989292439379702,
+          0.3224841533947081,
+          129
+        ],
+        "c_jit": [
+          -0.08989292946704802,
+          0.32248415351979764,
+          129
+        ]
+      },
+      "matched_preparation_times": 164,
+      "differing_solver_status": 0,
+      "differing_iterations": 0,
+      "differing_constraint_activity_count": 0,
+      "different_constraint_activity_time_s": [],
+      "terminal_preparation_c": null,
+      "terminal_preparation_c_jit": null,
+      "final_observed_c": [
+        "Solve_Succeeded",
+        11,
+        9.091524712340753e-11
+      ],
+      "final_observed_c_jit": [
+        "Solve_Succeeded",
+        11,
+        9.091524712340753e-11
+      ]
+    }
+  },
+  "diagnostics": [],
+  "constraint_activity": "Non-equality NLP bounds within 1e-6 in the originally returned g. Diagnostic threshold only.",
+  "observation": "Common actual command application timestamps in the recorded deterministic chronology."
+}

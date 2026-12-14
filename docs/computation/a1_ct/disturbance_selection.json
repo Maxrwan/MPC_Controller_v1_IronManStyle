@@ -1,0 +1,50 @@
+{
+  "A5": {
+    "time_s": 4.545,
+    "nominal_progress_m": 23.12886631978713,
+    "nominal_state": {
+      "time": 4.544999999999924,
+      "vx": 2.61182649155054,
+      "vy": 0.10321575670058912,
+      "r": -0.44077649861466134,
+      "e_psi": -0.12128972368047508,
+      "s_abs": 23.12886631978713,
+      "e_y": -0.18217939319299603,
+      "delta": -0.034120990535428566,
+      "a_cmd": 0.22383408714014746,
+      "plan_id": 22,
+      "mode": "trajectory",
+      "front_utilization": 0.21979337694010798,
+      "rear_utilization": 0.28867001427344624,
+      "boundary_violation": false
+    },
+    "prior_case": "A5",
+    "target_progress_m": 23.117573633192276,
+    "delta_ey_m": 0.025,
+    "width": 0.55
+  },
+  "C-JIT5": {
+    "time_s": 4.525,
+    "nominal_progress_m": 23.106030432799944,
+    "nominal_state": {
+      "time": 4.524999999999925,
+      "vx": 2.5692179025428583,
+      "vy": 0.1354747732738949,
+      "r": -0.5549985198449324,
+      "e_psi": -0.20190906257047736,
+      "s_abs": 23.106030432799944,
+      "e_y": -0.1709511861200689,
+      "delta": -0.01621131927106423,
+      "a_cmd": 0.20579351999185908,
+      "plan_id": 22,
+      "mode": "trajectory",
+      "front_utilization": 0.16753899383854876,
+      "rear_utilization": 0.37004682396517036,
+      "boundary_violation": false
+    },
+    "prior_case": "C-JIT5",
+    "target_progress_m": 23.117573633192276,
+    "delta_ey_m": 0.025,
+    "width": 0.55
+  }
+}

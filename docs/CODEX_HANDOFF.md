@@ -1,9 +1,13 @@
-# A1-CT bounded local study
+# A1-CT sustained racing and control-theory validation
 
-The accepted A1-JIT source is the base for a separate sustained validation and
-control-theory study. See [the prospective protocol](computation/a1_ct/PROTOCOL.md)
-and [the reproducible predispatch contract](computation/a1_ct/PREDISPATCH.md).
-Target timing, operational adoption and the Desktop handoff are outside this study.
+**VERIFIED_AWAITING_ACCEPTANCE.** [Report](computation/a1_ct/REPORT.md) and
+[Verification](computation/a1_ct/VERIFICATION.md) bind all ten original attempts.
+Six nominal cases completed. C and C-JIT stopped at 10 Hz on the unchanged
+predicted-slack gate. At 5 Hz, their matched trajectories agreed but missed the
+adoption screening criteria against A. In the matched A/C-JIT 5 Hz disturbance,
+A recovered within the prescribed window and C-JIT did not. The local results,
+full archive and previous negative evidence remain available for Primary's
+architecture and operating-frequency decision after the separate Pi study.
 
 # A1-JIT — VERIFIED_AWAITING_ACCEPTANCE
 

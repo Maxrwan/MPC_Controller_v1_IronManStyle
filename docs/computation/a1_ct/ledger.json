@@ -1,0 +1,269 @@
+{
+  "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+  "source": {
+    "scientific": 467,
+    "original_a1": 8,
+    "previous_pi_unchanged": 28,
+    "authorized_recorder_delta": "experiments/a1_pi/benchmark.py",
+    "ext": 30,
+    "manifest_sha256": "7c9e12ea7fec9d04ef56bba14a5d6595878b9be177ab71a5ff234e2ba416ed68",
+    "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "packages": {
+      "casadi": "3.8.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "psutil": "7.2.2",
+      "python-dateutil": "2.9.0.post0",
+      "pyyaml": "6.0.3",
+      "scipy": "1.18.1",
+      "six": "1.17.0",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "preflight": {
+    "passed": true,
+    "worktrees_checked": [
+      "/private/tmp/apex-a1-jit-20261214"
+    ],
+    "explicit_inactive_fixtures": [],
+    "task_output_bytes": 0,
+    "aggregate_output_limit_bytes": 536870912,
+    "free_bytes": 14158675968,
+    "competing_processes": []
+  },
+  "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9",
+  "limits": {
+    "per_worker_s": 900,
+    "total_s": 5400,
+    "compile_s": 300,
+    "dispatch_bytes": 4294967296,
+    "floor_bytes": 1073741824,
+    "output_bytes": 1073741824,
+    "attempts": 10
+  },
+  "cases": [
+    {
+      "case": "A10",
+      "claim": {
+        "case": "A10",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "A",
+        "hz": 10,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": null,
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 89.0202227080008
+    },
+    {
+      "case": "B10",
+      "claim": {
+        "case": "B10",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "B",
+        "hz": 10,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 91.77433783304878
+    },
+    {
+      "case": "C10",
+      "claim": {
+        "case": "C10",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "C",
+        "hz": 10,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "scientific_stop",
+      "supervisor": "worker_exit",
+      "returncode": 2,
+      "wall_s": 83.06862741697114
+    },
+    {
+      "case": "C-JIT10",
+      "claim": {
+        "case": "C-JIT10",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "C-JIT",
+        "hz": 10,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "scientific_stop",
+      "supervisor": "worker_exit",
+      "returncode": 2,
+      "wall_s": 146.30680041597225
+    },
+    {
+      "case": "A5",
+      "claim": {
+        "case": "A5",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "A",
+        "hz": 5,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 76.1876535830088
+    },
+    {
+      "case": "C-JIT5",
+      "claim": {
+        "case": "C-JIT5",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "C-JIT",
+        "hz": 5,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 137.28365941694938
+    },
+    {
+      "case": "B5",
+      "claim": {
+        "case": "B5",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "B",
+        "hz": 5,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 71.94733183295466
+    },
+    {
+      "case": "C5",
+      "claim": {
+        "case": "C5",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "C",
+        "hz": 5,
+        "disturbance": null,
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 72.71773520798888
+    },
+    {
+      "case": "A5-D",
+      "claim": {
+        "case": "A5-D",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "A",
+        "hz": 5,
+        "disturbance": {
+          "time_s": 4.545,
+          "nominal_progress_m": 23.12886631978713,
+          "nominal_state": {
+            "time": 4.544999999999924,
+            "vx": 2.61182649155054,
+            "vy": 0.10321575670058912,
+            "r": -0.44077649861466134,
+            "e_psi": -0.12128972368047508,
+            "s_abs": 23.12886631978713,
+            "e_y": -0.18217939319299603,
+            "delta": -0.034120990535428566,
+            "a_cmd": 0.22383408714014746,
+            "plan_id": 22,
+            "mode": "trajectory",
+            "front_utilization": 0.21979337694010798,
+            "rear_utilization": 0.28867001427344624,
+            "boundary_violation": false
+          },
+          "prior_case": "A5",
+          "target_progress_m": 23.117573633192276,
+          "delta_ey_m": 0.025,
+          "width": 0.55
+        },
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 73.50919195904862
+    },
+    {
+      "case": "C-JIT5-D",
+      "claim": {
+        "case": "C-JIT5-D",
+        "revision": "3352ee0bde3a3a022dedc4011fab30807b58a91d",
+        "method": "C-JIT",
+        "hz": 5,
+        "disturbance": {
+          "time_s": 4.525,
+          "nominal_progress_m": 23.106030432799944,
+          "nominal_state": {
+            "time": 4.524999999999925,
+            "vx": 2.5692179025428583,
+            "vy": 0.1354747732738949,
+            "r": -0.5549985198449324,
+            "e_psi": -0.20190906257047736,
+            "s_abs": 23.106030432799944,
+            "e_y": -0.1709511861200689,
+            "delta": -0.01621131927106423,
+            "a_cmd": 0.20579351999185908,
+            "plan_id": 22,
+            "mode": "trajectory",
+            "front_utilization": 0.16753899383854876,
+            "rear_utilization": 0.37004682396517036,
+            "boundary_violation": false
+          },
+          "prior_case": "C-JIT5",
+          "target_progress_m": 23.117573633192276,
+          "delta_ey_m": 0.025,
+          "width": 0.55
+        },
+        "reserve_worker_wall_s": 900,
+        "comparator_graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+        "protocol_sha256": "e8950de4c5fdaf113aa4fb9a8aee8a5e8f8a5007dc7314325a44ab458817eeb9"
+      },
+      "outcome": "lap_completed",
+      "supervisor": "worker_exit",
+      "returncode": 0,
+      "wall_s": 136.66779358300846
+    }
+  ],
+  "omissions": [],
+  "selection_wall_s": 8.867743292008527,
+  "simulation_phase_wall_s": 987.4174939589575,
+  "consumed_attempts": 10
+}
