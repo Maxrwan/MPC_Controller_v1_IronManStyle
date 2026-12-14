@@ -1,0 +1,525 @@
+"""Wall-clock target replay. Retained observations drive the tracker, never a local plant."""
+
+import multiprocessing as mp
+import os
+import traceback
+from dataclasses import replace
+from pathlib import Path
+from time import monotonic, sleep
+
+import numpy as np
+import psutil
+from task007d.forensics import packet_from_record
+
+from apex.control.trajectory.packet import TrajectoryBuffer
+from apex.control.trajectory.planner import TrajectoryPlanner
+from apex.control.trajectory.prediction import RollingDelay, UrgentReplan
+from apex.control.trajectory.tracker import TrajectoryTracker
+from apex.coordinates.angles import wrap_angle
+from apex.physics_v2.plant import DynamicBicycleV2
+from experiments.a1_ct.contract import CONTINUITY_LIMITS
+from experiments.a1_ext.authority import write
+from experiments.a1_pi.benchmark import distribution
+from experiments.a1_pi.support import environment
+
+from .persistent import check
+from .qualification import configured_controller
+from .stitch import DenseGains, Timeline, dense, dense_step
+
+PERIOD = 0.010
+APPLICATION = 0.005
+STITCH = 0.200
+PLAN_PERIOD = 0.200
+
+
+class FixedNominal:
+    def predict(self, state, time, duration, buffer, tracker):
+        return self.anchor
+
+
+def tracker_for(c):
+    physical = getattr(c.problem, "base", c.problem)
+    lo = physical.lbx[physical.nx : physical.nx + 2]
+    hi = physical.ubx[physical.nx : physical.nx + 2]
+    return TrajectoryTracker(c.parameters, lo, hi)
+
+
+def protect(plant, track, x, u):
+    result = plant.diagnostics(x, u)
+    side = track.sample(x[4])
+    check(
+        -side.right_width < x[5] < side.left_width
+        and max(result.front_combined_utilization, result.rear_combined_utilization) <= 1 + 1e-9,
+        "AC-PI-PHYS-01",
+        "retained observation and candidate domain",
+        "strict track envelope and valid combined tire demand",
+        {
+            "progress_m": x[4],
+            "lateral_m": x[5],
+            "utilization": [
+                result.front_combined_utilization,
+                result.rear_combined_utilization,
+            ],
+        },
+        "continue experimental reference",
+    )
+    return result
+
+
+def planner_service(send, recv, method, artifact, seal):
+    from threadpoolctl import threadpool_limits
+
+    from .persistent import load
+
+    nominal = method != "A-JIT"
+    try:
+        with threadpool_limits(limits=1):
+            c, track, _ = configured_controller("reserve" if method == "ASAP-R-JIT" else "shared")
+            c.solver = load(c.problem, artifact, seal)
+            loaded = environment()
+            planner = TrajectoryPlanner(c, track)
+            local_tracker = tracker_for(c)
+            if nominal:
+                problem = c.problem
+                planner.predictor = FixedNominal()
+                planner.gain_builder = DenseGains(
+                    planner.gain_builder,
+                    dense_step(problem.model, track),
+                    problem.config.dt / problem.config.substeps,
+                    problem.parameters.maximum_speed,
+                )
+            send.send(
+                {
+                    "ready": True,
+                    "load_s": c.solver.construction_seconds,
+                    "pid": os.getpid(),
+                    "hardware": loaded,
+                }
+            )
+            while True:
+                req = recv.recv()
+                if req is None:
+                    break
+                wall = monotonic()
+                buf = TrajectoryBuffer()
+                if req.get("active") is not None:
+                    buf.active = packet_from_record(req["active"])
+                local_tracker.previous[:] = req["applied"]
+                if nominal and not req["startup"]:
+                    planner.predictor.anchor = (
+                        np.asarray(req["anchor"][0]),
+                        np.asarray(req["anchor"][1]),
+                    )
+                packet, event = planner.prepare(
+                    req["id"],
+                    np.asarray(req["state"]),
+                    req["time_s"],
+                    req["lead_s"],
+                    buf,
+                    local_tracker,
+                    startup=req["startup"],
+                )
+                elapsed = monotonic() - wall
+                send.send(
+                    {
+                        "event": event,
+                        "original": None if packet is None else packet.as_dict(),
+                        "receipt_clock": monotonic(),
+                        "worker_duration_s": elapsed,
+                        "memory_bytes": psutil.Process().memory_info().rss,
+                    }
+                )
+    except Exception as error:
+        send.send(
+            {
+                "error": getattr(error, "record", repr(error)),
+                "traceback": traceback.format_exc(),
+            }
+        )
+        raise
+    finally:
+        send.close()
+        recv.close()
+
+
+def replay(case, fixture, artifact, seal, folder, span):
+    """Measure continuous one-in-flight planning and 100 Hz tracking with real wall time."""
+    from threadpoolctl import threadpool_limits
+
+    with threadpool_limits(limits=1):
+        return _replay(case, fixture, artifact, seal, folder, span)
+
+
+def _replay(case, fixture, artifact, seal, folder, span):
+    c, track, _ = configured_controller("reserve" if case == "ASAP-R-JIT" else "shared")
+    tracker = tracker_for(c)
+    dt = c.config.dt / c.config.substeps
+    plant = DynamicBicycleV2(c.parameters, track, tire_physics=c.problem.model.tire_physics)
+    before = environment()
+    nominal = case != "A-JIT"
+    step = dense_step(c.problem.model, track) if nominal else None
+    positions = np.asarray(fixture["states"])
+    stamps = np.asarray(fixture["times_s"])
+    check(
+        len(stamps) == len(positions)
+        and len(stamps) > 0
+        and stamps[-1] >= span - PERIOD - 1e-8
+        and not np.any(np.diff(stamps) < 0),
+        "AC-PI-TRACE-01",
+        "causal retained observations",
+        "span covered by ordered state records",
+        {"span_s": span, "last_s": float(stamps[-1])},
+        "start replay",
+    )
+    mpctx = mp.get_context("spawn")
+    replies, send = mpctx.Pipe(duplex=False)
+    recv, requests = mpctx.Pipe(duplex=False)
+    worker = mpctx.Process(target=planner_service, args=(send, recv, case, artifact, seal))
+    worker.start()
+    send.close()
+    recv.close()
+    records, commands, handoffs, missing_tracker, missed_release = [], [], [], [], []
+    resources = []
+    prefix_overhead = []
+    buf = TrajectoryBuffer()
+    timeline = None
+    queue = []
+    job = None
+    pending = None
+    start = None
+    stop_reason = "unavailable"
+    command = np.zeros(2)
+    tick, index, plan = 0, 1, 0
+    estimate, urgent = RollingDelay(), UrgentReplan(True)
+    try:
+        check(
+            replies.poll(60),
+            "AC-PI-LOAD-01",
+            "planner worker",
+            "compiled backend ready in 60 s",
+            "no reply",
+            "start target replay",
+        )
+        boot = replies.recv()
+        write(folder / "planner_load.json", boot)
+        check(
+            boot.get("ready"),
+            "AC-PI-LOAD-02",
+            "planner worker",
+            "qualified link load",
+            boot,
+            "start replay",
+        )
+        requests.send(
+            {
+                "id": 0,
+                "state": positions[0, :],
+                "time_s": 0.0,
+                "lead_s": 0.0,
+                "startup": True,
+                "applied": command,
+            }
+        )
+        check(
+            replies.poll(20),
+            "AC-PI-STARTUP-01",
+            "gated initial solve",
+            "original startup packet in 20 s",
+            "no reply",
+            "start clock",
+        )
+        first = replies.recv()
+        accepted_packet(first)
+        packet = packet_from_record(first["original"])
+        if nominal:
+            packet = dense(packet, step, dt, c.parameters.maximum_speed)
+            timeline = Timeline((packet,))
+        protect(plant, track, packet.states[0], packet.controls[0])
+        ok, why = buf.insert(packet, 0.0)
+        check(
+            ok,
+            "AC-PI-STARTUP-02",
+            "trajectory buffer",
+            "accepted startup packet",
+            why,
+            "start clock",
+        )
+        command = packet.controls[0].copy()
+        tracker.previous = command.copy()
+        records.append({"plan_id": 0, "startup": True, "outcome": first})
+        start = monotonic()
+        last_application = 0.0
+        next_resource = 0.0
+        while (now := monotonic() - start) < span:
+            state = positions[max(0, int(np.searchsorted(stamps, now, side="right") - 1))]
+            if pending is not None and now >= pending["due_s"]:
+                applied = pending["requested"].copy()
+                step_bound = tracker.config.steering_rate * (now - last_application)
+                applied[0] = np.clip(applied[0], command[0] - step_bound, command[0] + step_bound)
+                command = applied
+                commands.append(dict(**pending, application_s=now, applied=command.tolist()))
+                last_application, pending = now, None
+            if job is not None and replies.poll(0):
+                outcome = replies.recv()
+                visible = monotonic() - start
+                records.append(
+                    {
+                        "plan_id": job["id"],
+                        "release_s": job["time_s"],
+                        "visible_s": visible,
+                        "lead_s": job["lead_s"],
+                        "active_at_release": job["active_id"],
+                        "outcome": outcome,
+                    }
+                )
+                accepted_packet(outcome)
+                packet = replace(
+                    packet_from_record(outcome["original"]),
+                    actual_completion_time=visible,
+                )
+                if nominal:
+                    before_stitch = monotonic()
+                    packet = dense(packet, step, dt, c.parameters.maximum_speed)
+                    timeline = timeline.commit(
+                        packet, visible, job["anchor"][0], job["time_s"] + job["lead_s"]
+                    )
+                    records[-1]["stitch_commit_wall_s"] = monotonic() - before_stitch
+                else:
+                    estimate.observe(visible - job["time_s"])
+                if nominal:
+                    queue.append(packet)
+                else:
+                    queue[:] = [packet]
+                job = None
+            if nominal and job is not None and now > job["time_s"] + job["lead_s"]:
+                check(
+                    False,
+                    "AC-PI-ASAP-DEADLINE-01",
+                    "continuous planner authority",
+                    {"deadline_s": job["time_s"] + job["lead_s"], "plan_id": job["id"]},
+                    {"elapsed_s": now, "active_plan_id": buf.active_plan_id},
+                    "commit candidate; preserve existing authority within reserve",
+                )
+            if queue and queue[0].timestamps[0] <= now + 1e-10:
+                packet = queue.pop(0)
+                # Wall activation happens at the next event-servicing instant.
+                # Dense nominal packets keep their original timestamps.
+                ref, u, _ = packet.sample(now)
+                error = state - ref
+                error[3] = wrap_angle(error[3])
+                check(
+                    np.all(np.abs(error) <= CONTINUITY_LIMITS),
+                    "AC-PI-HANDOFF-01",
+                    "continuity gate",
+                    CONTINUITY_LIMITS,
+                    error.tolist(),
+                    "activate candidate",
+                )
+                protect(plant, track, ref, u)
+                remaining = packet.horizon_end_time - now
+                if nominal:
+                    check(
+                        packet.valid
+                        and packet.plan_id > buf.active_plan_id
+                        and remaining >= buf.minimum_handoff_reserve,
+                        "AC-PI-AUTH-01",
+                        "nominal authority",
+                        "fresh candidate and valid reserve",
+                        {"plan_id": packet.plan_id, "reserve_s": remaining},
+                        "activate candidate",
+                    )
+                    buf.active = packet
+                    timeline = timeline.prune(packet.plan_id)
+                else:
+                    ok, why = buf.insert(packet, now)
+                    check(
+                        ok,
+                        "AC-PI-AUTH-02",
+                        "original A buffer",
+                        "accepted packet",
+                        why,
+                        "activate candidate",
+                    )
+                handoffs.append({"time_s": now, "plan_id": packet.plan_id, "reserve_s": remaining})
+            if now >= tick * PERIOD:
+                passed = int(now / PERIOD)
+                if passed > tick:
+                    missing_tracker.append([tick, passed, now])
+                tick = passed + 1
+                if pending is None:
+                    tracker.previous = command.copy()
+                    protect(plant, track, state, command)
+                    began = monotonic()
+                    proposed, information = tracker.update(state, buf, now)
+                    protect(plant, track, state, proposed)
+                    tracker_wall = monotonic() - began
+                    pending = {
+                        "sample_s": now,
+                        "due_s": now + APPLICATION,
+                        "plan_id": buf.active_plan_id,
+                        "requested": proposed,
+                        "tracker_wall_s": tracker_wall,
+                        "reserve_s": buf.reserve(now),
+                    }
+                    if not nominal:
+                        urgent.observe(information["error"])
+                else:
+                    missing_tracker.append([passed, passed + 1, now])
+            regular = now >= index * PLAN_PERIOD
+            if not nominal and regular:
+                due = int(now / PLAN_PERIOD)
+                if job is not None:
+                    missed_release.append(
+                        {"time_s": now, "scheduled_index": index, "occupied": True}
+                    )
+                index = due + 1
+            if job is None and (nominal or regular or urgent.pending):
+                plan += 1
+                now = monotonic() - start
+                previous = positions[max(0, int(np.searchsorted(stamps, now, side="right") - 1))]
+                lead = STITCH if nominal else estimate.estimate()
+                before_anchor = monotonic()
+                anchor = timeline.anchor(now + lead) if nominal else None
+                prefix_overhead.append(monotonic() - before_anchor)
+                job = {
+                    "id": plan,
+                    "time_s": now,
+                    "lead_s": lead,
+                    "state": previous,
+                    "applied": command,
+                    "startup": False,
+                    "active_id": buf.active_plan_id,
+                    "active": None if nominal else buf.active.as_dict(),
+                    "anchor": anchor,
+                }
+                requests.send(job)
+                urgent.consume()
+            if now >= next_resource:
+                process = psutil.Process()
+                sensor = {}
+                for zone in Path("/sys/class/thermal").glob("thermal_zone*/temp"):
+                    try:
+                        sensor[str(zone)] = zone.read_text().strip()
+                    except OSError:
+                        sensor[str(zone)] = None
+                resources.append(
+                    {
+                        "elapsed_s": now,
+                        "tracker_rss_bytes": process.memory_info().rss,
+                        "tracker_cpu_s": sum(process.cpu_times()[:2]),
+                        "tracker_cpu": process.cpu_num(),
+                        "planner_cpu": psutil.Process(worker.pid).cpu_num(),
+                        "available_memory_bytes": psutil.virtual_memory().available,
+                        "temperature_millidegree_c": sensor,
+                    }
+                )
+                next_resource = now + 2.0
+            sleep(0.0005)
+        stop_reason = "window_completed"
+    except Exception as error:  # noqa: BLE001 - retain the original worker fault
+        write(
+            folder / "failure.json",
+            {
+                "error": getattr(error, "record", repr(error)),
+                "traceback": traceback.format_exc(),
+                "active_plan_id": buf.active_plan_id,
+            },
+        )
+        stop_reason = "authority_or_runtime_stop"
+    finally:
+        elapsed = 0.0 if start is None else monotonic() - start
+        if worker.is_alive():
+            if job is None:
+                try:
+                    requests.send(None)
+                    worker.join(timeout=2)
+                except (BrokenPipeError, EOFError):
+                    pass
+            if worker.is_alive():
+                worker.terminate()
+                worker.join(timeout=2)
+        if worker.is_alive():
+            worker.kill()
+            worker.join()
+        requests.close()
+        replies.close()
+        recurring = [row for row in records if not row.get("startup")]
+        valid = [row for row in recurring if row["outcome"].get("event")]
+        plan_costs = {
+            key: distribution(
+                [
+                    row["outcome"]["event"][key]
+                    for row in valid
+                    if row["outcome"]["event"].get(key) is not None
+                ]
+            )
+            for key in (
+                "solve_time",
+                "gain_time",
+                "prediction_time",
+                "planner_total_time",
+            )
+        }
+        actual_inequality = []
+        for row in valid:
+            timings = (
+                row["outcome"]["event"]
+                .get("original_solver_statistics", {})
+                .get("ipopt_statistics", {})
+            )
+            if "t_wall_nlp_g" in timings:
+                actual_inequality.append(timings["t_wall_nlp_g"])
+        summary = {
+            "cold_load_s": boot.get("load_s") if "boot" in locals() else None,
+            "first_backend_s": records[0]["outcome"]["event"]["solve_time"] if records else None,
+            "recurring_program_costs": plan_costs,
+            "complete_release_to_visibility": distribution(
+                [r["visible_s"] - r["release_s"] for r in recurring]
+            ),
+            "nominal_reference_lookup": distribution(prefix_overhead) if nominal else None,
+            "stitching_overhead": distribution(
+                [r["stitch_commit_wall_s"] for r in recurring if "stitch_commit_wall_s" in r]
+            ),
+            "ipo_pt_constraint_callback": distribution(actual_inequality),
+            "actual_tracker": distribution([r["tracker_wall_s"] for r in commands], PERIOD),
+            "complete_optimizations_per_s": len(recurring) / elapsed if elapsed > 0 else None,
+            "actual_activations_per_s": len(handoffs) / elapsed if elapsed > 0 else None,
+            "minimum_reference_reserve_s": min((r["reserve_s"] for r in commands), default=None),
+        }
+        write(
+            folder / "replay.json",
+            {
+                "case": case,
+                "stop_reason": stop_reason,
+                "span_elapsed_s": elapsed,
+                "summary": summary,
+                "before": before,
+                "after": environment(),
+                "plans": records,
+                "applied_commands": commands,
+                "handoffs": handoffs,
+                "missed_tracker": missing_tracker,
+                "missed_nominal_release": missed_release,
+                "resource_samples": resources,
+                "pending_optimizer": None if job is None else job["id"],
+                "authority": "wall-clock tracker with externally retained state observations",
+            },
+        )
+    return stop_reason
+
+
+def accepted_packet(outcome):
+    event = outcome.get("event", {})
+    slack = event.get("max_slack")
+    check(
+        outcome.get("original") is not None
+        and event.get("success")
+        and slack is not None
+        and np.isfinite(slack)
+        and slack <= 1e-6,
+        "AC-PI-OPTIMIZER-01",
+        "optimizer/admission and gains",
+        "valid admitted gain-ready original packet and max slack <= 1e-6 m",
+        event if event else outcome,
+        "maintain valid authority immediately or stop",
+    )

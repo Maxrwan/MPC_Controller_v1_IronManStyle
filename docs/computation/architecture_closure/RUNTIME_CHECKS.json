@@ -1,0 +1,22 @@
+{
+  "schema": "apex.architecture-closure.runtime-readiness/1",
+  "wall_s": 22.78,
+  "accounting": {
+    "initial_focused_tests_s": 1.62,
+    "repeat_after_source_formatting_s": 1.50,
+    "interrupted_readback_s": 9.38,
+    "retained_journal_readback_s": 10.28
+  },
+  "focused_asap_software_cases_passed": 6,
+  "checks": [
+    "future-reference selection before physical activation",
+    "immutable packet timestamps, wrapped heading, causal left-limit command",
+    "early, exact-deadline and late preparation with existing V2 model and tracker",
+    "failed-candidate isolation and prior reference authority",
+    "exact common physical initial state",
+    "retained A1-CT A5 original packet and independent stage-utilization readback",
+    "qualified shared artifact seal and payload hashes"
+  ],
+  "readback_recovery": "The initial readback used an unavailable derived raw export. The successful read used complete records in the original journal. No solver ran in either readback.",
+  "scope": "software semantics and retained data; no optimizer call or simulated racing"
+}
