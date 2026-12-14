@@ -135,8 +135,13 @@ def main():
         passed=passed,
         comparisons={str(hz): pair(hz) for hz in (10, 5)},
         diagnostics=issues,
-        constraint_activity="Non-equality NLP bounds within 1e-6 in the originally returned g. Diagnostic threshold only.",
-        observation="Common actual command application timestamps in the recorded deterministic chronology.",
+        constraint_activity=(
+            "Non-equality NLP bounds within 1e-6 in the originally returned g. "
+            "Diagnostic threshold only."
+        ),
+        observation=(
+            "Common actual command application timestamps in the recorded deterministic chronology."
+        ),
     )
     atomic_json(OUT / "parity_readback.json", result)
 

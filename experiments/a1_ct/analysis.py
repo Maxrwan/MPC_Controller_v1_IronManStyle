@@ -701,9 +701,12 @@ def comparison(base, candidate, profiles, *, jit=False):
     bi = np.searchsorted(b["state"][:, 4], progress, side="right") - 1
     commands = b["commands"][bi] - a["commands"][ai]
     at_error, bt_error = at(a, "error"), at(b, "error")
+
     # Event chronology is matched only at the same logical time and release type.
-    rel = lambda run: {(round(r["time"], 7), r["urgent"]): r["plan_id"] for r in run["releases"]}
-    ra, rb = rel(a), rel(b)
+    def release_keys(run):
+        return {(round(r["time"], 7), r["urgent"]): r["plan_id"] for r in run["releases"]}
+
+    ra, rb = release_keys(a), release_keys(b)
     ma = {p[0]: p[2:] for p in a["plans"]}
     mb = {p[0]: p[2:] for p in b["plans"]}
     ia = {round(key, 7): value for key, value in ma.items()}

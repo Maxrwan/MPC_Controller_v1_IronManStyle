@@ -48,6 +48,8 @@ stops and the unfavorable comparative and disturbance results remain in force.
   Both were reconciled from original data with the pinned runtime. There was no
   replacement simulation, compiler rerun, numerical optimization or target testing.
 
+Final delivery also passed the repository lint rules for the A1-CT files. Three presentation-only lint changes named the existing release-key function and wrapped two unchanged diagnostic strings. The evidence applies to the original computation and readback.
+
 The independent review bound the following deliverables by SHA-256.
 
 - Reviewed report `87e3a6b98e48ce339b448b32ff0f4d77591d963848b385182321008039d1b83d`. Delivery removes one blank trailing line. [REPORT.md](REPORT.md) `9955e267f9c72cb09fd393fbad8193a79e0500d98147d2b6a44c5224b25ac043`
