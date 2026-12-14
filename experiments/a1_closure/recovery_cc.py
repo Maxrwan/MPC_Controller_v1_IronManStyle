@@ -76,7 +76,7 @@ def main(args):
                         original=old.name,
                         recovery=source.name,
                         normalized_sha256=observed,
-                        equality="byte equality after replacing only the CasADi temporary symbol prefix",
+                        equality="byte equality after normalizing the temporary symbol prefix",
                     ),
                     indent=2,
                 )
