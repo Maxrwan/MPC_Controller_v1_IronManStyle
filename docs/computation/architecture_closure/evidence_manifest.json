@@ -1,0 +1,249 @@
+{
+  "file": "retained_qualification.tar.gz",
+  "bytes": 8001656,
+  "sha256": "d392c7aaf849cc1191d79a4fd559a6c38fa679e251cdc82a1783bddf8d099585",
+  "verified_members": 60,
+  "raw_bytes": 46828372,
+  "members": {
+    "claim.json": {
+      "bytes": 1021,
+      "sha256": "092799f4c25dbb03796d2a789ff50cc4b16b937c4f96d1818c434c53fc874fff"
+    },
+    "installation_seal.json": {
+      "bytes": 92,
+      "sha256": "51c7e0744ac9917cc6b39ec101fde6baf493aa8c03969f425cb962891d5d78e7"
+    },
+    "ledger.json": {
+      "bytes": 1340,
+      "sha256": "83790e14e1d65ca6b2082ff0bdf95a48d5ba8db29ff0cdd06a6781924ee6979b"
+    },
+    "reserve-build/artifact/apex_closure63hH2d.c": {
+      "bytes": 12893245,
+      "sha256": "ed6b2a5027f7380c3efeb202fc453144bbda67bb8d4122b214dca3c03491c028"
+    },
+    "reserve-build/artifact/compile.claim": {
+      "bytes": 266,
+      "sha256": "0639aece223df3e9c8ea3d75caf8602e6f4c9b7e3cf06a6e0f08c2815787d73e"
+    },
+    "reserve-build/artifact/compiler-ly1zlm1l.json": {
+      "bytes": 554,
+      "sha256": "59fcd2ca3deb24b4a782fd260f6786ce3158d5ed970a66671c1dba9f78658f8a"
+    },
+    "reserve-build/artifact/compiler-ly1zlm1l.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reserve-build/artifact/first_compiler_start.txt": {
+      "bytes": 16,
+      "sha256": "37c1c0b8571a919e304d36c798605099494b1dd10c6b3d813ad740f70b5df7a9"
+    },
+    "reserve-build/artifact/tmp_casadi_compiler_shellUp64DE-074b8a19.o.tmp": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reserve-build/artifact/tmp_casadi_compiler_shellUp64DE.o": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reserve-build/native.json": {
+      "bytes": 22357,
+      "sha256": "648c045582223c847b7cceb23359877412ca90eb23c35457cb55a0c22f909afe"
+    },
+    "reserve-build.supervisor.json": {
+      "bytes": 95773,
+      "sha256": "ef794e2655c6f1db565fb4e6842b2c9e9e97c8e231dcbeb4b8d2fdcf9f228b17"
+    },
+    "reserve-build.worker.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reserve-claim.json": {
+      "bytes": 1016,
+      "sha256": "03f16368d32751517763de3dcfc1cf513fa911146e9a5c981bb4cc2614ec29c1"
+    },
+    "reserve-ledger.json": {
+      "bytes": 1284,
+      "sha256": "e17cdc5d40e02fa2e7e788b7cb61941ccb30dc02d0e7511ac16496f8b7736593"
+    },
+    "shared-build/artifact/apex_closureSMVl0m.c": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-build/artifact/apex_closurecgHKT9.c": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-build/artifact/apex_closurecjFJkZ.c": {
+      "bytes": 6483231,
+      "sha256": "1a907be45499c296fbc17ba557db59b1617b98a062b1bf18969b6e1c22201b36"
+    },
+    "shared-build/artifact/artifact.json": {
+      "bytes": 269757,
+      "sha256": "01e59bc3750bed46838610e8063618404de5b5094ccbcf109b8b014fb42a8c0a"
+    },
+    "shared-build/artifact/compile.claim": {
+      "bytes": 265,
+      "sha256": "f46917c6159459b49ecf0818e7be50de8081cd27d3fcf045eb0e30fb074bd623"
+    },
+    "shared-build/artifact/compiler-6utdop1z.json": {
+      "bytes": 598,
+      "sha256": "cc7460bbb193e80b33361a3e2f1153a1d4b05fa9ce57e46c50ea9c666744696f"
+    },
+    "shared-build/artifact/compiler-6utdop1z.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-build/artifact/compiler-js6whm80.json": {
+      "bytes": 550,
+      "sha256": "29a5186044413334464a1c277de1391787c0f947dd198c8277e31b4236e657c5"
+    },
+    "shared-build/artifact/compiler-js6whm80.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-build/artifact/first_compiler_start.txt": {
+      "bytes": 17,
+      "sha256": "21c4054bbade437da3258cd650371ecc3e63840e7772228c90eb01631059b349"
+    },
+    "shared-build/artifact/ipopt.casadi": {
+      "bytes": 20373968,
+      "sha256": "63fe3039dd534f61fc7259a51677615f38bfb7385bb11a8eaf69937f920bb61c"
+    },
+    "shared-build/artifact/link.claim": {
+      "bytes": 330,
+      "sha256": "818f169a901a5ad5ca6e98429e8f4d7379956ab1a2b0a92c6dfc4e50717426bf"
+    },
+    "shared-build/artifact/tmp_casadi_compiler_shellodk7Yy.dylib": {
+      "bytes": 2106728,
+      "sha256": "1009421bcbadc6b7fb449c61f52f0e013e364f4a480ca7489976c81b7f480142"
+    },
+    "shared-build/artifact/tmp_casadi_compiler_shellodk7Yy.o": {
+      "bytes": 2081256,
+      "sha256": "482b265a801cb9a5811a0e8d97c5b9c5756366f5868dbd4938a6ce5fa8c823de"
+    },
+    "shared-build/native.json": {
+      "bytes": 22142,
+      "sha256": "6ea4d2c9629c09aa5faabc49eba749b1ed6c0d07bda95c7ae534a1a954921e2e"
+    },
+    "shared-build.supervisor.json": {
+      "bytes": 33654,
+      "sha256": "ab00509fc437bf59599f447e863859201f82d3e7252875809b1ebdf8b2e90b58"
+    },
+    "shared-build.worker.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-load-1/blocked-toolchain/ar": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/c++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/cc": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/clang": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/clang++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/g++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/gcc": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/blocked-toolchain/ld": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-1/native.json": {
+      "bytes": 22142,
+      "sha256": "6ea4d2c9629c09aa5faabc49eba749b1ed6c0d07bda95c7ae534a1a954921e2e"
+    },
+    "shared-load-1/oracle_parity.json": {
+      "bytes": 1321,
+      "sha256": "08f12cd7b064501db550f6200b61d6871aa8bf155dc80a61519a8a9c32646170"
+    },
+    "shared-load-1/preparations.json": {
+      "bytes": 1189206,
+      "sha256": "99a03d3a0cb490d32872f1b373b7696801b7bfdb6fdf0296ad5ca6690715d515"
+    },
+    "shared-load-1/result.json": {
+      "bytes": 241,
+      "sha256": "5341cb08c3aa58cda0da9e9014037e4e1da862f87277fb15ec49322b4174bbd6"
+    },
+    "shared-load-1.supervisor.json": {
+      "bytes": 4960,
+      "sha256": "f469dbb59618b7104e0124c6058cd07f4829e39e094a900dccf53f88c34eac23"
+    },
+    "shared-load-1.worker.log": {
+      "bytes": 842,
+      "sha256": "d9f307a313f069b5f631be45085f19c68a1db11f2a11704e34207adf63959ad8"
+    },
+    "shared-load-2/blocked-toolchain/ar": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/c++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/cc": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/clang": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/clang++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/g++": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/gcc": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/blocked-toolchain/ld": {
+      "bytes": 103,
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b"
+    },
+    "shared-load-2/native.json": {
+      "bytes": 22142,
+      "sha256": "6ea4d2c9629c09aa5faabc49eba749b1ed6c0d07bda95c7ae534a1a954921e2e"
+    },
+    "shared-load-2/oracle_parity.json": {
+      "bytes": 1321,
+      "sha256": "08f12cd7b064501db550f6200b61d6871aa8bf155dc80a61519a8a9c32646170"
+    },
+    "shared-load-2/preparations.json": {
+      "bytes": 1189211,
+      "sha256": "24d6508c4f006911b8165915cd0f3b6cd7756b8093e81cf84380a357e45dc34e"
+    },
+    "shared-load-2/result.json": {
+      "bytes": 241,
+      "sha256": "c45d8d508d5a98ba5679e7099b66663cf8bd718a001944266e1e8190d066938f"
+    },
+    "shared-load-2.supervisor.json": {
+      "bytes": 4795,
+      "sha256": "0688d1b025f07d8ebf5081ad1dfe645f0e154372bec4744a3838b9fc15354b3f"
+    },
+    "shared-load-2.worker.log": {
+      "bytes": 842,
+      "sha256": "d9f307a313f069b5f631be45085f19c68a1db11f2a11704e34207adf63959ad8"
+    }
+  }
+}

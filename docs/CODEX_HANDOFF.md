@@ -1,3 +1,11 @@
+# Computational architecture closure prerequisite
+
+**BLOCKED_STOP_FOR_PRIMARY.** The shared unrestricted IPOPT artifact loaded
+without a compiler in two fresh local processes and passed retained oracle,
+admission and gain checks. The ASAP-R build consumed its one-use attempt
+and stopped during compilation at the 300 s worker ceiling. No closed-loop
+or target qualification ran. See [the review and retained records](computation/architecture_closure/REVIEW.md) for the exact disposition.
+
 # A1-CT sustained racing and control-theory validation
 
 **VERIFIED_AWAITING_ACCEPTANCE.** [Report](computation/a1_ct/REPORT.md) and

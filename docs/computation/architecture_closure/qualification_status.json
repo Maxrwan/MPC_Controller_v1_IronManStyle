@@ -1,0 +1,113 @@
+{
+  "status": "BLOCKED_STOP_FOR_PRIMARY",
+  "science_bindings": 467,
+  "shared": {
+    "revision": "0a32f5a4094be7f1f9be3962a6741912824a34a1",
+    "artifact_manifest_sha256": "01e59bc3750bed46838610e8063618404de5b5094ccbcf109b8b014fb42a8c0a",
+    "graph_sha256": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+    "initialization_s": 89.33980737498496,
+    "serialization_s": 0.2015574580291286,
+    "compile": 87.12130954209715,
+    "link": 0.3613967909477651,
+    "loads": [
+      {
+        "outcome": "pass",
+        "graph": "shared",
+        "pid": 76320,
+        "linked_load_s": 0.1604601670987904,
+        "preparations": 3,
+        "first_invocation": "G2G10_straight",
+        "recurring_invocations": [
+          "G2G10_braking",
+          "G2G10_corner_entry"
+        ],
+        "passed_oracle_evaluations": 15,
+        "first_optimizer_wall_s": 0.014920582994818687,
+        "recurring_mean_optimizer_wall_s": 0.015229208045639098,
+        "first_instrumented_preparation_wall_s": 0.044601041940040886,
+        "recurring_mean_instrumented_preparation_wall_s": 0.05444620846537873,
+        "compiler_or_linker_attempts": 0
+      },
+      {
+        "outcome": "pass",
+        "graph": "shared",
+        "pid": 76338,
+        "linked_load_s": 0.1590626670513302,
+        "preparations": 3,
+        "first_invocation": "G2G10_straight",
+        "recurring_invocations": [
+          "G2G10_braking",
+          "G2G10_corner_entry"
+        ],
+        "passed_oracle_evaluations": 15,
+        "first_optimizer_wall_s": 0.014138667029328644,
+        "recurring_mean_optimizer_wall_s": 0.01230735401622951,
+        "first_instrumented_preparation_wall_s": 0.04520462499931455,
+        "recurring_mean_instrumented_preparation_wall_s": 0.048662562447134405,
+        "compiler_or_linker_attempts": 0
+      }
+    ]
+  },
+  "reserve": {
+    "revision": "08fcc6109c23cb1080dbc9c65b026f1e0ca9cf2a",
+    "compiler_receipt": {
+      "command": [
+        "/usr/bin/cc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-c",
+        "apex_closure63hH2d.c",
+        "-o",
+        "/private/tmp/apex-a1-jit-20261214/results/computational_architecture_closure/reserve-build/artifact/./tmp_casadi_compiler_shellUp64DE.o"
+      ],
+      "wall_s": 288.1738184160786,
+      "reason": "worker_gone",
+      "returncode": -9,
+      "worker_pid": 76387,
+      "phase": "compile",
+      "since_build_start_s": 1.037632708903402,
+      "peak_tree_rss_bytes": 682688512,
+      "minimum_available_memory_bytes": 1280376832
+    },
+    "generated_c_bytes": 12893245,
+    "supervisor": {
+      "reason": "supervisor_timeout",
+      "returncode": -15,
+      "wall_s": 299.02660037507303,
+      "minimum_observed_free_disk_bytes": 16240312320
+    },
+    "failure": {
+      "id": "AC-GATE-WORKER-01",
+      "subsystem": "reserve-build",
+      "expected": "worker exit 0 with original evidence retained",
+      "observed": {
+        "reason": "supervisor_timeout",
+        "returncode": -15,
+        "wall_s": 299.02660037507303,
+        "minimum_observed_free_disk_bytes": 16240312320
+      },
+      "operation": "qualify persistent backend; stop before simulation",
+      "disposition": "startup or experiment blocked",
+      "suggested_corrective_action": null
+    },
+    "link_invocations": 0,
+    "completed_native_library": false,
+    "fresh_loads": 0
+  },
+  "numerics": {
+    "build_attempts": 2,
+    "nominal_laps_attempted": 0,
+    "disturbance_laps_attempted": 0,
+    "pi_runs_attempted": 0,
+    "charged_qualification_s": 425.66540849988814
+  },
+  "archive": {
+    "file": "retained_qualification.tar.gz",
+    "bytes": 8001656,
+    "sha256": "d392c7aaf849cc1191d79a4fd559a6c38fa679e251cdc82a1783bddf8d099585",
+    "verified_members": 60,
+    "raw_bytes": 46828372
+  }
+}
