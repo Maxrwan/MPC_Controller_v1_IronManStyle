@@ -142,15 +142,17 @@ def planner_service(send, recv, method, artifact, seal):
         recv.close()
 
 
-def replay(case, fixture, artifact, seal, folder, span):
+def replay(case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes):
     """Measure continuous one-in-flight planning and 100 Hz tracking with real wall time."""
     from threadpoolctl import threadpool_limits
 
     with threadpool_limits(limits=1):
-        return _replay(case, fixture, artifact, seal, folder, span)
+        return _replay(
+            case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes
+        )
 
 
-def _replay(case, fixture, artifact, seal, folder, span):
+def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes):
     c, track, _ = configured_controller("reserve" if case == "ASAP-R-JIT" else "shared")
     tracker = tracker_for(c)
     dt = c.config.dt / c.config.substeps
@@ -396,6 +398,26 @@ def _replay(case, fixture, artifact, seal, folder, span):
                 urgent.consume()
             if now >= next_resource:
                 process = psutil.Process()
+                planner_process = psutil.Process(worker.pid)
+                memory = psutil.virtual_memory().available
+                check(
+                    memory >= memory_floor,
+                    "AC-PI-REPLAY-MEMORY-01",
+                    "target observation",
+                    memory_floor,
+                    memory,
+                    "continue bounded measured replay",
+                )
+                for approved in departmental_processes:
+                    workload = psutil.Process(approved["pid"])
+                    check(
+                        workload.name() == approved["name"] and workload.is_running(),
+                        "AC-PI-REPLAY-WORKLOAD-01",
+                        "departmental workload",
+                        approved,
+                        {"pid": workload.pid, "name": workload.name()},
+                        "continue measured replay with the approved workload",
+                    )
                 sensor = {}
                 for zone in Path("/sys/class/thermal").glob("thermal_zone*/temp"):
                     try:
@@ -408,8 +430,11 @@ def _replay(case, fixture, artifact, seal, folder, span):
                         "tracker_rss_bytes": process.memory_info().rss,
                         "tracker_cpu_s": sum(process.cpu_times()[:2]),
                         "tracker_cpu": process.cpu_num(),
-                        "planner_cpu": psutil.Process(worker.pid).cpu_num(),
-                        "available_memory_bytes": psutil.virtual_memory().available,
+                        "planner_cpu": planner_process.cpu_num(),
+                        "planner_cpu_s": sum(planner_process.cpu_times()[:2]),
+                        "planner_rss_bytes": planner_process.memory_info().rss,
+                        "planner_native_threads": planner_process.num_threads(),
+                        "available_memory_bytes": memory,
                         "temperature_millidegree_c": sensor,
                     }
                 )

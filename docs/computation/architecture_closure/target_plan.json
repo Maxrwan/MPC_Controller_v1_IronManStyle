@@ -1,0 +1,55 @@
+{
+  "schema": "apex.architecture-closure.target.plan/1",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "local_experiment_revision": "3679d48c5d72b699e9182c62cd8a960ea74adf15",
+  "local_analysis_sha256": "cbfe501c89a66e5e89dd2b6e24a39dbb2426fd24ae916f370bd9d81843c63187",
+  "scope": {
+    "eligible": [
+      "A-JIT"
+    ],
+    "observation_duration_s": 12.0,
+    "counts": {
+      "native_installations_per_graph": 1,
+      "fresh_loads_per_graph": 2,
+      "maximum_replays_per_case_per_mode": 1
+    },
+    "resource_limits": {
+      "dispatch_free_bytes": 8589934592,
+      "minimum_free_bytes": 1073741824,
+      "minimum_available_memory_bytes": 1073741824,
+      "output_bytes": 1073741824,
+      "load_wall_s": 100,
+      "case_wall_s": 100,
+      "install_worker_wall_s": 900,
+      "compiler_watchdog_s": 870,
+      "maximum_sum_of_worker_wall_limits_s": 1300
+    }
+  },
+  "graphs": {
+    "shared": {
+      "local_graph_sha256": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+      "local_installation_manifest_sha256": "01e59bc3750bed46838610e8063618404de5b5094ccbcf109b8b014fb42a8c0a",
+      "installation_wall_s": 900,
+      "compiler_watchdog_s": 870,
+      "generated_c": {
+        "path": "results/architecture_closure_pi_inputs/apex_closurecjFJkZ.c",
+        "sha256": "1a907be45499c296fbc17ba557db59b1617b98a062b1bf18969b6e1c22201b36",
+        "bytes": 6483231
+      }
+    }
+  },
+  "cases": {
+    "A-JIT": {
+      "graph": "shared",
+      "path": "results/architecture_closure_pi_inputs/A-JIT.target_states.json",
+      "sha256": "7f4169b386f0297131ccc1af026f750b8f5dda3e5cb1c1015a61e9938f982de6",
+      "bytes": 233318
+    }
+  },
+  "excluded": {
+    "ASAP-JIT": "Local nominal activation stop, AC-ASAP-HANDOFF-01",
+    "ASAP-R-JIT": "Reserve graph unavailable after the authorized compiler watchdog"
+  },
+  "single_native_numerical_thread_per_process": true,
+  "era": "One install, then separately authorized idle and departmental monitor windows. Each preserves pass or failure."
+}

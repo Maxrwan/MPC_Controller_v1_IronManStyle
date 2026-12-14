@@ -12,7 +12,7 @@ from pathlib import Path
 import psutil
 
 from experiments.a1.supervision import supervise
-from experiments.a1_ext.authority import ROOT, digest, write
+from experiments.a1_ext.authority import ROOT, digest, git, write
 from experiments.a1_ext.cli import environment
 from experiments.a1_ext.target import runtime_versions
 from experiments.a1_pi.support import environment as observe_platform
@@ -109,8 +109,15 @@ def worker(action, folder):
     from threadpoolctl import threadpool_limits
 
     claim = read(folder / "claim.json")
+    owner = read(OUT / "MEASURED_ACTIVE")
+    phase = folder.resolve().parent
     check(
-        str(os.getppid()) == os.environ.get("APEX_A1_EXT_OWNER")
+        phase.parent == OUT.resolve()
+        and phase.name == owner["mode"]
+        and owner["pid"] == os.getppid()
+        and str(os.getppid()) == os.environ.get("APEX_A1_EXT_OWNER")
+        and action in ARGUMENTS
+        and action == claim["worker_mode"]
         and claim["source"] == source_gate(),
         "AC-PI-WORKER-01",
         "target supervision",
@@ -145,6 +152,8 @@ def worker(action, folder):
                 claim["seal"],
                 folder,
                 claim["duration_s"],
+                claim["minimum_available_memory_bytes"],
+                claim["departmental_processes"],
             )
             return 0 if outcome == "window_completed" else 2
     return 0
@@ -168,6 +177,23 @@ def launch(action, grant):
     )
     workload = workload_gate(action, authority)
     limits = plan["scope"]["resource_limits"]
+    check(
+        bool(plan["scope"]["eligible"]),
+        "AC-PI-ELIGIBLE-01",
+        "local qualification",
+        "at least one eligible architecture",
+        plan["scope"]["eligible"],
+        "claim target qualification",
+    )
+    memory = psutil.virtual_memory().available
+    check(
+        memory >= limits["minimum_available_memory_bytes"],
+        "AC-PI-MEMORY-01",
+        "target preflight",
+        limits["minimum_available_memory_bytes"],
+        memory,
+        "reserve target process memory",
+    )
     folder = OUT / action
     free = shutil.disk_usage(ROOT).free
     check(
@@ -178,15 +204,31 @@ def launch(action, grant):
         {"exists": folder.exists(), "free_bytes": free},
         "start authorized target phase",
     )
-    original_paths = [ROOT, *ROOT.parent.glob("*/repository")]
-    check(
-        not any(
-            (p / "results/computational_a1_ext/MEASURED_ACTIVE").exists() for p in original_paths
+    paths = {
+        ROOT,
+        *(
+            Path(line[9:])
+            for line in git("worktree", "list", "--porcelain").splitlines()
+            if line.startswith("worktree ")
         ),
+        *ROOT.parent.parent.glob("APEX*/repository"),
+    }
+    conflicts = []
+    for worktree in paths:
+        for pattern in ("MEASURED_ACTIVE", "D3_ACTIVE"):
+            for marker in (worktree / "results").rglob(pattern):
+                try:
+                    active = read(marker).get("active", True)
+                except (OSError, ValueError, AttributeError):
+                    active = True
+                if active is not False:
+                    conflicts.append(str(marker))
+    check(
+        not conflicts,
         "AC-PI-LEASE-01",
         "benchmark exclusion",
-        "no existing A1 workload lease",
-        "conflicting active measurement",
+        "no active measured workload lease",
+        sorted(conflicts),
         "claim target phase",
     )
     OUT.mkdir(parents=True, exist_ok=True)
@@ -218,7 +260,7 @@ def launch(action, grant):
             MPLCONFIGDIR=str(OUT / "mpl"),
             XDG_CACHE_HOME=str(OUT / "cache"),
         )
-        claim = dict(source=source, graph=graph, **kwargs)
+        claim = dict(source=source, graph=graph, worker_mode=mode, **kwargs)
         if mode == "build":
             env[PHASE_ENV] = "installation"
             asset = plan["graphs"][graph]["generated_c"]
@@ -312,6 +354,8 @@ def launch(action, grant):
                 case=case,
                 trace=str(trace),
                 duration_s=plan["scope"]["observation_duration_s"],
+                departmental_processes=processes,
+                minimum_available_memory_bytes=limits["minimum_available_memory_bytes"],
             )
         write(folder / "dispositions.json", outcomes)
         return (
