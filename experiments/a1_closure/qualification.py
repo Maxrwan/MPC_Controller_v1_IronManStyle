@@ -59,7 +59,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def load_checks(controller, track, built, output, manifest_sha256):
+def load_checks(controller, track, built, output, manifest_sha256, graph):
     import numpy as np
     from threadpoolctl import threadpool_limits
 
@@ -77,6 +77,7 @@ def load_checks(controller, track, built, output, manifest_sha256):
     snapshots = read(ROOT / "docs/computation/a1_pi/fixtures/snapshots.json")["snapshots"]
     by_id = {row["id"]: row for row in snapshots}
     retained = [by_id[name] for name in FIXTURES]
+    admitted_fixtures = []
     with threadpool_limits(limits=1):
         loaded = load(controller.problem, built, manifest_sha256)
         controller.solver = loaded
@@ -130,18 +131,22 @@ def load_checks(controller, track, built, output, manifest_sha256):
             results.append(dict(fixture=fixture["id"], observations=observations))
             write(output / "preparations.json", results)
             a, b = observations["symbolic"], observations["loaded"]
+            aa, bb = a["event"], b["event"]
+            admitted = [
+                row["candidate"] is not None and row["event"]["success"]
+                for row in observations.values()
+            ]
             check(
-                all(
-                    row["candidate"] is not None and row["event"]["success"]
-                    for row in observations.values()
-                ),
+                admitted[0] == admitted[1],
                 "AC-PREP-01",
                 "optimizer admission and gains",
-                "two admitted gain-ready solutions",
-                {name: row["event"] for name, row in observations.items()},
+                "matching admission",
+                [aa, bb],
                 "qualify linked solver",
             )
-            aa, bb = a["event"], b["event"]
+            if not all(admitted):
+                continue
+            admitted_fixtures.append(fixture["id"])
             left = a["invocation"]["request"]
             right = b["invocation"]["request"]
             comparisons = dict(
@@ -175,6 +180,14 @@ def load_checks(controller, track, built, output, manifest_sha256):
                 "qualify linked solver",
             )
 
+    check(
+        bool(admitted_fixtures) and (graph != "shared" or len(admitted_fixtures) == len(retained)),
+        "AC-PREP-03",
+        "retained qualification",
+        "original accepted full preparation",
+        admitted_fixtures,
+        "qualify at least one full preparation on the graph",
+    )
     denied = output / "toolchain-denied.jsonl"
     check(
         not denied.exists(),
@@ -188,7 +201,8 @@ def load_checks(controller, track, built, output, manifest_sha256):
         output / "result.json",
         dict(
             outcome="pass",
-            graph="shared",
+            graph=graph,
+            admitted_fixtures=admitted_fixtures,
             pid=os.getpid(),
             linked_load_s=loaded.construction_seconds,
             preparations=len(results),
@@ -198,8 +212,20 @@ def load_checks(controller, track, built, output, manifest_sha256):
     )
 
 
-def worker(action, folder):
-    claim = read(OUT / "claim.json")
+def configured_controller(graph):
+    from experiments.a1_pi.preparation import controller
+
+    c, track, initial = controller("G2G10")
+    if graph == "reserve":
+        from .reserve import Reserve, ReservedProblem
+
+        c.problem = ReservedProblem(c.problem, Reserve(**read(DOC / "RESERVE_PROFILE.json")))
+    return c, track, initial
+
+
+def worker(action, folder, graph):
+    name = "claim.json" if graph == "shared" else "reserve-claim.json"
+    claim = read(OUT / name)
     owner = os.environ.get("APEX_A1_EXT_OWNER")
     check(
         owner == str(os.getppid()) and claim["source"] == source_gate(),
@@ -213,55 +239,65 @@ def worker(action, folder):
     from threadpoolctl import threadpool_limits
 
     from experiments.a1.runtime import provenance
-    from experiments.a1_pi.preparation import controller
 
     from .persistent import build
 
     with threadpool_limits(limits=1):
-        c, track, _ = controller("G2G10")
+        c, track, _ = configured_controller(graph)
         write(folder / "native.json", provenance(native))
         if action == "build":
             build(c.problem, folder / "artifact")
         else:
-            artifact = OUT / "shared-build" / "artifact"
-            seal = read(OUT / "installation_seal.json")["manifest_sha256"]
-            load_checks(c, track, artifact, folder, seal)
+            artifact = OUT / f"{graph}-build" / "artifact"
+            seal_name = "installation_seal.json" if graph == "shared" else "reserve-seal.json"
+            seal = read(OUT / seal_name)["manifest_sha256"]
+            load_checks(c, track, artifact, folder, seal, graph)
 
 
-def qualify():
+def qualify(graph):
     source = source_gate()
+    claim_name = "claim.json" if graph == "shared" else "reserve-claim.json"
+    ledger_name = "ledger.json" if graph == "shared" else "reserve-ledger.json"
+    seal_name = "installation_seal.json" if graph == "shared" else "reserve-seal.json"
+    if graph == "shared":
+        fresh = not OUT.exists()
+        prior_s = 0.0
+    else:
+        prior = read(OUT / "ledger.json")
+        fresh = prior["status"] == "shared_artifact_qualified" and not (OUT / claim_name).exists()
+        prior_s = prior["elapsed_s"]
     check(
-        not OUT.exists(),
+        fresh,
         "AC-ATTEMPT-01",
         "resource ownership",
-        "fresh closure identity",
-        str(OUT),
-        "allocate shared graph build",
+        "fresh build identity and prerequisite",
+        str(OUT / claim_name),
+        "allocate graph build",
     )
     available = shutil.disk_usage(ROOT).free
     check(
-        available >= LIMITS["initial_free_bytes"],
+        available >= LIMITS["initial_free_bytes"] and prior_s + 460 <= LIMITS["aggregate_s"],
         "AC-DISK-01",
         "resource preflight",
-        LIMITS["initial_free_bytes"],
-        available,
-        "allocate shared graph build",
-        "Free unrelated storage.",
+        dict(bytes=LIMITS["initial_free_bytes"], time_s=LIMITS["aggregate_s"]),
+        dict(bytes=available, required_time_s=prior_s + 460),
+        "allocate graph build",
     )
     ready = preflight(ROOT, aggregate_limit=3 * 2**30)
     started = monotonic()
-    OUT.mkdir(parents=True, exist_ok=False)
+    OUT.mkdir(parents=True, exist_ok=graph != "shared")
     guard = OUT / "MEASURED_ACTIVE"
-    guard.write_text(json.dumps(dict(owner=os.getpid(), revision=source["revision"])))
+    with guard.open("x") as handle:
+        json.dump(dict(owner=os.getpid(), revision=source["revision"]), handle)
     claim = dict(
         source=source,
         protocol_sha256=digest(DOC / "CORRESPONDENCE.md"),
         limits=LIMITS,
         preflight=ready,
-        graph="unrestricted",
+        graph=graph,
         targeted_platform="Mac ARM64 local only",
     )
-    write(OUT / "claim.json", claim)
+    write(OUT / claim_name, claim)
     ledger = dict(
         source=source,
         build_attempts=[],
@@ -270,7 +306,7 @@ def qualify():
         disturbance_attempts=[],
         status="qualification_in_progress",
     )
-    write(OUT / "ledger.json", ledger)
+    write(OUT / ledger_name, ledger)
     env = environment()
     env.update(TMPDIR=str(OUT), MPLCONFIGDIR=str(OUT / "mpl"), XDG_CACHE_HOME=str(OUT / "cache"))
 
@@ -294,7 +330,7 @@ def qualify():
         group = "build_attempts" if action == "build" else "load_attempts"
         attempt = dict(id=name, allocation_s=wall, status="claimed")
         ledger[group].append(attempt)
-        write(OUT / "ledger.json", ledger)
+        write(OUT / ledger_name, ledger)
         result = supervise(
             [
                 sys.executable,
@@ -303,6 +339,8 @@ def qualify():
                 "experiments.a1_closure.qualification",
                 action,
                 str(folder),
+                "--graph",
+                graph,
             ],
             folder=folder,
             timeout=wall,
@@ -320,7 +358,7 @@ def qualify():
         )
         success = result["reason"] == "worker_exit" and result["returncode"] == 0
         attempt["status"] = "completed" if success else "blocked"
-        write(OUT / "ledger.json", ledger)
+        write(OUT / ledger_name, ledger)
         check(
             success,
             "AC-GATE-WORKER-01",
@@ -332,33 +370,32 @@ def qualify():
         return folder
 
     try:
-        native = run("shared-build", "build", 300, "installation") / "artifact"
-        write(
-            OUT / "installation_seal.json", dict(manifest_sha256=digest(native / "artifact.json"))
-        )
+        native = run(f"{graph}-build", "build", 300, "installation") / "artifact"
+        write(OUT / seal_name, dict(manifest_sha256=digest(native / "artifact.json")))
         for index in (1, 2):
-            run(f"shared-load-{index}", "load", 80, "load-only")
-        ledger["status"] = "shared_artifact_qualified"
+            run(f"{graph}-load-{index}", "load", 80, "load-only")
+        ledger["status"] = f"{graph}_artifact_qualified"
     except BaseException as error:
         ledger["status"] = "BLOCKED_STOP_FOR_PRIMARY"
         ledger["error"] = getattr(error, "record", {"exception": repr(error)})
         raise
     finally:
         ledger["elapsed_s"] = monotonic() - started
-        write(OUT / "ledger.json", ledger)
+        write(OUT / ledger_name, ledger)
         guard.unlink()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("qualify-shared", "build", "load"))
+    parser.add_argument("action", choices=("qualify-shared", "qualify-reserve", "build", "load"))
     parser.add_argument("folder", type=Path, nargs="?")
+    parser.add_argument("--graph", default="shared", choices=("shared", "reserve"))
     args = parser.parse_args()
     try:
-        if args.action == "qualify-shared":
-            qualify()
+        if args.action.startswith("qualify-"):
+            qualify(args.action.removeprefix("qualify-"))
         else:
-            worker(args.action, args.folder)
+            worker(args.action, args.folder, args.graph)
     except BaseException as error:
         details = getattr(
             error,
