@@ -42,7 +42,11 @@ def dispatch(level, baseline_checkout):
     if level == "O1":
         earlier = read(OUT / "O2/result.json")
         prior_exit = read(OUT / "O2.supervisor.json")
-        if earlier["outcome"] not in RETRYABLE or prior_exit["reason"] != "worker_exit":
+        if (
+            earlier["outcome"] not in RETRYABLE
+            or prior_exit["reason"] != "worker_exit"
+            or prior_exit["returncode"] != 0
+        ):
             raise PermissionError("O1 requires an observed O2 compiler timeout or memory limit")
         if prior_exit["wall_s"] + ATTEMPT_S > AUTHORIZED_S:
             raise PermissionError("Aggregate local worker allowance")
@@ -92,6 +96,8 @@ def dispatch(level, baseline_checkout):
 
 
 def worker(level):
+    import resource
+
     owner_guard()
     from threading_study.config import configure_accelerate
 
@@ -144,13 +150,20 @@ def worker(level):
             prepared={("G2G10", "C-JIT"): (pipeline, setup)},
             retain_pipelines=live,
         )
-        report = compare(folder, snapshots, live, REPETITIONS)
+        report = compare(
+            folder,
+            snapshots,
+            live["G2G10", "C"].controller,
+            pipeline.controller.solver.backend,
+            REPETITIONS,
+        )
         result.update(
             outcome="parity_pass" if report["passed"] else "parity_failed",
             optimizer_calls=sum(p.backend_calls for p in live.values()),
             summary=summary,
             parity=report,
-            worker_peak_rss_bytes=psutil.Process().memory_info().rss,
+            worker_peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            observed_threads=psutil.Process().num_threads(),
         )
         write(folder / "result.json", result)
     return 0

@@ -25,7 +25,15 @@ def records(folder, kind):
     journal = inspect_journal(folder)
     if journal["torn_final_record"]:
         raise ValueError("Incomplete attempt journal")
-    return {r["payload"]["plan_id"]: r["payload"] for r in journal["records"] if r["kind"] == kind}
+    result = {}
+    for row in journal["records"]:
+        if row["kind"] == kind:
+            payload = row["payload"]
+            owner = payload["cost"] if kind == "preparation_cost" else payload
+            if owner["plan_id"] in result:
+                raise ValueError("Duplicate plan ID in attempt journal")
+            result[owner["plan_id"]] = payload
+    return result
 
 
 def oracles(a, b, decision, parameters, dual, plan):
@@ -52,11 +60,10 @@ def oracles(a, b, decision, parameters, dual, plan):
     return checks
 
 
-def compare(folder, snapshots, pipelines, repetitions):
+def compare(folder, snapshots, ordinary, compiled_backend, repetitions):
     plan = json.loads((DOC / "final_readiness/CHECK_PLAN.json").read_text())
     rows = json.loads((folder / "complete_samples.json").read_text())
     by_id = {(r["snapshot"], r["variant"], r["repetition"]): r for r in rows}
-    a, b = (pipelines["G2G10", name].controller for name in ("C", "C-JIT"))
     pairs = []
     timings = {}
     for fixture in snapshots:
@@ -77,11 +84,12 @@ def compare(folder, snapshots, pipelines, repetitions):
             ra, rb = ar["cost"]["event"], br["cost"]["event"]
             primal = values(ba["answer"]["x"])
             params = values(request["p"])
-            fa, ga = a.problem.evaluate(primal, params)
-            fb, gb = b.problem.evaluate(primal, params)
+            fa, ga = ordinary.problem.evaluate(primal, params)
+            fb = compiled_backend.get_function("nlp_f")(primal, params)
+            gb = compiled_backend.get_function("nlp_g")(primal, params)
             oracle = oracles(
-                a.solver.backend,
-                b.solver.backend,
+                ordinary.solver.backend,
+                compiled_backend,
                 primal,
                 params,
                 values(ba["answer"]["lam_g"]),
