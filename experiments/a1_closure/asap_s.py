@@ -18,6 +18,7 @@ from .recovery import block_toolchain
 BASE = "02e032d78bd918bbd406cc3ce72308a81a2bb85a"
 BRANCH = "codex/asap-steering-aware"
 OUTPUT = ROOT / "results/asap_s"
+CONTROL_RECOVERY = "control-load-recovery"
 SEAL = "01e59bc3750bed46838610e8063618404de5b5094ccbcf109b8b014fb42a8c0a"
 CORNER_M = 23.117573633192276
 SCREEN_PROGRESS_M = 25.0904794678376
@@ -67,6 +68,7 @@ def next_policy(stage, attempts):
     control, s1, s2, lap = (attempts.get(key, {}) for key in ("control", "s1", "s2", "lap"))
     if stage == "control":
         return "control"
+    control = attempts.get(CONTROL_RECOVERY, control)
     require(control.get("screen_observed"), "control must establish an observed comparison")
     if stage == "s1":
         return "s1"
@@ -82,7 +84,7 @@ def next_policy(stage, attempts):
     return selected
 
 
-def dispatch(stage, shared_checkout):
+def dispatch(stage, shared_checkout, *, recover_load=False):
     import psutil
 
     source = source_identity()
@@ -113,26 +115,51 @@ def dispatch(stage, shared_checkout):
         )
         require(ledger["prior_numerical_wall_s"] == prior, "changed prior numerical charge")
         attempts = ledger["attempts"]
-        policy = next_policy(stage, attempts)
+        run_id = stage
+        if recover_load:
+            failed = attempts.get("control", {})
+            log = OUTPUT / "control.worker.log"
+            require(
+                stage == "control"
+                and CONTROL_RECOVERY not in attempts
+                and failed.get("returncode") == 1
+                and failed.get("raw_sha256") is None
+                and not (OUTPUT / "control/execution.jsonl").exists()
+                and "AC-LOAD-CASADI-01" in log.read_text()
+                and "Failed to create temporary file" in log.read_text(),
+                "only the observed pre-solve control load obstruction admits this recovery",
+            )
+            run_id, policy = CONTROL_RECOVERY, "control"
+        else:
+            policy = next_policy(stage, attempts)
         require(all("wall_s" in item for item in attempts.values()), "unclosed numerical claim")
         remaining = ceiling - sum(item["wall_s"] for item in attempts.values())
         timeout = min(WALL[stage], remaining - 0.25)
         require(timeout >= 30, "insufficient worker-wall budget")
-        folder = OUTPUT / stage
+        folder = OUTPUT / run_id
         folder.mkdir()
-        claim = dict(stage=stage, policy=policy, source=source, wall_limit_s=timeout)
+        claim = dict(stage=stage, run_id=run_id, policy=policy, source=source, wall_limit_s=timeout)
         if stage == "disturbance":
             nominal = OUTPUT / "lap/raw.json"
             require(digest(nominal) == attempts["lap"]["raw_sha256"], "changed nominal data")
             claim["nominal_sha256"] = digest(nominal)
         write(folder / "claim.json", claim)
-        attempts[stage] = dict(policy=policy, claimed=True, wall_limit_s=timeout)
+        attempts[run_id] = dict(policy=policy, claimed=True, wall_limit_s=timeout)
         write(ledger_path, ledger)
         env = environment()
         env.update(APEX_CLOSURE_NATIVE_PHASE="load-only", TMPDIR=str(folder))
         block_toolchain(env, folder)
         receipt = supervise(
-            [sys.executable, "-B", "-m", "experiments.a1_closure.asap_s", stage, "--worker"],
+            [
+                sys.executable,
+                "-B",
+                "-m",
+                "experiments.a1_closure.asap_s",
+                stage,
+                "--worker",
+                "--run-id",
+                run_id,
+            ],
             folder=folder,
             cwd=ROOT,
             env=env,
@@ -144,7 +171,7 @@ def dispatch(stage, shared_checkout):
         summary = folder / "summary.json"
         result = read(summary) if summary.exists() else {}
         exited = receipt["reason"] == "worker_exit" and receipt["returncode"] in (0, 2)
-        attempts[stage].update(
+        attempts[run_id].update(
             wall_s=receipt["wall_s"],
             reason=receipt["reason"],
             returncode=receipt["returncode"],
@@ -153,8 +180,8 @@ def dispatch(stage, shared_checkout):
             raw_sha256=digest(folder / "raw.json") if (folder / "raw.json").exists() else None,
         )
         write(ledger_path, ledger)
-        print(attempts[stage])
-        return 0 if attempts[stage]["passed"] else 2
+        print(attempts[run_id])
+        return 0 if attempts[run_id]["passed"] else 2
     finally:
         guard.unlink()
 
@@ -337,15 +364,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=WALL)
     parser.add_argument("--shared-checkout", type=Path)
+    parser.add_argument("--recover-load", action="store_true")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--run-id", choices=(*WALL, CONTROL_RECOVERY), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not args.worker:
         require(args.shared_checkout is not None, "provide the shared checkout for preflight")
-        return dispatch(args.stage, args.shared_checkout.resolve())
-    folder = OUTPUT / args.stage
+        return dispatch(args.stage, args.shared_checkout.resolve(), recover_load=args.recover_load)
+    folder = OUTPUT / args.run_id
     claim = read(folder / "claim.json")
     require(
         claim["stage"] == args.stage
+        and claim["run_id"] == args.run_id
         and (OUTPUT / "MEASURED_ACTIVE").read_text() == str(os.getppid())
         and os.environ.get("APEX_A1_EXT_OWNER") == str(os.getppid())
         and claim["source"] == source_identity(),
