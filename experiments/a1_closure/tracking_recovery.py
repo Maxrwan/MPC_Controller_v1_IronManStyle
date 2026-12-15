@@ -28,12 +28,78 @@ PATHS = (
 )
 
 
+def preview_limit(timeline, time, previous, desired, tracker, delay, lookahead):
+    """Project onto commands from which upcoming nominal holds can be reached.
+
+    Use only committed knots, including any committed suffix awaiting activation.
+    Target the midpoint of each upcoming hold, rounded down to an application
+    tick. If targets conflict, prioritize the earliest one. Physical limits
+    always have precedence.
+    """
+    from math import floor
+
+    from .stitch import TOL
+
+    dt = tracker.config.dt
+    step = dt * tracker.config.steering_rate
+    lower = max(tracker.lower[0], previous - step)
+    upper = min(tracker.upper[0], previous + step)
+    application = time + delay
+    for i, packet in enumerate(timeline.packets):
+        cut = (
+            timeline.packets[i + 1].timestamps[0]
+            if i + 1 < len(timeline.packets)
+            else packet.horizon_end_time
+        )
+        for j, start in enumerate(packet.timestamps[:-1]):
+            if start <= time + TOL:
+                continue
+            if start >= cut - TOL or start > application + lookahead:
+                break
+            target = packet.controls[j, 0]
+            midpoint = (start + min(cut, packet.timestamps[j + 1])) / 2
+            reach = step * max(0, floor((midpoint - application + TOL) / dt))
+            if lower > target + reach:
+                return lower
+            if upper < target - reach:
+                return upper
+            lower = max(lower, target - reach)
+            upper = min(upper, target + reach)
+    return min(upper, max(lower, desired))
+
+
+def install_preview(runner, lookahead):
+    from .continual import APPLICATION
+
+    tracker = runner.tracker
+    update = tracker.update
+    sample = runner.sample_tracker
+
+    def governed(state, buffer, time):
+        previous = tracker.previous[0]
+        command, trace = update(state, buffer, time)
+        runner.unshaped = command[0]
+        command[0] = preview_limit(
+            runner.timeline, time, previous, trace["desired"][0], tracker, APPLICATION, lookahead
+        )
+        tracker.previous = command.copy()
+        return command, trace
+
+    def record():
+        sample()
+        runner.pending["ungoverned_request"] = runner.unshaped
+
+    tracker.update = governed
+    runner.sample_tracker = record
+
+
 @dataclass(frozen=True)
 class Candidate:
     steering: float = 1.0
     longitudinal: float = 1.0
     feedback: bool = False
     symbolic: bool = False
+    preview_s: float = 0.0
 
     def set_objective(self, problem):
         """Increase only the existing steering increment penalty from 1 to 4."""
@@ -78,6 +144,8 @@ class Candidate:
             feedback_q=runner.gains.builder.q,
             feedback_r=runner.gains.builder.r,
         )
+        if self.preview_s:
+            install_preview(runner, self.preview_s)
         release = runner.release
 
         def timed_release():
@@ -103,6 +171,24 @@ class Candidate:
         metrics["including_journal"] = distribution(
             [r["release_instrumented_s"] + r["stitch_wall_s"] for r in recurring]
         )
+        if self.preview_s:
+            rows = raw["controls"]
+            metrics["preview_changes"] = sum(
+                abs(r["ungoverned_request"] - r["requested_delta"]) > 1e-8 for r in rows
+            )
+            metrics["tracker_limited_or_shaped_count"] = metrics.pop("tracker_rate_clamp_count")
+            metrics["tracker_rate_clamp_count"] = sum(
+                abs(
+                    r["ungoverned_request"]
+                    - min(0.4, max(-0.4, r["nominal_delta"] + r["delta_correction"]))
+                )
+                > 1e-8
+                for r in rows
+            )
+            previous = [raw["plans"][0]["prepositioned_control"][0]] + [r["delta"] for r in rows]
+            metrics["slew_limit_ticks"] = sum(
+                abs(r["requested_delta"] - a) >= 0.01 - 1e-8 for a, r in zip(previous, rows)
+            )
         failure = raw["failure"]
         if failure and failure["id"] == "AC-ASAP-HANDOFF-01":
             metrics["authority"]["rejected"] += 1
@@ -151,6 +237,8 @@ CASES = {
     "actuators": Candidate(steering=0.9, longitudinal=0.9),
     "feedback": Candidate(feedback=True),
     "smooth": Candidate(symbolic=True),
+    "preview": Candidate(preview_s=0.2),
+    "combined": Candidate(preview_s=0.2, feedback=True),
 }
 
 

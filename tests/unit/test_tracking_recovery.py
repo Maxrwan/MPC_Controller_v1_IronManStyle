@@ -51,3 +51,28 @@ def test_recovery_gates():
     assert select("lap", {"amplitude": stopped, "feedback": passed}) == "feedback"
     with pytest.raises(ValueError):
         select("feedback", {"feedback": stopped})
+
+
+def test_projection_respects_future_authority_and_physical_reach():
+    from experiments.a1_closure.tracking_recovery import preview_limit
+
+    active = SimpleNamespace(
+        timestamps=[0, 0.1, 0.2], controls=np.array([[0, 0], [-0.09, 0]]), horizon_end_time=0.2
+    )
+    future = SimpleNamespace(
+        timestamps=[0.08, 0.18, 0.28], controls=np.array([[0.07, 0], [0, 0]]), horizon_end_time=0.28
+    )
+    tracker = SimpleNamespace(
+        config=SimpleNamespace(dt=0.01, steering_rate=1), lower=[-0.4], upper=[0.4]
+    )
+
+    def command(packets, prev, desired, delay=0.005):
+        return preview_limit(
+            SimpleNamespace(packets=packets), 0.05, prev, desired, tracker, delay, 0.2
+        )
+
+    assert command([active], 0, 0.3) == pytest.approx(0)
+    assert command([active], 0, 0.3, 0) == pytest.approx(0.01)
+    assert command([active, future], 0, -0.3) == pytest.approx(0)
+    assert command([active, future], -0.1, -0.3) == pytest.approx(-0.09)
+    assert command([active], 0.4, 0.7) == pytest.approx(0.39)
