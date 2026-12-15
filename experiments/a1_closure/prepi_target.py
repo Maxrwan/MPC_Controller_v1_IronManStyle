@@ -13,6 +13,7 @@ import traceback
 from pathlib import Path
 
 import psutil
+from physics_refinement_v2.run import preflight
 
 from experiments.a1_ext.authority import ROOT, digest, write
 from experiments.a1_ext.target import runtime_versions
@@ -230,6 +231,7 @@ def worker(action, leaf):
     )
     graph = GRAPHS[method]
     with threadpool_limits(limits=1):
+        require(psutil.Process().num_threads() == 1, "single native thread required")
         if action == "build":
             from .prepi_build import install
 
@@ -354,6 +356,17 @@ def owned_cleanup(campaign, state, qualified):
             path.unlink()
 
 
+def exclusion():
+    inherited = preflight(ROOT, aggregate_limit=3 * GiB)
+    for checkout in ROOT.parent.parent.glob("APEX*/repository"):
+        for marker in (checkout / "results").rglob("*_ACTIVE"):
+            if marker.name in ("MEASURED_ACTIVE", "D3_ACTIVE"):
+                require(
+                    read(marker).get("active") is False, f"conflicting benchmark lease: {marker}"
+                )
+    return inherited
+
+
 def launch():
     host()
     identity, plan, grant = source(), read(PROPOSAL), read(GRANT)
@@ -365,7 +378,8 @@ def launch():
         shutil.disk_usage(ROOT).free >= 8 * GiB and psutil.virtual_memory().available >= GiB,
         "target capacity prerequisite",
     )
-    pi_health()
+    starting_health = pi_health()
+    lease_preflight = exclusion()
     workload([])
     TARGET.mkdir(parents=True, exist_ok=True)
     campaign = TARGET / grant["campaign"]
@@ -374,6 +388,7 @@ def launch():
         json.dump({"owner": os.getpid(), "campaign": campaign.name}, lock)
     try:
         campaign.mkdir()
+        write(campaign / "preflight.json", {"hardware": starting_health, "lease": lease_preflight})
         return campaign_run(campaign, identity, plan, grant, runtime)
     finally:
         permit.unlink()

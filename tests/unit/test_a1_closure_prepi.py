@@ -240,3 +240,16 @@ def test_reserve_worker_sets_and_restores_request_bound(monkeypatch):
     np.testing.assert_array_equal(seen[0][1], [0.023, 0.09])
     np.testing.assert_array_equal(problem.lbg, [-0.09, -0.09])
     np.testing.assert_array_equal(problem.ubg, [0.09, 0.09])
+
+
+def test_exclusion_preserves_sibling_checkout_lease(tmp_path, monkeypatch):
+    root = tmp_path / "APEX-new" / "repository"
+    marker = tmp_path / "APEX-prior" / "repository" / "results" / "old" / "MEASURED_ACTIVE"
+    marker.parent.mkdir(parents=True)
+    monkeypatch.setattr(prepi_target, "ROOT", root)
+    monkeypatch.setattr(prepi_target, "preflight", lambda *_, **__: {"passed": True})
+    write(marker, {"active": False})
+    assert prepi_target.exclusion()["passed"]
+    write(marker, {"pid": 17})
+    with pytest.raises(ValueError, match="conflicting benchmark lease"):
+        prepi_target.exclusion()
