@@ -1,0 +1,158 @@
+{
+  "archive": {
+    "file": "retained_symbolic_screen.tar.gz",
+    "bytes": 1749467,
+    "sha256": "5a90949e6013e2d510009602c72312b53c31de66e4962bbcec15eb3fc9a17a7a"
+  },
+  "files": {
+    "fixtures.supervisor.json": {
+      "sha256": "b0d9f6dfc586e83471802af182f09effdfaae3b90de07510028241a35ea1bb91",
+      "bytes": 4435
+    },
+    "fixtures.worker.log": {
+      "sha256": "cf0018a2ffef75fb678e6dd4f68383493e4092d1549496e2689c4ed4fdd22754",
+      "bytes": 43
+    },
+    "fixtures/blocked-toolchain/ar": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/c++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/cc": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/clang": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/clang++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/g++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/gcc": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/blocked-toolchain/ld": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "fixtures/claim.json": {
+      "sha256": "504059209ce281e3dd44095a2f55a5778ccdababe080f382ba838937364b0baf",
+      "bytes": 731
+    },
+    "fixtures/configuration.json": {
+      "sha256": "d531486e816b4d93477329765412044e7fecf1f24b8601d8c58a3162ee4b5c4e",
+      "bytes": 35721
+    },
+    "fixtures/evidence_status.json": {
+      "sha256": "efc767936a4482e5c2fe45dd2ecd94d2c7c96826abd5179b6f5dfe498c644ab2",
+      "bytes": 291
+    },
+    "fixtures/execution.jsonl": {
+      "sha256": "cbbd8b57e561141b1171cfdef205d6059e3f63fc4066e321080dd98a8a8f859a",
+      "bytes": 133406
+    },
+    "fixtures/fixtures.json": {
+      "sha256": "755f76a273ad14ba30da3b1cc566204a0e960e331dd3f4bb1a154e335956c00d",
+      "bytes": 64840
+    },
+    "fixtures/summary.json": {
+      "sha256": "11abd12fda19deb8750286335c64bfab0bce9057db243e57d21ed5d9e779a52e",
+      "bytes": 69606
+    },
+    "ledger.json": {
+      "sha256": "36fd335ebd43626f90570bbed842b0ea3a0c0686ff6a6e70cbf0ea3947977c14",
+      "bytes": 671
+    },
+    "short.supervisor.json": {
+      "sha256": "c8f09794e0bb3043fc1ae95e79f7d581eaceb2a79ef52b361eaaf2567ec2a64b",
+      "bytes": 11769
+    },
+    "short.worker.log": {
+      "sha256": "8349567d0afa783237618a5f971cf4ba4d85c2271ab0b0af93ca88480cac6ad5",
+      "bytes": 2202
+    },
+    "short/blocked-toolchain/ar": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/c++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/cc": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/clang": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/clang++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/g++": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/gcc": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/blocked-toolchain/ld": {
+      "sha256": "805e2f3c840e79034e48395bf47e5ce49e9456a33e5652f3b1afd7ea66e9476b",
+      "bytes": 103
+    },
+    "short/claim.json": {
+      "sha256": "6b775900043b3aa4ff6f40ed465d7ffff0e09e3d067005c417503ec87d93874c",
+      "bytes": 728
+    },
+    "short/configuration.json": {
+      "sha256": "5aa8d71c86e7c80ca20427c1c6c75a73f72f17f17dbb36777fb84a104796118e",
+      "bytes": 35720
+    },
+    "short/evidence_status.json": {
+      "sha256": "b62ea628b30f7027114f91521a4cee768a155c40b0173ac773784a6c28dd1f12",
+      "bytes": 304
+    },
+    "short/execution.jsonl": {
+      "sha256": "b708838d839599a557078de91438cfe0cd5e9d51fc0d0656c702267c2f90ab87",
+      "bytes": 4145844
+    },
+    "short/metrics.json": {
+      "sha256": "8d367cb9ee48fd2a1c5bcd312beb5c0c3d2cdcbb9cfdac810f17f73ee71152b9",
+      "bytes": 10726
+    },
+    "short/raw.json": {
+      "sha256": "3cf6e4065f0b44abba9152a4f02224e5e27d438480e73f1c8dc40e7cc2f5ce1f",
+      "bytes": 1669453
+    },
+    "short/reconciliation.json": {
+      "sha256": "ed507273e7c4dcd82d7d3ddf9d25fb70efe1cb225ae9cd20b145a0fe76d5b8f0",
+      "bytes": 137
+    },
+    "short/summary.json": {
+      "sha256": "a01f972a49324e54706fac23effcc1621730c665c8e6034e8a2d99d3f3f99c31",
+      "bytes": 2548
+    },
+    "verification/verification_readback.json": {
+      "sha256": "e4af7e2e2959bc78f980b2503c01e31b79ecca90e8386665bd3ffcb2e9a850e1",
+      "bytes": 4454
+    },
+    "verification/verification_readback.log": {
+      "sha256": "db27c49e8ad22b1334e6c24626afc7893e6f742177a8e7347c645c746d06b50e",
+      "bytes": 91
+    }
+  },
+  "member_count": 37
+}

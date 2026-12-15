@@ -9,10 +9,11 @@ import traceback
 from dataclasses import asdict
 from pathlib import Path
 
+from physics_refinement_v2.run import preflight
+
 from experiments.a1.supervision import supervise
 from experiments.a1_ext.authority import ROOT, digest, git, write
 from experiments.a1_ext.cli import environment
-from physics_refinement_v2.run import preflight
 
 from .qualification import LIMITS, read
 from .recovery import block_toolchain
@@ -186,12 +187,13 @@ def corner(retained, as_dense):
 def run(stage, folder, retained, native):
     import numpy as np
     import psutil
+    from physics_refinement_v2.evidence import reconcile
+
     from apex.control.trajectory.tracker import TrajectoryTracker
     from apex.optimization.solvers.ipopt import IpoptSolver
     from experiments.a1.runtime import Evidence, inputs, provenance
     from experiments.a1_ct.run import CheckedPlant, Planner
     from experiments.a1_pi.handoff import AuthoritativeState, ObservedPlant
-    from physics_refinement_v2.evidence import reconcile
 
     from . import continual
     from .analysis import case_metrics, nominal_utilization, read, record_groups

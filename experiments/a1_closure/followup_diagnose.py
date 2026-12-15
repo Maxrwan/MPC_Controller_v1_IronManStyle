@@ -8,14 +8,15 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
+from physics_refinement_v2.evidence import atomic_json
+from task007d.forensics import packet_from_record
+
 from apex.control.trajectory.tracker import LATERAL, TVLQR
 from apex.physics_v2.plant import DynamicBicycleV2
 from apex.state import STATE_NAMES
 from experiments.a1_closure.qualification import configured_controller
 from experiments.a1_closure.stitch import TOL, dense, dense_step
 from experiments.a1_ct.linear import SCALE, gain_grid, riccati, transition, wrapped_error
-from physics_refinement_v2.evidence import atomic_json
-from task007d.forensics import packet_from_record
 
 KINEMATICS = ("vx", "vy", "r", "e_psi", "s_abs", "e_y")
 TERMINAL = 23.102862472867827

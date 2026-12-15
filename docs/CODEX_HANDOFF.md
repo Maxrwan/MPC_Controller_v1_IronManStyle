@@ -1,3 +1,18 @@
+# Bounded ASAP root-cause follow-up
+
+**VERIFIED_AWAITING_ACCEPTANCE.** Retained physics and actuator traces explain
+the original ASAP-JIT failure as a steering-rate-limited yaw response. No
+corrective change was justified. The unchanged symbolic ASAP-R formulation
+passed its two optimizer checks and reached the original failure region, then
+rejected a handoff at 25.090 m with +1.078 rad/s yaw error. No full lap,
+disturbance run or native build qualified for dispatch.
+
+Follow-up executable `732c6c2a5a01251c1725e0924d1cffaa5e840b6c`.
+The accepted A-JIT Pi executable `7c46ecf4715eaeb6f2306b6c913a005ede699e1a`
+keeps its separate authorization/readiness path. See the
+[report](computation/architecture_closure/asap_followup/REPORT.md) and
+[Verification](computation/architecture_closure/asap_followup/VERIFICATION.md).
+
 # Computational architecture closure recovery
 
 **VERIFIED_AWAITING_ACCEPTANCE** within the authorized local scope. A-JIT
