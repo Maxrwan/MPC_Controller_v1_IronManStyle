@@ -19,7 +19,8 @@ from .qualification import DOC, LIMITS, read
 from .recovery import block_toolchain
 
 BASE = "0c636365b341056236ad14c10a65c7486441c15c"
-OUT = ROOT / "results/preview_stress"
+PARTIAL = ROOT / "results/preview_stress"
+OUT = ROOT / "results/stress_complete"
 ORDER = ("irregular", "late", "early")
 PATHS = ("experiments/a1_closure/preview_stress.py", "tests/unit/test_preview_stress.py")
 IRREGULAR = (0.155, 0.119, 0.175, 0.136, 0.171, 0.129, 0.163, 0.187)
@@ -54,6 +55,7 @@ class Screen(recovery.Candidate):
         times = []
 
         def timed(*args):
+            require(runner.pending is None and args[2] == runner.command[0], "projection history")
             start = perf_counter()
             value = original(*args)
             times.append(perf_counter() - start)
@@ -63,14 +65,6 @@ class Screen(recovery.Candidate):
         sample = runner.sample_tracker
 
         def record():
-            require(
-                runner.pending is None
-                and (
-                    not runner.controls
-                    or abs(runner.tracker.previous[0] - runner.command[0]) < 1e-8
-                ),
-                "steering history",
-            )
             sample()
             runner.pending["projection_s"] = times[-1]
 
@@ -86,6 +80,14 @@ def main():
     folder = OUT / name
     source = asap_s.source_identity(BASE, PATHS)
     prior, limit = budget()
+    for partial in ("irregular", "late"):
+        summary = read(PARTIAL / partial / "summary.json")
+        require(
+            summary["failure"]["observed"] == "ValueError('steering history')"
+            and summary["end_time_s"] < 0.3,
+            "unexpected partial",
+        )
+        limit -= read(PARTIAL / (partial + ".supervisor.json"))["wall_s"]
     guard = OUT / "MEASURED_ACTIVE"
     claim = dict(
         stage=name,
