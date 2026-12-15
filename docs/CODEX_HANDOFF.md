@@ -1,3 +1,18 @@
+# Control diagnostics and Supervisor integration
+
+**VERIFIED_AWAITING_ACCEPTANCE.** Added a Control adapter, versioned health
+lease, bounded engineering observations and a reviewable Supervisor patch.
+Control foundation `02e032d78bd918bbd406cc3ce72308a81a2bb85a`.
+Supervisor patch base `641a5e13df5bbee9491f107593ec309a43b7488b`.
+No controller or Pi executable was changed. Verified 12 Control and 110
+Supervisor software tests plus retained evidence and a mocked 100 Hz
+callback path. Target ROS transport, external launch, exact native latch
+evidence and physical braking remain open.
+
+[Handoff](control_supervisor_integration/HANDOFF.md) ·
+[Contract](control_supervisor_integration/CONTRACT.md) ·
+[Verification](control_supervisor_integration/VERIFICATION.md)
+
 # Comparative Pi qualification package
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Assignment 2 delivers a checksummed offline

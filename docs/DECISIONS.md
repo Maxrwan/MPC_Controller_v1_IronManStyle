@@ -1380,3 +1380,19 @@ condition. Use external retained states for the computational test so it
 requires no local plant workload. Primary acceptance, target grants, timing-informed
 closed-loop validation and any operating decision remain distinct.
 [Closure report](computation/architecture_closure/REPORT.md)
+
+## Control diagnostics and Supervisor integration
+
+Control publishes only incumbent-eligible proposals on `/drive_proposed`
+and binds their original timestamp and frame to a versioned lease on
+`/control/status`. Proposal eligibility and active trajectory authority are
+independent of the latest preparation outcome. True native latch history is
+required for readiness wherever the incumbent relies on it, including
+during Backup authority.
+
+Supervisor selects the original command on `/pre_drive`. Embedded owns
+`/drive`, translation, acknowledgements and independent expiry. Optional
+engineering diagnostics use bounded producer queues apart from authority.
+The selected Milestone 1 controller receives the runtime port after
+architecture selection and review. See the
+[interface contract](control_supervisor_integration/CONTRACT.md).

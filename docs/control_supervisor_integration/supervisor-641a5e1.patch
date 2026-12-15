@@ -1,0 +1,994 @@
+diff --git a/README.md b/README.md
+index 1536fccb3b07cf18cdef6cad043084f3b8779a74..a7f29971ce391e23d8c6135dadcb681fce29c98c 100644
+--- a/README.md
++++ b/README.md
+@@ -38,8 +38,8 @@ backup  /apex/backup/drive -+
+ | out | `/supervisor/state` | `std_msgs/String` (state name) | everyone |
+ | service | `/supervisor/rearm` | `std_srvs/Trigger` | a person, after STOPPED / ESTOP |
+ 
+-The MPC and the backup node do NOT listen to the supervisor to decide whether they drive: they always
+-publish, and the supervisor chooses which one goes to `/pre_drive`. Planning listens to
++The MPC and the backup node can compute continuously. The MPC publishes only
++eligible proposals, and the supervisor chooses which command goes to `/pre_drive`. Planning listens to
+ `/supervisor/state` only to slow down in LIMITED.
+ 
+ ## What is not final yet
+@@ -92,3 +92,33 @@ Rearm after STOPPED / ESTOP: `ros2 service call /supervisor/rearm std_srvs/srv/T
+ | `apex_supervisor/node.py` | the ROS wrapper (the only file that imports ROS) |
+ | `config/supervisor.yaml` | every threshold in one place |
+ | `test/`, `tools/` | tests and the live / replay tools |
++
++## Control health patch contract
++
++The Control integration consumes `std_msgs/String` JSON on `/control/status`,
++schema `apex.control.status/1`. Control must provide an explicit valid lease
++paired to the original stamp and frame of the command on `/drive_proposed`.
++Late or duplicate messages do not extend that lease. Missing, invalid, or
++expired health inhibits nominal selection. RECOVERY keeps its existing
++return checks and dwell, with current Control readiness also required.
++STANDBY needs admitted nominal readiness and the existing 0.5 m/s
++minimum forward speed. The team still needs to agree on external launch
++ownership. SAFE_STOP uses the supervisor brake and needs a current healthy
++speed estimate before it confirms standstill. The experimental
++`stop_by: controller` setting is refused for this integration.
++
++The watchdog and `/supervisor/state` keep their existing rate. The matched
++nominal callback and the active Backup command callback can forward fresh
++samples at 100 Hz. The ROS messages are copied whole with their original
++header. Each selected input sample is sent at most once. A separate
++`/supervisor/selection` record gives the chosen source, original stamp,
++selection time, and lease information. This record describes selection
++only. The ESP32 command expiry and Embedded's application acknowledgement
++remain separate.
++
++The 30 ms and 100 ms nominal limits are unchanged and provisional.
++A Backup message needs an original comparable stamp and must satisfy the
++configured steering and acceleration bounds before selection. The applied
++input feedback interface and APEX-specific acceleration transport
++convention still need Embedded approval. Only the Embedded adapter
++publishes `/drive`.
+diff --git a/apex_supervisor/config.py b/apex_supervisor/config.py
+index 6e2ded58858d557d3d9c23875d74e793ba8e5992..75fdd99cc731ce47eef2eece8a7428a720a699f4 100644
+--- a/apex_supervisor/config.py
++++ b/apex_supervisor/config.py
+@@ -99,8 +99,8 @@ def _check(cfg):
+     # the choices
+     if cfg.state_silence_state not in (State.RECOVERY, State.SAFE_STOP):
+         problems.append("state_silence_state must be RECOVERY or SAFE_STOP")
+-    if cfg.stop_by not in ("supervisor", "controller"):
+-        problems.append("stop_by must be 'supervisor' or 'controller'")
++    if cfg.stop_by != "supervisor":
++        problems.append("stop_by must be 'supervisor' for independent SAFE_STOP")
+ 
+     # Fatma's bits: unknown (null) for now, else 0..15 (flags is uint16) and all different
+     bits = [b for b in (cfg.crash_bit, cfg.spin_bit, cfg.stall_bit, cfg.off_track_bit) if b is not None]
+diff --git a/apex_supervisor/core.py b/apex_supervisor/core.py
+index 917936d30a16e9be41e0ab1216b80b601c909cae..f6c019ad00a875375979c93e1ba009c217e04c0c 100644
+--- a/apex_supervisor/core.py
++++ b/apex_supervisor/core.py
+@@ -1,7 +1,7 @@
+ """One full supervisor tick, without ROS: flags -> state machine -> switch.
+ 
+-node.py only fills an Inputs object from the ROS messages, calls Supervisor.tick()
+-50 times a second, and publishes what comes back.  Keeping the tick here means the
++node.py fills an Inputs object and calls Supervisor.tick() from command callbacks
++and its 50 Hz watchdog timer.  Keeping the tick here means the
+ whole supervisor can be tested on any PC.
+ """
+ from dataclasses import dataclass, field
+@@ -24,6 +24,9 @@ class Inputs:
+     backup_status: Optional[F.BackupIn] = None
+     car: Optional[CarIn] = None
+     kill_pressed: bool = False
++    control_expires_s: Optional[float] = None
++    control_inhibited: bool = False
++    nominal_ready: bool = False
+ 
+ 
+ @dataclass(frozen=True)
+@@ -57,8 +60,25 @@ class Supervisor:
+                     + F.fayrouz_backup(cfg, now, inp.backup_status, backup_driving=before == State.RECOVERY)
+                     + F.kill_switch(inp.kill_pressed))
+ 
+-        # ② requests -> ONE state
+-        state = self.machine.update(now, requests, inp.car, rearm)
++        control_valid = (
++            not inp.control_inhibited and inp.control_expires_s is not None
++            and now < inp.control_expires_s
++        )
++        if not control_valid:
++            requests.append(F.Request(State.RECOVERY, "Control inhibited or nominal health unavailable"))
++
++        # ② requests -> ONE state. A cached, stale estimate cannot demonstrate standstill.
++        fresh_car = inp.car if F.estimate_usable(now, inp.estimate) else None
++        state = self.machine.update(
++            now, requests, fresh_car, rearm, nominal_ready=control_valid and inp.nominal_ready,
++        )
++        if state == State.RECOVERY:
++            backup_checks = F.fayrouz_backup(cfg, now, inp.backup_status, backup_driving=True)
++            if not self.switch.backup_usable(now, inp.backup_cmd):
++                backup_checks.append(F.Request(State.SAFE_STOP, "backup command stale or invalid"))
++            if backup_checks:
++                requests.extend(request for request in backup_checks if request not in requests)
++                state = self.machine.update(now, requests, fresh_car)
+ 
+         # ③ state -> the command for /pre_drive (Omar's adapter -> /drive)
+         choice = self.switch.choose(now, state, inp.mpc, inp.backup_cmd)
+diff --git a/apex_supervisor/flags.py b/apex_supervisor/flags.py
+index 49921773d5190fae298d8becbf3898ce4a637145..177ad61f0f60ebdcfd3652dbfc65b886eb5c897a 100644
+--- a/apex_supervisor/flags.py
++++ b/apex_supervisor/flags.py
+@@ -50,6 +50,8 @@ class CommandIn:
+     received_s: float
+     steer_rad: float
+     accel_mps2: float
++    stamp_s: Optional[float]       # original source time, never refreshed on receipt
++    wire_finite: bool = True
+ 
+ 
+ @dataclass(frozen=True)
+@@ -122,18 +124,37 @@ def fatma_obstacles(cfg, now, obs: Optional[ObstaclesIn]):
+     return []
+ 
+ 
++def command_age(now, cmd):
++    if cmd is None or cmd.stamp_s is None or not 0 <= cmd.stamp_s <= cmd.received_s <= now:
++        return math.inf
++    return max(age(now, cmd), now - cmd.stamp_s)
++
++
++def command_ok(cfg, cmd):
++    return (
++        cmd is not None and cmd.wire_finite
++        and math.isfinite(cmd.steer_rad) and math.isfinite(cmd.accel_mps2)
++        and abs(cmd.steer_rad) <= cfg.max_steer_rad
++        and cfg.min_accel_mps2 <= cmd.accel_mps2 <= cfg.max_accel_mps2
++    )
++
++
++def estimate_usable(now, est):
++    return (
++        est is not None and est.mode == MODE_OK and est.track_ok
++        and 0 <= est.stamp_s <= est.received_s <= now < est.stamp_s + est.valid_for_s
++    )
++
++
+ def marwan_mpc(cfg, now, cmd: Optional[CommandIn]):
+-    a = age(now, cmd)
++    a = command_age(now, cmd)
+     if a > cfg.mpc_recovery_s:
+         return [Request(State.RECOVERY, f"MPC silent {a * 1000:.0f} ms")]
+     out = []
+     if a > cfg.mpc_limited_s:
+         out.append(Request(State.LIMITED, f"MPC late {a * 1000:.0f} ms"))
+     # a bad command is as useless as no command
+-    ok = (math.isfinite(cmd.steer_rad) and math.isfinite(cmd.accel_mps2)
+-          and abs(cmd.steer_rad) <= cfg.max_steer_rad
+-          and cfg.min_accel_mps2 <= cmd.accel_mps2 <= cfg.max_accel_mps2)
+-    if not ok:
++    if not command_ok(cfg, cmd):
+         out.append(Request(State.RECOVERY, f"MPC command out of bounds "
+                                            f"(steer {cmd.steer_rad}, accel {cmd.accel_mps2})"))
+     return out
+diff --git a/apex_supervisor/node.py b/apex_supervisor/node.py
+index cf46e3fa9e64a3d0274ee69e34a7ccd618adf069..c195e88770b01b7129688c33862eb81b5fc86239 100644
+--- a/apex_supervisor/node.py
++++ b/apex_supervisor/node.py
+@@ -1,4 +1,4 @@
+-"""The ROS 2 wrapper: topics in -> Supervisor.tick() at 50 Hz -> /pre_drive + /supervisor/state out.
++"""ROS command callbacks plus a 50 Hz watchdog and state publisher.
+ 
+ The car listens to /drive, but we do NOT publish it: Omar's adapter turns our command into what
+ /drive expects (the same conversion he already applies to the MPC's commands) and publishes /drive.
+@@ -8,9 +8,8 @@ The car listens to /drive, but we do NOT publish it: Omar's adapter turns our co
+ 
+ All the logic is in core.py (and flags / state_machine / switch). This file only:
+   1. subscribes to every topic and copies the fields we need into core.Inputs,
+-  2. runs a timer that calls Supervisor.tick(),
+-  3. publishes the chosen command on /pre_drive (parameter output_topic) and the state on
+-     /supervisor/state,
++  2. selects on complete command callbacks and on the watchdog timer,
++  3. publishes the original selected command on /pre_drive and selection evidence separately,
+   4. offers the /supervisor/rearm service, and logs every state change with its reason.
+ 
+ PLACEHOLDERS (marked "PLACEHOLDER" below) until the team agrees the formats:
+@@ -21,7 +20,9 @@ PLACEHOLDERS (marked "PLACEHOLDER" below) until the team agrees the formats:
+   - /apex/backup/status: std_msgs/String "DRIVING" / "CREEPING" / "STOPPED"
+   - /apex/kill_switch  : std_msgs/Bool
+   - /supervisor/state  : std_msgs/String with the state name
++  - /control/status and /supervisor/selection : versioned String JSON
+ """
++import json
+ import math
+ 
+ import rclpy
+@@ -37,7 +38,8 @@ from apex_supervisor import flags as F
+ from apex_supervisor.config import load_config
+ from apex_supervisor.core import Inputs, Supervisor
+ from apex_supervisor.state_machine import CarIn
+-from apex_supervisor.states import LATCHED
++from apex_supervisor.states import Driver, LATCHED, State
++from apex_supervisor.transport import NS, Incoming, NominalInbox, OriginalForwarder
+ 
+ 
+ class SupervisorNode(Node):
+@@ -50,10 +52,15 @@ class SupervisorNode(Node):
+         self.cfg = load_config(path)
+         # our command goes to Omar's adapter, which publishes the real /drive for the car
+         self.output_topic = self.declare_parameter("output_topic", "/pre_drive").value
++        if self.output_topic != "/pre_drive":
++            raise ValueError("Supervisor output must be /pre_drive")
+ 
+         self.sup = Supervisor(self.cfg, self.now())
+         self.inp = Inputs()
+         self.rearm_pending = False
++        self.nominal = NominalInbox()
++        self.backup = None
++        self.forwarder = OriginalForwarder()
+         # raw values kept until the tick (they combine two sources)
+         self.est_msg = None          # Fatma's last StateEstimate
+         self.est_received_s = None
+@@ -61,11 +68,13 @@ class SupervisorNode(Node):
+         self.plan_received_s = None
+         self.backup_status_text = "DRIVING"   # until the backup says otherwise
+         self.last_note = ""
++        self.last_driver = None
+ 
+         # ---- inputs
+         self.create_subscription(StateEstimate, "/state_estimate", self.on_estimate, 10)
+         self.create_subscription(ObstacleArray, "/obstacles/fused", self.on_obstacles, 10)
+         self.create_subscription(AckermannDriveStamped, "/drive_proposed", self.on_mpc, 10)
++        self.create_subscription(String, "/control/status", self.on_control_health, 10)
+         self.create_subscription(AckermannDriveStamped, "/apex/backup/drive", self.on_backup_cmd, 10)
+         self.create_subscription(String, "/apex/backup/status", self.on_backup_status, 10)
+         self.create_subscription(PlanningStatus, "/planning/status", self.on_planning, 10)
+@@ -74,6 +83,7 @@ class SupervisorNode(Node):
+         # ---- outputs
+         self.drive_pub = self.create_publisher(AckermannDriveStamped, self.output_topic, 10)
+         self.state_pub = self.create_publisher(String, "/supervisor/state", 10)
++        self.selection_pub = self.create_publisher(String, "/supervisor/selection", 10)
+         self.create_service(Trigger, "/supervisor/rearm", self.on_rearm)
+ 
+         self.create_timer(1.0 / self.cfg.rate_hz, self.tick)
+@@ -82,7 +92,7 @@ class SupervisorNode(Node):
+ 
+     def now(self):
+         """The supervisor's clock in seconds (sim time when use_sim_time is set)."""
+-        return self.get_clock().now().nanoseconds * 1e-9
++        return self.get_clock().now().nanoseconds / NS
+ 
+     # ------------------------------------------------------------ subscriptions: store, decide nothing
+     def on_estimate(self, msg):
+@@ -92,12 +102,24 @@ class SupervisorNode(Node):
+         self.inp.obstacles = F.ObstaclesIn(self.now(), int(msg.status))
+ 
+     def on_mpc(self, msg):
+-        self.inp.mpc = F.CommandIn(self.now(), float(msg.drive.steering_angle), float(msg.drive.acceleration))
++        if self.nominal.command(Incoming.from_ros(msg, self.now())):
++            self.tick(publish_state=False)
++
++    def on_control_health(self, msg):
++        if self.nominal.health(msg.data, self.get_clock().now().nanoseconds):
++            self.tick(publish_state=False)
+ 
+     def on_backup_cmd(self, msg):
+-        self.inp.backup_cmd = F.CommandIn(self.now(), float(msg.drive.steering_angle),
+-                                          float(msg.drive.acceleration))
++        incoming = Incoming.from_ros(msg, self.now())
++        if self.backup is not None and incoming.stamp_ns is not None and (
++            self.backup.stamp_ns is not None and incoming.stamp_ns <= self.backup.stamp_ns
++        ):
++            return
++        self.backup = incoming
++        self.inp.backup_cmd = incoming.command
+         self._update_backup_status()
++        if self.sup.state == State.RECOVERY:
++            self.tick(publish_state=False)
+ 
+     def on_backup_status(self, msg):
+         self.backup_status_text = msg.data
+@@ -126,29 +148,62 @@ class SupervisorNode(Node):
+         self.get_logger().info(f"rearm request: {response.message}")
+         return response
+ 
+-    # ------------------------------------------------------------ the 50 Hz tick
+-    def tick(self):
++    # The existing timer supervises silence and publishes state at its original rate.
++    # A newly matched nominal or eligible backup callback can select at 100 Hz.
++    def tick(self, *, publish_state=True):
+         now = self.now()
+         self._fill_estimate_and_planning()
++        incoming, health = self.nominal.paired or (None, None)
++        self.inp.mpc = incoming.command if incoming is not None else None
++        self.inp.control_expires_s = health.valid_until_ns / NS if health is not None else None
++        self.inp.control_inhibited = self.nominal.invalid
++        self.inp.nominal_ready = health is not None and health.nominal_ready
+ 
+         r = self.sup.tick(now, self.inp, rearm=self.rearm_pending)
+         self.rearm_pending = False
++        driver = r.choice.driver
++        if publish_state or r.changed or driver != self.last_driver or driver in (Driver.MPC, Driver.BACKUP):
++            self._publish_choice(r, incoming, health)
++        self.last_driver = driver
++        if publish_state:
++            self.state_pub.publish(String(data=r.state.name))
+ 
+-        # outputs
+-        out = AckermannDriveStamped()
+-        out.header.stamp = self.get_clock().now().to_msg()
+-        out.drive.steering_angle = r.choice.cmd.steer_rad
+-        out.drive.acceleration = r.choice.cmd.accel_mps2
+-        self.drive_pub.publish(out)
+-        self.state_pub.publish(String(data=r.state.name))
+-
+-        # log: every state change, and every safety override of the switch
+         if r.changed:
+             self.get_logger().warn(f"-> {r.state.name}: {r.reason}  (driver {r.choice.driver.value})")
+         if r.choice.note and r.choice.note != self.last_note:
+             self.get_logger().warn(f"switch: {r.choice.note}")
+         self.last_note = r.choice.note
+ 
++    def _publish_choice(self, result, nominal, health):
++        driver = result.choice.driver
++        selected_ns = self.get_clock().now().nanoseconds
++        record = {
++            "schema": "apex.supervisor.selection/1", "selected_ns": selected_ns,
++            "state": result.state.name, "driver": driver.value,
++        }
++        if driver in (Driver.MPC, Driver.BACKUP):
++            incoming = nominal if driver == Driver.MPC else self.backup
++            out = self.forwarder.take(driver, incoming)
++            if out is None:
++                return
++            record.update(original_stamp_ns=incoming.stamp_ns, frame=incoming.frame)
++            if driver == Driver.MPC:
++                record.update(
++                    controller=health.controller, session=health.session,
++                    valid_until_ns=health.valid_until_ns,
++                )
++            else:
++                record["valid_until_ns"] = incoming.stamp_ns + round(self.cfg.backup_silence_s * NS)
++        else:
++            out = AckermannDriveStamped()
++            out.header.stamp.sec, out.header.stamp.nanosec = divmod(selected_ns, NS)
++            out.drive.steering_angle = result.choice.cmd.steer_rad
++            out.drive.acceleration = result.choice.cmd.accel_mps2
++            record.update(original_stamp_ns=selected_ns, frame="", valid_until_ns=None)
++
++        self.drive_pub.publish(out)
++        self.selection_pub.publish(String(data=json.dumps(record)))
++
+     def _fill_estimate_and_planning(self):
+         """Fatma's estimate and our planning status are combined here: the track check needs
+         both track hashes, and the return checks need her speed + planning's line errors."""
+diff --git a/apex_supervisor/state_machine.py b/apex_supervisor/state_machine.py
+index aad7d4bea114a3627b970df893b11d5201fce86e..f8e3f0b57a606667de1e7831b1bc4b394bed9bf2 100644
+--- a/apex_supervisor/state_machine.py
++++ b/apex_supervisor/state_machine.py
+@@ -30,7 +30,7 @@ class StateMachine:
+         self._true_since = {}        # timers for "this has been true for X s" (see _held)
+ 
+     # ------------------------------------------------------------ the one public call
+-    def update(self, now, requests, car: Optional[CarIn] = None, rearm=False):
++    def update(self, now, requests, car: Optional[CarIn] = None, rearm=False, *, nominal_ready=False):
+         """One tick. requests = every Request from flags.py; rearm = a person pressed rearm.
+         Returns the state to use now."""
+         cfg = self.cfg
+@@ -58,7 +58,8 @@ class StateMachine:
+ 
+         # STANDBY: arm only when NOTHING asks for anything, for clean_time_s
+         if s == State.STANDBY:
+-            if self._held(now, "clean", want == State.NOMINAL) >= cfg.clean_time_s:
++            ready = nominal_ready and car is not None and car.speed_mps >= cfg.return_min_speed_mps
++            if self._held(now, "clean", want == State.NOMINAL and ready) >= cfg.clean_time_s:
+                 return self._go(now, State.NOMINAL, "armed: all OK")
+             return s
+ 
+@@ -75,7 +76,7 @@ class StateMachine:
+ 
+         # Rule 4: RECOVERY leaves only through the return checks, straight to NOMINAL
+         if s == State.RECOVERY:
+-            if self._held(now, "return", want == State.NOMINAL and self._back_on_line(car)) >= cfg.return_ok_time_s:
++            if self._held(now, "return", want == State.NOMINAL and nominal_ready and self._back_on_line(car)) >= cfg.return_ok_time_s:
+                 return self._go(now, State.NOMINAL, "return checks OK: MPC drives again")
+             return s
+ 
+diff --git a/apex_supervisor/switch.py b/apex_supervisor/switch.py
+index f89aaed566c99d4d125c1c2d2a4953a9d885cd77..b08a60f4107990d3991396ef5c0a86f51303cbf8 100644
+--- a/apex_supervisor/switch.py
++++ b/apex_supervisor/switch.py
+@@ -10,7 +10,7 @@ node.py converts it to / from the real ROS message.
+ from dataclasses import dataclass
+ from typing import Optional
+ 
+-from apex_supervisor.flags import CommandIn, age, marwan_mpc
++from apex_supervisor.flags import CommandIn, command_age, command_ok
+ from apex_supervisor.states import DRIVER, Driver, State
+ 
+ 
+@@ -39,21 +39,13 @@ class Switch:
+         driver = DRIVER[state]        # the table from step 1
+         note = ""
+ 
+-        # Decision 4: stop_by = controller -> in SAFE_STOP the MPC brakes itself (it reads
+-        # /supervisor/state), but only while it is healthy; otherwise the supervisor brakes.
+-        if state == State.SAFE_STOP and cfg.stop_by == "controller":
+-            if self._mpc_healthy(now, mpc):
+-                driver = Driver.MPC
+-            else:
+-                note = "stop_by=controller, but the MPC is not healthy: supervisor brakes"
+-
+-        # Safety net: never copy a command that is missing or too old -> brake instead.
+-        # (flags.py already changes the state when a controller goes silent; this only
+-        #  covers the tick in between.)
+-        if driver == Driver.MPC and age(now, mpc) > cfg.mpc_recovery_s:
+-            driver, note = Driver.BRAKE, "MPC command missing / too old: brake"
+-        if driver == Driver.BACKUP and age(now, backup) > cfg.backup_silence_s:
+-            driver, note = Driver.BRAKE, "backup command missing / too old: brake"
++        # Backup and nominal both require an original, valid command.
++        if driver == Driver.MPC and (
++            command_age(now, mpc) > cfg.mpc_recovery_s or not command_ok(cfg, mpc)
++        ):
++            driver, note = Driver.BRAKE, "MPC command missing, stale or invalid: brake"
++        if driver == Driver.BACKUP and not self.backup_usable(now, backup):
++            driver, note = Driver.BRAKE, "backup command missing, stale or invalid: brake"
+ 
+         cmd = self._command(driver, mpc, backup)
+         self.last_steer_rad = cmd.steer_rad
+@@ -71,6 +63,5 @@ class Switch:
+             return DriveCmd(self.last_steer_rad, -self.cfg.brake_decel_mps2)
+         return DriveCmd(0.0, 0.0)                                     # ZERO: wheels straight, no drive
+ 
+-    def _mpc_healthy(self, now, mpc):
+-        """Fresh and valid: flags.py has no complaint about it except, at most, 'late'."""
+-        return all(r.state < State.RECOVERY for r in marwan_mpc(self.cfg, now, mpc))
++    def backup_usable(self, now, backup):
++        return command_age(now, backup) <= self.cfg.backup_silence_s and command_ok(self.cfg, backup)
+diff --git a/apex_supervisor/transport.py b/apex_supervisor/transport.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..de5cbc5cd4b9b282d18535f03f7ec34c41fe7505
+--- /dev/null
++++ b/apex_supervisor/transport.py
+@@ -0,0 +1,142 @@
++"""Small control-health parser and single-slot pairing for separate ROS topics."""
++
++import json
++import math
++from dataclasses import dataclass
++
++from apex_supervisor.flags import CommandIn
++from apex_supervisor.states import Driver
++
++NS = 1_000_000_000
++SCHEMA = "apex.control.status/1"
++
++
++def parse_stamp(header):
++    sec, nsec = header.stamp.sec, header.stamp.nanosec
++    if sec < 0 or not 0 <= nsec < NS:
++        return None
++    return sec * NS + nsec or None
++
++
++@dataclass(frozen=True)
++class Incoming:
++    msg: object
++    command: CommandIn
++    stamp_ns: int | None
++    frame: str
++
++    @classmethod
++    def from_ros(cls, msg, counter_time):
++        timestamp = parse_stamp(msg.header)
++        drive = msg.drive
++        return cls(
++            msg, CommandIn(
++                counter_time, drive.steering_angle, drive.acceleration,
++                timestamp / NS if timestamp is not None else None,
++                all(math.isfinite(v) for v in (drive.speed, drive.steering_angle_velocity, drive.jerk)),
++            ),
++            timestamp, msg.header.frame_id,
++        )
++
++
++@dataclass(frozen=True)
++class ControlHealth:
++    controller: str
++    session: str
++    sequence: int
++    stamp_ns: int
++    valid_until_ns: int
++    eligibility: str
++    nominal_ready: bool
++    command_stamp_ns: int | None
++    command_frame: str | None
++
++    @classmethod
++    def parse(cls, data, now_ns):
++        wire = json.loads(data)
++        if wire["schema"] != SCHEMA:
++            raise ValueError("unsupported Control health")
++        result = cls(**{key: wire[key] for key in cls.__dataclass_fields__})
++        if (
++            not all(isinstance(x, str) and x for x in (result.controller, result.session))
++            or any(type(x) is not int for x in (result.sequence, result.stamp_ns, result.valid_until_ns))
++            or not 0 <= result.stamp_ns <= now_ns or result.sequence < 0
++            or not isinstance(result.nominal_ready, bool)
++            or result.eligibility not in ("VALID", "INHIBITED")
++        ):
++            raise ValueError("malformed Control health")
++        if result.eligibility == "VALID" and (
++            type(result.command_stamp_ns) is not int
++            or not 0 < result.command_stamp_ns <= result.stamp_ns < result.valid_until_ns
++            or not isinstance(result.command_frame, str) or not result.command_frame
++            or wire["feedback_valid"] is not True or wire["applied_history_valid"] is not True
++            or type(wire["active_plan_id"]) is not int or wire["active_plan_id"] < 0
++            or not math.isfinite(wire["remaining_s"]) or wire["remaining_s"] <= 0
++        ):
++            raise ValueError("Control health lacks valid authority or feedback")
++        return result
++
++
++class NominalInbox:
++    """One unmatched command and one matched pair; later partial pairs do not refresh it."""
++
++    def __init__(self):
++        self.status = None
++        self.pending = None
++        self.paired = None
++        self.last_stamp = 0
++        self.invalid = False
++
++    def health(self, data, now_ns):
++        try:
++            status = ControlHealth.parse(data, now_ns)
++        except (KeyError, AttributeError, OverflowError, TypeError, ValueError):
++            self.pending, self.paired, self.invalid = None, None, True
++            return True
++        prior = self.status
++        same = prior is not None and (status.controller, status.session) == (
++            prior.controller, prior.session,
++        )
++        if prior is not None and (
++            status.stamp_ns < prior.stamp_ns
++            or (same and status.sequence <= prior.sequence)
++            or (not same and status.stamp_ns == prior.stamp_ns)
++        ):
++            return False
++        self.status, self.invalid = status, status.eligibility != "VALID"
++        if self.invalid or (prior is not None and not same):
++            self.pending, self.paired = None, None
++        matched = self._match()
++        return matched or self.invalid or (prior is not None and not same)
++
++    def command(self, incoming):
++        if incoming.stamp_ns is None or incoming.stamp_ns <= self.last_stamp:
++            return False
++        if self.pending is None or incoming.stamp_ns > self.pending.stamp_ns:
++            self.pending = incoming
++        return self._match()
++
++    def _match(self):
++        if self.invalid or self.pending is None or self.status is None:
++            return False
++        if (self.pending.stamp_ns, self.pending.frame) != (
++            self.status.command_stamp_ns, self.status.command_frame,
++        ):
++            return False
++        self.paired = self.pending, self.status
++        self.last_stamp = self.pending.stamp_ns
++        self.pending = None
++        return True
++
++
++class OriginalForwarder:
++    """Selected source samples are sent at most once. No timer-driven restamp."""
++
++    def __init__(self):
++        self.last = {Driver.MPC: 0, Driver.BACKUP: 0}
++
++    def take(self, driver, incoming):
++        if incoming is None or incoming.stamp_ns is None or incoming.stamp_ns <= self.last[driver]:
++            return None
++        self.last[driver] = incoming.stamp_ns
++        return incoming.msg
+diff --git a/config/supervisor.yaml b/config/supervisor.yaml
+index d8f1c5853d33f83e4bef1f76e460f7d4b40997e6..4b4f281085f9483fc1ada13c12c5dbbab1570d22 100644
+--- a/config/supervisor.yaml
++++ b/config/supervisor.yaml
+@@ -7,7 +7,7 @@
+ # Every key must be here: config.py refuses a missing or a misspelled key.
+ 
+ # ---------- loop ----------
+-rate_hz: 50                    # ? supervisor ticks per second
++rate_hz: 50                    # watchdog and state publication; command callbacks are event driven
+ 
+ # ---------- the 4 rules ----------
+ clean_time_s: 1.0              # ? go back to a better state only after this long clean
+@@ -52,5 +52,5 @@ standstill_speed_mps: 0.05     # ? slower than this ...
+ standstill_time_s: 0.5         # ? ... for this long = the car stands still
+ 
+ # ---------- who brakes ----------
+-stop_by: supervisor            # TBD (decision 4) supervisor (sends brake itself) or controller (MPC brakes)
++stop_by: supervisor            # SAFE_STOP braking remains independent of nominal Control
+ brake_decel_mps2: 3.0          # ? how hard the supervisor's brake command brakes
+diff --git a/test/test_core.py b/test/test_core.py
+index 9a6a4dc694cc1d9a7fdbbe79aee672f469c99072..d570d2f440c6f5db9e730920263e98ba00707c1a 100644
+--- a/test/test_core.py
++++ b/test/test_core.py
+@@ -34,11 +34,14 @@ class World:
+             car=CarIn(self.speed, 0.0, 0.0),
+             kill_pressed=self.kill)
+         if self.mpc_alive:
+-            self.mpc = F.CommandIn(n, 0.2, 1.0)
++            self.mpc = F.CommandIn(n, 0.2, 1.0, n)
++            self.expires = n + 0.12  # fixture lease leaves the 30/100 ms silence gates observable
+         if self.backup_alive:
+-            self.backup = F.CommandIn(n, -0.1, 0.5)
++            self.backup = F.CommandIn(n, -0.1, 0.5, n)
+             self.status = F.BackupIn(n, "DRIVING")
+         inp.mpc = getattr(self, "mpc", None)
++        inp.control_expires_s = getattr(self, "expires", None)
++        inp.nominal_ready = True
+         inp.backup_cmd = getattr(self, "backup", None)
+         inp.backup_status = getattr(self, "status", None)
+         return inp
+@@ -111,3 +114,37 @@ def test_kill_switch(w):
+     r = w.run(DT)
+     assert r.state == State.ESTOP and r.choice.driver == Driver.ZERO
+     assert r.changed and r.reason == "kill switch pressed"
++
++
++def test_recovery_requires_ready_even_with_valid_nominal_commands(w):
++    w.mpc_alive = False
++    assert w.run(0.2).state == State.RECOVERY
++    w.mpc_alive = True
++    for _ in range(150):
++        w.now += DT
++        inp = w.inputs()
++        inp.nominal_ready = False
++        assert w.sup.tick(w.now, inp).choice.driver == Driver.BACKUP
++    assert w.run(1.1).state == State.NOMINAL
++
++
++def test_explicit_control_inhibit_acts_even_with_fresh_proposal(w):
++    inp = w.inputs()
++    inp.control_inhibited = True
++    result = w.sup.tick(w.now, inp)
++    assert result.state == State.RECOVERY and result.choice.driver == Driver.BACKUP
++
++
++def test_moving_start_requires_model_valid_speed_and_stale_zero_cannot_stop(w):
++    boot = World()
++    boot.speed = 0
++    assert boot.run(1.5).state == State.STANDBY
++    w.flags = 1 << CRASH_BIT
++    assert w.run(DT).state == State.SAFE_STOP
++    w.speed, w.flags = 0, 0
++    zero_sample = w.inputs().estimate
++    for _ in range(70):
++        w.now += DT
++        inp = w.inputs()
++        inp.estimate = zero_sample
++        assert w.sup.tick(w.now, inp).state == State.SAFE_STOP
+diff --git a/test/test_flags.py b/test/test_flags.py
+index 1235f5a4f7ff260208d4d048b5f42a1ef5345d4f..e0b2eac84a287f401a74ed4f8ed3049ab6d019e8 100644
+--- a/test/test_flags.py
++++ b/test/test_flags.py
+@@ -94,13 +94,13 @@ def test_obstacles_never_received(cfg):
+ # ---------------------------------------------------------------- Marwan /drive_proposed
+ @pytest.mark.parametrize("arrived_ago, expected", [(0.01, None), (0.05, State.LIMITED), (0.15, State.RECOVERY)])
+ def test_mpc_silence(cfg, arrived_ago, expected):
+-    r = F.marwan_mpc(cfg, NOW, F.CommandIn(NOW - arrived_ago, 0.1, 0.5))
++    r = F.marwan_mpc(cfg, NOW, F.CommandIn(NOW - arrived_ago, 0.1, 0.5, NOW - arrived_ago))
+     assert states(r) == ({expected} if expected else set())
+ 
+ 
+ @pytest.mark.parametrize("steer, accel", [(0.5, 0.0), (0.0, 2.5), (0.0, -3.5), (math.nan, 0.0)])
+ def test_mpc_bad_command(cfg, steer, accel):
+-    assert states(F.marwan_mpc(cfg, NOW, F.CommandIn(NOW - 0.01, steer, accel))) == {State.RECOVERY}
++    assert states(F.marwan_mpc(cfg, NOW, F.CommandIn(NOW - 0.01, steer, accel, NOW - 0.01))) == {State.RECOVERY}
+ 
+ 
+ def test_mpc_never_received(cfg):
+diff --git a/test/test_state_machine.py b/test/test_state_machine.py
+index ef62ba41b9cfd4430a089e2b28bbe968ba419e41..f1ffd9aa37025160fc51e20658abd8ed30421525 100644
+--- a/test/test_state_machine.py
++++ b/test/test_state_machine.py
+@@ -25,7 +25,7 @@ class Clock:
+     def run(self, seconds, requests, car=ON_LINE, rearm=False):
+         for _ in range(round(seconds / DT)):
+             self.now += DT
+-            self.sm.update(self.now, requests, car, rearm)
++            self.sm.update(self.now, requests, car, rearm, nominal_ready=True)
+         return self.sm.state
+ 
+     def tick(self, requests, car=ON_LINE, rearm=False):
+diff --git a/test/test_switch.py b/test/test_switch.py
+index ddf0e43a69839902586d6014b08606fc910995b8..99ff51f63783e53b5ffc55bc9f2f35fbf7401fdf 100644
+--- a/test/test_switch.py
++++ b/test/test_switch.py
+@@ -9,8 +9,8 @@ from apex_supervisor.states import Driver, State
+ from apex_supervisor.switch import DriveCmd, Switch
+ 
+ NOW = 100.0
+-MPC = CommandIn(received_s=NOW - 0.01, steer_rad=0.20, accel_mps2=1.0)
+-BACKUP = CommandIn(received_s=NOW - 0.05, steer_rad=-0.10, accel_mps2=0.5)
++MPC = CommandIn(received_s=NOW - 0.01, steer_rad=0.20, accel_mps2=1.0, stamp_s=NOW - 0.01)
++BACKUP = CommandIn(received_s=NOW - 0.05, steer_rad=-0.10, accel_mps2=0.5, stamp_s=NOW - 0.05)
+ 
+ 
+ @pytest.fixture
+@@ -68,7 +68,7 @@ def test_old_mpc_command_means_brake(cfg):
+ 
+ 
+ def test_late_but_not_too_old_mpc_is_still_copied(cfg):
+-    c = choose(cfg, State.LIMITED, mpc=replace(MPC, received_s=NOW - 0.05))   # 50 ms: LIMITED zone
++    c = choose(cfg, State.LIMITED, mpc=replace(MPC, received_s=NOW - 0.05, stamp_s=NOW - 0.05))   # 50 ms: LIMITED zone
+     assert c.driver == Driver.MPC
+ 
+ 
+@@ -77,20 +77,12 @@ def test_silent_backup_means_brake(cfg):
+     assert c.driver == Driver.BRAKE and "backup" in c.note
+ 
+ 
+-# ---------------------------------------------------------------- decision 4: stop_by
+-def test_stop_by_controller_lets_a_healthy_mpc_brake(cfg):
+-    c = choose(replace(cfg, stop_by="controller"), State.SAFE_STOP)
+-    assert c.driver == Driver.MPC and c.cmd == DriveCmd(0.20, 1.0)
++def test_nonfinite_and_out_of_bounds_backup_means_brake(cfg):
++    for cmd in (replace(BACKUP, accel_mps2=float("nan")), replace(BACKUP, steer_rad=0.5)):
++        assert choose(cfg, State.RECOVERY, backup=cmd).driver == Driver.BRAKE
+ 
+ 
+-@pytest.mark.parametrize("bad_mpc", [None,                                        # silent
+-                                     replace(MPC, received_s=NOW - 0.2),         # too old
+-                                     replace(MPC, steer_rad=0.9)])               # out of bounds
+-def test_stop_by_controller_but_mpc_failed_supervisor_brakes(cfg, bad_mpc):
+-    c = choose(replace(cfg, stop_by="controller"), State.SAFE_STOP, mpc=bad_mpc)
+-    assert c.driver == Driver.BRAKE and "not healthy" in c.note
+-
+-
+-@pytest.mark.parametrize("state", [State.STANDBY, State.STOPPED, State.ESTOP])
+-def test_stop_by_controller_does_not_change_zero_states(cfg, state):
+-    assert choose(replace(cfg, stop_by="controller"), state).driver == Driver.ZERO
++@pytest.mark.parametrize("mpc", [MPC, None, replace(MPC, steer_rad=0.9)])
++def test_safe_stop_is_independent_of_mpc_even_if_old_option_is_requested(cfg, mpc):
++    choice = choose(replace(cfg, stop_by="controller"), State.SAFE_STOP, mpc=mpc)
++    assert choice.driver == Driver.BRAKE
+diff --git a/test/test_transport.py b/test/test_transport.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..982f9dfda75975d47b6364ae213232824396d774
+--- /dev/null
++++ b/test/test_transport.py
+@@ -0,0 +1,147 @@
++"""Exercise actual node callbacks with ROS message and publisher doubles."""
++
++import json
++import sys
++from types import SimpleNamespace as Obj
++
++from apex_supervisor.config import load_config
++from apex_supervisor.states import State
++from apex_supervisor.transport import NS, ControlHealth, Incoming, NominalInbox
++
++
++def message(stamp, steer=0.12, accel=0.2, speed=1.7):
++    sec, nanosec = divmod(stamp, NS)
++    return Obj(
++        header=Obj(stamp=Obj(sec=sec, nanosec=nanosec), frame_id="map"),
++        drive=Obj(steering_angle=steer, acceleration=accel, speed=speed, jerk=0.3,
++                  steering_angle_velocity=0.15),
++    )
++
++
++def status(stamp, seq, **updates):
++    data = {
++        "schema": "apex.control.status/1", "controller": "fixture", "session": "cycle",
++        "sequence": seq, "stamp_ns": stamp, "valid_until_ns": stamp + 150_000_000,
++        "eligibility": "VALID", "nominal_ready": True, "feedback_valid": True,
++        "applied_history_valid": True, "active_plan_id": 3, "remaining_s": 0.15,
++        "command_stamp_ns": stamp, "command_frame": "map",
++    }
++    return Obj(data=json.dumps({**data, **updates}))
++
++
++def make_node(monkeypatch):
++    class Node:
++        def __init__(self, name):
++            self.time_ns = NS
++            self.published = {}
++            self.timers = []
++            self.subscribers = {}
++
++        def get_clock(self):
++            return Obj(now=lambda: Obj(nanoseconds=self.time_ns))
++
++        def create_subscription(self, kind, topic, fn, depth):
++            self.subscribers[topic] = fn
++
++        def create_publisher(self, kind, topic, depth):
++            messages = self.published[topic] = []
++            return Obj(publish=messages.append)
++
++        def create_timer(self, seconds, fn):
++            self.timers.append((seconds, fn))
++
++        def declare_parameter(self, name, default):
++            return Obj(value=default)
++
++        def create_service(self, *args):
++            pass
++
++        def get_logger(self):
++            return Obj(info=lambda _: None, warn=lambda _: None)
++
++    fake = {
++        "rclpy": Obj(),
++        "rclpy.node": Obj(Node=Node),
++        "apex_msgs.msg": Obj(StateEstimate=Obj, ObstacleArray=Obj),
++        "ackermann_msgs.msg": Obj(AckermannDriveStamped=lambda: message(0)),
++        "ament_index_python.packages": Obj(get_package_share_directory=lambda _: "."),
++        "apex_planning_msgs.msg": Obj(PlanningStatus=Obj),
++        "std_msgs.msg": Obj(Bool=Obj, String=Obj),
++        "std_srvs.srv": Obj(Trigger=Obj),
++    }
++    for key, value in fake.items():
++        monkeypatch.setitem(sys.modules, key, value)
++    from apex_supervisor import node
++
++    monkeypatch.setattr(node, "load_config", lambda _: load_config())
++    return node.SupervisorNode()
++
++
++def feed_other_departments(node, t):
++    node.on_estimate(Obj(stamp_us=t // 1000, valid_for_ms=50, mode=1, flags=0,
++                         track_hash="same", vx_mps=1.5))
++    node.on_obstacles(Obj(status=0))
++    node.on_planning(Obj(t6="OK", t6_hard_fail=False, t7="OK", track_hash="same",
++                         ey_err_m=0.04, epsi_err_rad=0.05))
++    node.on_backup_cmd(message(t, steer=-0.08))
++
++
++def test_bounded_pairing_never_refreshes_older_command():
++    inbox = NominalInbox()
++    assert not inbox.health(status(NS, 1).data, NS)
++    assert inbox.command(Incoming.from_ros(message(NS), 1.0))
++    paired = inbox.paired
++    assert not inbox.health(status(NS + 5, 2).data, NS + 5)
++    assert inbox.paired is paired
++    assert not inbox.command(Incoming.from_ros(message(NS), 1.00001))
++    assert inbox.health(status(NS + 6, 3, eligibility="INHIBITED").data, NS + 6)
++    assert inbox.paired is None and inbox.invalid
++
++
++def test_actual_callbacks_forward_each_original_at_100hz_and_keep_state_at_50(monkeypatch):
++    node = make_node(monkeypatch)
++    assert node.timers[0][0] == 0.02
++    for k in range(110):
++        t = node.time_ns = NS + 10_000_000 * k
++        feed_other_departments(node, t)
++        node.on_mpc(message(t))
++        node.on_control_health(status(t, k + 1))
++    assert node.sup.state == State.NOMINAL
++    drive = node.published["/pre_drive"]
++    beginning = len(drive)
++    for k in range(110, 210):
++        t = node.time_ns = NS + 10_000_000 * k
++        feed_other_departments(node, t)
++        expected = message(t)
++        # Exercise the opposite arrival order too.
++        node.on_control_health(status(t, k + 1))
++        node.on_mpc(expected)
++        assert drive[-1] is expected
++        if k % 2 == 0:
++            node.tick()
++    assert len(drive) - beginning == 100
++    assert len(node.published["/supervisor/state"]) == 50
++    latest = json.loads(node.published["/supervisor/selection"][-1].data)
++    assert latest["original_stamp_ns"] == node.time_ns
++    assert latest["valid_until_ns"] == node.time_ns + 150_000_000
++    # A fresh receipt cannot make an originally stale Backup command eligible.
++    node.time_ns += 300_000_000
++    t = node.time_ns
++    node.on_estimate(Obj(stamp_us=t // 1000, valid_for_ms=50, mode=1, flags=0,
++                         track_hash="same", vx_mps=1.5))
++    node.on_obstacles(Obj(status=0))
++    node.on_planning(Obj(t6="OK", t6_hard_fail=False, t7="OK", track_hash="same",
++                         ey_err_m=0.04, epsi_err_rad=0.05))
++    node.on_backup_cmd(message(t - 250_000_000))
++    node.on_control_health(status(t, 211, eligibility="INHIBITED"))
++    assert node.sup.state == State.SAFE_STOP
++    assert drive[-1].drive.acceleration == -node.cfg.brake_decel_mps2
++
++
++def test_unverified_history_cannot_supply_valid_health():
++    data = status(NS, 1, applied_history_valid=False)
++    try:
++        ControlHealth.parse(data.data, NS)
++    except ValueError:
++        return
++    raise AssertionError("readiness admitted without required history")
+diff --git a/tools/fake_teammates.py b/tools/fake_teammates.py
+index e63d5f15d5610c7ef76d30d72ddcf5bc861d45b8..2a424808a522867c773c990943aea9af3eaa640b 100644
+--- a/tools/fake_teammates.py
++++ b/tools/fake_teammates.py
+@@ -6,6 +6,7 @@ Prints a PASS / FAIL table and exits with code 0 only if everything passed.
+ 
+ Run it with tools/run_fake_test.sh (it starts the supervisor with crash_bit = 12).
+ """
++import json
+ import sys
+ 
+ import rclpy
+@@ -60,6 +61,8 @@ class Fakes(Node):
+         self.est = self.create_publisher(StateEstimate, "/state_estimate", 10)
+         self.obs = self.create_publisher(ObstacleArray, "/obstacles/fused", 10)
+         self.mpc = self.create_publisher(AckermannDriveStamped, "/drive_proposed", 10)
++        self.control = self.create_publisher(String, "/control/status", 10)
++        self.control_seq = 0
+         self.bdrive = self.create_publisher(AckermannDriveStamped, "/apex/backup/drive", 10)
+         self.bstat = self.create_publisher(String, "/apex/backup/status", 10)
+         self.plan = self.create_publisher(PlanningStatus, "/planning/status", 10)
+@@ -68,8 +71,8 @@ class Fakes(Node):
+         self.create_subscription(String, "/supervisor/state", self.on_state, 10)
+         self.create_subscription(AckermannDriveStamped, "/pre_drive", self.on_cmd, 10)
+ 
+-        self.create_timer(0.01, self.fast)       # 100 Hz: estimate
+-        self.create_timer(0.02, self.medium)     # 50 Hz: commands, story, checks
++        self.create_timer(0.01, self.fast)       # 100 Hz: synthetic estimate and commands
++        self.create_timer(0.02, self.story)      # 50 Hz: story and checks
+         self.create_timer(0.1, self.slow)        # 10 Hz: obstacles, planning, backup status, kill
+ 
+     def t(self):
+@@ -89,12 +92,23 @@ class Fakes(Node):
+         m.track_hash, m.mode, m.valid_for_ms = TRACK, StateEstimate.MODE_OK, 50
+         m.flags, m.vx_mps = self.w["flags"], self.w["speed"]
+         self.est.publish(m)
++        self.medium()
+ 
+     def medium(self):
+-        if self.w["mpc_alive"]:
+-            self.mpc.publish(self.drive(*MPC_CMD))
++        if self.w["mpc_alive"] and self.w["speed"] >= 0.5:
++            msg = self.drive(*MPC_CMD)
++            stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
++            self.control_seq += 1
++            self.control.publish(String(data=json.dumps({
++                "schema": "apex.control.status/1", "controller": "synthetic-fake",
++                "session": "fixture", "sequence": self.control_seq, "stamp_ns": stamp,
++                "valid_until_ns": stamp + 150_000_000, "eligibility": "VALID",
++                "nominal_ready": True, "feedback_valid": True, "applied_history_valid": True,
++                "active_plan_id": 1, "remaining_s": 0.15,
++                "command_stamp_ns": stamp, "command_frame": msg.header.frame_id,
++            })))
++            self.mpc.publish(msg)
+         self.bdrive.publish(self.drive(*BACKUP_CMD))
+-        self.story()
+ 
+     def slow(self):
+         o = ObstacleArray()
+@@ -113,6 +127,7 @@ class Fakes(Node):
+     def drive(self, steer, accel):
+         d = AckermannDriveStamped()
+         d.header.stamp = self.get_clock().now().to_msg()
++        d.header.frame_id = "map"
+         d.drive.steering_angle, d.drive.acceleration = steer, accel
+         return d
+ 
+diff --git a/tools/replay_recording.py b/tools/replay_recording.py
+index 42bca53da6ec57edf91ca8c5ae281b12a27b0340..4244289561d1fb6dccbd962cb1ec16085018114e 100644
+--- a/tools/replay_recording.py
++++ b/tools/replay_recording.py
+@@ -86,8 +86,9 @@ def main():
+                 inp.obstacles = F.ObstaclesIn(arrived, int(r["status"]))
+             i += 1
+         # healthy fakes: MPC, planning and backup always fresh
+-        inp.mpc = F.CommandIn(now, 0.0, 0.0)
+-        inp.backup_cmd = F.CommandIn(now, 0.0, 0.0)
++        inp.mpc = F.CommandIn(now, 0.0, 0.0, now)
++        inp.control_expires_s, inp.nominal_ready = now + 0.1, True
++        inp.backup_cmd = F.CommandIn(now, 0.0, 0.0, now)
+         inp.backup_status = F.BackupIn(now, "DRIVING")
+         inp.planning = F.PlanningIn(now, "OK", False, "OK")
+ 

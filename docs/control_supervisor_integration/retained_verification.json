@@ -1,0 +1,68 @@
+{
+  "A-JIT": {
+    "file_sha256": {
+      "raw.json": "508a929276c25df0531eda4845c6b800ad1d4993a98bd487305883ed0365f72e",
+      "execution.jsonl": "8d78dbe2e421e9534851c9a3ff5ca43e93ab9f0631dbdf6b2e77a1279412f6f4"
+    },
+    "observations": {
+      "preparation": 156,
+      "synthetic_state": 6238,
+      "physical_model": 6238,
+      "tracking": 3119,
+      "requested_command": 3119,
+      "simulator_application": 3119,
+      "handoff": 155,
+      "optimizer_output": 156
+    },
+    "failure": null
+  },
+  "ASAP-JIT": {
+    "file_sha256": {
+      "raw.json": "f3022de9c5e4cc4d1bcfc69719336ca2f83acddae8c2208dcfa2d0a533e73b8a",
+      "execution.jsonl": "d464b7bd5c768694848deb89633ba866e00d4ef7289b1099ec47c866785c6066"
+    },
+    "observations": {
+      "preparation": 31,
+      "synthetic_state": 910,
+      "physical_model": 910,
+      "tracking": 455,
+      "requested_command": 455,
+      "simulator_application": 455,
+      "handoff": 29,
+      "failure": 1,
+      "optimizer_output": 32
+    },
+    "failure": {
+      "reason": "AC-ASAP-HANDOFF-01",
+      "active_plan_id": 29,
+      "active_reserve_s": 0.6500000000000075,
+      "physical_error": [
+        -0.12500634948233103,
+        0.06602558838203157,
+        1.2676205314381304,
+        -0.172521174901354,
+        -0.11486485688105574,
+        -0.020093911819066612
+      ],
+      "original_time_s": 4.549999999999924,
+      "rejected_plan_id": 30
+    }
+  },
+  "time-aware ASAP-R": {
+    "file_sha256": {
+      "raw.json": "5d8ded34f42b889051f2ae32096816b8021d4f40caf521cc4cf5e1c6b0c18783",
+      "execution.jsonl": "b5ae88de50e2492350f6ebac95a26231bfab665c5f35aa69e49aef76fc8d633c"
+    },
+    "observations": {
+      "preparation": 207,
+      "synthetic_state": 6547,
+      "physical_model": 6547,
+      "tracking": 3109,
+      "requested_command": 3109,
+      "simulator_application": 3109,
+      "handoff": 205,
+      "optimizer_output": 208
+    },
+    "failure": null
+  }
+}
