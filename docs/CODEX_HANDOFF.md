@@ -1,3 +1,9 @@
+# ASAP-S negative evidence verified
+
+**VERIFIED_AWAITING_ACCEPTANCE** at `e1bcd1287b64c14086e648881674abab5bc76a6d`.
+Independent review passed and the readback reproduced all three scientific
+stops from archived journals. [Verification](computation/architecture_closure/asap_s/VERIFICATION.md)
+
 # ASAP-S steering-aware asynchronous MPC
 
 **WORK_COMPLETE_PENDING_REVIEW.** Both steering-aware variants reached the
