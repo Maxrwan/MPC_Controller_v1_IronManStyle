@@ -19,6 +19,7 @@ BASE = "02e032d78bd918bbd406cc3ce72308a81a2bb85a"
 BRANCH = "codex/asap-steering-aware"
 OUTPUT = ROOT / "results/asap_s"
 CONTROL_RECOVERY = "control-load-recovery"
+CONTROL_RELOCATED = "control-relocated"
 SEAL = "01e59bc3750bed46838610e8063618404de5b5094ccbcf109b8b014fb42a8c0a"
 CORNER_M = 23.117573633192276
 SCREEN_PROGRESS_M = 25.0904794678376
@@ -68,7 +69,7 @@ def next_policy(stage, attempts):
     control, s1, s2, lap = (attempts.get(key, {}) for key in ("control", "s1", "s2", "lap"))
     if stage == "control":
         return "control"
-    control = attempts.get(CONTROL_RECOVERY, control)
+    control = attempts.get(CONTROL_RELOCATED, attempts.get(CONTROL_RECOVERY, control))
     require(control.get("screen_observed"), "control must establish an observed comparison")
     if stage == "s1":
         return "s1"
@@ -84,7 +85,7 @@ def next_policy(stage, attempts):
     return selected
 
 
-def dispatch(stage, shared_checkout, *, recover_load=False):
+def dispatch(stage, shared_checkout, *, recover_load=False, recover_relocation=False):
     import psutil
 
     source = source_identity()
@@ -116,7 +117,20 @@ def dispatch(stage, shared_checkout, *, recover_load=False):
         require(ledger["prior_numerical_wall_s"] == prior, "changed prior numerical charge")
         attempts = ledger["attempts"]
         run_id = stage
-        if recover_load:
+        if recover_relocation:
+            failed = attempts.get(CONTROL_RECOVERY, {})
+            log = OUTPUT / f"{CONTROL_RECOVERY}.worker.log"
+            require(
+                stage == "control"
+                and CONTROL_RELOCATED not in attempts
+                and failed.get("returncode") == 1
+                and failed.get("raw_sha256") is None
+                and not (OUTPUT / CONTROL_RECOVERY / "execution.jsonl").exists()
+                and "AC-LOAD-LIB-01" in log.read_text(),
+                "relocation recovery requires the retained pre-solve load-path rejection",
+            )
+            run_id, policy = CONTROL_RELOCATED, "control"
+        elif recover_load:
             failed = attempts.get("control", {})
             log = OUTPUT / "control.worker.log"
             require(
@@ -148,6 +162,9 @@ def dispatch(stage, shared_checkout, *, recover_load=False):
         write(ledger_path, ledger)
         env = environment()
         env.update(APEX_CLOSURE_NATIVE_PHASE="load-only", TMPDIR=str(folder))
+        # The sealed Darwin image encodes its original install location.
+        # Resolve that name to the checked local payload without changing its bytes.
+        env["DYLD_LIBRARY_PATH"] = str(OUTPUT / "native/shared-build/artifact")
         block_toolchain(env, folder)
         receipt = supervise(
             [
@@ -364,13 +381,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=WALL)
     parser.add_argument("--shared-checkout", type=Path)
-    parser.add_argument("--recover-load", action="store_true")
+    recovery = parser.add_mutually_exclusive_group()
+    recovery.add_argument("--recover-load", action="store_true")
+    recovery.add_argument("--recover-relocation", action="store_true")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--run-id", choices=(*WALL, CONTROL_RECOVERY), help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--run-id", choices=(*WALL, CONTROL_RECOVERY, CONTROL_RELOCATED), help=argparse.SUPPRESS
+    )
     args = parser.parse_args()
     if not args.worker:
         require(args.shared_checkout is not None, "provide the shared checkout for preflight")
-        return dispatch(args.stage, args.shared_checkout.resolve(), recover_load=args.recover_load)
+        return dispatch(
+            args.stage,
+            args.shared_checkout.resolve(),
+            recover_load=args.recover_load,
+            recover_relocation=args.recover_relocation,
+        )
     folder = OUTPUT / args.run_id
     claim = read(folder / "claim.json")
     require(
