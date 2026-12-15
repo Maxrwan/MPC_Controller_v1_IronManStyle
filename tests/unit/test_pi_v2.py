@@ -90,9 +90,75 @@ def test_resume_skips_consumed_stages(tmp_path, monkeypatch):
     leaf = tmp_path / "profile-a"
     leaf.mkdir()
     (leaf / "outcome.json").write_text(json.dumps(dict(status="completed", source="id", hashes={})))
+    (leaf / "claim.json").write_text(json.dumps(dict(seal="good")))
+    monkeypatch.setattr(campaign, "validate_cache", lambda: "good")
     assert campaign.dispatch("profile", "a", "id", [], 0)
+    monkeypatch.setattr(campaign, "validate_cache", lambda: "changed")
+    with pytest.raises(ValueError):
+        campaign.dispatch("profile", "a", "id", [], 0)
     with pytest.raises(ValueError):
         campaign.dispatch("profile", "a", "changed", [], 0)
     (tmp_path / "lap-preview").mkdir()
     with pytest.raises(RuntimeError):
         campaign.dispatch("lap", "preview", "id", [], 0)
+
+
+def test_transfer_driver_with_synthetic_host_and_worker_receipts(tmp_path, monkeypatch):
+    """Exercise the real stage driver twice, without any solver or host dispatch."""
+    from types import SimpleNamespace
+
+    home = tmp_path / "home"
+    out = tmp_path / "observations"
+    out.mkdir()
+    manifest = tmp_path / "package.json"
+    manifest.write_text(
+        json.dumps(
+            dict(
+                files={},
+                revision="local",
+                workloads=[dict(label="department", process_name="fake", argv_token="fake")],
+            )
+        )
+    )
+    for key, value in dict(
+        ROOT=tmp_path,
+        OUT=out,
+        HOME=home,
+        ART=home / "shared",
+        SEAL=home / "seal",
+        host=lambda: None,
+        environment=lambda: {},
+        condition=lambda step, specs: [],
+        pi_health=lambda: dict(core_frequency_khz={"0": 1}, temperature_c=50, throttled_flags=0),
+    ).items():
+        monkeypatch.setattr(campaign, key, value)
+    monkeypatch.setattr(
+        campaign.shutil, "disk_usage", lambda path: SimpleNamespace(free=20 * 2**30)
+    )
+    monkeypatch.setattr(
+        campaign.psutil, "virtual_memory", lambda: SimpleNamespace(available=2 * 2**30)
+    )
+    monkeypatch.setattr(campaign.shutil, "which", lambda name: "fake")
+    calls = []
+
+    def fake(cmd, leaf, **kwargs):
+        calls.append(leaf.name)
+        if leaf.name == "install-shared":
+            campaign.ART.mkdir()
+            artifact = campaign.ART / "artifact.json"
+            campaign.write(
+                artifact,
+                dict(
+                    toolchain=dict(flags=campaign.SHARED_FLAGS),
+                    generated_c_comparison=dict(sha256=campaign.CODE["shared"]),
+                ),
+            )
+            campaign.write(leaf / "built.json", dict(seal=campaign.digest(artifact)))
+            assert not campaign.SEAL.exists()
+        return dict(reason="worker_exit", returncode=0)
+
+    monkeypatch.setattr(campaign, "supervise", fake)
+    assert campaign.main() == 0
+    assert len(calls) == 11
+    assert campaign.main() == 0
+    assert len(calls) == 11

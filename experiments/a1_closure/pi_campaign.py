@@ -113,8 +113,7 @@ def worker(folder):
             seal = install(
                 c.problem, ART, SHARED_FLAGS, CODE["shared"], claim["source"], verify_source=source
             )
-            with SEAL.open("x") as f:
-                f.write(seal)
+            write(folder / "built.json", dict(seal=seal))
             return
         method = LABELS[slug]
         seal = validate_cache()
@@ -164,6 +163,11 @@ def dispatch(step, slug, identity, signatures, flags):
             and all(digest(leaf / name) == sha for name, sha in r["hashes"].items()),
             "resume identity mismatch",
         )
+        if step != "install":
+            require(
+                read(leaf / "claim.json")["seal"] == validate_cache(),
+                "changed installation on resume",
+            )
         print("Recorded", leaf.name, r["status"], flush=True)
         return r["status"] == "completed"
     if leaf.exists():
@@ -223,6 +227,11 @@ def dispatch(step, slug, identity, signatures, flags):
             hashes={p.name: digest(p) for p in leaf.iterdir() if p.is_file()},
         ),
     )
+    if ok and installing:
+        seal = read(leaf / "built.json")["seal"]
+        require(digest(ART / "artifact.json") == seal, "post-install digest mismatch")
+        with SEAL.open("x") as f:
+            f.write(seal)
     print(leaf.name, status, flush=True)
     return ok
 
@@ -299,7 +308,11 @@ def main():
     else:
         print("Load-only reuse of shared installation", flush=True)
     seal = validate_cache()
-    write(OUT / "installation.json", dict(seal=seal, manifest=read(ART / "artifact.json")))
+    installed = OUT / "installation.json"
+    if installed.exists():
+        require(read(installed)["seal"] == seal, "resume requires original installation")
+    else:
+        write(installed, dict(seal=seal, manifest=read(ART / "artifact.json")))
     results = stages(call, specs)
     write(OUT / "coverage.json", results)
     print(results, flush=True)

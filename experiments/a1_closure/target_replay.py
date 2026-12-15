@@ -338,13 +338,14 @@ def _replay(
         start = monotonic()
         last_application = 0.0
         next_resource = 0.0
+        apply_due = False
         while (now := monotonic() - start) < span:
             state = positions[max(0, int(np.searchsorted(stamps, now, side="right") - 1))]
             if pending is not None and now >= pending["due_s"]:
                 applied = pending["requested"].copy()
                 step_bound = tracker.config.steering_rate * (now - last_application)
                 applied[0] = np.clip(applied[0], command[0] - step_bound, command[0] + step_bound)
-                if live is not None:
+                if live is not None or settings:
                     protect(plant, track, state, applied)
                 command = applied
                 applied_at = monotonic() - start
@@ -357,7 +358,7 @@ def _replay(
                         lateness_s=applied_at - pending["due_s"],
                     )
                 )
-                last_application, pending = now, None
+                last_application, pending = applied_at, None
             if job is not None and replies.poll(0):
                 outcome = replies.recv()
                 visible = monotonic() - start
@@ -492,7 +493,7 @@ def _replay(
                     {"time_s": now, "reserve_s": buf.reserve(now)},
                     "sample active trajectory",
                 )
-            if now >= tick * PERIOD:
+            if not apply_due and now >= tick * PERIOD:
                 passed = int(now / PERIOD)
                 if passed > tick:
                     missing_tracker.append([tick, passed, now])
@@ -541,8 +542,12 @@ def _replay(
                         urgent.observe(information["error"])
                 else:
                     missing_tracker.append([passed, passed + 1, now])
+            # When a tracker spans a deadline, service its latch before planning.
+            # Do not starve releases if the tracker consistently runs over budget.
             if pending and monotonic() - start >= pending["due_s"]:
+                apply_due = True
                 continue
+            apply_due = False
             regular = now >= index * PLAN_PERIOD
             if not nominal and regular:
                 due = int(now / PLAN_PERIOD)

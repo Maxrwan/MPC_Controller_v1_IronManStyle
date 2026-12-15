@@ -33,4 +33,3 @@ The departmental comparison needs Primary-approved service signatures and extern
 orchestration. If unavailable it is marked missing. The team handles these prerequisites.
 The launcher never starts or kills departmental services. No editing, manual builds,
 configuration or extra confirmation is required from Fatma.
-
