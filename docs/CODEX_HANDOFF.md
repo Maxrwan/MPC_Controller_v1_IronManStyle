@@ -1,3 +1,30 @@
+# Milestone 1 pre-consolidation closure
+
+**VERIFIED_AWAITING_ACCEPTANCE — documentation scope only.** The Primary
+assignment accepts standstill launch within verified software scope and
+authorizes analytical preparation on `dc7dab9ed5161d861269c12b28b0bda1ad02ad01`.
+Both computational candidates remain locally eligible for target review.
+Primary retains target authorization, timing-informed closed-loop validation,
+architecture selection and port authorization, synthetic acceptance, SID
+and commissioning decisions, and any future SIRL enablement.
+
+[Scientific closure](m1_preconsolidation/SCIENTIFIC_CLOSURE.md) ·
+[SID plan](m1_preconsolidation/SID_PLAN.md) ·
+[Consolidation sequence](computation/architecture_closure/CONSOLIDATION.md) ·
+[Synthetic matrix](m1_preconsolidation/SYNTHETIC_VERIFICATION.md) ·
+[Pi readback](m1_preconsolidation/PI_RESULTS.md)
+
+Scoped WORK and documentation Engineering Review checked the formulations,
+limit claims, source/port dependencies and decision gates against accepted
+source and retained evidence. Verification checks the documentation allowlist,
+links and Git object identities, 467 source hashes, shared-profile hashes,
+both protected tags and both original Pi archive fingerprints. The
+documentation review is an author-side check. No independent review receipt
+is claimed for this package. No numerical run, build, Pi execution, physical
+operation or external repository change occurred. The coupled launch row needs
+a reviewed low-speed plant and agreed test criteria before execution. Stop for
+Primary acceptance.
+
 # Standstill launch and Supervisor closure
 
 **VERIFIED_AWAITING_ACCEPTANCE.** The original seven-state Supervisor
