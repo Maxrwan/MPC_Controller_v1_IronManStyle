@@ -231,6 +231,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
     records, commands, handoffs, missing_tracker, missed_release = [], [], [], [], []
     resources = []
     persisted_plans = 0
+    tracker_times = []
     prefix_overhead = []
     buf = TrajectoryBuffer()
     timeline = None
@@ -308,6 +309,8 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 applied = pending["requested"].copy()
                 step_bound = tracker.config.steering_rate * (now - last_application)
                 applied[0] = np.clip(applied[0], command[0] - step_bound, command[0] + step_bound)
+                if live is not None:
+                    protect(plant, track, state, applied)
                 command = applied
                 commands.append(dict(**pending, application_s=now, applied=command.tolist()))
                 last_application, pending = now, None
@@ -352,13 +355,16 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                     records[-1]["stitch_commit_wall_s"] = monotonic() - before_stitch
                 else:
                     estimate.observe(visible - job["time_s"])
-                    records[-1].update(
-                        committed_s=visible, release_to_commit_s=visible - job["time_s"]
-                    )
                 if nominal:
                     queue.append(packet)
                 else:
                     queue[:] = [packet]
+                    committed = monotonic() - start
+                    records[-1].update(
+                        committed_s=committed,
+                        release_to_commit_s=committed - job["time_s"],
+                        deadline_slack_s=packet.timestamps[0] - committed,
+                    )
                 job = None
             if live is not None and job is not None:
                 live.check_deadline(job, monotonic() - start)
@@ -411,7 +417,24 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         why,
                         "activate candidate",
                     )
-                handoffs.append({"time_s": now, "plan_id": packet.plan_id, "reserve_s": remaining})
+                handoffs.append(
+                    {
+                        "time_s": now,
+                        "plan_id": packet.plan_id,
+                        "reserve_s": remaining,
+                        "nominal_start_s": float(packet.timestamps[0]),
+                        "activation_offset_s": now - packet.timestamps[0],
+                    }
+                )
+            if live is not None:
+                check(
+                    buf.reserve(now) > 1e-10,
+                    "AC-ASAP-EXPIRED-01",
+                    "active reference",
+                    "strictly positive remaining horizon",
+                    {"time_s": now, "reserve_s": buf.reserve(now)},
+                    "sample active trajectory",
+                )
             if now >= tick * PERIOD:
                 passed = int(now / PERIOD)
                 if passed > tick:
@@ -424,6 +447,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                     proposed, information = tracker.update(state, buf, now)
                     protect(plant, track, state, proposed)
                     tracker_wall = monotonic() - began
+                    tracker_times.append(tracker_wall)
                     pending = {
                         "sample_s": now,
                         "due_s": now + APPLICATION,
@@ -620,10 +644,9 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
             ),
             "complete_release_to_commit": distribution(
                 [r["release_to_commit_s"] for r in recurring if "release_to_commit_s" in r]
-            )
-            if live is not None
-            else None,
-            "deadline_misses": deadline_misses,
+            ),
+            "stitch_deadline_misses": deadline_misses if nominal else None,
+            "missed_periodic_release_slots": len(missed_release) if not nominal else None,
             "minimum_deadline_slack_s": min(
                 (r["deadline_slack_s"] for r in recurring if "deadline_slack_s" in r), default=None
             ),
@@ -634,7 +657,8 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 [r["stitch_commit_wall_s"] for r in recurring if "stitch_commit_wall_s" in r]
             ),
             "ipo_pt_constraint_callback": distribution(actual_inequality),
-            "actual_tracker": distribution([r["tracker_wall_s"] for r in commands], PERIOD),
+            "actual_tracker": distribution(tracker_times, PERIOD),
+            "tracker_skip_records": len(missing_tracker),
             "complete_optimizations_per_s": len(recurring) / elapsed if elapsed > 0 else None,
             "actual_activations_per_s": len(handoffs) / elapsed if elapsed > 0 else None,
             "minimum_reference_reserve_s": min((r["reserve_s"] for r in commands), default=None),

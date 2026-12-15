@@ -209,16 +209,25 @@ def worker(action, leaf):
     workspace = Path(claim["workspace"])
     campaign = workspace.parent
     owner = read(campaign / "campaign.json")
+    identity, plan, grant = source(), read(PROPOSAL), read(GRANT)
+    plan_sha = digest(PROPOSAL)
+    authorize(plan, grant, identity["revision"], plan_sha)
+    permit = read(TARGET / "MEASURED_ACTIVE")
+    method = claim["method"]
     require(
         campaign.parent == TARGET
+        and grant["campaign"] == campaign.name
+        and workspace.name == owner["mode"] == grant["installation_mode"]
         and owner["owner_pid"] == os.getppid()
+        and permit == {"owner": os.getppid(), "campaign": campaign.name}
+        and owner["plan_sha"] == plan_sha
+        and owner["grant_sha"] == digest(GRANT)
         and leaf.resolve().is_relative_to(workspace)
         and claim["action"] == action
-        and claim["source"] == source()
-        and owner["source"] == claim["source"],
+        and claim["source"] == identity == owner["source"]
+        and method in plan["locally_eligible"],
         "invalid Assignment 2 worker scope",
     )
-    method = claim["method"]
     graph = GRAPHS[method]
     with threadpool_limits(limits=1):
         if action == "build":
@@ -434,6 +443,12 @@ def campaign_run(campaign, identity, plan, grant, runtime):
                 processes = workload([] if phase == "idle" else grant["departmental_workloads"])
                 write(campaign / f"{phase}_workloads.json", processes)
                 for method, native in qualified.items():
+                    current = workload([] if phase == "idle" else grant["departmental_workloads"])
+                    require(
+                        [(p["pid"], p["started_at"]) for p in current]
+                        == [(p["pid"], p["started_at"]) for p in processes],
+                        "condition changed between benchmark windows",
+                    )
                     p = workspace / phase / method
                     passed = one_phase(
                         workspace,
@@ -446,7 +461,7 @@ def campaign_run(campaign, identity, plan, grant, runtime):
                             "workspace": str(workspace),
                             "artifact": native,
                             "trace_sha256": plan["traces"][method],
-                            "workloads": processes,
+                            "workloads": current,
                         },
                     )
                     outcomes[method][phase] = passed

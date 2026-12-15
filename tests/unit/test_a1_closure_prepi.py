@@ -179,3 +179,64 @@ def test_persistent_cleanup_retains_only_bound_runtime_payloads(tmp_path, monkey
     )
     assert archive.is_file() and (artifact / "artifact.json").is_file() and code.is_file()
     assert not (artifact / "discard.o").exists()
+
+
+def test_reserve_worker_sets_and_restores_request_bound(monkeypatch):
+    from experiments.a1_closure import persistent, prepi_parity, target_replay
+
+    problem = SimpleNamespace(
+        model=None,
+        config=SimpleNamespace(dt=0.1, substeps=4),
+        parameters=SimpleNamespace(maximum_speed=20),
+        lbg=np.array([-0.09, -0.09]),
+        ubg=np.array([0.09, 0.09]),
+    )
+    controller = SimpleNamespace(problem=problem)
+    seen = []
+    sent = []
+    request = {
+        "id": 8,
+        "time_s": 0.2,
+        "lead_s": 0.17,
+        "startup": False,
+        "state": np.zeros(6),
+        "applied": np.array([0.8, 0.0]),
+        "anchor": (np.ones(6), np.array([0.16, 0.0]), 7),
+        "first_steering_bound_rad": 0.023,
+    }
+
+    class Packet:
+        controls = np.array([[0.18, 0.0]])
+
+        def as_dict(self):
+            return {"controls": self.controls.tolist()}
+
+    class Planner:
+        gain_builder = None
+
+        def prepare(self, plan, state, time, lead, buffer, tracker, *, startup):
+            assert np.array_equal(tracker.previous, request["applied"])
+            assert np.array_equal(self.predictor.anchor[1], request["anchor"][1])
+            seen.append((problem.lbg.copy(), problem.ubg.copy()))
+            return Packet(), {"success": True}
+
+    replies = iter((request, None))
+    send = SimpleNamespace(send=sent.append, close=lambda: None)
+    recv = SimpleNamespace(recv=lambda: next(replies), close=lambda: None)
+    monkeypatch.setattr(target_replay, "configured_controller", lambda _: (controller, None, None))
+    monkeypatch.setattr(target_replay, "TrajectoryPlanner", lambda *_: Planner())
+    monkeypatch.setattr(
+        target_replay, "tracker_for", lambda _: SimpleNamespace(previous=np.zeros(2))
+    )
+    monkeypatch.setattr(target_replay, "dense_step", lambda *_: None)
+    monkeypatch.setattr(target_replay, "environment", lambda: {})
+    monkeypatch.setattr(persistent, "load", lambda *_: SimpleNamespace(construction_seconds=0.0))
+    monkeypatch.setattr(prepi_parity, "reserve_row", lambda _: 0)
+
+    target_replay.planner_service(send, recv, "ASAP-R-JIT", None, None)
+    assert sent[0]["ready"]
+    assert sent[1]["event"]["first_steering_increment_rad"] == pytest.approx(0.02)
+    np.testing.assert_array_equal(seen[0][0], [-0.023, -0.09])
+    np.testing.assert_array_equal(seen[0][1], [0.023, 0.09])
+    np.testing.assert_array_equal(problem.lbg, [-0.09, -0.09])
+    np.testing.assert_array_equal(problem.ubg, [0.09, 0.09])

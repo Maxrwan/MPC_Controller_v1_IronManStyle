@@ -18,6 +18,14 @@ class LiveStitch:
         deadline = release_s + lead
         prior = preceding_step(timeline, deadline, self.interval)
         anchor = timeline.anchor(deadline)
+        check(
+            (anchor[1] == prior.previous).all(),
+            "AC-STEER-PREVIOUS-01",
+            "nominal steering provenance",
+            prior.previous,
+            anchor[1],
+            "anchor the numerical bound to the preceding nominal input knot",
+        )
         return {
             "anchor": anchor,
             "lead_s": lead,
