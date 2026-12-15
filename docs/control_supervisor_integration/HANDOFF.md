@@ -1,5 +1,9 @@
 # Control diagnostics and Supervisor integration handoff
 
+> For the Backup integration, use the
+> [cumulative Supervisor patch and shared-profile handoff](../backup_control_shared/HANDOFF.md).
+> The patch in this directory remains the accepted nominal-only evidence.
+
 **Engineering Review PASS · Verification VERIFIED_AWAITING_ACCEPTANCE**
 
 This assignment implements and verifies the software boundary. The selected

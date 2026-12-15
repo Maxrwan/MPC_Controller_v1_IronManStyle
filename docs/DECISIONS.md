@@ -1396,3 +1396,15 @@ engineering diagnostics use bounded producer queues apart from authority.
 The selected Milestone 1 controller receives the runtime port after
 architecture selection and review. See the
 [interface contract](control_supervisor_integration/CONTRACT.md).
+
+## Supervised Backup and shared synthetic vehicle profile
+
+Backup continues to compute independently of localization mode and publishes
+eligible forward-only native steering and force/mass proposals. The shared
+synthetic profile is bound to the accepted Physics V2 sources, while
+Backup's proportional gain, conservative operating envelope and freshness
+settings remain subsystem-specific. Unknown physical geometry stays
+unresolved. Supervisor binds Backup proposals to the exact lease and
+profile identity, using confirmed input for steering compatibility on
+authority changes. Embedded retains the final application boundary.
+See the [Backup contract](backup_control_shared/CONTRACT.md).

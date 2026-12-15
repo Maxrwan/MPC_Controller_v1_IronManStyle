@@ -2,31 +2,18 @@
 
 from collections import deque
 from dataclasses import dataclass, replace
-from math import isfinite
 
 from apex.preintegration.validation import command
 from apex.state import STATE_UNITS, state_vector
 
 from .diagnostics import Health, Observation, Quantity
+from .native import LATCH_SCHEMA as LATCH_SCHEMA
+from .native import NS, stamp_ns, valid_latch, window
+from .native import NativeLatch as NativeLatch
 
-NS = 1_000_000_000
 ESTIMATE_SCHEMA = "apex-state-estimate/1.1"
-LATCH_SCHEMA = "apex.embedded.native-latch/1"
 MODE_OK, MODE_DEGRADED = 1, 2
 FLAG_OFF_TRACK = 64
-
-
-def stamp_ns(header):
-    seconds, nanos = header.stamp.sec, header.stamp.nanosec
-    if type(seconds) is not int or type(nanos) is not int or seconds < 0 or not 0 <= nanos < NS:
-        raise ValueError("invalid original ROS timestamp")
-    return seconds * NS + nanos
-
-
-def window(stamp, now, until):
-    return (
-        type(stamp) is int and type(now) is int and type(until) is int and 0 <= stamp <= now < until
-    )
 
 
 @dataclass(frozen=True)
@@ -41,28 +28,6 @@ class Estimate:
     track_id: str
     track_hash: str
     frame: str
-
-
-@dataclass(frozen=True)
-class NativeLatch:
-    producer: str
-    epoch: str
-    sequence: int
-    stamp_ns: int
-    valid_until_ns: int
-    clock: str
-    source: str
-    selection_stamp_ns: int | None
-    delta_rad: float
-    a_cmd_mps2: float
-
-    @property
-    def identity(self):
-        return self.producer, self.epoch, self.sequence, self.stamp_ns
-
-    @property
-    def native(self):
-        return self.delta_rad, self.a_cmd_mps2
 
 
 @dataclass(frozen=True)
@@ -215,26 +180,8 @@ class ControlAdapter:
         try:
             if report.stamp_ns <= self._last_latch_stamp:
                 return False
-            if (
-                report.producer != self.latch_producer
-                or report.clock != self.clock
-                or not report.epoch
-                or type(report.sequence) is not int
-                or report.sequence < 0
-                or report.source not in ("NOMINAL", "BACKUP", "SUPERVISOR", "EXTERNAL")
-                or (
-                    report.selection_stamp_ns is not None
-                    and (
-                        type(report.selection_stamp_ns) is not int
-                        or not 0 <= report.selection_stamp_ns <= report.stamp_ns
-                    )
-                )
-                or not window(report.stamp_ns, now_ns, report.valid_until_ns)
-            ):
+            if not valid_latch(report, now_ns, self.latch_producer, self.clock):
                 raise ValueError("unconfirmed native history")
-            # Preserve the actual numeric pair without coercing wire strings or booleans.
-            if not all(not isinstance(value, bool) and isfinite(value) for value in report.native):
-                raise ValueError("nonfinite native input")
         except (AttributeError, OverflowError, TypeError, ValueError):
             self.invalidate_latch()
             return False

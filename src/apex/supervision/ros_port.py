@@ -2,8 +2,8 @@
 
 import json
 
-from .adapter import LATCH_SCHEMA, NS, NativeLatch
 from .diagnostics import Quantity
+from .native import NS, decode_native_latch
 
 
 class RosControlPort:
@@ -32,10 +32,7 @@ class RosControlPort:
 
     def _latch(self, msg):
         try:
-            wire = json.loads(msg.data)
-            if wire.pop("schema") != LATCH_SCHEMA or wire.pop("confirmed_latched") is not True:
-                raise ValueError("report is not an exact confirmed native latch")
-            self.adapter.observe_latch(NativeLatch(**wire), self._now())
+            self.adapter.observe_latch(decode_native_latch(msg.data), self._now())
         except (KeyError, TypeError, ValueError):
             self.adapter.invalidate_latch()
 

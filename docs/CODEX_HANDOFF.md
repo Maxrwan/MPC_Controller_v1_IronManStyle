@@ -1,3 +1,17 @@
+# Backup control and shared vehicle configuration
+
+**VERIFIED_AWAITING_ACCEPTANCE.** Verified the forward-only supervised Backup
+with native longitudinal feedback, exact-base department patches, and the
+single versioned synthetic profile. 131 focused tests covered the actual
+adapted Backup and patched Supervisor through an in-memory transport.
+Both incumbent nominal configurations match the shared profile. All 467
+protected bindings and both Pi archives were preserved. The live ROS and
+physical application gates remain open.
+
+[Handoff and patch sequence](backup_control_shared/HANDOFF.md) ·
+[Shared configuration and command contract](backup_control_shared/CONTRACT.md) ·
+[Verification](backup_control_shared/VERIFICATION.md)
+
 # Control diagnostics and Supervisor integration
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Added a Control adapter, versioned health
