@@ -1,0 +1,18 @@
+{
+  "schema": "apex.asap-followup.authority/1",
+  "reviewed_delivery": "6f37159da30f5c0d184738bc471213805110e23c",
+  "prior_racing_executable": "3679d48c5d72b699e9182c62cd8a960ea74adf15",
+  "untouched_pi_executable": "7c46ecf4715eaeb6f2306b6c913a005ede699e1a",
+  "accepted_prior_s": 1609.9372640000097,
+  "analysis_before_dispatch_s": 47.74,
+  "analysis_charge_details_s": {
+    "initial_readback_stopped_on_argument_error": 14.59,
+    "complete_retained_readback_and_plots": 33.15
+  },
+  "aggregate_ceiling_s": 3000,
+  "preselected_reserve_corner_original_plan": 26,
+  "preselected_reserve_prior_warm_seed_original_plan": 25,
+  "native_build_requires_eligible_symbolic_full_lap": true,
+  "unrestricted_corrective_attempt": "not dispatched unless a concrete causally consequential implementation defect is found",
+  "targets": "local ASAP follow-up only"
+}
