@@ -1,0 +1,230 @@
+{
+  "schema": "apex.prepi.assignment1.retained/1",
+  "scientific_executable": "0aba1d637484ab7c46f4316aa05a513bec7c35d2",
+  "build_executable": "3dff4e331324de4f7db80d8ceab7a4bbfa1afe82",
+  "numerical_executable": "edb00bf2ff50b14f4b47f051c6ba18a1788c7262",
+  "reviewed_runner": "afff001ec8f935ba7e54589165dde70ea63f4480",
+  "files": {
+    "build-ledger.json": {
+      "sha256": "e8b86356874a9b0302df3d34efaa953c8c8bf314a003c842784dd54d32d1b87b",
+      "bytes": 777
+    },
+    "disturbance/claim.json": {
+      "sha256": "500edcc26ed703c29fd307bd6b1384430246e72718fa09399ae1f11808744e76",
+      "bytes": 1196
+    },
+    "disturbance/configuration.json": {
+      "sha256": "7d50c5e9b2e14279f5d3adcda6ec5da3a5a893ae804ce549b1cae9a52f45f61a",
+      "bytes": 743
+    },
+    "disturbance/evidence_status.json": {
+      "sha256": "2b3123a883398c88da62f373371919984972f6cdefd65c63f20e32723beae772",
+      "bytes": 306
+    },
+    "disturbance/execution.jsonl": {
+      "sha256": "97717a2402ce11c31e12becc46eb862f57eda4a8f985bd8ac973705d9b2f644b",
+      "bytes": 23791308
+    },
+    "disturbance/injection_plan.json": {
+      "sha256": "6ee6cef19edfcae64ace8c7ef3681eb58b5d3579d7e8b30ae55fe07d7e0763e7",
+      "bytes": 466
+    },
+    "disturbance/metrics.json": {
+      "sha256": "ef90cb7608884a5281b09ee16790aa4e92c3a90344c1c3653ace15ef056cdbce",
+      "bytes": 6535
+    },
+    "disturbance/process_group.json": {
+      "sha256": "d6aa5785be7f652a731ff4199dc119c995d3f8eeee754d0a653531359f56bc01",
+      "bytes": 54
+    },
+    "disturbance/raw.json": {
+      "sha256": "aa38b2c0a512c1a3d47044f672e689eca90f13a970c51bef71de3cc66860145e",
+      "bytes": 9982260
+    },
+    "disturbance/reconciliation.json": {
+      "sha256": "153a129f68ab405b02fe6a635f3520404d70b40a9f9d2be4d5f081bd0a8f942f",
+      "bytes": 140
+    },
+    "disturbance/recovery.json": {
+      "sha256": "b8581a5a8ddf5a9fddfe9e1605be40d875e0d03243e307f1f8bf89a42e29b45b",
+      "bytes": 33575
+    },
+    "disturbance/result.json": {
+      "sha256": "57e434deb17d759d583e988e604d2d61c9d6253ae340e6d75e68360cf004a15a",
+      "bytes": 359
+    },
+    "disturbance/supervisor.json": {
+      "sha256": "1f5d29fa42a5ef68125d92e4b2587d4257480371ae5937b575cbe89862d7ded1",
+      "bytes": 105
+    },
+    "disturbance/supervisor.jsonl": {
+      "sha256": "5ac689538a02b9f57bc1672157b69f1f77232cbe84b18bc1b917e3358778aefd",
+      "bytes": 4444
+    },
+    "disturbance/worker.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mac-build/artifact/artifact.json": {
+      "sha256": "2e3db3d86b18259e65da8b45ef5e1b6bf7374c4ad637c1c2da27cc58944c72a6",
+      "bytes": 393929
+    },
+    "mac-build/artifact/compile.claim": {
+      "sha256": "c0b8b6fc46b3e5c8c637e71f5d7cda0ec1c33e2edfe9f01e9073519f285fd666",
+      "bytes": 282
+    },
+    "mac-build/artifact/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mac-build/artifact/compile.receipt.json": {
+      "sha256": "3ec050a0cc5403ca03af9ce9e9955daaec2451545a28aef4436517397b3e91a9",
+      "bytes": 413
+    },
+    "mac-build/artifact/compiler_start.txt": {
+      "sha256": "72f8897c0d21efe160a336702fa117d58ca676655222cca1306b818fdd9d41a6",
+      "bytes": 17
+    },
+    "mac-build/artifact/generated_identity.json": {
+      "sha256": "1c843cf252416e869f26e0ffd717b4472700b8b6e338355f87f71097fe494136",
+      "bytes": 117
+    },
+    "mac-build/artifact/link.claim": {
+      "sha256": "1e9ada5be1e4306978c4581e0bace8abba613aef3970b7d5f5fefa6dd4833218",
+      "bytes": 388
+    },
+    "mac-build/artifact/link.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "mac-build/artifact/link.receipt.json": {
+      "sha256": "e100787575ca5b92a1f42d8e24f74369fbcf6608ec9e7d710fa0451b3a75ac6e",
+      "bytes": 500
+    },
+    "mac-build/claim.json": {
+      "sha256": "2365af85e512a3fa439ecc725647be3ed10de61abdd730eebd6eb401c0d67642",
+      "bytes": 1217
+    },
+    "mac-build/process_group.json": {
+      "sha256": "d0c20957b069339b934c607b98c9b8a9af3ba9cfadadfed7304376cb35097f21",
+      "bytes": 55
+    },
+    "mac-build/seal.json": {
+      "sha256": "a284cb93bdebe36f43f4579d0078372e027c044aa53f1136df8e00e57cbcf71e",
+      "bytes": 92
+    },
+    "mac-build/supervisor.json": {
+      "sha256": "f050ca57ad7f00a345e2c02784935bea2f85fb5fa168a12781185b4f7a804ac0",
+      "bytes": 106
+    },
+    "mac-build/supervisor.jsonl": {
+      "sha256": "99a2192161af7ceb2cbdc5f07b13bbb3e53034a7d88d626b35c5f911390ea9fc",
+      "bytes": 74778
+    },
+    "mac-build/worker.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "numerical-ledger.json": {
+      "sha256": "ee832df441343b88317ee3303e6e0c5f949cea102782a272cdc7f431d6072903",
+      "bytes": 683
+    },
+    "parity-1/claim.json": {
+      "sha256": "2bc52b0104eb4b19c23561c1d20f62dc571b7d2665a303966a05219fecccf82a",
+      "bytes": 1193
+    },
+    "parity-1/parity.json": {
+      "sha256": "f571b2678d6888b071c9e3894b0faa3478e426b02c64275f0b6479d1373dac5b",
+      "bytes": 2642813
+    },
+    "parity-1/process_group.json": {
+      "sha256": "d13398ad4d90690b332539efc8074afca0224420d1e8f3ac3431459689bbf0c7",
+      "bytes": 55
+    },
+    "parity-1/result.json": {
+      "sha256": "a839af90e5deb9bdeb9f820d254aa96d26e5da41e841b538808080cedc817049",
+      "bytes": 594
+    },
+    "parity-1/supervisor.json": {
+      "sha256": "a13ff2f5134f8e6b6266dcc14487834d0c4f64206375e7d0eebfeb1c7638d1e3",
+      "bytes": 106
+    },
+    "parity-1/supervisor.jsonl": {
+      "sha256": "d233a0be9747146a10b291c5e43a7cc3303a3abf37c1481942ce09702b6d88f6",
+      "bytes": 737
+    },
+    "parity-1/worker.log": {
+      "sha256": "d9f307a313f069b5f631be45085f19c68a1db11f2a11704e34207adf63959ad8",
+      "bytes": 842
+    },
+    "parity-2/claim.json": {
+      "sha256": "3fd2cb556aca333bdf7da891df53d522f4811d0c7afffac8ef6254447484e216",
+      "bytes": 1192
+    },
+    "parity-2/parity.json": {
+      "sha256": "bd4b1fff28c0281d793c90f2d3da6af12f002f06d4037fb262b2f64b4bd96fef",
+      "bytes": 1054313
+    },
+    "parity-2/process_group.json": {
+      "sha256": "ef70b8cf5fb0a209fe5fa94659c6962acaa8c693894750a87b1208edeb397293",
+      "bytes": 55
+    },
+    "parity-2/result.json": {
+      "sha256": "816117fcd3c45676f057d042cc9df019518ab5bcf0605c517a2fa7681220c83b",
+      "bytes": 363
+    },
+    "parity-2/supervisor.json": {
+      "sha256": "029bf700e69b8b91b70febb9676bbd8fb150e51dbee5e5e114cc817587ae7d4a",
+      "bytes": 105
+    },
+    "parity-2/supervisor.jsonl": {
+      "sha256": "1279b0f6fa212ae3db07d67621c6a1299cb32cf4d609d5197f9a088d1f761406",
+      "bytes": 492
+    },
+    "parity-2/worker.log": {
+      "sha256": "d9f307a313f069b5f631be45085f19c68a1db11f2a11704e34207adf63959ad8",
+      "bytes": 842
+    },
+    "readback/RESULTS.json": {
+      "sha256": "247b15e801b2f6b146f641e9adb9df2c414ad8ca6000c580a9213043ccc00830",
+      "bytes": 21271
+    },
+    "readback/exclusion-verify.log": {
+      "sha256": "46cc7c495da0eb45ed9fe298a73b5458fdbb33598445ca733ca62644b2c35602",
+      "bytes": 127
+    },
+    "readback/fixture-check.log": {
+      "sha256": "50b41b7417cabb1ace232f1e7bb85ed0e2d1e9edaf4c2fbf12f08b21b0436c6b",
+      "bytes": 29
+    },
+    "readback/readback.log": {
+      "sha256": "e106e3085bd3e46125c8bf826dcd4e4a9535033e8a88e7eeec24a27b9b614933",
+      "bytes": 246
+    },
+    "readback/readback.py": {
+      "sha256": "01b4e200c5bc5506bc633be05d813478ae81f3d69f3c9359915ec7f121d33e60",
+      "bytes": 9842
+    },
+    "readback/software-verify.log": {
+      "sha256": "c7675bacd1277713bfd975dfd0426525afdfdf62adebabaa72af83f8a75a9397",
+      "bytes": 131
+    },
+    "readback/software-work.log": {
+      "sha256": "b9c577a0f9aa39fc19e89b8acea655b1b34e9b4cd6cf35189a3e435f9c538fd2",
+      "bytes": 127
+    }
+  },
+  "archive": {
+    "name": "assignment1-retained-evidence.tar.gz",
+    "sha256": "8af86adcf94cf5b9ca6f4eedfdd0657a6a1bad900d6276cfbe9a21edf3f66890",
+    "bytes": 10212010
+  },
+  "resource_accounting": {
+    "separate_build_only_s": 1286.656126875081,
+    "historical_numerical_s": 1879.4350576249929,
+    "additional_worker_s": 112.00853583298158,
+    "check_readback_packaging_allowance_conservatively_charged_s": 60,
+    "additional_total_charged_s": 172.00853583298158,
+    "cumulative_numerical_and_verification_s": 2051.443593457974
+  }
+}

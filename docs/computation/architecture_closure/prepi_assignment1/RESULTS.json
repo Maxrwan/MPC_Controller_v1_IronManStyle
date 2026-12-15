@@ -1,0 +1,701 @@
+{
+  "native_build": {
+    "seal": "2e3db3d86b18259e65da8b45ef5e1b6bf7374c4ad637c1c2da27cc58944c72a6",
+    "source_revision": "3dff4e331324de4f7db80d8ceab7a4bbfa1afe82",
+    "graph_sha256": "e6278b223f06fed6f722e5ff8b58f90239e52847e7276f683de93262ad791c70",
+    "generated_c": {
+      "path": "apex_closureQbRkWZ.c",
+      "sha256": "71e2ef5a93ee9844e5a116c78c7792a58d2825b7208c7f92a6d59a59f7c820c0"
+    },
+    "payloads": {
+      "tmp_casadi_compiler_shellGd9tsw.dylib": {
+        "sha256": "fd30555b7a40e6cb04ca05f534b0b2f41d5f0cc4be30d7c9d236d4023684fd42",
+        "bytes": 3561176
+      },
+      "apex_closureQbRkWZ.c": {
+        "sha256": "999e7fe68744e1675287602ebe05060bf94d0d1afe1b71451639d3b738f02baf",
+        "bytes": 12893245
+      },
+      "ipopt.casadi": {
+        "sha256": "a9b54ae326b1b5517fa45d8bd8ec2c3f4a8b591111beb592a50c1650b2d56815",
+        "bytes": 33666788
+      }
+    },
+    "abi": {
+      "platform": "Darwin",
+      "machine": "arm64",
+      "release": "25.5.0",
+      "mac_version": "26.5.1",
+      "libc": [
+        "",
+        ""
+      ],
+      "python": "3.12.14",
+      "pointer_bits": 64,
+      "byteorder": "little"
+    },
+    "packages": {
+      "casadi": "3.8.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "toolchain": {
+      "compiler": "/usr/bin/cc",
+      "flags": [
+        "-O1",
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ],
+      "compiler_receipts": [
+        {
+          "stage": "compile",
+          "command": [
+            "/usr/bin/cc",
+            "-O1",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fPIC",
+            "-c",
+            "apex_closureQbRkWZ.c",
+            "-o",
+            "/Users/marwansaber/.codex/worktrees/asap-root-cause-recovery/MPC_Controller_v1_IronManStyle/results/prepi_assignment1/mac-build/artifact/./tmp_casadi_compiler_shellGd9tsw.o"
+          ],
+          "wall_s": 1274.7026317919372,
+          "returncode": 0
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/usr/bin/cc",
+            "/Users/marwansaber/.codex/worktrees/asap-root-cause-recovery/MPC_Controller_v1_IronManStyle/results/prepi_assignment1/mac-build/artifact/./tmp_casadi_compiler_shellGd9tsw.o",
+            "-o",
+            "/Users/marwansaber/.codex/worktrees/asap-root-cause-recovery/MPC_Controller_v1_IronManStyle/results/prepi_assignment1/mac-build/artifact/./tmp_casadi_compiler_shellGd9tsw.dylib",
+            "-shared"
+          ],
+          "wall_s": 0.3349553339648992,
+          "returncode": 0
+        }
+      ],
+      "compiler_version": "Apple clang version 17.0.0 (clang-1700.6.4.2)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+    },
+    "ipopt_initialization_s": 1276.7993860419374,
+    "backend_serialization_s": 0.2832936670165509,
+    "max_process_tree_rss_bytes": 1026113536,
+    "min_available_memory_bytes": 1489829888,
+    "min_free_disk_bytes": 28588187648,
+    "samples": 253
+  },
+  "parity": [
+    {
+      "stage": "parity-1",
+      "passed": true,
+      "seal": "2e3db3d86b18259e65da8b45ef5e1b6bf7374c4ad637c1c2da27cc58944c72a6",
+      "cold_load_s": 0.21446812490466982,
+      "first_invocation_s": 0.05616345803719014,
+      "recurring_prepare_s": [
+        0.06492433312814683,
+        0.06388795899692923,
+        0.06660479202400893,
+        0.05624108307529241
+      ],
+      "recurring_optimizer_s": [
+        0.03896758297923952,
+        0.03864216699730605,
+        0.03949254204053432,
+        0.03078733303118497
+      ],
+      "fixtures": [
+        "startup",
+        "ordinary_fraction",
+        "ordinary_exact_node",
+        "first_failure_fraction",
+        "second_failure_fraction"
+      ],
+      "cases": [
+        {
+          "fixture": "startup",
+          "first_bound_rad": 0.09000000000000001,
+          "iterations_symbolic_native": [
+            22,
+            22
+          ],
+          "objective_abs_difference": 1.0658141036401503e-14,
+          "packet_maximum_absolute_differences": {
+            "states": 1.7763568394002505e-15,
+            "controls": 1.6375789613221059e-15,
+            "gains": 1.4432899320127035e-14
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 3.552713678800501e-15,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 3.552713678800501e-15,
+            "nlp_jac_g": 3.552713678800501e-15,
+            "nlp_hess_l": 1.0842021724855044e-19
+          }
+        },
+        {
+          "fixture": "ordinary_fraction",
+          "first_bound_rad": 0.05489999999999975,
+          "iterations_symbolic_native": [
+            19,
+            19
+          ],
+          "objective_abs_difference": 0.0,
+          "packet_maximum_absolute_differences": {
+            "states": 2.0816681711721685e-17,
+            "controls": 2.7755575615628914e-17,
+            "gains": 2.6645352591003757e-15
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 0.0,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 8.881784197001252e-16,
+            "nlp_jac_g": 0.0,
+            "nlp_hess_l": 0.0
+          }
+        },
+        {
+          "fixture": "ordinary_exact_node",
+          "first_bound_rad": 0.09000000000000008,
+          "iterations_symbolic_native": [
+            18,
+            18
+          ],
+          "objective_abs_difference": 0.0,
+          "packet_maximum_absolute_differences": {
+            "states": 2.7755575615628914e-17,
+            "controls": 1.1102230246251565e-16,
+            "gains": 3.3306690738754696e-14
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 0.0,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 8.881784197001252e-16,
+            "nlp_jac_g": 4.440892098500626e-16,
+            "nlp_hess_l": 0.0
+          }
+        },
+        {
+          "fixture": "first_failure_fraction",
+          "first_bound_rad": 0.041400000000000235,
+          "iterations_symbolic_native": [
+            19,
+            19
+          ],
+          "objective_abs_difference": 2.6645352591003757e-15,
+          "packet_maximum_absolute_differences": {
+            "states": 3.552713678800501e-15,
+            "controls": 6.973588373426765e-16,
+            "gains": 2.7533531010703882e-14
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 0.0,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 3.552713678800501e-15,
+            "nlp_jac_g": 1.1368683772161603e-13,
+            "nlp_hess_l": 0.0
+          }
+        },
+        {
+          "fixture": "second_failure_fraction",
+          "first_bound_rad": 0.033299999999999934,
+          "iterations_symbolic_native": [
+            14,
+            14
+          ],
+          "objective_abs_difference": 3.552713678800501e-15,
+          "packet_maximum_absolute_differences": {
+            "states": 4.440892098500626e-16,
+            "controls": 1.1102230246251565e-16,
+            "gains": 1.3322676295501878e-15
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 0.0,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 4.440892098500626e-16,
+            "nlp_jac_g": 0.0,
+            "nlp_hess_l": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "parity-2",
+      "passed": true,
+      "seal": "2e3db3d86b18259e65da8b45ef5e1b6bf7374c4ad637c1c2da27cc58944c72a6",
+      "cold_load_s": 0.21788554196245968,
+      "first_invocation_s": 0.058913583983667195,
+      "recurring_prepare_s": [
+        0.05860120907891542
+      ],
+      "recurring_optimizer_s": [
+        0.03264358302112669
+      ],
+      "fixtures": [
+        "startup",
+        "second_failure_fraction"
+      ],
+      "cases": [
+        {
+          "fixture": "startup",
+          "first_bound_rad": 0.09000000000000001,
+          "iterations_symbolic_native": [
+            22,
+            22
+          ],
+          "objective_abs_difference": 1.0658141036401503e-14,
+          "packet_maximum_absolute_differences": {
+            "states": 1.7763568394002505e-15,
+            "controls": 1.6375789613221059e-15,
+            "gains": 1.4432899320127035e-14
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 3.552713678800501e-15,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 3.552713678800501e-15,
+            "nlp_jac_g": 3.552713678800501e-15,
+            "nlp_hess_l": 1.0842021724855044e-19
+          }
+        },
+        {
+          "fixture": "second_failure_fraction",
+          "first_bound_rad": 0.033299999999999934,
+          "iterations_symbolic_native": [
+            14,
+            14
+          ],
+          "objective_abs_difference": 3.552713678800501e-15,
+          "packet_maximum_absolute_differences": {
+            "states": 4.440892098500626e-16,
+            "controls": 1.1102230246251565e-16,
+            "gains": 1.3322676295501878e-15
+          },
+          "oracle_maximum_absolute_difference": {
+            "nlp_f": 0.0,
+            "nlp_g": 0.0,
+            "nlp_grad_f": 4.440892098500626e-16,
+            "nlp_jac_g": 0.0,
+            "nlp_hess_l": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "disturbance": {
+    "result": {
+      "passed": true,
+      "completed_disturbed_lap": true,
+      "lap_times_s": [
+        31.09122641714636
+      ],
+      "outcome": "target_laps",
+      "failure": null,
+      "recovery_status": "recovered",
+      "timing_verification": {
+        "verified_backend_requests": 208,
+        "admitted_first_steps_checked": 207,
+        "maximum_increment_minus_bound_rad": -2.2429567064774503e-08
+      }
+    },
+    "journal_reconciliation": {
+      "passed": true,
+      "mismatches": [],
+      "counts": {
+        "states": 6548,
+        "controls": 3109,
+        "plans": 207,
+        "handoffs": 205
+      }
+    },
+    "scientific_gates_readback": {
+      "max_actual_minus_anchor_at_stitch": 0.0,
+      "first_steering_row": [
+        58
+      ],
+      "first_bounds_range_rad": [
+        0.02295000000000007,
+        0.081
+      ],
+      "release_interval_range_s": [
+        0.13599999999999923,
+        0.1670000000000016
+      ],
+      "max_abs_yaw_rate_at_handoffs_rad_s": 0.8137607091837789,
+      "recovery_dwell_start_end_duration_s": [
+        1.205,
+        1.5049999999999857,
+        0.2999999999999856
+      ],
+      "max_requested_to_applied_steering_difference_in_window_rad": 8.18789480661053e-15
+    },
+    "full_lap_metrics": {
+      "status": {},
+      "raw_torn": false,
+      "diagnostics": [],
+      "solve_attempts": 208,
+      "optimizer_outcomes": {
+        "Solve_Succeeded": 208
+      },
+      "admitted": 208,
+      "maximum_slack": 9.091536240331779e-11,
+      "mean_iterations": 16.216346153846153,
+      "backend": {
+        "count": 208,
+        "mean_s": 0.037053069737269725,
+        "median_s": 0.03596789593575522,
+        "p95_s": 0.048623379052150986,
+        "p99_s": 0.05841844949987717,
+        "maximum_s": 0.08723329100757837,
+        "period_s": null,
+        "exceeding_period_count": null,
+        "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+      },
+      "lap_times_s": [
+        31.09122641714636
+      ],
+      "duration_s": 31.09122641714636,
+      "last_progress_m": 154.75771830882772,
+      "terminal_state": {
+        "state": [
+          4.7211271307736125,
+          -0.4356920704573284,
+          1.0037435009357332,
+          0.021535837965905635,
+          154.78110602197017,
+          -0.1081932840700857
+        ],
+        "time": 31.094999999999978
+      },
+      "stop_reason": "target_laps",
+      "mean_speed_mps": 4.950240633418482,
+      "max_speed_mps": 5.9661896211880485,
+      "planning_tracking": {
+        "rms": [
+          0.3470270206011909,
+          0.31216436970778544,
+          0.19149061816629218,
+          0.06000147098690229,
+          0.0,
+          0.029207882959085826
+        ],
+        "maximum_absolute": [
+          0.8990645731445168,
+          0.7116855430044848,
+          1.2864179107882412,
+          0.1618948459190448,
+          0.0,
+          0.10037987947034367
+        ]
+      },
+      "active_tracking": {
+        "rms": [
+          0.014494759582260078,
+          0.01641132061180795,
+          0.123657996048755,
+          0.013144516664660877,
+          0.1983959636730275,
+          0.008636425634217683
+        ],
+        "maximum_absolute": [
+          0.09173736201894966,
+          0.12423426530903806,
+          0.8932562338238146,
+          0.11280372454583443,
+          0.22740833164988317,
+          0.05712202966713752
+        ]
+      },
+      "feedback": {
+        "rms": [
+          0.028897946477086853,
+          0.014494759582260078
+        ],
+        "maximum_absolute": [
+          0.19895240711882256,
+          0.09173736201894966
+        ]
+      },
+      "command_min": [
+        -0.3757752888472481,
+        -2.2452656614103863
+      ],
+      "command_max": [
+        0.2931329917665675,
+        1.5578752002023608
+      ],
+      "command_variation_sum": [
+        7.695771891525939,
+        44.296271532653364
+      ],
+      "saturation_count": [
+        15,
+        0
+      ],
+      "tracker_rate_clamp_count": 405,
+      "apply_rate_clamp_count": 0,
+      "max_actual_axle_utilization": [
+        0.8663612206279291,
+        0.8593711902829293
+      ],
+      "max_nominal_axle_utilization": [
+        0.7999998139352427,
+        0.7999999232855456
+      ],
+      "nominal_reserve_utilization_violation": false,
+      "authority": {
+        "accepted": 205,
+        "rejected": 0,
+        "missed": 0,
+        "missed_tracker": 0,
+        "fallback": 0,
+        "pending_at_end": true,
+        "stop_evidence": null,
+        "optimization_hz": 6.69025410099711,
+        "release_hz": 6.658089417819239,
+        "activation_hz": 6.593760051463498,
+        "reserved_min_s": 0.6200000000000001
+      },
+      "handoffs": {
+        "state_jump": {
+          "rms": [
+            4.558481180625237e-16,
+            2.471934263007168e-16,
+            8.179257509628338e-16,
+            1.698845632338588e-16,
+            5.645009518942567e-15,
+            2.780035357102084e-16
+          ],
+          "maximum_absolute": [
+            6.217248937900877e-15,
+            3.497202527569243e-15,
+            8.881784197001252e-15,
+            2.220446049250313e-15,
+            5.684341886080802e-14,
+            3.858025010572419e-15
+          ]
+        },
+        "nominal_input_jump": {
+          "rms": [
+            0.012782603558381829,
+            0.15769466593568604
+          ],
+          "maximum_absolute": [
+            0.08099975090581438,
+            0.8136045941232188
+          ]
+        },
+        "desired_command_jump": {
+          "rms": [
+            0.0124778614702005,
+            0.1576946659356861
+          ],
+          "maximum_absolute": [
+            0.08100338058842153,
+            0.8136045941232188
+          ]
+        },
+        "gain_jump": {
+          "rms": [
+            0.02318159237300042,
+            0.02121101411941512,
+            0.00737780001087215,
+            0.0011905854066944228
+          ],
+          "maximum_absolute": [
+            0.16136123162916083,
+            0.10951741938175541,
+            0.03198393565967514,
+            0.005232450579854969
+          ]
+        }
+      },
+      "applied_handoff_jumps": {
+        "rms": [
+          0.006293623881321492,
+          0.15828151461844314
+        ],
+        "maximum_absolute": [
+          0.010000000000000009,
+          0.8133351535200615
+        ]
+      },
+      "clocks": {
+        "solution_ready_wall_s": {
+          "count": 206,
+          "mean_s": 0.06521246055857667,
+          "median_s": 0.0636129155755043,
+          "p95_s": 0.07680378208169714,
+          "p99_s": 0.08724703853949901,
+          "maximum_s": 0.11528045905288309,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "prediction_time": {
+          "count": 206,
+          "mean_s": 0.00018393468661052944,
+          "median_s": 0.00018727098358795047,
+          "p95_s": 0.00023288570810109377,
+          "p99_s": 0.0002452124492265284,
+          "maximum_s": 0.0002603749744594097,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "gain_time": {
+          "count": 206,
+          "mean_s": 0.014554126597873107,
+          "median_s": 0.014526271028444171,
+          "p95_s": 0.015824875241378322,
+          "p99_s": 0.016531210351968185,
+          "maximum_s": 0.016930290963500738,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        },
+        "stitch_wall_s": {
+          "count": 206,
+          "mean_s": 1.7379032497664967e-05,
+          "median_s": 1.683307345956564e-05,
+          "p95_s": 2.1396466763690114e-05,
+          "p99_s": 2.7034024242311706e-05,
+          "maximum_s": 3.558292519301176e-05,
+          "period_s": null,
+          "exceeding_period_count": null,
+          "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+        }
+      },
+      "tracker": {
+        "count": 3109,
+        "mean_s": 0.001990240742444954,
+        "median_s": 0.001940875081345439,
+        "p95_s": 0.0026943913893774153,
+        "p99_s": 0.0030719069950282574,
+        "maximum_s": 0.014362749992869794,
+        "period_s": null,
+        "exceeding_period_count": null,
+        "quantile_rule": "linear empirical; p95 requires20, p99 requires100; descriptive, not WCET"
+      },
+      "max_application_delay_error_s": 9.948639134726989e-16,
+      "reference_coverage": {
+        "s_min": 0.0,
+        "s_max": 154.75771830882772,
+        "state_observations": 6548
+      }
+    },
+    "equal_progress_recovery": {
+      "status": "recovered",
+      "injection": {
+        "time": 4.555,
+        "kind": "approved_state_perturbation",
+        "before": [
+          2.495631190231866,
+          0.028788355101261823,
+          -0.6447470641861512,
+          -0.0027648635427759416,
+          23.11372653317275,
+          -0.1481887627189711
+        ],
+        "after": [
+          2.495631190231866,
+          0.028788355101261823,
+          -0.6447470641861512,
+          -0.0027648635427759416,
+          23.11372653317275,
+          -0.12318876271897111
+        ],
+        "delta_ey": 0.025,
+        "delta_heading": 0.0
+      },
+      "recorded_window_s": 2.0,
+      "recovery_s": 1.205,
+      "excess": {
+        "rms": [
+          0.01065505402670142,
+          0.010744026946185186,
+          0.16395459552916009,
+          0.016250802984715013,
+          0.0,
+          0.01850406357924127
+        ],
+        "maximum_absolute": [
+          0.0153765307641196,
+          0.037107453830968355,
+          0.6777704176244402,
+          0.0431508649447796,
+          0.0,
+          0.03408982000819044
+        ]
+      },
+      "lateral_integral_m_s": 0.029913104278645304,
+      "feedback": {
+        "rms": [
+          0.07590157414104798,
+          0.035490887008615545
+        ],
+        "maximum_absolute": [
+          0.19895240711882256,
+          0.07765967703753862
+        ]
+      },
+      "peak_actual_axle_utilization": [
+        0.7389061339332188,
+        0.6681747654794691
+      ],
+      "accepted_handoffs_in_window": 14
+    },
+    "retained_A_JIT_comparison": {
+      "lap_s": 31.122880728812124,
+      "recovery_s": 1.3799999999999706,
+      "maximum_absolute_excess": [
+        0.012661970426659064,
+        0.05418396106838147,
+        0.38215971832558365,
+        0.03280383069395487,
+        0.0,
+        0.024999999999999994
+      ],
+      "injection_progress_m": 23.11831392783208,
+      "handoffs": {
+        "accepted": 154,
+        "rejected": 0,
+        "missed": 4,
+        "missed_tracker": 0,
+        "fallback": 0,
+        "pending_at_end": true,
+        "stop_evidence": null,
+        "optimization_hz": 5.012853470437503,
+        "release_hz": 4.980719794344955,
+        "activation_hz": 4.948586118252407,
+        "reserved_min_s": 0.46
+      },
+      "tracker_rate_clamp_count": 561,
+      "tracker_samples": 3112,
+      "nominal_axle_peaks": [
+        0.8276631237681108,
+        0.8674789737975551
+      ],
+      "actual_axle_peaks": [
+        0.8598153005588645,
+        0.867163400419942
+      ],
+      "retained_analysis_sha256": "cbfe501c89a66e5e89dd2b6e24a39dbb2426fd24ae916f370bd9d81843c63187"
+    }
+  },
+  "target_traces": {
+    "A-JIT": {
+      "sha256": "7f4169b386f0297131ccc1af026f750b8f5dda3e5cb1c1015a61e9938f982de6",
+      "observations": 1200,
+      "end_progress_m": 57.84591349370217,
+      "source_revision": "3679d48c5d72b699e9182c62cd8a960ea74adf15"
+    },
+    "ASAP-R-JIT": {
+      "sha256": "f8f1d9c4179313785a16c0d168002acf3926a17501abfffcad2e3e9facb9e67b",
+      "observations": 1200,
+      "end_progress_m": 58.07867693583257,
+      "source_revision": "0aba1d637484ab7c46f4316aa05a513bec7c35d2"
+    }
+  }
+}

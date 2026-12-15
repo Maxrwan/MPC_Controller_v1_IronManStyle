@@ -21,6 +21,21 @@ and plan digest, one-use campaign identity, installation mode, permitted
 optional previous campaign, and named departmental workload processes with
 exact command tokens. The operator does not author the file.
 
+The Pi preparation environment needs 64-bit Raspberry Pi OS, Python
+3.12.14 and the hashes in [requirements.lock](../../a1_pi/requirements.lock).
+Under the later approved package setup, platform wheels can be installed
+into the prepared environment with
+
+```sh
+python3.12 -m pip install --only-binary=:all: --require-hashes -r docs/computation/a1_pi/requirements.lock
+```
+
+The target needs an ARM64 C compiler and linker available as `cc`, and
+read access to `vcgencmd` and the standard system telemetry paths. The
+launcher handles strict flags and backend installation. Temporary mode
+is the default proposed grant. An optional persistent grant must identify
+the desired mode and any previous installation explicitly.
+
 The launcher verifies the inactive/final plan state, git source, 467
 bindings, hardware identity, pinned packages, retained fixtures, available
 resources and workload inventory. It installs once per distinct graph,
@@ -28,7 +43,11 @@ loads and checks each in two fresh processes, then runs the idle windows.
 The operator starts the independently approved departmental workload and
 confirms once. The runner resolves the recorded workload signatures to
 actual live PIDs. It retains separate idle and departmental results and
-returns one machine-readable archive. A failed reserve build, artifact
+returns a CAMPAIGN-results.tar.gz archive and its SHA-256 receipt. Send
+that archive and the companion archived.json receipt to Primary. The
+archive contains the per-architecture and phase outcomes, environment
+and workload observations, build and parity receipts, replay records,
+and the per-file hashes. A failed reserve build, artifact
 check or replay records its own outcome. A-JIT uses the separately admitted
 shared graph and its existing scheduling and preparation.
 

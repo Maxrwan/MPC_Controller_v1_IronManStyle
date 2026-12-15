@@ -1,3 +1,19 @@
+# Final pre-Pi technical preparation
+
+**VERIFIED_AWAITING_ACCEPTANCE.** One monitored strict O1 reserve build,
+two fresh-process native parity checks, and one equivalent synthetic
+disturbance case passed. The native reserve lap finished in 31.091 s
+and entered the qualifying recovery dwell 1.205 s after injection.
+Both architectures are locally eligible for the prepared target comparison.
+Assignment 2 requires Primary acceptance, the final distribution and exact
+target authorization. Present evidence covers the MacBook and simulation.
+
+Scientific executable `0aba1d637484ab7c46f4316aa05a513bec7c35d2`.
+Reviewed comparative runner `afff001ec8f935ba7e54589165dde70ea63f4480`.
+[Report](computation/architecture_closure/prepi_assignment1/REPORT.md) ·
+[Retained evidence](computation/architecture_closure/prepi_assignment1/EVIDENCE.json) ·
+[Target readiness](computation/architecture_closure/prepi_assignment1/TARGET_READINESS.md)
+
 # Continuous ASAP-R time-aware steering research
 
 **VERIFIED_AWAITING_ACCEPTANCE.** The time-aware variant passed its eight-second

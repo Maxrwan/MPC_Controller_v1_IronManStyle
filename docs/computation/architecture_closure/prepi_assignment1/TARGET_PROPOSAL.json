@@ -14,7 +14,8 @@
   },
   "parity_sha256": "704fea2d42955356a23fe7d7ac455a3b64ad48f526abfb099ad5d3fcd3d6c96e",
   "locally_eligible": [
-    "A-JIT"
+    "A-JIT",
+    "ASAP-R-JIT"
   ],
   "install_modes": [
     "temporary",
@@ -26,5 +27,7 @@
     "departmental"
   ],
   "preserve_existing_a_jit_campaign": true,
-  "scientific_executable": "0aba1d637484ab7c46f4316aa05a513bec7c35d2"
+  "scientific_executable": "0aba1d637484ab7c46f4316aa05a513bec7c35d2",
+  "local_build_seal_sha256": "2e3db3d86b18259e65da8b45ef5e1b6bf7374c4ad637c1c2da27cc58944c72a6",
+  "reviewed_runner_revision": "afff001ec8f935ba7e54589165dde70ea63f4480"
 }
