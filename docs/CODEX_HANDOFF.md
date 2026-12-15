@@ -1,3 +1,16 @@
+# Comparative Pi qualification package
+
+**VERIFIED_AWAITING_ACCEPTANCE.** Assignment 2 delivers a checksummed offline
+Pi 5 package for both locally eligible architectures. A clean extraction passed
+599 checksums, 467 scientific bindings, and 13 focused optimizer-free tests.
+The temporary-only campaign is pinned to
+`7a42a93b77c607cc3c2d0c38bfd6c677e313d3d8`. Primary's execution grant and
+verified current departmental workload signatures are pending.
+
+[Report](computation/architecture_closure/prepi_assignment2/REPORT.md) ·
+[Final plan](computation/architecture_closure/prepi_assignment2/TARGET_PLAN.json) ·
+[Authorization request](computation/architecture_closure/prepi_assignment2/AUTHORIZATION_REQUEST.json)
+
 # Final pre-Pi technical preparation
 
 **VERIFIED_AWAITING_ACCEPTANCE.** One monitored strict O1 reserve build,
