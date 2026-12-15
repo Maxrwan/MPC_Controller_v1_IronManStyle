@@ -21,6 +21,10 @@ from .recovery import block_toolchain
 BASE = "6f37159da30f5c0d184738bc471213805110e23c"
 OLD_RACE = "3679d48c5d72b699e9182c62cd8a960ea74adf15"
 OUT = ROOT / "results/asap_followup"
+TIMED_OUT = ROOT / "results/asap_steering_time"
+TIMED_START = "7090107a2c35753c19a5b57d83e167b8584d7a2b"
+TIMED_WALL = {"short": 85, "lap": 210}
+TIMED_PROGRESS = 25.0904794678376
 BRANCH = "codex/asap-root-cause-recovery"
 DOC = ROOT / "docs/computation/architecture_closure/asap_followup"
 WALL = {"fixtures": 100, "short": 160, "lap": 550, "disturbance": 480}
@@ -41,6 +45,8 @@ def pinned_source():
     allowed = (
         "experiments/a1_closure/followup.py",
         "experiments/a1_closure/followup_diagnose.py",
+        "experiments/a1_closure/steering_time.py",
+        "tests/unit/test_a1_closure_steering_time.py",
         "docs/computation/architecture_closure/asap_followup/",
         "docs/CODEX_HANDOFF.md",
     )
@@ -74,19 +80,24 @@ def verify_retained(retained):
             require(digest(retained / path) == manifest[path]["sha256"], f"changed evidence {path}")
 
 
-def dispatch(stage, retained):
+def dispatch(stage, retained, *, timed=False):
     import psutil
 
     identity = pinned_source()
+    if timed:
+        git("merge-base", "--is-ancestor", TIMED_START, "HEAD")
+        require(stage in TIMED_WALL, "timed steering authorizes only short and conditional lap")
     verify_retained(retained)
     pre = preflight(ROOT, aggregate_limit=3 * 2**30)
     require(shutil.disk_usage(ROOT).free >= LIMITS["initial_free_bytes"], "4 GiB reservation")
     require(psutil.virtual_memory().available >= 2**30, "1 GiB available memory floor")
-    authority = read(DOC / "AUTHORITY.json")
-    ledger_path = OUT / "ledger.json"
-    folder = OUT / stage
-    OUT.mkdir(parents=True, exist_ok=True)
-    guard = OUT / "MEASURED_ACTIVE"
+    authority_path = DOC / ("steering_time/PROTOCOL.json" if timed else "AUTHORITY.json")
+    authority = read(authority_path)
+    output = TIMED_OUT if timed else OUT
+    ledger_path = output / "ledger.json"
+    folder = output / stage
+    output.mkdir(parents=True, exist_ok=True)
+    guard = output / "MEASURED_ACTIVE"
     with guard.open("x") as lock:
         json.dump({"owner": os.getpid(), "stage": stage}, lock)
     try:
@@ -101,19 +112,33 @@ def dispatch(stage, retained):
         )
         attempts = ledger["attempts"]
         require(stage not in attempts and not folder.exists(), f"one-use stage {stage} consumed")
-        index = STEPS.index(stage)
+        sequence = ("short", "lap") if timed else STEPS
+        index = sequence.index(stage)
         if index:
-            predecessor = STEPS[index - 1]
+            predecessor = sequence[index - 1]
             require(
                 attempts.get(predecessor, {}).get("passed") is True,
                 f"{stage} blocked by {predecessor}",
             )
         charged = sum(r["wall_s"] for r in attempts.values())
         prior = ledger["accepted_prior_s"] + ledger["analysis_before_dispatch_s"]
-        remaining = LIMITS["aggregate_s"] - prior - charged - 90
-        wall = min(WALL[stage], remaining)
+        if timed:
+            remaining = (
+                min(
+                    authority["additional_ceiling_s"] - ledger["analysis_before_dispatch_s"],
+                    LIMITS["aggregate_s"] - prior,
+                )
+                - charged
+                - authority["postprocess_reservation_s"]
+            )
+            wall = min(TIMED_WALL[stage], remaining)
+        else:
+            remaining = LIMITS["aggregate_s"] - prior - charged - 90
+            wall = min(WALL[stage], remaining)
         require(wall >= 30, f"insufficient total wall budget for {stage}")
         old_bytes = sum(p.stat().st_size for p in retained.rglob("*") if p.is_file())
+        if timed:
+            old_bytes += sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
         require(old_bytes < LIMITS["output_bytes"], "inherited output cap already exhausted")
         folder.mkdir()
         claim = dict(
@@ -122,7 +147,8 @@ def dispatch(stage, retained):
             retained=str(retained),
             preflight=pre,
             wall_s=wall,
-            authority_sha256=digest(DOC / "AUTHORITY.json"),
+            authority_sha256=digest(authority_path),
+            timed=timed,
         )
         write(folder / "claim.json", claim)
         attempts[stage] = {"status": "claimed"}
@@ -131,12 +157,13 @@ def dispatch(stage, retained):
         env.update(APEX_CLOSURE_NATIVE_PHASE="load-only", TMPDIR=str(folder))
         block_toolchain(env, folder)
         receipt = supervise(
-            [sys.executable, "-B", "-m", "experiments.a1_closure.followup", "worker", stage],
+            [sys.executable, "-B", "-m", "experiments.a1_closure.followup", "worker", stage]
+            + (["--timed"] if timed else []),
             folder=folder,
             timeout=wall,
             cwd=ROOT,
             env=env,
-            output_root=OUT,
+            output_root=output,
             aggregate_limit=LIMITS["output_bytes"] - old_bytes,
             minimum_free_bytes=LIMITS["minimum_free_bytes"],
         )
@@ -156,6 +183,10 @@ def dispatch(stage, retained):
         }
         attempts[stage] = entry
         ledger["cumulative_charged_s"] = prior + charged + receipt["wall_s"]
+        if timed:
+            ledger["additional_charged_s"] = (
+                ledger["cumulative_charged_s"] - ledger["accepted_prior_s"]
+            )
         write(ledger_path, ledger)
         print(json.dumps(entry))
         return 0 if qualified else 2
@@ -184,7 +215,7 @@ def corner(retained, as_dense):
     raise ValueError("incomplete retained corner-entry fixture")
 
 
-def run(stage, folder, retained, native):
+def run(stage, folder, retained, native, *, timed=False):
     import numpy as np
     import psutil
     from physics_refinement_v2.evidence import reconcile
@@ -218,7 +249,7 @@ def run(stage, folder, retained, native):
     planner = Planned(c, track, "A", authority, evidence, stage)
     tracker = TrajectoryTracker(c.parameters, lo, hi)
     plant = ObservedPlant(CheckedPlant(c, track, stage, authority, planner, evidence), authority)
-    duration = 6.0 if stage == "short" else 40.0
+    duration = (8.0 if timed else 6.0) if stage == "short" else 40.0
     continual.DURATION = duration
     disturbance = None
     if stage == "disturbance":
@@ -234,7 +265,16 @@ def run(stage, folder, retained, native):
         require(bool(candidates), "no retained admissible A1-CT injection location")
         chosen = min(candidates, key=lambda r: abs(r["s_abs"] - 23.117573633192276))
         disturbance = {"time_s": round(chosen["time"], 3), "nominal": chosen}
-    runner = continual.ContinualRunner(plant, planner, tracker, track, evidence, disturbance)
+    timing = {"preparation_s": continual.AVAILABILITY, "stitch_lead_s": continual.LEAD}
+    if timed:
+        from .steering_time import TimeAwareRunner, protocol
+
+        timing = protocol()
+        declared = read(DOC / "steering_time/PROTOCOL.json")
+        require(timing == declared["timing"], "executed timing deviates from prospective protocol")
+        runner = TimeAwareRunner(plant, planner, tracker, track, evidence)
+    else:
+        runner = continual.ContinualRunner(plant, planner, tracker, track, evidence, disturbance)
     write(
         folder / "configuration.json",
         {
@@ -248,8 +288,7 @@ def run(stage, folder, retained, native):
             "actual_control_upper": hi,
             "simulated_duration_s": duration,
             "disturbance": disturbance,
-            "preparation_s": continual.AVAILABILITY,
-            "stitch_lead_s": continual.LEAD,
+            **timing,
             "tracker_s": continual.TRACK,
             "application_s": continual.APPLICATION,
             "plant_max_s": continual.PLANT,
@@ -332,7 +371,14 @@ def run(stage, folder, retained, native):
                 and stage_util is not None
                 and np.max(stage_util) <= 0.8 + 1e-7
             )
-            reach = raw["terminal_state"]["state"][4] > FAILURE_PROGRESS
+            timing_check = None
+            if timed:
+                from .steering_time import verify_requests
+
+                timing_check = verify_requests(groups, runner)
+            reach = raw["terminal_state"]["state"][4] > (
+                TIMED_PROGRESS if timed else FAILURE_PROGRESS
+            )
             passed = healthy and (
                 raw["stop_reason"] == "duration" and raw["end_time"] >= duration - 1e-9 and reach
                 if stage == "short"
@@ -347,10 +393,15 @@ def run(stage, folder, retained, native):
                 stage_and_endpoint_tire_max=stage_util,
                 terminal=raw["terminal_state"],
                 lap_times=raw["lap_times"],
+                timing_verification=timing_check,
             )
             write(
                 folder / "summary.json",
-                {"outcome": "lap_completed" if passed else raw["stop_reason"]},
+                {
+                    "outcome": ("short_completed" if stage == "short" else "lap_completed")
+                    if passed
+                    else raw["stop_reason"]
+                },
             )
             parameters, _, _, reference, *_ = inputs("G2G10")
             metrics, traces = case_metrics(folder, reference, c.problem.model, parameters)
@@ -380,13 +431,21 @@ def main():
     parser.add_argument("mode", choices=("dispatch", "worker"))
     parser.add_argument("stage", choices=STEPS)
     parser.add_argument("--retained", type=Path)
+    parser.add_argument("--timed", action="store_true")
     args = parser.parse_args()
     if args.mode == "dispatch":
         require(args.retained is not None, "provide the historical evidence path")
-        return dispatch(args.stage, args.retained.resolve())
-    folder = OUT / args.stage
+        return dispatch(args.stage, args.retained.resolve(), timed=args.timed)
+    output = TIMED_OUT if args.timed else OUT
+    folder = output / args.stage
     claim = read(folder / "claim.json")
-    guard = read(OUT / "MEASURED_ACTIVE")
+    guard = read(output / "MEASURED_ACTIVE")
+    if args.timed:
+        require(args.stage in TIMED_WALL and claim["timed"], "wrong timed-stage claim")
+        require(
+            claim["authority_sha256"] == digest(DOC / "steering_time/PROTOCOL.json"),
+            "timed protocol changed after claim",
+        )
     require(guard == {"owner": os.getppid(), "stage": args.stage}, "not the authorized supervisor")
     require(claim["source"] == pinned_source(), "worker source changed")
     require(psutil.virtual_memory().available >= 2**30, "worker memory floor")
@@ -395,7 +454,7 @@ def main():
 
     native = configure_accelerate(1)
     with threadpool_limits(limits=1):
-        return run(args.stage, folder, Path(claim["retained"]), native)
+        return run(args.stage, folder, Path(claim["retained"]), native, timed=args.timed)
 
 
 if __name__ == "__main__":

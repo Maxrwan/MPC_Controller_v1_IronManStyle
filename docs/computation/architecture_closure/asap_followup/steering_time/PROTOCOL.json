@@ -1,0 +1,29 @@
+{
+  "schema": "apex.asap-reserve.time-aware-steering/1",
+  "starting_revision": "7090107a2c35753c19a5b57d83e167b8584d7a2b",
+  "accepted_prior_s": 1720.0965234170715,
+  "additional_ceiling_s": 300,
+  "postprocess_reservation_s": 30,
+  "analysis_before_dispatch_s": 2.07,
+  "short_duration_s": 8,
+  "conditional_lap_duration_s": 40,
+  "timing": {
+    "estimator": "median of up to five completed logical end-to-end preparations",
+    "initial_estimate_s": 0.15,
+    "window": 5,
+    "estimator_safety_cap_s": 0.3,
+    "timing_margin_s": 0.04,
+    "logical_duration_sequence_s": [
+      0.143,
+      0.164,
+      0.136,
+      0.167,
+      0.152,
+      0.146,
+      0.161,
+      0.138
+    ],
+    "logical_duration_sequence_repeats": true,
+    "startup": "gated prepositioning, original first bound, excluded from estimator"
+  }
+}
