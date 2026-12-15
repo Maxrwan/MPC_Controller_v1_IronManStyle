@@ -1,3 +1,20 @@
+# ASAP-S steering-aware asynchronous MPC
+
+**WORK_COMPLETE_PENDING_REVIEW.** Both steering-aware variants reached the
+same 4.575 s corner-exit stitch and failed the existing yaw-rate handoff gate
+at +1.489 rad/s for S1 and +1.428 rad/s for S2. The matched control stopped
+earlier on heading. The variants reduced the early steering gap but still
+exhibited the rate-limited yaw reversal. No lap or disturbance was dispatched.
+Keep A-JIT as primary and exclude ASAP-S from the next Pi campaign.
+
+All 95 optimizer requests used the same sealed A-JIT artifact on Darwin ARM64
+with 386 constraints and numerical steering bound changes. The source gate
+checked all 467 frozen bindings. The 69 focused WORK checks passed on
+`1f64a414ca91ebd1d6fe9168b52cd480d60930f8`. The 85.884 s worker charge includes
+two pre-solve loader stops. Independent Engineering Review and subsequent
+formal Verification are pending. [Report](computation/architecture_closure/asap_s/REPORT.md)
+· [Evidence](computation/architecture_closure/asap_s/EVIDENCE.json)
+
 # Comparative Pi qualification package
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Assignment 2 delivers a checksummed offline

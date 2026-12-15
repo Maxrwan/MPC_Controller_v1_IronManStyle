@@ -1,5 +1,16 @@
 # Architectural decisions
 
+## ASAP-S request-time steering bounds
+
+The experimental ASAP-S comparison applies steering increments as numerical
+bound overrides on the existing unrestricted graph for both IPOPT and
+independent admission. All overrides expire when preparation finishes.
+The causal scheduler and committed left-limit provenance are shared across
+the control and both variants. The matched screens stopped at the existing
+physical handoff limits. A-JIT remains the primary reference, and ASAP-S
+has no target campaign disposition pending Engineering Review.
+[ASAP-S WORK report](computation/architecture_closure/asap_s/REPORT.md)
+
 ## A1-JIT optional native benchmark
 
 The recovery uses the same IPOPT problem with CasADi JIT oracle evaluation.

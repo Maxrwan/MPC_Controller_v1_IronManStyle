@@ -1,0 +1,212 @@
+{
+  "matched_prospective_schedule_common_releases": 30,
+  "comparable_progress": {
+    "progress_window_m": [
+      19.52,
+      22.68701134354406
+    ],
+    "cases": {
+      "control": {
+        "minimum_yaw_rad_s": -1.1875742332320993,
+        "maximum_yaw_rad_s": 0.11939594710379997,
+        "steering_gap_rms_rad": 0.15804723090754694,
+        "tracker_rate_clamped": 60,
+        "amplitude_clamped": 11,
+        "samples": 93
+      },
+      "s1": {
+        "minimum_yaw_rad_s": -0.9489845003692019,
+        "maximum_yaw_rad_s": 0.037904396264460516,
+        "steering_gap_rms_rad": 0.1370418941520322,
+        "tracker_rate_clamped": 60,
+        "amplitude_clamped": 6,
+        "samples": 93
+      },
+      "s2": {
+        "minimum_yaw_rad_s": -0.8033372759695014,
+        "maximum_yaw_rad_s": 0.03699882866481041,
+        "steering_gap_rms_rad": 0.11834013993135348,
+        "tracker_rate_clamped": 59,
+        "amplitude_clamped": 1,
+        "samples": 92
+      }
+    }
+  },
+  "cases": {
+    "control": {
+      "audited": {
+        "backend_requests": 31,
+        "raw_and_restored_admissions": 31,
+        "first_recurring_bound_range_rad": [
+          0.1,
+          0.1
+        ],
+        "max_constraint_violation": 7.714418837068138e-08,
+        "steering_rows": [
+          58,
+          99,
+          140,
+          181,
+          222,
+          263,
+          304,
+          345
+        ]
+      },
+      "moment_attribution": {
+        "common_reversal_rad_s": {
+          "t": [
+            4.3199999999999985,
+            4.399999999999997
+          ],
+          "actual_error_change": 0.4940822016890989,
+          "contributions": [
+            0.9550979919651025,
+            -0.4823236693153891,
+            0.013326359760161655
+          ],
+          "quadrature_residual": 0.007981519279223859
+        }
+      },
+      "largest_accepted_state_stitch_difference": 5.329070518200751e-15,
+      "stop_error": [
+        -0.13668129076801971,
+        0.1795394602640058,
+        -0.5442502861480993,
+        -0.2193950730709071,
+        -0.08693335117714796,
+        0.038830117859785185
+      ],
+      "rejected_stitch_plan": 29,
+      "latest_released_plan": 30,
+      "preceding_authority_reserve_s": 0.633
+    },
+    "s1": {
+      "audited": {
+        "backend_requests": 32,
+        "raw_and_restored_admissions": 32,
+        "first_recurring_bound_range_rad": [
+          0.025500000000000078,
+          0.09
+        ],
+        "max_constraint_violation": 9.712190141009103e-08,
+        "steering_rows": [
+          58,
+          99,
+          140,
+          181,
+          222,
+          263,
+          304,
+          345
+        ]
+      },
+      "moment_attribution": {
+        "common_reversal_rad_s": {
+          "t": [
+            4.3199999999999985,
+            4.399999999999997
+          ],
+          "actual_error_change": 0.273566930987563,
+          "contributions": [
+            0.8005124524602613,
+            -0.5231684103379857,
+            0.01324788035448013
+          ],
+          "quadrature_residual": -0.017024991489192676
+        },
+        "through_final_tracker_tick_rad_s": {
+          "t": [
+            4.3199999999999985,
+            4.569999999999999
+          ],
+          "actual_error_change": 2.373688099975853,
+          "contributions": [
+            -0.6042036756346424,
+            2.9530059064795613,
+            0.03308261376514699
+          ],
+          "quadrature_residual": -0.008196744634212827
+        }
+      },
+      "largest_accepted_state_stitch_difference": 7.105427357601002e-15,
+      "stop_error": [
+        -0.1220905508788408,
+        0.0571412857255672,
+        1.4893154307668652,
+        -0.15225246356583133,
+        -0.113206854395564,
+        -0.03009050553600115
+      ],
+      "rejected_stitch_plan": 30,
+      "latest_released_plan": 31,
+      "preceding_authority_reserve_s": 0.6389999999999993
+    },
+    "s2": {
+      "audited": {
+        "backend_requests": 32,
+        "raw_and_restored_admissions": 32,
+        "first_recurring_bound_range_rad": [
+          0.02295000000000007,
+          0.081
+        ],
+        "max_constraint_violation": 9.962229507998188e-08,
+        "steering_rows": [
+          58,
+          99,
+          140,
+          181,
+          222,
+          263,
+          304,
+          345
+        ]
+      },
+      "moment_attribution": {
+        "common_reversal_rad_s": {
+          "t": [
+            4.3199999999999985,
+            4.399999999999997
+          ],
+          "actual_error_change": 0.23792255341385582,
+          "contributions": [
+            0.6707048781018581,
+            -0.42008524557468657,
+            0.012398972908300842
+          ],
+          "quadrature_residual": -0.02509605202161652
+        },
+        "through_final_tracker_tick_rad_s": {
+          "t": [
+            4.3199999999999985,
+            4.569999999999999
+          ],
+          "actual_error_change": 2.1864574456747548,
+          "contributions": [
+            -1.073069911491455,
+            3.246130748093393,
+            0.02952228276493303
+          ],
+          "quadrature_residual": -0.016125673692116038
+        }
+      },
+      "largest_accepted_state_stitch_difference": 7.105427357601002e-15,
+      "stop_error": [
+        -0.10755736720076792,
+        0.04356765242136773,
+        1.4276079132551163,
+        -0.11298948575200685,
+        -0.11194844935794634,
+        -0.022000463955401894
+      ],
+      "rejected_stitch_plan": 30,
+      "latest_released_plan": 31,
+      "preceding_authority_reserve_s": 0.6389999999999993
+    }
+  },
+  "moment_term_order": [
+    "state",
+    "steering",
+    "longitudinal command"
+  ]
+}
