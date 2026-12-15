@@ -1408,3 +1408,18 @@ unresolved. Supervisor binds Backup proposals to the exact lease and
 profile identity, using confirmed input for steering compatibility on
 authority changes. Embedded retains the final application boundary.
 See the [Backup contract](backup_control_shared/CONTRACT.md).
+
+## Bounded Backup launch inside STANDBY
+
+The Supervisor accepts a single explicit start authorization only after
+fresh localization, Planning, Backup and Embedded interlocks pass. The
+existing Backup produces grant-scoped proposals with a conservative
+synthetic reference. The Supervisor owns exclusive selection throughout
+launch and applies the existing readiness dwell and confirmed steering
+check before nominal takeover. Failed launch revokes the grant and takes
+the existing stop path. Rearm only returns to non-driving STANDBY.
+
+The physical controller consumes the original 100 Hz estimate stream for
+100 Hz TVLQR and eligible nominal proposals. The Supervisor selects from
+callbacks and retains its periodic 50 Hz watchdog and state publication.
+See the [standstill launch contract](standstill_launch/CONTRACT.md).

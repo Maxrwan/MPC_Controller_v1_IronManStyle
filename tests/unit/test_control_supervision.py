@@ -193,6 +193,20 @@ def test_ros_port_only_publishes_a_bound_original_command(monkeypatch):
     assert (msg.drive.steering_angle, msg.drive.acceleration) == (0.15, 0.3)
 
 
+
+def test_ros_estimate_callback_keeps_each_original_100hz_sample():
+    from apex.supervision.ros_port import RosControlPort
+
+    a = adapter()
+    now = T
+    port = Obj(adapter=a, _now=lambda: now)
+    for sequence in range(100):
+        now = T + sequence * STEP
+        RosControlPort._estimate(port, estimate(now, seq=sequence))
+        used = a.feedback_at(now)
+        assert (used.sequence, used.stamp_ns) == (sequence, now)
+
+
 def test_port_gate_blocks_valid_proposal_after_expiry_or_after_new_data_invalidated():
     a = adapter()
     a.observe_estimate(estimate(), T)

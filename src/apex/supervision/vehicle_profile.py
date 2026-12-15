@@ -28,6 +28,7 @@ class VehicleProfile:
     backup: dict
     tire: dict
     sensor_geometry: dict
+    startup: dict
 
     @property
     def steering_limit(self):
@@ -107,7 +108,25 @@ def load_vehicle_profile(path, expected_sha256):
         and b["proportional_gain_per_s"] * b["max_proposal_hold_s"] <= 1,
         "backup envelope conflicts with shared limits or forward-only hold assumption",
     )
-    return VehicleProfile(raw["profile_id"], sha, p, n, b, raw["tire"], raw["sensor_geometry"])
+    launch = raw["startup"]
+    require(
+        all(
+            positive(launch[key])
+            for key in (
+                "reference_speed_mps",
+                "max_duration_s",
+                "max_travel_m",
+                "grant_response_s",
+                "max_actuator_status_age_s",
+            )
+        )
+        and n["min_vx_mps"] < launch["reference_speed_mps"] <= b["max_reference_speed_mps"]
+        and launch["grant_response_s"] < launch["max_duration_s"],
+        "invalid synthetic startup envelope",
+    )
+    return VehicleProfile(
+        raw["profile_id"], sha, p, n, b, raw["tire"], raw["sensor_geometry"], launch
+    )
 
 
 def verify_nominal_profile(profile, controller, tracker):

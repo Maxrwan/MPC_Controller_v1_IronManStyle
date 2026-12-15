@@ -81,5 +81,12 @@
     "experiments/a1_pi/preparation.py": "72c34d1139822f7653211aba23e473fe646792a6620f792fbb3217ec2243fcc6",
     "src/apex/control/mpc/problem.py": "6ff78231d582ac419bc64d80c88900f49f04b2824b505ca939ebf629c12dc2b6",
     "src/apex/control/trajectory/tracker.py": "ffa5d9968650c97411121ba3dedd89a5de04a1a9ce832c50efa351763567ef27"
+  },
+  "startup": {
+    "reference_speed_mps": 0.8,
+    "max_duration_s": 4.0,
+    "max_travel_m": 2.5,
+    "grant_response_s": 0.25,
+    "max_actuator_status_age_s": 0.2
   }
 }

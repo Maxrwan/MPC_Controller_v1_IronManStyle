@@ -1,5 +1,9 @@
 # Backup control and shared configuration handoff
 
+> Use the [standstill launch handoff](../standstill_launch/HANDOFF.md) for
+> the superseding cumulative patch pair and current profile digest. The
+> sequence below is retained with the original Backup evidence.
+
 **Engineering Review PASS · Verification VERIFIED_AWAITING_ACCEPTANCE**
 
 The Control delivery extends accepted revision

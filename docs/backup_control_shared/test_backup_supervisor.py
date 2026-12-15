@@ -21,7 +21,7 @@ from apex_supervisor.states import State  # noqa: E402
 PROFILE_PATH = (
     Path(__file__).resolve().parents[2] / "configs/vehicles/apex_shared_synthetic_v1.json"
 )
-PROFILE_SHA = "9da4bcb4bbbb40f4248eeee6ec3898d53c54b387eb7cc4f2b1afc1e97e47bd95"
+PROFILE_SHA = "40a75496b1f112cca0c5ef07575c0eb680e47d552edcdc581c9dc81e9996793a"
 DT = 10_000_000
 
 
@@ -69,6 +69,7 @@ class Bus:
         )
         self.commands = []
         self.last_selection = None
+        self.x = 0.0
         self.subs["/pre_drive"] = [self.commands.append]
         self.subs["/supervisor/selection"] = [
             lambda msg: setattr(self, "last_selection", json.loads(msg.data))
@@ -100,6 +101,7 @@ class Bus:
                     "native_latch_producer": "embedded-test",
                     "scan_frame": "laser",
                     "speed_frame": "body",
+                    "enable_standstill_launch": True,
                 }
                 return Msg(value=values.get(name, default))
 
@@ -174,9 +176,13 @@ class Bus:
         *,
         mode=1,
         vx=1.4,
+        vy=0.0,
         nominal=True,
         ready=True,
         inhibit=False,
+        actuator=True,
+        kill=False,
+        align=0.0,
         scan_age=0,
         blocked=False,
         speed=True,
@@ -187,6 +193,26 @@ class Bus:
         self.time += DT
         t = self.time
         self.acknowledge(incompatible_anchor)
+        self.publish("/apex/kill_switch", Msg(data=kill))
+        if actuator:
+            self.publish(
+                "/embedded/actuator_status",
+                Msg(
+                    data=json.dumps(
+                        {
+                            "schema": "apex.embedded.actuator-status/1",
+                            "producer": "embedded-test",
+                            "clock": "ros",
+                            "profile_sha256": PROFILE_SHA,
+                            "stamp_ns": t,
+                            "valid_until_ns": t + 40_000_000,
+                            "ready": True,
+                            "estop_clear": not kill,
+                            "expiry_ready": True,
+                        }
+                    )
+                ),
+            )
         estimate = Msg(
             header=header(t, "map"),
             sequence_id=t // DT,
@@ -199,11 +225,13 @@ class Bus:
             mode=mode,
             flags=0,
             vx_mps=vx,
-            vy_mps=0.0,
+            vy_mps=vy,
             r_radps=0.0,
             e_psi_rad=0.0,
-            s_abs_m=0.0,
+            s_abs_m=self.x,
             e_y_m=0.0,
+            x_m=self.x,
+            y_m=0.0,
         )
         self.publish("/state_estimate", estimate)
         self.control.observe_estimate(estimate, t)
@@ -211,11 +239,12 @@ class Bus:
         self.publish(
             "/planning/status",
             Msg(
+                header=header(t, "map"),
                 t6="OK",
                 t6_hard_fail=False,
                 t7="OK",
                 track_hash="hash",
-                ey_err_m=0.0,
+                ey_err_m=align,
                 epsi_err_rad=0.0,
             ),
         )
@@ -267,9 +296,24 @@ class Bus:
         return self.supervisor.sup.state
 
     def arm(self):
-        for _ in range(110):
-            self.cycle()
+        # These are steady recovery tests with an already-established incumbent.
+        self.supervisor.sup.machine.state = State.NOMINAL
+        self.cycle()
         assert self.supervisor.sup.state == State.NOMINAL
+
+    def start(self):
+        return self.supervisor.on_start(None, Msg())
+
+    def launch_step(self, v, *, ready=True, delta=None):
+        state = self.cycle(
+            vx=v,
+            ready=ready,
+            nominal_delta=(self.commands[-1].drive.steering_angle if delta is None else delta),
+        )
+        a = self.commands[-1].drive.acceleration
+        new_v = v + a * DT / NS
+        self.x += 0.5 * (v + new_v) * DT / NS
+        return new_v, state
 
 
 @pytest.fixture
@@ -327,7 +371,7 @@ def test_speed_and_scan_expiry_cannot_renew_backup_authority(bus):
     bus.arm()
     assert bus.cycle(mode=3) == State.RECOVERY
     first = bus.backup.recovery.latest.status
-    for _ in range(12):
+    for _ in range(20):
         bus.cycle(mode=3, scan_age=250_000_000, speed=False)
     assert bus.supervisor.sup.state == State.SAFE_STOP
     assert bus.backup.recovery.latest.status.valid_until_ns <= bus.time
@@ -412,3 +456,164 @@ def test_supervisor_rejects_backup_force_outside_its_shared_envelope(bus):
     assert bus.supervisor.sup.state == State.SAFE_STOP
     assert bus.last_selection["driver"] == "brake"
     assert command not in bus.commands
+
+
+def test_standby_requires_authorization_and_observations(bus):
+    assert not bus.start().success
+    for _ in range(120):
+        assert bus.cycle(vx=0.0) == State.STANDBY
+        assert bus.last_selection["driver"] == "zero"
+    # Steady valid nominal messages also cannot silently leave unauthorized STANDBY.
+    for _ in range(110):
+        assert bus.cycle(vx=0.65) == State.STANDBY
+        assert bus.last_selection["driver"] == "zero"
+    bus.cycle(vx=0.0, align=0.4)
+    assert bus.start().message == "LAUNCH_ALIGNMENT"
+
+
+@pytest.mark.parametrize("missing", ["speed", "actuator", "latch", "localization", "invalid_state"])
+def test_start_denied_without_authentic_inputs(bus, missing):
+    bus.cycle(
+        vx=0,
+        speed=missing != "speed",
+        actuator=missing != "actuator",
+        vy=float("nan") if missing == "invalid_state" else 0.0,
+        mode=3 if missing == "localization" else 1,
+    )
+    if missing == "latch":
+        bus.supervisor.latch.report = None
+    reply = bus.start()
+    assert not reply.success
+    assert bus.supervisor.startup.grant is None
+    assert bus.last_selection["driver"] == "zero"
+
+
+def test_authorized_standstill_launch_reaches_steady_nominal(bus):
+    bus.cycle(vx=0.0)
+    assert bus.start().success
+    assert not bus.start().success
+    grant = bus.supervisor.startup.grant
+    minimum = bus.supervisor.profile.nominal["min_vx_mps"]
+    entered = None
+    v = 0.0
+    for _ in range(300):
+        previously_measured = v
+        v, state = bus.launch_step(v)
+        if previously_measured >= minimum and entered is None:
+            entered = bus.time
+        if state == State.NOMINAL:
+            break
+        assert state == State.STANDBY
+        assert bus.last_selection["driver"] == "backup"
+        assert bus.last_selection["launch_id"] == grant.launch_id
+        assert bus.last_selection["valid_until_ns"] <= grant.expires_ns
+        assert bus.last_selection["valid_until_ns"] <= bus.supervisor.startup.actuator_until
+        assert bus.backup.recovery.latest.status.reference_speed_mps <= 0.8
+        assert -(2.0) <= bus.commands[-1].drive.acceleration <= 0.75
+        assert 0 <= v <= 0.8
+    assert state == State.NOMINAL and bus.last_selection["driver"] == "mpc"
+    assert minimum <= v < 0.8
+    assert 1.0 <= (bus.time - entered) / NS
+    assert bus.time < grant.expires_ns
+    assert 0 < bus.supervisor.startup.distance < 2.5
+    assert bus.supervisor.startup.grant is None
+    assert bus.backup.recovery.launch is None
+    print(
+        f"synthetic launch: minimum {(entered - grant.issued_ns) / NS:.2f} s, "
+        f"takeover {(bus.time - grant.issued_ns) / NS:.2f} s, "
+        f"distance {bus.supervisor.startup.distance:.3f} m"
+    )
+
+
+def test_launch_reentry_steering_check_applies_after_incumbent_readiness(bus):
+    bus.cycle(vx=0)
+    assert bus.start().success
+    v = 0.0
+    for _ in range(115):
+        v, state = bus.launch_step(v, ready=False)
+        assert state == State.STANDBY
+    assert v > 0.5
+    for _ in range(110):
+        v, state = bus.launch_step(v, ready=True, delta=-0.35)
+        assert state == State.STANDBY
+        assert bus.last_selection["driver"] == "backup"
+    for _ in range(5):
+        v, state = bus.launch_step(v)
+        if state == State.NOMINAL:
+            break
+    assert state == State.NOMINAL
+
+
+def test_timeout_revokes_grant_and_brakes(bus):
+    bus.cycle(vx=0)
+    assert bus.start().success
+    expires = bus.supervisor.startup.grant.expires_ns
+    while bus.time + DT < expires:
+        assert bus.cycle(vx=0, ready=False) == State.STANDBY
+    assert bus.cycle(vx=0, ready=False) == State.SAFE_STOP
+    assert bus.supervisor.sup.machine.reason == "LAUNCH_TIMEOUT"
+    assert bus.last_selection["driver"] == "brake"
+    assert bus.backup.recovery.launch is None
+
+
+def test_travel_limit_preempts_nominal_readiness(bus):
+    bus.cycle(vx=0)
+    assert bus.start().success
+    expires = bus.supervisor.startup.grant.expires_ns
+    while bus.x < 2.5:
+        bus.x += 0.007
+        state = bus.cycle(vx=0.7, ready=False)
+    assert bus.time < expires and state == State.SAFE_STOP
+    assert bus.supervisor.sup.machine.reason == "LAUNCH_TRAVEL_LIMIT"
+
+
+def test_launch_cannot_select_an_ordinary_untagged_backup_proposal(bus):
+    bus.cycle(vx=0)
+    bus.subs["/supervisor/startup"].clear()  # model missing grant delivery
+    assert bus.start().success
+    for _ in range(24):
+        assert bus.cycle(vx=0) == State.STANDBY
+        assert bus.last_selection["driver"] == "zero"
+    assert bus.cycle(vx=0) == State.SAFE_STOP
+    assert bus.supervisor.sup.machine.reason == "LAUNCH_BACKUP_GRANT_UNAVAILABLE"
+
+
+@pytest.mark.parametrize("fault", ["blocked", "localization", "actuator", "kill"])
+def test_launch_faults_revoke_and_rearm_does_not_launch(bus, fault):
+    bus.cycle(vx=0)
+    assert bus.start().success
+    assert bus.cycle(vx=0) == State.STANDBY
+    assert bus.last_selection["driver"] == "backup"
+    if fault == "actuator":
+        bus.time += 4 * DT
+        assert bus.cycle(vx=0, actuator=False) == State.SAFE_STOP
+    else:
+        expected = State.ESTOP if fault == "kill" else State.SAFE_STOP
+        assert (
+            bus.cycle(
+                vx=0,
+                mode=3 if fault == "localization" else 1,
+                blocked=fault == "blocked",
+                kill=fault == "kill",
+            )
+            == expected
+        )
+    assert bus.supervisor.startup.grant is None
+    assert bus.backup.recovery.launch is None
+    for _ in range(60):
+        bus.cycle(vx=0)
+    assert bus.supervisor.sup.state in (State.STOPPED, State.ESTOP)
+    assert bus.supervisor.on_rearm(None, Msg()).success
+    for _ in range(120):
+        assert bus.cycle(vx=0) == State.STANDBY
+        assert bus.last_selection["driver"] == "zero"
+
+
+def test_conflicting_actuator_status_revokes_launch_immediately(bus):
+    bus.cycle(vx=0)
+    assert bus.start().success
+    bus.cycle(vx=0)
+    row = dict(bus.supervisor.startup.actuator_row, ready=False)
+    bus.publish("/embedded/actuator_status", Msg(data=json.dumps(row)))
+    assert bus.supervisor.sup.state == State.SAFE_STOP
+    assert bus.last_selection["driver"] == "brake"

@@ -1,5 +1,9 @@
 # Shared vehicle and supervised Backup contract
 
+> The [standstill launch contract](../standstill_launch/CONTRACT.md) gives
+> the revised profile digest and physical rates. The digest and patch
+> interfaces below identify the earlier verified Backup delivery.
+
 The authoritative software fixture is
 [apex_shared_synthetic_v1.json](../../configs/vehicles/apex_shared_synthetic_v1.json).
 Its profile ID is `apex-physics-v2-synthetic/1`. Its SHA-256 is
@@ -18,7 +22,8 @@ Physical APEX identification remains separate.
 | Shared synthetic actuator envelope | ±0.40 rad, 1.0 rad/s, force/mass in [−3.0, +2.0] m/s² | Backup reads the envelope and Supervisor rejects conflicting YAML. Control checks both accepted nominal implementations. Embedded owns translation and the final application check. |
 | Nominal operating envelope | 0.5–6.0 m/s, eight 0.1 s prediction steps, four RK4 substeps per step, 100 Hz tracker. ASAP-R retains 80% nominal tire utilization and 90% nominal steering, rate and longitudinal allowances. | The nominal validator compares existing representations. Frozen controller settings, objective, discretization and TVLQR remain in their approved sources. |
 | Backup operating envelope | Reference speed ≤2.0 m/s, force/mass in [−2.0, +0.75] m/s², curvature speed allowance 2.0 m/s². The node can brake from a higher forward speed inside the shared synthetic speed domain. | Backup synthetic settings. Existing gap, fit, stop distance, turning/lookahead and clearance tuning retain their separate ownership. |
-| Backup gain and freshness | One synthetic (K_p=1.5 {m s^{-1}}), scan 0.20 s, measured speed 0.10 s, proposed hold ≤0.10 s | Backup-specific configuration, with no measured gain claim. These are lease bounds for software verification. |
+| Backup gain and freshness | One synthetic (K_p=1.5 {
+m s^{-1}}), scan 0.20 s, measured speed 0.10 s, proposed hold ≤0.10 s | Backup-specific configuration, with no measured gain claim. These are lease bounds for software verification. |
 | Planning and supervision | Existing planning margins, LIMITED behavior, 50 Hz watchdog, 30/100 ms nominal provisional silence limits and the existing Backup silence and return gates | Planning and Supervisor retain ownership. The profile does not override their tuning or departmental policy. |
 
 The JSON carries the exact immutable source hashes used for its physical

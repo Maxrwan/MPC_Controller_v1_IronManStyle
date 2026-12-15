@@ -1,5 +1,11 @@
 # Control diagnostics and Supervisor integration handoff
 
+> Use the [standstill launch handoff](../standstill_launch/HANDOFF.md) for
+> the current departmental patch sequence. Physical integration uses
+> 100 Hz original estimation, tracking and eligible nominal proposals.
+> Supervisor forwarding stays callback-driven, with the separate 50 Hz
+> watchdog and state publication.
+
 > For the Backup integration, use the
 > [cumulative Supervisor patch and shared-profile handoff](../backup_control_shared/HANDOFF.md).
 > The patch in this directory remains the accepted nominal-only evidence.

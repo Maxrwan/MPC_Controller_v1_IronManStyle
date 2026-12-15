@@ -1,5 +1,13 @@
 # Control and Supervisor integration contract
 
+> For physical integration, publish original state estimates at 100 Hz,
+> run TVLQR at 100 Hz, and publish eligible nominal commands at 100 Hz.
+> The selected-controller port consumes each original estimate directly.
+> Supervisor forwarding stays callback-driven. Its periodic watchdog and
+> state publication remain 50 Hz. The historical 50 Hz estimator feedback
+> applies to the simulation configuration. See the
+> [standstill launch contract](../standstill_launch/CONTRACT.md).
+
 This adapter is additive on Control foundation
 `02e032d78bd918bbd406cc3ce72308a81a2bb85a`. The candidate algorithms,
 scientific checks and approved scheduling remain in the incumbent runtime.

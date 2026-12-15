@@ -1,3 +1,18 @@
+# Standstill launch and Supervisor closure
+
+**VERIFIED_AWAITING_ACCEPTANCE.** The original seven-state Supervisor
+supports explicit bounded Backup launch inside STANDBY. A controlled
+software fixture reached the incumbent minimum at 0.75 s and admitted
+nominal takeover at 1.76 s, with 0.852 m of observed travel. Exact-base
+patches and 148 focused checks cover the interlocks, stop paths, normal
+RECOVERY and the independent 100 Hz estimate and command callbacks. All
+467 protected scientific bindings and both Pi distributions match.
+Physical commissioning and target ROS integration remain open.
+
+[Departmental handoff](standstill_launch/HANDOFF.md) ·
+[Launch and physical rate contract](standstill_launch/CONTRACT.md) ·
+[Review and Verification](standstill_launch/VERIFICATION.md)
+
 # Backup control and shared vehicle configuration
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Verified the forward-only supervised Backup

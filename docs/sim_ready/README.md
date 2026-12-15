@@ -104,6 +104,10 @@ Use `ControlModule` with an admitted composition factory for genuine integration
 select `simulation_50hz_held_feedback` for the approved simulation mode. This means
 **50 Hz genuine feedback / 100 Hz TVLQR calculation / 50 Hz applied commands**.
 
+The 50 Hz feedback described here applies to this simulation handoff.
+The [physical Control contract](../standstill_launch/CONTRACT.md) calls
+for 100 Hz original estimates, TVLQR and eligible nominal proposals.
+
 1. `initialize(feedback, 0, actual_input=..., actual_input_time=0)` consumes a declared
    actual held seed. It never infers that seed from a requested command. Native composition
    validates the forward model domain, original corridor and initial reference alignment.

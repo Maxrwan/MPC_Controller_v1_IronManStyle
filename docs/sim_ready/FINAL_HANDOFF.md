@@ -91,6 +91,10 @@ contracts are in `source/docs/sim_ready/README.md`. Prior review/evidence remain
 
 ## Local numerical qualification and external ownership
 
+The 50 Hz feedback described here applies to this simulation handoff.
+The [physical Control contract](../standstill_launch/CONTRACT.md) calls
+for 100 Hz original estimates, TVLQR and eligible nominal proposals.
+
 Primary separately authorized one new offline2s NumPy-plant case with initial state
 `[1,0,-0.002733,-0.008398,0,-0.493774]` and actual initial held input`[0,0]`. Genuine startup,
 preposition,100Hz calculation/50Hz feedback and application,100ms release/availability and
