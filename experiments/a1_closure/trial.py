@@ -154,14 +154,25 @@ def execute(folder, claim, native):
     return 0 if qualified else 2
 
 
-def run_predictive(initial, plant, planner, tracker, track, evidence, disturbance):
+def run_predictive(
+    initial,
+    plant,
+    planner,
+    tracker,
+    track,
+    evidence,
+    disturbance,
+    *,
+    measured=None,
+    duration=DURATION,
+):
     timing = AsyncConfig(
         planner_dt=0.2,
         tracker_dt=TRACK,
         plant_dt=PLANT,
-        duration=DURATION,
+        duration=duration,
         laps=1,
-        latency_mode="injected",
+        latency_mode="injected" if measured is None else "measured",
         injected_delay=AVAILABILITY,
         codriver_delay=APPLICATION,
         **(
@@ -175,6 +186,9 @@ def run_predictive(initial, plant, planner, tracker, track, evidence, disturbanc
         ),
     )
     runner = AsyncRunner(plant, planner, tracker, track, timing, strict_model_handoffs=True)
+
+    if measured is not None:
+        runner.estimator = measured
 
     class NoFallback:
         def compute_control(self, *args, **kwargs):

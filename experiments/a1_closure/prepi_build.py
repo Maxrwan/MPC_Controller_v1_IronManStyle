@@ -81,7 +81,7 @@ def compiler(args):
     return result.returncode
 
 
-def install(problem, folder, flags, expected_c, identity):
+def install(problem, folder, flags, expected_c, identity, *, verify_source=source):
     from apex.optimization.solvers.ipopt import IpoptSolver
 
     require(os.environ.get(PHASE_ENV) == "installation", "native installation not scoped")
@@ -112,7 +112,7 @@ def install(problem, folder, flags, expected_c, identity):
     require(all(r["returncode"] == 0 for r in receipts), "incomplete native installation")
     (library,) = [*folder.glob("*.dylib"), *folder.glob("*.so")]
     code = folder / read(folder / "generated_identity.json")["path"]
-    require(source() == identity, "source changed while compiling")
+    require(verify_source() == identity, "source changed while compiling")
     write(
         folder / "artifact.json",
         {

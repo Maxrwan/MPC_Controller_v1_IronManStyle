@@ -172,7 +172,11 @@ class TimeAwareRunner(ContinualRunner):
             cost.update(timing)
 
         # The replay clock, rather than the estimator, consumes the next duration.
-        duration = next(self.replay_durations)
+        duration = (
+            self.measured_duration()
+            if hasattr(self, "measured_duration")
+            else next(self.replay_durations)
+        )
         self.job = Job(packet, cost, anchor, self.t, stitch, self.t + duration, failed)
         self.evidence.append(
             "asap_release",

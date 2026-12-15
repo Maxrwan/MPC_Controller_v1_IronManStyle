@@ -7,7 +7,7 @@ import traceback
 from contextlib import nullcontext
 from dataclasses import replace
 from pathlib import Path
-from time import monotonic, perf_counter, sleep
+from time import monotonic, perf_counter, process_time, sleep
 
 import numpy as np
 import psutil
@@ -87,6 +87,7 @@ def planner_service(send, recv, method, artifact, seal):
             admission_wall_s += perf_counter() - began
 
     nominal = method != "A-JIT"
+    preview = method == "ASAP Preview"
     timed = method == "ASAP-R-JIT"
     try:
         controller_module.admit_optimizer_output = measure_admission
@@ -121,6 +122,11 @@ def planner_service(send, recv, method, artifact, seal):
                 req = recv.recv()
                 if req is None:
                     break
+                if "seed" in req:
+                    c.reset()
+                    c.solution = tuple(np.asarray(x).copy() for x in req["seed"])
+                    send.send("seeded")
+                    continue
                 wall = monotonic()
                 buf = TrajectoryBuffer()
                 if req.get("active") is not None:
@@ -135,6 +141,11 @@ def planner_service(send, recv, method, artifact, seal):
                 bounds = nullcontext()
                 if timed and not req["startup"]:
                     bounds = first_bound(problem, steering_row, req["first_steering_bound_rad"])
+                if preview:
+                    from .pi_profile import steering_bounds
+
+                    bounds = steering_bounds(problem, req.get("first_steering_bound_rad"))
+                cpu_start = process_time()
                 with bounds:
                     packet, event = planner.prepare(
                         req["id"],
@@ -145,7 +156,7 @@ def planner_service(send, recv, method, artifact, seal):
                         local_tracker,
                         startup=req["startup"],
                     )
-                if timed and not req["startup"] and packet is not None:
+                if (timed or preview) and not req["startup"] and packet is not None:
                     step_rad = abs(packet.controls[0, 0] - req["anchor"][1][0])
                     limit = req["first_steering_bound_rad"]
                     check(
@@ -161,6 +172,7 @@ def planner_service(send, recv, method, artifact, seal):
                     )
 
                 elapsed = monotonic() - wall
+                event["worker_cpu_s"] = process_time() - cpu_start
                 event["optimizer_admission_wall_s"] = admission_wall_s
                 send.send(
                     {
@@ -185,17 +197,29 @@ def planner_service(send, recv, method, artifact, seal):
         recv.close()
 
 
-def replay(case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes):
+def replay(
+    case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes, settings=None
+):
     """Measure continuous one-in-flight planning and 100 Hz tracking with real wall time."""
     from threadpoolctl import threadpool_limits
 
     with threadpool_limits(limits=1):
         return _replay(
-            case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes
+            case,
+            fixture,
+            artifact,
+            seal,
+            folder,
+            span,
+            memory_floor,
+            departmental_processes,
+            settings,
         )
 
 
-def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes):
+def _replay(
+    case, fixture, artifact, seal, folder, span, memory_floor, departmental_processes, settings=None
+):
     c, track, _ = configured_controller("reserve" if case == "ASAP-R-JIT" else "shared")
     tracker = tracker_for(c)
     dt = c.config.dt / c.config.substeps
@@ -207,6 +231,12 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
         from .prepi_timing import LiveStitch
 
         live = LiveStitch(c.config.dt, c.config.steering_rate * c.problem.reserve.steering_rate)
+    preview = case == "ASAP Preview"
+    if preview:
+        from .pi_profile import LivePreview
+        from .tracking_recovery import preview_limit
+
+        live = LivePreview(settings)
     step = dense_step(c.problem.model, track) if nominal else None
     positions = np.asarray(fixture["states"])
     stamps = np.asarray(fixture["times_s"])
@@ -238,12 +268,16 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
     queue = []
     job = None
     pending = None
+    cpu_start = None
     start = None
     stop_reason = "unavailable"
     deadline_misses = 0
     command = np.zeros(2)
     tick, index, plan = 0, 1, 0
-    estimate, urgent = RollingDelay(), UrgentReplan(True)
+    estimate, urgent = (
+        RollingDelay(initial=settings["initial"] if settings else 0.017),
+        UrgentReplan(True),
+    )
     try:
         check(
             replies.poll(60),
@@ -300,6 +334,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
         command = packet.controls[0].copy()
         tracker.previous = command.copy()
         records.append({"plan_id": 0, "startup": True, "outcome": first})
+        cpu_start = process_time()
         start = monotonic()
         last_application = 0.0
         next_resource = 0.0
@@ -312,7 +347,16 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 if live is not None:
                     protect(plant, track, state, applied)
                 command = applied
-                commands.append(dict(**pending, application_s=now, applied=command.tolist()))
+                applied_at = monotonic() - start
+                commands.append(
+                    dict(
+                        **pending,
+                        application_s=applied_at,
+                        applied=command.tolist(),
+                        latency_s=applied_at - pending["sample_s"],
+                        lateness_s=applied_at - pending["due_s"],
+                    )
+                )
                 last_application, pending = now, None
             if job is not None and replies.poll(0):
                 outcome = replies.recv()
@@ -366,6 +410,9 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         deadline_slack_s=packet.timestamps[0] - committed,
                     )
                 job = None
+                # Receipt, unpacking and commit consumed wall time. Service events
+                # again before any activation, including commands that came due.
+                continue
             if live is not None and job is not None:
                 live.check_deadline(job, monotonic() - start)
             if nominal and live is None and job is not None and now > job["time_s"] + job["lead_s"]:
@@ -377,10 +424,16 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                     {"elapsed_s": now, "active_plan_id": buf.active_plan_id},
                     "commit candidate; preserve existing authority within reserve",
                 )
+            now = monotonic() - start
+            state = positions[max(0, int(np.searchsorted(stamps, now, side="right") - 1))]
+            if pending is not None and pending["due_s"] <= now:
+                continue
             if queue and queue[0].timestamps[0] <= now + 1e-10:
                 packet = queue.pop(0)
                 # Wall activation happens at the next event-servicing instant.
                 # Dense nominal packets keep their original timestamps.
+                if now < packet.actual_completion_time:
+                    raise ValueError("activation before visibility")
                 ref, u, _ = packet.sample(now)
                 error = state - ref
                 error[3] = wrap_angle(error[3])
@@ -423,10 +476,14 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         "plan_id": packet.plan_id,
                         "reserve_s": remaining,
                         "nominal_start_s": float(packet.timestamps[0]),
+                        "finished_s": monotonic() - start,
+                        "visible_s": packet.actual_completion_time,
+                        "pending_due_s": None if pending is None else pending["due_s"],
                         "activation_offset_s": now - packet.timestamps[0],
                     }
                 )
-            if live is not None:
+                continue
+            if live is not None or settings:
                 check(
                     buf.reserve(now) > 1e-10,
                     "AC-ASAP-EXPIRED-01",
@@ -442,14 +499,38 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 tick = passed + 1
                 if pending is None:
                     tracker.previous = command.copy()
+                    diagnostics = monotonic()
                     protect(plant, track, state, command)
                     began = monotonic()
                     proposed, information = tracker.update(state, buf, now)
+                    ordinary = proposed[0]
+                    before_projection = monotonic()
+                    if preview:
+                        proposed[0] = preview_limit(
+                            timeline,
+                            now,
+                            command[0],
+                            information["desired"][0],
+                            tracker,
+                            APPLICATION,
+                            0.2,
+                        )
+                        tracker.previous = proposed.copy()
+                    ready = monotonic()
+                    tracker_wall = ready - began
                     protect(plant, track, state, proposed)
-                    tracker_wall = monotonic() - began
+                    checked = monotonic()
+
                     tracker_times.append(tracker_wall)
                     pending = {
                         "sample_s": now,
+                        "scheduled_s": passed * PERIOD,
+                        "ordinary": ordinary,
+                        "ready_s": ready - start,
+                        "checked_s": checked - start,
+                        "feedback_s": before_projection - began,
+                        "projection_s": ready - before_projection if preview else 0.0,
+                        "diagnostics_s": began - diagnostics + checked - ready,
                         "due_s": now + APPLICATION,
                         "plan_id": buf.active_plan_id,
                         "requested": proposed,
@@ -460,13 +541,17 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         urgent.observe(information["error"])
                 else:
                     missing_tracker.append([passed, passed + 1, now])
+            if pending and monotonic() - start >= pending["due_s"]:
+                continue
             regular = now >= index * PLAN_PERIOD
             if not nominal and regular:
                 due = int(now / PLAN_PERIOD)
-                if job is not None:
+                for missed in range(index, due):
                     missed_release.append(
-                        {"time_s": now, "scheduled_index": index, "occupied": True}
+                        dict(time_s=now, scheduled_index=missed, occupied=job is not None)
                     )
+                if job is not None:
+                    missed_release.append({"time_s": now, "scheduled_index": due, "occupied": True})
                 index = due + 1
             if job is None and (nominal or regular or urgent.pending):
                 plan += 1
@@ -478,6 +563,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 else:
                     lead = STITCH if nominal else estimate.estimate()
                     proposed = {
+                        "estimated_preparation_s": lead,
                         "lead_s": lead,
                         "anchor": timeline.anchor(now + lead) if nominal else None,
                     }
@@ -494,7 +580,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 }
                 requests.send(job)
                 urgent.consume()
-            if now >= next_resource:
+            if settings is None and now >= next_resource:
                 process = psutil.Process()
                 planner_process = psutil.Process(worker.pid)
                 memory = psutil.virtual_memory().available
@@ -591,6 +677,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
         stop_reason = "authority_or_runtime_stop"
     finally:
         elapsed = 0.0 if start is None else monotonic() - start
+        coordinator_cpu = process_time() - cpu_start if cpu_start is not None else None
         if worker.is_alive():
             if job is None:
                 try:
@@ -636,6 +723,35 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
             if "t_wall_nlp_g" in timings:
                 actual_inequality.append(timings["t_wall_nlp_g"])
         summary = {
+            "coordinator_cpu_per_s_including_checks": coordinator_cpu / elapsed
+            if elapsed
+            else None,
+            "commit_to_activation_s": distribution(
+                [
+                    h["time_s"] - r["committed_s"]
+                    for h in handoffs
+                    for r in recurring
+                    if h["plan_id"] == r["plan_id"]
+                ]
+            ),
+            "ipc_and_service_lag_s": distribution(
+                [
+                    max(0.0, r["visible_s"] - r["release_s"] - r["outcome"]["worker_duration_s"])
+                    for r in valid
+                ]
+            ),
+            "pending_command": pending,
+            "planner_cpu_s_per_s": sum(r["outcome"]["event"]["worker_cpu_s"] for r in valid)
+            / elapsed
+            if elapsed
+            else None,
+            "computation_over_5ms": sum(t > 0.005 for t in tracker_times),
+            "ready_after_due": sum(r["ready_s"] > r["due_s"] for r in commands),
+            "application_latency": distribution([r["latency_s"] for r in commands], APPLICATION),
+            "application_lateness": distribution([max(0.0, r["lateness_s"]) for r in commands]),
+            "feedback": distribution([r["feedback_s"] for r in commands]),
+            "projection": distribution([r["projection_s"] for r in commands]),
+            "diagnostics": distribution([r["diagnostics_s"] for r in commands]),
             "cold_load_s": boot.get("load_s") if "boot" in locals() else None,
             "first_backend_s": records[0]["outcome"]["event"]["solve_time"] if records else None,
             "recurring_program_costs": plan_costs,

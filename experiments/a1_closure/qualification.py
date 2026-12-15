@@ -59,7 +59,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def load_checks(controller, track, built, output, manifest_sha256, graph):
+def load_checks(controller, track, built, output, manifest_sha256, graph, *, preview=False):
     import numpy as np
     from threadpoolctl import threadpool_limits
 
@@ -99,6 +99,10 @@ def load_checks(controller, track, built, output, manifest_sha256, graph):
         )
         symbolic = IpoptSolver(controller.problem, {"ipopt.warm_start_init_point": "yes"})
         planner = TrajectoryPlanner(controller, track)
+        if preview:
+            from .pi_profile import preview_context, preview_planner, steering_bounds
+
+            planner = preview_planner(controller, track)
         for backend in (loaded, symbolic):
             backend.backend = BackendClock(backend.backend)
         results = []
@@ -114,14 +118,28 @@ def load_checks(controller, track, built, output, manifest_sha256, graph):
                 controller.solver = backend
                 buffer, tracker = release.forecast_inputs()
                 tracker.previous[:] = fixture["release"]["tracker_previous"]
-                packet, event = planner.prepare(
-                    release.plan_id,
-                    release.state,
-                    release.prefix.release_time,
-                    release.estimated_delay,
-                    buffer,
-                    tracker,
-                )
+                if preview:
+                    context = preview_context(fixture["id"], controller, track)
+                    controller.solution = tuple(np.asarray(x).copy() for x in context["seed"])
+                    planner.predictor.anchor = context["anchor"][:2]
+                    with steering_bounds(controller.problem, context["first_steering_bound_rad"]):
+                        packet, event = planner.prepare(
+                            context["id"],
+                            np.asarray(context["state"]),
+                            context["time_s"],
+                            context["lead_s"],
+                            buffer,
+                            tracker,
+                        )
+                else:
+                    packet, event = planner.prepare(
+                        release.plan_id,
+                        release.state,
+                        release.prefix.release_time,
+                        release.estimated_delay,
+                        buffer,
+                        tracker,
+                    )
                 observations[key] = dict(
                     event=event,
                     candidate=None if packet is None else packet.as_dict(),
