@@ -1,3 +1,16 @@
+# Continuous ASAP-R time-aware steering research
+
+**VERIFIED_AWAITING_ACCEPTANCE.** The time-aware variant passed its eight-second
+screen and completed one nominal lap in 31.090 s with 205 accepted recurring
+activations. Timing varied causally and no logical handoff was rejected.
+Rate saturation persisted near the prior failure sites and measured symbolic
+preparation exceeded its synthetic lead for some releases. The result remains
+local research. A-JIT and its separate Pi qualification retain their prior path.
+
+Executable `0aba1d637484ab7c46f4316aa05a513bec7c35d2`.
+[Report and verification](computation/architecture_closure/asap_followup/steering_time/REPORT.md) ·
+[Prospective timing](computation/architecture_closure/asap_followup/steering_time/METHOD.md)
+
 # Bounded ASAP root-cause follow-up
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Retained physics and actuator traces explain
