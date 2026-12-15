@@ -124,7 +124,7 @@ def test_failed_reserve_build_keeps_both_a_jit_runs(tmp_path, monkeypatch):
     proposal.write_text("software test")
     monkeypatch.setattr(prepi_target, "TARGET", tmp_path)
     monkeypatch.setattr(prepi_target, "GRANT", primary)
-    monkeypatch.setattr(prepi_target, "PROPOSAL", proposal)
+    monkeypatch.setattr(prepi_target, "PLAN", proposal)
     monkeypatch.setattr(prepi_target, "workload", lambda _: [])
     monkeypatch.setattr("builtins.input", lambda _: "")
     stages = []
@@ -253,3 +253,100 @@ def test_exclusion_preserves_sibling_checkout_lease(tmp_path, monkeypatch):
     write(marker, {"pid": 17})
     with pytest.raises(ValueError, match="conflicting benchmark lease"):
         prepi_target.exclusion()
+
+
+def test_final_plan_requires_exact_temporary_grant():
+    plan = {
+        **prepi_target.target_scope(),
+        "status": "READY_FOR_ASSIGNMENT2",
+        "campaign": "apex-test",
+    }
+    grant = {
+        "schema": "apex.prepi.target.authorization/1",
+        "status": "AUTHORIZED_ASSIGNMENT2",
+        "source_revision": "revision",
+        "plan_sha256": "sha",
+        "campaign": "apex-test",
+        "installation_mode": "temporary",
+        "reuse_campaign": None,
+        "departmental_workloads": [
+            {"label": "test-only", "process_name": "fake", "argv_token": "fake"}
+        ],
+    }
+    prepi_target.authorize(plan, grant, "revision", "sha")
+    with pytest.raises(ValueError, match="installation mode"):
+        prepi_target.authorize(
+            plan, {**grant, "installation_mode": "persistent"}, "revision", "sha"
+        )
+    with pytest.raises(ValueError, match="campaign identity"):
+        prepi_target.authorize(plan, {**grant, "campaign": "another"}, "revision", "sha")
+    with pytest.raises(ValueError, match="representative workload"):
+        prepi_target.authorize(plan, {**grant, "departmental_workloads": []}, "revision", "sha")
+
+
+def test_missing_grant_stops_before_target_preflight(tmp_path, monkeypatch):
+    monkeypatch.setattr(prepi_target, "GRANT", tmp_path / "PRIMARY_AUTHORIZATION.json")
+    monkeypatch.setattr(prepi_target, "target_preflight", lambda: pytest.fail("preflight reached"))
+    with pytest.raises(ValueError, match="waiting for Primary"):
+        prepi_target.launch()
+
+
+def test_recovery_archives_interrupted_case_and_preserves_unrelated(tmp_path, monkeypatch):
+    import os
+    import tarfile
+
+    target = tmp_path / "results"
+    name = "interrupted-test"
+    campaign = target / name
+    leaf = campaign / "temporary/load/A-JIT"
+    leaf.mkdir(parents=True)
+    other = target / "unrelated.txt"
+    other.write_text("preserve")
+    pid = os.getpid()
+    write(
+        campaign / "campaign.json",
+        {"mode": "temporary", "owner_pid": pid, "owner_started_at": -1.0},
+    )
+    write(target / "MEASURED_ACTIVE", {"owner": pid, "campaign": name})
+    (leaf / "partial.jsonl").write_text("one observed sample")
+    (leaf / "intermediate.o").write_text("temporary")
+    monkeypatch.setattr(prepi_target, "TARGET", target)
+    monkeypatch.setattr(prepi_target, "host", lambda: None)
+
+    prepi_target.recover(name)
+    assert other.read_text() == "preserve"
+    assert not (campaign / "temporary").exists()
+    assert not (target / "MEASURED_ACTIVE").exists()
+    archive = target / f"{name}-results.tar.gz"
+    assert digest(archive) == prepi_target.read(campaign / "archived.json")["sha256"]
+    with tarfile.open(archive) as result:
+        assert (
+            result.extractfile("temporary/load/A-JIT/partial.jsonl").read()
+            == b"one observed sample"
+        )
+
+
+def test_guard_counts_output_outside_current_worker_leaf(tmp_path, monkeypatch):
+    import os
+    import sys
+
+    leaf = tmp_path / "worker"
+    leaf.mkdir()
+    (tmp_path / "existing_cache").write_bytes(b"cache" * 100)
+    monkeypatch.setattr(
+        prepi_guard,
+        "pi_health",
+        lambda: {"throttled_flags": 0, "temperature_c": 51},
+    )
+    receipt = prepi_guard.supervise(
+        [sys.executable, "-c", "import time; time.sleep(10)"],
+        leaf,
+        env=dict(os.environ),
+        cwd=tmp_path,
+        wall=5,
+        platform="linux",
+        output_root=tmp_path,
+        output_cap=300,
+    )
+    assert receipt["reason"] == "output_cap"
+    assert receipt["returncode"] != 0

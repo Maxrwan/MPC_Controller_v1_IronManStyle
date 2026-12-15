@@ -11,6 +11,7 @@ import sys
 import tarfile
 import traceback
 from pathlib import Path
+from time import monotonic
 
 import psutil
 from physics_refinement_v2.run import preflight
@@ -30,10 +31,19 @@ from .prepi_contract import (
     source,
     worker_env,
 )
-from .prepi_guard import GiB, pi_health, supervise
+from .prepi_guard import (
+    PI_TEMPERATURE_LIMIT_C,
+    SAMPLE_S,
+    THROTTLE_S,
+    GiB,
+    Health,
+    pi_health,
+    supervise,
+    tree_bytes,
+)
 from .qualification import configured_controller, read
 
-PROPOSAL = DOC / "TARGET_PROPOSAL.json"
+PLAN = DOC.parent / "prepi_assignment2/TARGET_PLAN.json"
 TARGET = ROOT / "results/prepi_pi"
 GRANT = ROOT.parent / "PRIMARY_AUTHORIZATION.json"
 WINDOW = 12.0
@@ -78,7 +88,12 @@ def authorize(plan, grant, revision, sha):
         "missing exact Assignment 2 authorization",
     )
     slug(grant["campaign"])
-    require(grant["installation_mode"] in ("temporary", "persistent"), "installation mode")
+    require(grant["campaign"] == plan["campaign"], "campaign identity differs from the final plan")
+    require(
+        grant["installation_mode"] in ("temporary", "persistent")
+        and grant["installation_mode"] == plan["installation_mode"],
+        "installation mode differs from the final plan",
+    )
     if grant["reuse_campaign"] is not None:
         slug(grant["reuse_campaign"])
         require(
@@ -139,19 +154,77 @@ def workload(specifications):
     return allow
 
 
-def tree_bytes(path):
-    return sum(p.stat().st_size for p in path.rglob("*") if p.is_file())
+def target_scope():
+    return {
+        "window_s": WINDOW,
+        "graphs": GRAPHS,
+        "conditions": ["idle", "departmental"],
+        "locally_eligible": list(GRAPHS),
+        "native_linux_arm64": True,
+        "native_threads": 1,
+        "compiler_flags": {"shared": SHARED_FLAGS, "reserve": FLAGS},
+        "normalized_generated_c_sha256": CODE,
+        "compiler_watchdog_s": BUILD_LIMIT,
+        "build_worker_watchdog_s": WORKER_LIMIT,
+        "load_worker_watchdog_s": WORKER_WALL["load"],
+        "replay_worker_watchdog_s": WORKER_WALL["replay"],
+        "compile_attempts_per_graph": 1,
+        "fresh_loads_per_graph": 2,
+        "windows_per_method_per_condition": 1,
+        "initial_free_bytes": 8 * GiB,
+        "minimum_available_memory_bytes": GiB,
+        "minimum_free_bytes": GiB,
+        "campaign_output_bytes": GiB,
+        "max_temperature_c": PI_TEMPERATURE_LIMIT_C,
+        "sustained_throttle_s": THROTTLE_S,
+        "hardware_sample_s": SAMPLE_S,
+        "installation_mode": "temporary",
+        "commands_drive_actuators": False,
+    }
+
+
+def check_plan(plan):
+    require(
+        plan["schema"] == "apex.prepi.target.plan/1"
+        and plan["status"] == "READY_FOR_ASSIGNMENT2"
+        and all(plan.get(key) == value for key, value in target_scope().items()),
+        "target plan scope or protections differ from the reviewed comparison",
+    )
+    slug(plan["campaign"])
+    require(
+        set(plan["traces"]) == set(GRAPHS)
+        and all(digest(DOC / (method + ".json")) == sha for method, sha in plan["traces"].items())
+        and digest(DOC / "parity_fixtures.json") == plan["parity_sha256"],
+        "target replay or parity input identity mismatch",
+    )
 
 
 def one_phase(workspace, leaf, action, claim):
     leaf.mkdir(parents=True)
-    remaining = GiB - tree_bytes(workspace)
-    require(remaining >= 16 * 2**20, "campaign output bound")
-    require(
-        shutil.disk_usage(workspace).free >= GiB and psutil.virtual_memory().available >= GiB,
-        "cannot dispatch below the storage or memory floor",
-    )
+    if tree_bytes(workspace) > GiB - 16 * 2**20:
+        raise HardwareStop("campaign output bound")
+    if shutil.disk_usage(workspace).free < GiB or psutil.virtual_memory().available < GiB:
+        raise HardwareStop("storage or memory floor")
     write(leaf / "claim.json", claim)
+    phase = leaf.parent.name if action == "replay" else action
+    label = f"{claim['method']} | {phase}"
+    print(f"{label} starting", flush=True)
+    last_notice = -30.0
+
+    def report(sample):
+        nonlocal last_notice
+        if sample["wall_s"] - last_notice >= 29.9:
+            last_notice = sample["wall_s"]
+            clocks = f"installation {sample['wall_s']:.0f}s"
+            if "compiler_elapsed_s" in sample:
+                clocks += f", compiler/link {sample['compiler_elapsed_s']:.0f}s"
+            print(
+                f"{label} | {clocks} | hardware monitoring active, "
+                f"{sample['temperature_c']:.1f}°C, flags 0x{sample['throttled_flags']:x}",
+                flush=True,
+            )
+
+    baseline = read(workspace.parent / "preflight.json")["hardware"]["throttled_flags"]
     receipt = supervise(
         [sys.executable, "-B", "-m", __spec__.name, "worker", action, str(leaf)],
         leaf,
@@ -164,18 +237,27 @@ def one_phase(workspace, leaf, action, claim):
         ),
         platform=sys.platform,
         wall=WORKER_WALL[action],
-        output_cap=remaining,
+        output_cap=GiB,
+        output_root=workspace,
+        on_sample=report if action == "build" else None,
+        initial_pi_flags=baseline,
         compiler_clock=leaf / "artifact/compiler_start.txt" if action == "build" else None,
     )
     if receipt["reason"] not in ("worker_exit", "worker_watchdog", "compiler_watchdog"):
+        print(f"{label} stopped after {receipt['wall_s']:.1f}s | {receipt['reason']}", flush=True)
         raise HardwareStop(receipt["reason"])
     result = leaf / "result.json"
-    return (
+    passed = (
         receipt["reason"] == "worker_exit"
         and receipt["returncode"] == 0
         and result.is_file()
         and read(result)["passed"]
     )
+    outcome = (
+        "complete" if passed else f"failed ({receipt['reason']}, exit {receipt['returncode']})"
+    )
+    print(f"{label} {outcome} after {receipt['wall_s']:.1f}s", flush=True)
+    return passed
 
 
 def installed_reuse(previous, method, identity):
@@ -210,8 +292,8 @@ def worker(action, leaf):
     workspace = Path(claim["workspace"])
     campaign = workspace.parent
     owner = read(campaign / "campaign.json")
-    identity, plan, grant = source(), read(PROPOSAL), read(GRANT)
-    plan_sha = digest(PROPOSAL)
+    identity, plan, grant = source(), read(PLAN), read(GRANT)
+    plan_sha = digest(PLAN)
     authorize(plan, grant, identity["revision"], plan_sha)
     permit = read(TARGET / "MEASURED_ACTIVE")
     method = claim["method"]
@@ -254,7 +336,8 @@ def worker(action, leaf):
 
                 c, track, _ = configured_controller(graph)
                 load_checks(c, track, artifact, leaf, seal, graph)
-                write(leaf / "result.json", {"passed": True, "seal": seal})
+                result_path = leaf / "result.json"
+                write(result_path, {**read(result_path), "passed": True, "seal": seal})
         else:
             from .target_replay import replay
 
@@ -341,7 +424,8 @@ def owned_cleanup(campaign, state, qualified):
     workspace = campaign / state["mode"]
     require(workspace.parent == campaign and not workspace.is_symlink(), "safe campaign workspace")
     if state["mode"] == "temporary":
-        shutil.rmtree(workspace)
+        if workspace.is_dir():
+            shutil.rmtree(workspace)
         return
     for path in sorted(workspace.rglob("*"), reverse=True):
         if not path.is_file():
@@ -367,20 +451,32 @@ def exclusion():
     return inherited
 
 
-def launch():
+def target_preflight():
     host()
-    identity, plan, grant = source(), read(PROPOSAL), read(GRANT)
-    authorize(plan, grant, identity["revision"], digest(PROPOSAL))
-    require(plan["window_s"] == WINDOW and plan["graphs"] == GRAPHS, "changed benchmark scope")
-    require(plan["compiler_watchdog_s"] == BUILD_LIMIT, "changed compiler watchdog")
+    identity, plan = source(), read(PLAN)
+    check_plan(plan)
     runtime = runtime_versions()
+    tools = {name: shutil.which(name) for name in ("cc", "vcgencmd")}
+    require(all(tools.values()), f"missing target prerequisites: {tools}")
     require(
-        shutil.disk_usage(ROOT).free >= 8 * GiB and psutil.virtual_memory().available >= GiB,
-        "target capacity prerequisite",
+        shutil.disk_usage(ROOT).free >= plan["initial_free_bytes"]
+        and psutil.virtual_memory().available >= plan["minimum_available_memory_bytes"],
+        "target needs 8 GiB free storage and 1 GiB available RAM",
     )
-    starting_health = pi_health()
-    lease_preflight = exclusion()
+    health = pi_health()
+    stop = Health("linux").stop(health, monotonic())
+    require(stop is None, f"unsafe initial hardware observation: {stop}")
+    lease = exclusion()
     workload([])
+    return identity, plan, runtime, {"hardware": health, "lease": lease, "tools": tools}
+
+
+def launch():
+    require(GRANT.is_file(), "waiting for Primary's PRIMARY_AUTHORIZATION.json beside the launcher")
+    identity, plan, runtime, checks = target_preflight()
+    grant = read(GRANT)
+    authorize(plan, grant, identity["revision"], digest(PLAN))
+    print("Target preflight passed | two native graphs | temporary installation", flush=True)
     TARGET.mkdir(parents=True, exist_ok=True)
     campaign = TARGET / grant["campaign"]
     permit = TARGET / "MEASURED_ACTIVE"
@@ -388,7 +484,7 @@ def launch():
         json.dump({"owner": os.getpid(), "campaign": campaign.name}, lock)
     try:
         campaign.mkdir()
-        write(campaign / "preflight.json", {"hardware": starting_health, "lease": lease_preflight})
+        write(campaign / "preflight.json", checks)
         return campaign_run(campaign, identity, plan, grant, runtime)
     finally:
         permit.unlink()
@@ -404,7 +500,7 @@ def campaign_run(campaign, identity, plan, grant, runtime):
         "source": identity,
         "mode": mode,
         "grant_sha": digest(GRANT),
-        "plan_sha": digest(PROPOSAL),
+        "plan_sha": digest(PLAN),
         "runtime": runtime,
     }
     write(campaign / "campaign.json", state)
@@ -493,9 +589,16 @@ def campaign_run(campaign, identity, plan, grant, runtime):
     finally:
         write(campaign / "outcomes.json", outcomes)
         write(campaign / "qualified.json", qualified)
-        final = archive(campaign)
+        try:
+            final = archive(campaign)
+        except (OSError, ValueError, tarfile.TarError):
+            print(f"Results archive failed. Original evidence remains at {campaign}.", flush=True)
+            raise
         owned_cleanup(campaign, state, qualified)
         write(campaign / "finished.json", {"archive": final.name, "outcomes": outcomes})
+        print(
+            f"Results archive: {final}\nSHA-256 receipt: {campaign / 'archived.json'}", flush=True
+        )
     return (
         0
         if qualified
@@ -554,14 +657,29 @@ def recover(name):
     permit = TARGET / "MEASURED_ACTIVE"
     if permit.is_file() and read(permit) == {"owner": pid, "campaign": name}:
         permit.unlink()
+    print(
+        f"Recovered archive: {TARGET / (name + '-results.tar.gz')}\n"
+        f"SHA-256 receipt: {campaign / 'archived.json'}",
+        flush=True,
+    )
 
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("action", nargs="?", choices=("start", "worker", "recover"), default="start")
+    args.add_argument(
+        "action", nargs="?", choices=("start", "check", "worker", "recover"), default="start"
+    )
     args.add_argument("parameters", nargs="*")
     parsed = args.parse_args()
+    expected = {"worker": 2, "recover": 1}.get(parsed.action, 0)
+    if len(parsed.parameters) != expected:
+        args.error(f"{parsed.action} requires {expected} positional arguments")
     try:
+        if parsed.action == "check":
+            identity, plan, runtime, checks = target_preflight()
+            print(json.dumps({"passed": True, "source": identity, "runtime": runtime, **checks}))
+            print(f"Preflight only. Campaign {plan['campaign']} requires Primary authorization.")
+            return 0
         if parsed.action == "worker":
             return worker(parsed.parameters[0], Path(parsed.parameters[1]))
         if parsed.action == "recover":

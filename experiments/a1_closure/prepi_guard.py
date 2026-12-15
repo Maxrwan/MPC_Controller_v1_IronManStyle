@@ -123,6 +123,18 @@ def process_tree(child):
     return rss, used
 
 
+def tree_bytes(path):
+    total = 0
+    for item in path.rglob("*"):
+        try:
+            if item.is_file():
+                total += item.stat().st_size
+        except FileNotFoundError:
+            # Compiler intermediates can be renamed between enumeration and stat.
+            continue
+    return total
+
+
 def supervise(
     command,
     folder,
@@ -134,11 +146,16 @@ def supervise(
     output_cap=GiB,
     compiler_clock=None,
     compiler_limit=5400,
+    output_root=None,
+    on_sample=None,
+    initial_pi_flags=None,
 ):
     """Monitor a private process group, with verified logs kept after any terminal exit."""
     folder = Path(folder)
     probe = mac_health if platform == "darwin" else pi_health
     health = Health(platform)
+    health.historical = None if initial_pi_flags is None else initial_pi_flags & 0xF0000
+    output_root = folder if output_root is None else output_root
     start = now = time.monotonic()
     result = {"reason": "worker_exit", "returncode": None}
     child = None
@@ -167,6 +184,7 @@ def supervise(
                 )
             next_sample = start
             while child is not None and child.poll() is None:
+                begun = None
                 now = time.monotonic()
                 if now - start >= wall:
                     result["reason"] = "worker_watchdog"
@@ -189,30 +207,31 @@ def supervise(
                     break
                 if now >= next_sample:
                     sample = probe()
-                    samples.write(
-                        json.dumps(
-                            {
-                                "wall_s": now - start,
-                                "used_cpu_s_by_pid": cpu,
-                                "tree_rss_bytes": rss,
-                                "available_memory_bytes": memory.available,
-                                "free_bytes": disk,
-                                **sample,
-                            }
-                        )
-                        + "\n"
-                    )
+                    record = {
+                        "wall_s": now - start,
+                        "used_cpu_s_by_pid": cpu,
+                        "tree_rss_bytes": rss,
+                        "available_memory_bytes": memory.available,
+                        "free_bytes": disk,
+                        **sample,
+                    }
+                    if begun is not None:
+                        record["compiler_elapsed_s"] = now - begun
+                    samples.write(json.dumps(record) + "\n")
                     samples.flush()
                     reason = health.stop(sample, now)
                     if reason:
                         result["reason"] = reason
                         break
-                    size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
-                    if size > output_cap:
+                    if tree_bytes(output_root) > output_cap:
                         result["reason"] = "output_cap"
                         break
+                    if on_sample is not None:
+                        on_sample(record)
                     next_sample = now + SAMPLE_S
                 time.sleep(POLL_S)
+            if result["reason"] == "worker_exit" and tree_bytes(output_root) > output_cap:
+                result["reason"] = "output_cap"
         except (
             OSError,
             ValueError,

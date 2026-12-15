@@ -1,0 +1,62 @@
+{
+  "schema": "apex.prepi.target.plan/1",
+  "status": "READY_FOR_ASSIGNMENT2",
+  "campaign": "apex-pi5-compare-20261215-r01",
+  "assignment1_delivery": "dccb5f69e99396fb8774e51cfa798b71a710aefd",
+  "window_s": 12.0,
+  "graphs": {
+    "A-JIT": "shared",
+    "ASAP-R-JIT": "reserve"
+  },
+  "conditions": [
+    "idle",
+    "departmental"
+  ],
+  "locally_eligible": [
+    "A-JIT",
+    "ASAP-R-JIT"
+  ],
+  "native_linux_arm64": true,
+  "native_threads": 1,
+  "compiler_flags": {
+    "shared": [
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "reserve": [
+      "-O1",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ]
+  },
+  "normalized_generated_c_sha256": {
+    "shared": "b0b0be306ecb137528705c48638209954fe7277d5446a29f58b9c0208e84ce32",
+    "reserve": "71e2ef5a93ee9844e5a116c78c7792a58d2825b7208c7f92a6d59a59f7c820c0"
+  },
+  "compiler_watchdog_s": 5400,
+  "build_worker_watchdog_s": 5520,
+  "load_worker_watchdog_s": 120,
+  "replay_worker_watchdog_s": 120,
+  "compile_attempts_per_graph": 1,
+  "fresh_loads_per_graph": 2,
+  "windows_per_method_per_condition": 1,
+  "initial_free_bytes": 8589934592,
+  "minimum_available_memory_bytes": 1073741824,
+  "minimum_free_bytes": 1073741824,
+  "campaign_output_bytes": 1073741824,
+  "max_temperature_c": 80,
+  "sustained_throttle_s": 15,
+  "hardware_sample_s": 5,
+  "installation_mode": "temporary",
+  "commands_drive_actuators": false,
+  "traces": {
+    "A-JIT": "7f4169b386f0297131ccc1af026f750b8f5dda3e5cb1c1015a61e9938f982de6",
+    "ASAP-R-JIT": "f8f1d9c4179313785a16c0d168002acf3926a17501abfffcad2e3e9facb9e67b"
+  },
+  "parity_sha256": "704fea2d42955356a23fe7d7ac455a3b64ad48f526abfb099ad5d3fcd3d6c96e",
+  "scientific_executable": "0aba1d637484ab7c46f4316aa05a513bec7c35d2",
+  "time_aware_observations": "measured target release-to-commit wall time with existing causal estimator",
+  "replay_context": "causal retained state observation with synthetic plant history",
+  "independent_architecture_outcomes": true
+}

@@ -35,6 +35,7 @@ def source():
         "experiments/a1_closure/prepi_",
         "experiments/a1_closure/target_replay.py",
         "docs/computation/architecture_closure/prepi_assignment1/",
+        "docs/computation/architecture_closure/prepi_assignment2/",
         "tests/unit/test_a1_closure_prepi",
         "docs/CODEX_HANDOFF.md",
     )
