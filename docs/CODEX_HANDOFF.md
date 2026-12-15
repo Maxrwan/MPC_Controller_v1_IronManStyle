@@ -1,3 +1,11 @@
+# ASAP Preview stress qualification
+
+**VERIFIED_AWAITING_ACCEPTANCE** at `3f66278`. Primary accepted the preceding
+tracking recovery. Irregular and early screens passed. The late case correctly
+terminated with .667 s authority. Recommend comparative characterization alongside
+primary A-JIT pending review. No target work. [Theory and evidence](computation/architecture_closure/preview_stress/REPORT.md)
+Cumulative worker use is 2517.924219 s including both instrumentation partials.
+
 # ASAP committed steering preview
 
 **VERIFIED_AWAITING_ACCEPTANCE** for the experimental candidate at
