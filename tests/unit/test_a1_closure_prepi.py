@@ -1,0 +1,181 @@
+"""Optimizer-free checks for wall-clock timing, protection, eligibility and cleanup."""
+
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from experiments.a1_closure import prepi_guard, prepi_target
+from experiments.a1_closure.persistent import Blocked
+from experiments.a1_closure.prepi_timing import LiveStitch
+from experiments.a1_ext.authority import digest, write
+
+
+class Timeline:
+    def __init__(self):
+        self.packet = SimpleNamespace(
+            plan_id=7,
+            timestamps=np.array([0.0, 0.1, 0.2, 0.3]),
+            controls=np.array([[0.1, 0], [0.2, 0], [0.3, 0]]),
+        )
+
+    def at(self, time, *, left):
+        assert left and time <= 0.3
+        return self.packet
+
+    def anchor(self, time):
+        index = np.searchsorted(self.packet.timestamps, time - 1e-10) - 1
+        return np.ones(6), self.packet.controls[index], self.packet.plan_id
+
+    def commit(self, packet, ready, nominal, stitch):
+        assert ready <= stitch and len(nominal) == 6
+        return packet
+
+
+def test_live_estimator_consumes_commit_wall_clock_only():
+    policy = LiveStitch(0.1, 0.9)
+    timeline = Timeline()
+    job = {"id": 8, "time_s": 0.0, **policy.propose(0.0, timeline)}
+    assert job["stitch_s"] == pytest.approx(0.190)
+    assert job["first_steering_bound_rad"] == pytest.approx(0.081)
+    assert not policy.latency.samples
+    packet = object()
+    ticks = iter((0.130, 0.142))
+    assert policy.commit(timeline, packet, job, lambda: next(ticks)) == (packet, 0.142)
+    nxt = policy.propose(0.142, TimelineAfter())
+    assert nxt["estimated_preparation_s"] == pytest.approx(0.142)
+    assert nxt["stitch_s"] == pytest.approx(0.324)
+
+
+class TimelineAfter(Timeline):
+    def at(self, time, *, left):
+        assert left and time > 0.30
+        self.packet.timestamps = np.array([0.12, 0.22, 0.32, 0.42])
+        return self.packet
+
+
+def test_visible_early_but_commit_late_has_no_authority():
+    policy = LiveStitch(0.1, 0.9)
+    timeline = Timeline()
+    job = {"id": 8, "time_s": 0.0, **policy.propose(0.0, timeline)}
+    ticks = iter((0.189, 0.191))
+    with pytest.raises(Blocked) as caught:
+        policy.commit(timeline, object(), job, lambda: next(ticks))
+    assert caught.value.record["id"] == "AC-PREPI-ASAP-DEADLINE-01"
+    assert not policy.latency.samples
+
+
+def test_pi_hardware_flags_and_temperature_stop():
+    health = prepi_guard.Health("linux")
+    assert health.stop({"throttled_flags": 0, "temperature_c": 61}, 0) is None
+    assert health.stop({"throttled_flags": 0x02, "temperature_c": 79}, 5) is None
+    assert (
+        health.stop({"throttled_flags": 0x02, "temperature_c": 78}, 20)
+        == "sustained_hardware_throttling"
+    )
+    assert health.stop({"throttled_flags": 0x10000, "temperature_c": 50}, 20) == "pi_undervoltage"
+    assert health.stop({"throttled_flags": 0, "temperature_c": 80}, 20) == "pi_temperature_limit"
+    mac = prepi_guard.Health("darwin")
+    assert mac.stop({"thermal_state": 2, "ac": True}, 0) == "macos_serious_thermal_pressure"
+    assert mac.stop({"thermal_state": 0, "ac": False}, 0) == "ac_power_lost"
+
+
+def test_required_hardware_read_loss_terminates_private_child(tmp_path, monkeypatch):
+    import os
+    import sys
+
+    good = {"ac": True, "thermal_state": 0, "cpu_limit_percent": None}
+    sequence = iter([good, good])
+
+    def probe():
+        return next(sequence, None) or unavailable()
+
+    def unavailable():
+        raise OSError("hardware telemetry unavailable")
+
+    monkeypatch.setattr(prepi_guard, "mac_health", probe)
+    monkeypatch.setattr(prepi_guard, "SAMPLE_S", 0)
+    result = prepi_guard.supervise(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        tmp_path,
+        env=dict(os.environ),
+        cwd=tmp_path,
+        wall=5,
+        platform="darwin",
+    )
+    assert result["reason"] == "monitoring_unavailable"
+    assert result["returncode"] != 0
+    assert "telemetry unavailable" in result["error"]
+
+
+def test_assignment_one_cannot_authorize_target():
+    with pytest.raises(ValueError, match="not finalized"):
+        prepi_target.authorize({"status": "PROPOSED_ASSIGNMENT1"}, {}, "revision", "sha")
+    with pytest.raises(ValueError, match="missing exact"):
+        prepi_target.authorize({"status": "READY_FOR_ASSIGNMENT2"}, {}, "revision", "sha")
+
+
+def test_failed_reserve_build_keeps_both_a_jit_runs(tmp_path, monkeypatch):
+    campaign = tmp_path / "campaign"
+    campaign.mkdir()
+    primary = tmp_path / "PRIMARY"
+    primary.write_text("software test")
+    proposal = tmp_path / "PLAN"
+    proposal.write_text("software test")
+    monkeypatch.setattr(prepi_target, "TARGET", tmp_path)
+    monkeypatch.setattr(prepi_target, "GRANT", primary)
+    monkeypatch.setattr(prepi_target, "PROPOSAL", proposal)
+    monkeypatch.setattr(prepi_target, "workload", lambda _: [])
+    monkeypatch.setattr("builtins.input", lambda _: "")
+    stages = []
+
+    def phase(workspace, leaf, action, claim):
+        leaf.mkdir(parents=True)
+        stages.append((str(leaf.relative_to(workspace)), action))
+        if action == "build" and claim["method"] == "ASAP-R-JIT":
+            (leaf / "failed.log").write_text("controlled build rejection")
+            return False
+        if action == "build":
+            artifact = leaf / "artifact"
+            artifact.mkdir()
+            (artifact / "test.o").write_text("unneeded binary")
+        write(leaf / "result.json", {"passed": True, "seal": "dummy"})
+        return True
+
+    monkeypatch.setattr(prepi_target, "one_phase", phase)
+    plan = {
+        "locally_eligible": ["A-JIT", "ASAP-R-JIT"],
+        "parity_sha256": "fixture",
+        "traces": {"A-JIT": "trace"},
+    }
+    grant = {
+        "installation_mode": "temporary",
+        "reuse_campaign": None,
+        "departmental_workloads": [{"label": "approved work"}],
+    }
+    assert prepi_target.campaign_run(campaign, {"revision": "fake"}, plan, grant, {}) == 0
+    assert ("idle/A-JIT", "replay") in stages and ("departmental/A-JIT", "replay") in stages
+    assert not (campaign / "temporary").exists()
+    import tarfile
+
+    with tarfile.open(tmp_path / "campaign-results.tar.gz") as payload:
+        names = payload.getnames()
+    assert "temporary/install/ASAP-R-JIT/failed.log" in names
+    assert not any(name.endswith(".o") for name in names)
+
+
+def test_persistent_cleanup_retains_only_bound_runtime_payloads(tmp_path, monkeypatch):
+    monkeypatch.setattr(prepi_target, "TARGET", tmp_path)
+    campaign = tmp_path / "campaign"
+    artifact = campaign / "persistent/install/A-JIT/artifact"
+    artifact.mkdir(parents=True)
+    code = artifact / "native.c"
+    code.write_text("source")
+    (artifact / "discard.o").write_text("object")
+    write(artifact / "artifact.json", {"artifacts": {"native.c": {"sha256": digest(code)}}})
+    archive = prepi_target.archive(campaign)
+    prepi_target.owned_cleanup(
+        campaign, {"mode": "persistent"}, {"A-JIT": {"directory": str(artifact)}}
+    )
+    assert archive.is_file() and (artifact / "artifact.json").is_file() and code.is_file()
+    assert not (artifact / "discard.o").exists()

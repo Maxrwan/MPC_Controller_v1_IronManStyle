@@ -1,0 +1,30 @@
+{
+  "schema": "apex.prepi.target.plan/1",
+  "status": "PROPOSED_ASSIGNMENT1",
+  "window_s": 12.0,
+  "graphs": {
+    "A-JIT": "shared",
+    "ASAP-R-JIT": "reserve"
+  },
+  "compiler_watchdog_s": 5400,
+  "build_worker_watchdog_s": 5520,
+  "traces": {
+    "A-JIT": "7f4169b386f0297131ccc1af026f750b8f5dda3e5cb1c1015a61e9938f982de6",
+    "ASAP-R-JIT": "f8f1d9c4179313785a16c0d168002acf3926a17501abfffcad2e3e9facb9e67b"
+  },
+  "parity_sha256": "704fea2d42955356a23fe7d7ac455a3b64ad48f526abfb099ad5d3fcd3d6c96e",
+  "locally_eligible": [
+    "A-JIT"
+  ],
+  "install_modes": [
+    "temporary",
+    "persistent"
+  ],
+  "ready_for_target_execution": false,
+  "conditions": [
+    "idle",
+    "departmental"
+  ],
+  "preserve_existing_a_jit_campaign": true,
+  "scientific_executable": "0aba1d637484ab7c46f4316aa05a513bec7c35d2"
+}

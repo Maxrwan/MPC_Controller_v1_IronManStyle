@@ -36,7 +36,10 @@ from .recovery_cc import normalized_c
 
 def compiler(args):
     """Record one compile and one link inside the supervised install's process group."""
-    require(os.environ.get(PHASE_ENV) == "installation", "compiler outside installation")
+    if os.environ.get(PHASE_ENV) != "installation":
+        from .compiler import main as deny
+
+        return deny(args)
     folder = Path(os.environ["APEX_JIT_LOG_DIRECTORY"])
     require(
         folder.parent == Path(os.environ["APEX_PREPI_INSTALL_WORKSPACE"]),

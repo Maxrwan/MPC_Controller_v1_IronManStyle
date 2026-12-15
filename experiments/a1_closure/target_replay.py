@@ -1,11 +1,13 @@
 """Wall-clock target replay. Retained observations drive the tracker, never a local plant."""
 
+import json
 import multiprocessing as mp
 import os
 import traceback
+from contextlib import nullcontext
 from dataclasses import replace
 from pathlib import Path
-from time import monotonic, sleep
+from time import monotonic, perf_counter, sleep
 
 import numpy as np
 import psutil
@@ -69,10 +71,25 @@ def protect(plant, track, x, u):
 def planner_service(send, recv, method, artifact, seal):
     from threadpoolctl import threadpool_limits
 
+    from apex.control.mpc import controller as controller_module
+
     from .persistent import load
 
+    original_admission = controller_module.admit_optimizer_output
+    admission_wall_s = 0.0
+
+    def measure_admission(*args, **kwargs):
+        nonlocal admission_wall_s
+        began = perf_counter()
+        try:
+            return original_admission(*args, **kwargs)
+        finally:
+            admission_wall_s += perf_counter() - began
+
     nominal = method != "A-JIT"
+    timed = method == "ASAP-R-JIT"
     try:
+        controller_module.admit_optimizer_output = measure_admission
         with threadpool_limits(limits=1):
             c, track, _ = configured_controller("reserve" if method == "ASAP-R-JIT" else "shared")
             c.solver = load(c.problem, artifact, seal)
@@ -96,6 +113,10 @@ def planner_service(send, recv, method, artifact, seal):
                     "hardware": loaded,
                 }
             )
+            if timed:
+                from .prepi_parity import first_bound, reserve_row
+
+                steering_row = reserve_row(problem)
             while True:
                 req = recv.recv()
                 if req is None:
@@ -110,16 +131,37 @@ def planner_service(send, recv, method, artifact, seal):
                         np.asarray(req["anchor"][0]),
                         np.asarray(req["anchor"][1]),
                     )
-                packet, event = planner.prepare(
-                    req["id"],
-                    np.asarray(req["state"]),
-                    req["time_s"],
-                    req["lead_s"],
-                    buf,
-                    local_tracker,
-                    startup=req["startup"],
-                )
+                admission_wall_s = 0.0
+                bounds = nullcontext()
+                if timed and not req["startup"]:
+                    bounds = first_bound(problem, steering_row, req["first_steering_bound_rad"])
+                with bounds:
+                    packet, event = planner.prepare(
+                        req["id"],
+                        np.asarray(req["state"]),
+                        req["time_s"],
+                        req["lead_s"],
+                        buf,
+                        local_tracker,
+                        startup=req["startup"],
+                    )
+                if timed and not req["startup"] and packet is not None:
+                    step_rad = abs(packet.controls[0, 0] - req["anchor"][1][0])
+                    limit = req["first_steering_bound_rad"]
+                    check(
+                        step_rad <= limit + 1e-6,
+                        "AC-PREPI-BOUND-01",
+                        "native admitted first steering step",
+                        limit,
+                        step_rad,
+                        "emit gain-ready packet",
+                    )
+                    event.update(
+                        first_steering_bound_rad=limit, first_steering_increment_rad=step_rad
+                    )
+
                 elapsed = monotonic() - wall
+                event["optimizer_admission_wall_s"] = admission_wall_s
                 send.send(
                     {
                         "event": event,
@@ -138,6 +180,7 @@ def planner_service(send, recv, method, artifact, seal):
         )
         raise
     finally:
+        controller_module.admit_optimizer_output = original_admission
         send.close()
         recv.close()
 
@@ -159,6 +202,11 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
     plant = DynamicBicycleV2(c.parameters, track, tire_physics=c.problem.model.tire_physics)
     before = environment()
     nominal = case != "A-JIT"
+    live = None
+    if case == "ASAP-R-JIT":
+        from .prepi_timing import LiveStitch
+
+        live = LiveStitch(c.config.dt, c.config.steering_rate * c.problem.reserve.steering_rate)
     step = dense_step(c.problem.model, track) if nominal else None
     positions = np.asarray(fixture["states"])
     stamps = np.asarray(fixture["times_s"])
@@ -182,6 +230,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
     recv.close()
     records, commands, handoffs, missing_tracker, missed_release = [], [], [], [], []
     resources = []
+    persisted_plans = 0
     prefix_overhead = []
     buf = TrajectoryBuffer()
     timeline = None
@@ -190,6 +239,7 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
     pending = None
     start = None
     stop_reason = "unavailable"
+    deadline_misses = 0
     command = np.zeros(2)
     tick, index, plan = 0, 1, 0
     estimate, urgent = RollingDelay(), UrgentReplan(True)
@@ -270,6 +320,10 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         "release_s": job["time_s"],
                         "visible_s": visible,
                         "lead_s": job["lead_s"],
+                        "estimated_preparation_s": job.get("estimated_preparation_s"),
+                        "prior_knot_s": job.get("prior_knot_s"),
+                        "prior_knot_packet_id": job.get("prior_knot_packet_id"),
+                        "first_steering_bound_rad": job.get("first_steering_bound_rad"),
                         "active_at_release": job["active_id"],
                         "outcome": outcome,
                     }
@@ -282,18 +336,33 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 if nominal:
                     before_stitch = monotonic()
                     packet = dense(packet, step, dt, c.parameters.maximum_speed)
-                    timeline = timeline.commit(
-                        packet, visible, job["anchor"][0], job["time_s"] + job["lead_s"]
-                    )
+                    if live is not None:
+                        timeline, committed = live.commit(
+                            timeline, packet, job, clock=lambda: monotonic() - start
+                        )
+                        records[-1].update(
+                            committed_s=committed,
+                            release_to_commit_s=committed - job["time_s"],
+                            deadline_slack_s=job["stitch_s"] - committed,
+                        )
+                    else:
+                        timeline = timeline.commit(
+                            packet, visible, job["anchor"][0], job["time_s"] + job["lead_s"]
+                        )
                     records[-1]["stitch_commit_wall_s"] = monotonic() - before_stitch
                 else:
                     estimate.observe(visible - job["time_s"])
+                    records[-1].update(
+                        committed_s=visible, release_to_commit_s=visible - job["time_s"]
+                    )
                 if nominal:
                     queue.append(packet)
                 else:
                     queue[:] = [packet]
                 job = None
-            if nominal and job is not None and now > job["time_s"] + job["lead_s"]:
+            if live is not None and job is not None:
+                live.check_deadline(job, monotonic() - start)
+            if nominal and live is None and job is not None and now > job["time_s"] + job["lead_s"]:
                 check(
                     False,
                     "AC-PI-ASAP-DEADLINE-01",
@@ -379,20 +448,25 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 plan += 1
                 now = monotonic() - start
                 previous = positions[max(0, int(np.searchsorted(stamps, now, side="right") - 1))]
-                lead = STITCH if nominal else estimate.estimate()
                 before_anchor = monotonic()
-                anchor = timeline.anchor(now + lead) if nominal else None
+                if live is not None:
+                    proposed = live.propose(now, timeline)
+                else:
+                    lead = STITCH if nominal else estimate.estimate()
+                    proposed = {
+                        "lead_s": lead,
+                        "anchor": timeline.anchor(now + lead) if nominal else None,
+                    }
                 prefix_overhead.append(monotonic() - before_anchor)
                 job = {
                     "id": plan,
                     "time_s": now,
-                    "lead_s": lead,
+                    **proposed,
                     "state": previous,
                     "applied": command,
                     "startup": False,
                     "active_id": buf.active_plan_id,
                     "active": None if nominal else buf.active.as_dict(),
-                    "anchor": anchor,
                 }
                 requests.send(job)
                 urgent.consume()
@@ -411,7 +485,10 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 for approved in departmental_processes:
                     workload = psutil.Process(approved["pid"])
                     check(
-                        workload.name() == approved["name"] and workload.is_running(),
+                        workload.name() == approved["name"]
+                        and workload.is_running()
+                        and workload.create_time()
+                        == approved.get("started_at", workload.create_time()),
                         "AC-PI-REPLAY-WORKLOAD-01",
                         "departmental workload",
                         approved,
@@ -438,10 +515,47 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                         "temperature_millidegree_c": sensor,
                     }
                 )
+                # Retain confirmed timing even if the outer hardware guard stops
+                # this worker before its final replay.json can be written.
+                with (folder / "timing_checkpoint.jsonl").open("a") as stream:
+                    compact = [
+                        {
+                            k: r[k]
+                            for k in (
+                                "plan_id",
+                                "release_s",
+                                "visible_s",
+                                "committed_s",
+                                "release_to_commit_s",
+                                "deadline_slack_s",
+                            )
+                            if k in r
+                        }
+                        for r in records[persisted_plans:]
+                    ]
+                    stream.write(
+                        json.dumps(
+                            {
+                                "resources": resources[-1],
+                                "plans": compact,
+                                "active_id": buf.active_plan_id,
+                                "reserve_s": buf.reserve(now),
+                                "progress_m": float(state[4]),
+                            }
+                        )
+                        + "\n"
+                    )
+                    stream.flush()
+                persisted_plans = len(records)
                 next_resource = now + 2.0
             sleep(0.0005)
         stop_reason = "window_completed"
     except Exception as error:  # noqa: BLE001 - retain the original worker fault
+        failure = getattr(error, "record", {})
+        deadline_misses = int(
+            isinstance(failure, dict)
+            and failure.get("id") in ("AC-PREPI-ASAP-DEADLINE-01", "AC-ASAP-LATE-01")
+        )
         write(
             folder / "failure.json",
             {
@@ -483,6 +597,9 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 "gain_time",
                 "prediction_time",
                 "planner_total_time",
+                "solver_adapter_time",
+                "postprocessing_time",
+                "optimizer_admission_wall_s",
             )
         }
         actual_inequality = []
@@ -501,6 +618,17 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
             "complete_release_to_visibility": distribution(
                 [r["visible_s"] - r["release_s"] for r in recurring]
             ),
+            "complete_release_to_commit": distribution(
+                [r["release_to_commit_s"] for r in recurring if "release_to_commit_s" in r]
+            )
+            if live is not None
+            else None,
+            "deadline_misses": deadline_misses,
+            "minimum_deadline_slack_s": min(
+                (r["deadline_slack_s"] for r in recurring if "deadline_slack_s" in r), default=None
+            ),
+            "renewal_intervals_s": distribution(np.diff([r["release_s"] for r in recurring])),
+            "handoff_intervals_s": distribution(np.diff([r["time_s"] for r in handoffs])),
             "nominal_reference_lookup": distribution(prefix_overhead) if nominal else None,
             "stitching_overhead": distribution(
                 [r["stitch_commit_wall_s"] for r in recurring if "stitch_commit_wall_s" in r]
@@ -527,6 +655,10 @@ def _replay(case, fixture, artifact, seal, folder, span, memory_floor, departmen
                 "missed_nominal_release": missed_release,
                 "resource_samples": resources,
                 "pending_optimizer": None if job is None else job["id"],
+                "pending_release": job if live is not None else None,
+                "maximum_observed_replay_progress_m": float(state[4])
+                if "state" in locals()
+                else None,
                 "authority": "wall-clock tracker with externally retained state observations",
             },
         )
