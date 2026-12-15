@@ -36,19 +36,20 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def source_identity():
+def source_identity(base=BASE, extra_paths=()):
     revision = git("rev-parse", "HEAD")
     require(git("branch", "--show-current") == BRANCH, "wrong experiment branch")
-    git("merge-base", "--is-ancestor", BASE, revision)
+    git("merge-base", "--is-ancestor", base, revision)
     require(not git("status", "--porcelain"), "numerical execution requires a clean revision")
     allowed = {
+        *extra_paths,
         "experiments/a1_closure/steering_time.py",
         "experiments/a1_closure/asap_s.py",
         "experiments/a1_closure/asap_s_readback.py",
         "tests/unit/test_a1_closure_asap_s.py",
     }
     require(
-        set(git("diff", "--name-only", BASE, revision).splitlines()) <= allowed,
+        set(git("diff", "--name-only", base, revision).splitlines()) <= allowed,
         "unexpected executable changes from pinned base",
     )
     freeze = ROOT / "docs/physics_refinement_v2/gamma2_20261205/FREEZE_PROPOSAL.json"
@@ -61,7 +62,7 @@ def source_identity():
         "performance-synthetic-v1": "76d9eaa65af02efb0263916adc75d5247a0e778f",
     }.items():
         require(git("rev-parse", tag) == expected, f"protected tag changed: {tag}")
-    return {"revision": revision, "base": BASE, "frozen_bindings": len(hashes)}
+    return {"revision": revision, "base": base, "frozen_bindings": len(hashes)}
 
 
 def next_policy(stage, attempts):
@@ -154,7 +155,7 @@ def dispatch(stage, shared_checkout, *, recover_load=False, recover_relocation=F
         folder.mkdir()
         claim = dict(stage=stage, run_id=run_id, policy=policy, source=source, wall_limit_s=timeout)
         if stage == "disturbance":
-            nominal = OUTPUT / "lap/raw.json"
+            nominal = folder.parent / "lap/raw.json"
             require(digest(nominal) == attempts["lap"]["raw_sha256"], "changed nominal data")
             claim["nominal_sha256"] = digest(nominal)
         write(folder / "claim.json", claim)
@@ -218,7 +219,7 @@ def injection(nominal, track):
     return {"time_s": round(chosen["time"], 3), "nominal": chosen}
 
 
-def worker(folder, claim, native):
+def worker(folder, claim, native, *, experiment=None):
     from dataclasses import asdict
 
     import psutil
@@ -241,12 +242,19 @@ def worker(folder, claim, native):
     require(initial.tolist() == expected["common_initial"]["state"], "changed initial state")
     problem = c.problem
     artifact = OUTPUT / "native/shared-build/artifact"
-    c.solver = load(problem, artifact, SEAL)
+    symbolic = experiment is not None and experiment.symbolic
+    if symbolic:
+        from apex.optimization.solvers.ipopt import IpoptSolver
+
+        experiment.set_objective(problem)
+        c.solver = IpoptSolver(problem, {"ipopt.warm_start_init_point": "yes"})
+    else:
+        c.solver = load(problem, artifact, SEAL)
     manifest = read(artifact / "artifact.json")
     physical = slice(problem.nx, problem.nx + 2)
-    lo, hi = problem.lbx[physical], problem.ubx[physical]
+    lo, hi = problem.lbx[physical].copy(), problem.ubx[physical].copy()
     stage, policy = claim["stage"], claim["policy"]
-    screen = stage in POLICIES
+    screen = stage not in ("lap", "disturbance")
     continual.DURATION = 8.0 if screen else 40.0
     evidence = Evidence(folder, claim)
     authority = AuthoritativeState(initial)
@@ -261,7 +269,7 @@ def worker(folder, claim, native):
     plant = ObservedPlant(CheckedPlant(c, track, stage, authority, planner, evidence), authority)
     specification = None
     if stage == "disturbance":
-        path = OUTPUT / "lap/raw.json"
+        path = folder.parent / "lap/raw.json"
         require(digest(path) == claim["nominal_sha256"], "changed nominal reference run")
         specification = injection(read(path), track)
         write(folder / "injection_plan.json", specification)
@@ -283,6 +291,8 @@ def worker(folder, claim, native):
             shifted[5] += 0.025
             self.plant.diagnostics(shifted, self.command)
 
+    if experiment is not None:
+        experiment.configure(problem, planner, tracker)
     runner = Runner(plant, planner, tracker, track, evidence, specification, **POLICIES[policy])
     config = dict(
         stage=stage,
@@ -304,16 +314,19 @@ def worker(folder, claim, native):
         nominal_reserve=None,
         solver_load_s=c.solver.construction_seconds,
         solver_options=c.solver.options,
-        native_manifest_sha256=SEAL,
-        installed_identity=manifest["scientific_identity"],
-        installed_payloads=manifest["artifacts"],
-        signatures=manifest["signature"],
+        alternative=asdict(experiment) if experiment is not None else None,
+        native_manifest_sha256=None if symbolic else SEAL,
+        installed_identity=None if symbolic else manifest["scientific_identity"],
+        installed_payloads=None if symbolic else manifest["artifacts"],
+        signatures=None if symbolic else manifest["signature"],
         runtime=provenance(native),
         disturbance=specification,
         n_decisions=int(problem.nlp["x"].numel()),
         n_parameters=int(problem.nlp["p"].numel()),
         n_constraints=len(problem.lbg),
     )
+    if experiment is not None:
+        experiment.instrument(runner, config)
     write(folder / "configuration.json", config)
     raw = runner.run(initial)
     write(folder / "raw.json", raw)
@@ -323,17 +336,20 @@ def worker(folder, claim, native):
     checked = audit_requests(groups, problem, policy)
     parameters, _, _, reference, *_ = inputs("G2G10")
     metrics, observed = case_metrics(folder, reference, problem.model, parameters)
+    if experiment is not None:
+        experiment.measure(raw, metrics, groups)
     write(folder / "metrics.json", metrics)
     write(folder / "steering_trace.json", track_trace(raw, config))
     recovered = None
     if stage == "disturbance" and observed:
-        _, baseline = case_metrics(OUTPUT / "lap", reference, problem.model, parameters)
+        _, baseline = case_metrics(folder.parent / "lap", reference, problem.model, parameters)
         recovered = disturbance(baseline, observed)
         write(folder / "recovery.json", recovered)
     scientific = (
         reconciliation["passed"]
         and not torn
         and checked["backend_requests"] > 0
+        and checked["backend_requests"] == checked["raw_and_restored_admissions"]
         and not (folder / "toolchain-denied.jsonl").exists()
         and raw["startup_packet_accepted"]
         and not raw["fallbacks"]
@@ -357,6 +373,10 @@ def worker(folder, claim, native):
             )
         )
     )
+    if experiment is not None and stage == "lap" and passed:
+        result_quality = experiment.quality(metrics)
+        write(folder / "quality.json", result_quality)
+        passed = all(item["passed"] for item in result_quality.values())
     # A real scientific rejection is a valid censored comparison for the next
     # screen. A loader, resource, audit or other infrastructure error is not.
     failure = raw["failure"]
