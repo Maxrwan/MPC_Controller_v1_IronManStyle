@@ -65,6 +65,7 @@ def condition(stage, required):
     if stage == "departmental":
         require(approved, "no departmental signatures supplied by Primary")
     permitted = {x["pid"] for x in approved}
+    require(len(permitted) == len(approved), "workload signatures resolve to duplicate PIDs")
     own = {os.getpid(), *[p.pid for p in psutil.Process().parents()]}
     for p in psutil.process_iter(["name"]):
         if p.pid in permitted | own:
@@ -174,6 +175,14 @@ def dispatch(step, slug, identity, signatures, flags):
         raise RuntimeError("unresolved worker " + leaf.name + " retained, no automatic retry")
     print("Starting", leaf.name, flush=True)
     workload = condition(step, signatures)
+    if workload:
+        reference = OUT / "departmental-processes.json"
+        if reference.exists():
+            require(
+                read(reference) == workload, "departmental process identity changed between windows"
+            )
+        else:
+            write(reference, workload)
     cpu = workload_sample(workload)
     installing = step == "install"
     leaf.mkdir()

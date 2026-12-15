@@ -162,3 +162,9 @@ def test_transfer_driver_with_synthetic_host_and_worker_receipts(tmp_path, monke
     assert len(calls) == 11
     assert campaign.main() == 0
     assert len(calls) == 11
+
+
+def test_duplicate_department_process_is_ineligible(monkeypatch):
+    monkeypatch.setattr(campaign, "matches", lambda spec: dict(pid=123))
+    with pytest.raises(ValueError, match="duplicate PIDs"):
+        campaign.condition("departmental", ["first", "second"])
