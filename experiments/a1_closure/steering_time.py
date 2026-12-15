@@ -1,5 +1,6 @@
-"""Time-aware first steering step for the isolated continuous symbolic reserve case."""
+"""Causal ASAP release timing and request-scoped nominal steering bounds."""
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from itertools import cycle
 
@@ -57,15 +58,59 @@ def preceding_step(timeline, stitch, node_period):
 class TimeAwareRunner(ContinualRunner):
     """Keep the incumbent event loop and vary only prospective lead/first input bound."""
 
-    def __init__(self, plant, planner, tracker, track, evidence):
-        super().__init__(plant, planner, tracker, track, evidence)
+    def __init__(
+        self,
+        plant,
+        planner,
+        tracker,
+        track,
+        evidence,
+        disturbance=None,
+        *,
+        elapsed_first=True,
+        nominal_rate_scale=None,
+    ):
+        super().__init__(plant, planner, tracker, track, evidence, disturbance)
         self.latency = RollingDelay(initial=INITIAL_ESTIMATE_S, window=ESTIMATOR_WINDOW)
         self.replay_durations = cycle(LOGICAL_PREPARATION_S)
         self.problem = planner.c.problem
-        self.first_steering_row = constraint_labels(self.problem.base).index(
-            "input0.steering_increment"
-        )
-        self.nominal_rate = self.problem.config.steering_rate * self.problem.reserve.steering_rate
+        labels = constraint_labels(getattr(self.problem, "base", self.problem))
+        self.first_steering_row = labels.index("input0.steering_increment")
+        self.elapsed_first = elapsed_first
+        if nominal_rate_scale is None:
+            reserve = getattr(self.problem, "reserve", None)
+            self.nominal_rate = self.problem.config.steering_rate * getattr(
+                reserve, "steering_rate", 1.0
+            )
+            self.nominal_overrides = {}
+        else:
+            self.nominal_rate = self.problem.config.steering_rate * nominal_rate_scale
+            self.nominal_overrides = {
+                i: self.nominal_rate * self.problem.config.dt
+                for i, label in enumerate(labels)
+                if label.endswith(".steering_increment")
+            }
+
+    @contextmanager
+    def request_bounds(self, first=None):
+        overrides = self.nominal_overrides.copy()
+        if first is not None:
+            overrides[self.first_steering_row] = first
+        lo, hi = self.problem.lbg, self.problem.ubg
+        original = {i: (lo[i], hi[i]) for i in overrides}
+        try:
+            for i, bound in overrides.items():
+                lo[i], hi[i] = -bound, bound
+            # prepare() is synchronous. IPOPT and both admission evaluations
+            # share this problem before the numerical row overrides expire.
+            yield
+        finally:
+            for i, (lower, upper) in original.items():
+                lo[i], hi[i] = lower, upper
+
+    def startup(self):
+        with self.request_bounds():
+            super().startup()
 
     def release(self):
         check(
@@ -85,10 +130,10 @@ class TimeAwareRunner(ContinualRunner):
         lead = estimate + MARGIN_S
         stitch = self.t + lead
         step = preceding_step(self.timeline, stitch, self.problem.config.dt)
-        bound = self.nominal_rate * step.elapsed_s
-        limits = self.problem.lbg, self.problem.ubg
-        i = self.first_steering_row
-        original = limits[0][i], limits[1][i]
+        first_override = self.nominal_rate * step.elapsed_s if self.elapsed_first else None
+        bound = (
+            self.problem.ubg[self.first_steering_row] if first_override is None else first_override
+        )
         timing = {
             "estimated_preparation_s": estimate,
             "stitch_lead_s": lead,
@@ -101,19 +146,15 @@ class TimeAwareRunner(ContinualRunner):
             "estimator_samples_s": tuple(self.latency.samples),
         }
         packet, cost, failed = None, None, None
-        limits[0][i], limits[1][i] = -bound, bound
-        try:
-            packet, cost = self.planner.prepare(
-                self.plan_id, self.x, self.t, lead, self.buffer, self.tracker
-            )
-        except ModelValidationError as error:
-            import traceback
+        with self.request_bounds(first_override):
+            try:
+                packet, cost = self.planner.prepare(
+                    self.plan_id, self.x, self.t, lead, self.buffer, self.tracker
+                )
+            except ModelValidationError as error:
+                import traceback
 
-            failed = {"exception": repr(error), "traceback": traceback.format_exc()}
-        finally:
-            # The actual optimizer and raw/restored admission see the same bound.
-            # Restore the offline reserved problem before any subsequent job.
-            limits[0][i], limits[1][i] = original
+                failed = {"exception": repr(error), "traceback": traceback.format_exc()}
 
         anchor = self.nominal.sampled
         if anchor is not None:
@@ -183,6 +224,8 @@ def verify_requests(groups, runner):
     for row in records:
         pid, request = row["plan_id"], row["request"]
         lo, hi = original.lbg.copy(), original.ubg.copy()
+        for i, limit in getattr(runner, "nominal_overrides", {}).items():
+            lo[i], hi[i] = -limit, limit
         step = releases.get(pid)
         if pid:
             check(
