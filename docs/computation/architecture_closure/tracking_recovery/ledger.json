@@ -1,0 +1,70 @@
+{
+  "prior_s": 2137.3278922499667,
+  "limit_s": 500.0,
+  "attempts": {
+    "amplitude": {
+      "candidate": "amplitude",
+      "revision": "a825a0a9470bbf87f24829600e2f344dadd62ff9",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": false,
+      "wall_s": 23.198638207977638,
+      "raw_sha256": "b97f2c94851408029d4dda281ae64f51278160cccf0eae70e8d1e21509cbf7ec"
+    },
+    "actuators": {
+      "candidate": "actuators",
+      "revision": "a825a0a9470bbf87f24829600e2f344dadd62ff9",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": false,
+      "wall_s": 22.88652874995023,
+      "raw_sha256": "985a5e58ad7324fd0937fb914d2bbb490e9e9a269fea05674ef59065e2cbe8a0"
+    },
+    "feedback": {
+      "candidate": "feedback",
+      "revision": "a825a0a9470bbf87f24829600e2f344dadd62ff9",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": false,
+      "wall_s": 23.332188666099682,
+      "raw_sha256": "3190889380112409863d1b034cc8b8f57d5fe4b01cecef387685f5dccc785342"
+    },
+    "smooth": {
+      "candidate": "smooth",
+      "revision": "a825a0a9470bbf87f24829600e2f344dadd62ff9",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": false,
+      "wall_s": 23.8590910830535,
+      "raw_sha256": "bbc69b147154e33e348065639b2c8275063188d1489fc031dc2f9781b2d17894"
+    },
+    "preview": {
+      "candidate": "preview",
+      "revision": "9e51ad7b333b5ac53795ff4451288aaabb4567e1",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": true,
+      "wall_s": 28.93142808310222,
+      "raw_sha256": "75aa5de495b831ef9850d3aa85ab730c91bc3a9a79ec28ef0734b770ee150598"
+    },
+    "lap": {
+      "candidate": "preview",
+      "revision": "9e51ad7b333b5ac53795ff4451288aaabb4567e1",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": true,
+      "wall_s": 72.622564624995,
+      "raw_sha256": "1b01b84776f9bd66b7b03f6e2414d2e77555ef0c2858e16dd78310759bddf0f5"
+    },
+    "disturbance": {
+      "candidate": "preview",
+      "revision": "9e51ad7b333b5ac53795ff4451288aaabb4567e1",
+      "claimed": true,
+      "valid_exit": true,
+      "passed": true,
+      "wall_s": 73.54398091696203,
+      "raw_sha256": "292641388ece0a9b8b3f241dd0400b55fa89083c1773295b1abee290f9064bb3"
+    }
+  },
+  "charged_s": 268.3744203321403
+}

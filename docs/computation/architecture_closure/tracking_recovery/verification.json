@@ -1,0 +1,45 @@
+{
+  "amplitude": {
+    "requests": 32,
+    "passed": false,
+    "activations": 29,
+    "verified_preview_changes": null
+  },
+  "actuators": {
+    "requests": 32,
+    "passed": false,
+    "activations": 29,
+    "verified_preview_changes": null
+  },
+  "feedback": {
+    "requests": 32,
+    "passed": false,
+    "activations": 29,
+    "verified_preview_changes": null
+  },
+  "smooth": {
+    "requests": 32,
+    "passed": false,
+    "activations": 29,
+    "verified_preview_changes": null
+  },
+  "preview": {
+    "requests": 54,
+    "passed": true,
+    "activations": 52,
+    "verified_preview_changes": 43
+  },
+  "lap": {
+    "requests": 208,
+    "passed": true,
+    "activations": 205,
+    "verified_preview_changes": 64
+  },
+  "disturbance": {
+    "requests": 208,
+    "passed": true,
+    "activations": 205,
+    "verified_preview_changes": 60
+  },
+  "recovery_dwell_start_s": 0.7999999999999963
+}

@@ -1,5 +1,14 @@
 # Architectural decisions
 
+## Experimental ASAP steering preview
+
+Keep the S2 numerical increment bounds and original TVLQR. Use only committed
+future steering holds to limit the present tracker request under discrete slew,
+amplitude and command delay. This leaves the unrestricted native optimizer intact.
+The [matched screens](computation/architecture_closure/tracking_recovery/REPORT.md)
+support evaluating this approach alongside A-JIT. New commitments can change the
+forecast. Physical latch checks, scientific gates and operational defaults remain in force.
+
 ## ASAP-S request-time steering bounds
 
 The experimental ASAP-S comparison applies steering increments as numerical

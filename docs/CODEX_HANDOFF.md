@@ -1,3 +1,13 @@
+# ASAP committed steering preview
+
+**VERIFIED_AWAITING_ACCEPTANCE** for the experimental candidate at
+`9e51ad7b333b5ac53795ff4451288aaabb4567e1`. Independent Engineering Review passed.
+Four screens failed the yaw-rate gate. Preview passed its screen and both laps,
+with a 31.084 s nominal lap and .800 s recovery. The existing Mac A-JIT artifact
+was reused. All 72 focused checks passed. Cumulative worker usage is 2405.702313 s.
+Recommend characterization alongside primary A-JIT after Primary review.
+No target work or adoption. [Evidence and timing limits](computation/architecture_closure/tracking_recovery/REPORT.md)
+
 # ASAP-S negative evidence verified
 
 **VERIFIED_AWAITING_ACCEPTANCE** at `e1bcd1287b64c14086e648881674abab5bc76a6d`.
