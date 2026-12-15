@@ -1,5 +1,14 @@
 # Architectural decisions
 
+## Comparative Pi characterization v2
+
+Use one supervised, sealed target installation for the unrestricted graph.
+Keep the two candidates' request-specific bounds and scheduling semantics distinct.
+Separate paired static profiles, prospective timing calibration, causal simulated
+preparation delay and concurrent recorded-state replay. The [package report](computation/pi_v2/REPORT.md)
+defines the timing populations and authority limits. Primary acceptance precedes
+any distribution for execution.
+
 ## Experimental ASAP steering preview
 
 Keep the S2 numerical increment bounds and original TVLQR. Use only committed

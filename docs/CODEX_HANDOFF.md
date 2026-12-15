@@ -1,3 +1,13 @@
+# Comparative Pi 5 package v2
+
+**VERIFIED_AWAITING_ACCEPTANCE** for local package checks at
+`e5f44b3005e4393d0b85fed90a2419d029b06c28`. Primary accepted the preceding
+Preview stress study. The [transfer and evidence](computation/pi_v2/REPORT.md)
+cover A-JIT and ASAP Preview. Engineering Review and 81 focused tests passed.
+No target execution or new compilation. Recent Pi return archives were unavailable.
+Departmental coverage requires externally approved services. See the
+[separate target request](computation/pi_v2/TARGET_REQUEST.md).
+
 # ASAP Preview stress qualification
 
 **VERIFIED_AWAITING_ACCEPTANCE** at `3f66278`. Primary accepted the preceding
