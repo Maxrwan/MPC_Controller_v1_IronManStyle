@@ -1,3 +1,10 @@
+# CR-NIQ comparative qualification
+
+**WORK_COMPLETE_PENDING_REVIEW** at trial source 16b5eb5. Keep A-JIT primary.
+[Report](computation/cr_niq/REPORT.md) · [Evidence](computation/cr_niq/EVIDENCE.md).
+Eight pairs, 13 new supervised trials. Preview missed recovery, clearance and local
+lateral tracking thresholds. No tuning, compilation, Pi dispatch or adoption.
+
 # ASAP Preview stress qualification
 
 **VERIFIED_AWAITING_ACCEPTANCE** at `3f66278`. Primary accepted the preceding
