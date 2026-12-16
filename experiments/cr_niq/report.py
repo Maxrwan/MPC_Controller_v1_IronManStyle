@@ -105,10 +105,15 @@ def history(name, context):
         handoff=margin / LIMIT,
         commit=None if slack is None else slack / 0.04,
     )
-    complete = (
-        read(path / "summary.json")["complete"]
-        if (path / "summary.json").exists()
-        else r["failure"] is None
+    retained = name in ("NP", "EP", "IP")
+    complete = read(path / "summary.json")["passed" if retained else "complete"]
+    assert complete == (
+        r["failure"] is None
+        and r["startup_packet_accepted"]
+        and r["stop_reason"] == ("target_laps" if name[0] == "N" else "duration")
+        and not r["codriver_misses"]
+        and not r["fallbacks"]
+        and all(h["accepted"] for h in r["handoffs"])
     )
     meta = dict(
         sha256=digest(path / "raw.json"),

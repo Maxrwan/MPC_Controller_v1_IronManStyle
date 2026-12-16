@@ -65,11 +65,27 @@ def audit():
             manifest = read(
                 DOC / ("tracking_recovery" if case == "N" else "preview_stress") / "manifest.json"
             )
-            for f in ("configuration.json", "execution.jsonl", "raw.json", "reconciliation.json"):
+            for f in (
+                "summary.json",
+                "configuration.json",
+                "execution.jsonl",
+                "raw.json",
+                "reconciliation.json",
+            ):
                 assert digest(folder / f) == manifest["members"][prefix + f]
         assert digest(folder / "raw.json") == meta["sha256"] and reconcile(folder, r)["passed"]
         groups, torn = record_groups(folder)
         assert not torn
+        assert all(
+            0 < b["time"] - a["time"] <= 0.005 + 1e-9 for a, b in zip(r["states"], r["states"][1:])
+        )
+        assert min(meta["headroom"]["handoff"]) >= 0
+        if case in "EDH":
+            assert meta["recovery"]["covered"]
+            expected = {"E": [0.025, 0, 0], "D": [-0.025, 0, 0], "H": [0.015, 0.03, 0.15]}[case]
+            np.testing.assert_allclose(meta["recovery"]["initial"], expected, atol=1e-7, rtol=0)
+        if method == "P":
+            assert meta["headroom"]["commit"] >= 0
         seq = IRREGULAR if case == "I" else base
         controls = r["controls"]
         intervals = []

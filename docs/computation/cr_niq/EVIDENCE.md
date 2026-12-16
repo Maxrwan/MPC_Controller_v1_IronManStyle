@@ -53,7 +53,7 @@ The accepted [Preview lap](../architecture_closure/tracking_recovery/REPORT.md)
 and [early and irregular screens](../architecture_closure/preview_stress/REPORT.md)
 are matched here by initial state, V2 plant, G2G10, nominal authority, logical
 delay sequence by ordinal and tracker/application clocks. Their raw histories,
-configurations, journals and reconciliation records are bound by original
+summaries, configurations, journals and reconciliation records are bound by original
 member hashes. E and D have the same pre-event state within each method.
 N, E and I require only the missing A member. The remaining five pairs
 use new closed loops. No archived states drive a new controller.
@@ -72,7 +72,8 @@ and the 88/123/386 graph were verified by the existing load-only path.
 For offline reconstruction in a fresh checkout, extract workers.tar.gz to
 results/cr_niq. Extract lap from tracking_recovery/screens_and_laps.tar.gz
 as results/retained/NP, and stress_complete/early and stress_complete/irregular
-from preview_stress/screens.tar.gz as results/retained/EP and IP respectively.
+from preview_stress/screens.tar.gz as results/retained/EP and results/retained/IP.
+Include each retained summary.json with its original passed field.
 Use the locked Python environment with PYTHONPATH=.:scripts:src. Run modules
 experiments.cr_niq.report NEFBIDMH, experiments.cr_niq.audit,
 experiments.cr_niq.local and experiments.cr_niq.plots via python -m.
