@@ -47,3 +47,11 @@ Reuse research source `experiments/sirl/{basis,reference,amendment}.py`, `veloci
 | Departmental integration and timing qualification | Actual signed departmental workloads and competing CPU/IPC, ROS time/transport, endpoint lease and source switches, stale commands, 100 Hz end-to-end application timing and remaining diagnostics optimization. Pi idle replay and synthetic clocks do not qualify these. |
 | SID and physical commissioning | Identify physical parameters, wheel/steering/brake transfer and lag, measured grip, sensor calibration, physical footprint and conservative swept clearance, ESTOP and physical stop distance. Separately review an independent coupled low-speed plant and overlap for synthetic launch/stop; the scalar software grant result is retained. Physical launch and take-over require departmental commissioning and no use of V2 below its speed domain. These deferred qualifications do not block a scoped rolling synthetic baseline. [SID planning](https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle/blob/6dd4f7201956133a52a41047829ed8921e6fd52c/docs/m1_preconsolidation/SID_PLAN.md) |
 | Future SIRL | Qualify channel-specific learning observations, reference lineage and authority, efficacy and robustness in an approved setting. No activation in the M1 runtime. |
+
+## Implemented correspondence
+
+Primary made disabled SIRL compatibility mandatory in M1-C2. The implementation
+ports the actual optional provider, exporters and lifecycle for all three channels.
+Learning and application of learned references remain unauthorized. See the
+[C2 implementation map](IMPLEMENTATION.md) for the resolved lifecycle,
+authority, runtime import boundary and deferred integration work.

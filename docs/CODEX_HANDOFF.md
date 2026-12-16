@@ -1,3 +1,12 @@
+# M1-C2 consolidated controller
+
+**WORK_COMPLETE_PENDING_REVIEW.** The selected ASAP Preview implementation and
+public factory, worker, session, transport and optional disabled-SIRL boundaries
+are in the [implementation map](m1_consolidation/IMPLEMENTATION.md).
+The exact native payload and real ROS/Embedded application qualification remain
+separate. No controller campaign, native build, target dispatch, tuning or M1
+freeze occurred. Await independent Engineering Review and focused Verification.
+
 # M1-C1 final controller specification
 
 Primary selects ASAP Preview for scoped synthetic Milestone 1 consolidation and
