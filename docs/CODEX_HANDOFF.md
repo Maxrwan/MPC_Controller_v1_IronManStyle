@@ -1,11 +1,28 @@
 # M1-C2 consolidated controller
 
-**WORK_COMPLETE_PENDING_REVIEW.** The selected ASAP Preview implementation and
-public factory, worker, session, transport and optional disabled-SIRL boundaries
-are in the [implementation map](m1_consolidation/IMPLEMENTATION.md).
-The exact native payload and real ROS/Embedded application qualification remain
-separate. No controller campaign, native build, target dispatch, tuning or M1
-freeze occurred. Await independent Engineering Review and focused Verification.
+**VERIFIED_AWAITING_ACCEPTANCE** for implementation and software scope.
+Independent Engineering Review passed on
+`2a5251e6853130a14f94dc237849423852752277`, with 14 focused tests, Ruff and
+frozen identity checks. Focused Verification on that exact clean WORK commit
+passed **69 tests** across M1 Control, optimizer admission, trajectory tracker,
+Preview stress/recovery and time-aware increments. Its M1 tests cover retained
+startup and recurring request/bound/packet/gain correspondence, raw and restored
+admission, asynchronous wakeup, chronology and lease handling, lightweight
+eligibility, exact-native transport and disabled SIRL. Retained output supplies
+the test backend in the historical parity check. It invokes no optimizer solve.
+
+Ruff and Git whitespace checks passed. All 467 frozen SHA-256 bindings, four
+G2G10 assets, both annotated tag objects, shared launch profile digest and 21
+byte-identical optional SIRL modules matched. The optional lifecycle source
+adds disabled initialization, checkpoint gating and exact nominal return.
+The Verification delivery changes this handoff only.
+
+See the [implementation map](m1_consolidation/IMPLEMENTATION.md) for the
+public entry points, source correspondence, runtime protections, and C3 plan.
+The exact Pi payload and actual ROS/Embedded qualification remain for later
+integration. No controller campaign, native build, target dispatch, learning
+activation, tuning or M1 freeze occurred. Stop for Primary implementation
+acceptance before packaging.
 
 # M1-C1 final controller specification
 
