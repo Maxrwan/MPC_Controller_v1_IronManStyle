@@ -1,9 +1,13 @@
 # CR-NIQ comparative qualification
 
-**WORK_COMPLETE_PENDING_REVIEW** at trial source 16b5eb5. Keep A-JIT primary.
-[Report](computation/cr_niq/REPORT.md) · [Evidence](computation/cr_niq/EVIDENCE.md).
-Eight pairs, 13 new supervised trials. Preview missed recovery, clearance and local
-lateral tracking thresholds. No tuning, compilation, Pi dispatch or adoption.
+**VERIFIED_AWAITING_ACCEPTANCE** on ecde84cfaa763648e308ebe429c236396e75c0b8.
+Independent Engineering Review passed after correcting retained summary readback.
+**CONSEQUENTIAL_ROBUSTNESS_DEFICIT**. Keep A-JIT primary pending Pi evidence.
+[Report and figures](computation/cr_niq/REPORT.md) · [Verification, costs and archive](computation/cr_niq/EVIDENCE.md).
+Eight matched pairs, 13 new workers, 362.296 of 600 worker seconds. Nominal
+targets met. Recovery, clearance and local lateral tracking exceeded prospective
+allowances. No hard stop, tuning, compilation, Pi dispatch or adoption.
+Stop for Primary acceptance.
 
 # ASAP Preview stress qualification
 

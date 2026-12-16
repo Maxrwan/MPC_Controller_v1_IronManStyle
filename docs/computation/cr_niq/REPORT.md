@@ -10,6 +10,9 @@ physical operation here.
 [Prospective contract](PROTOCOL.md) · [All differences and signed margins](matrix.json)
 · [Evidence, reuse and costs](EVIDENCE.md) · [Command and admission checks](checks.json)
 
+**VERIFIED_AWAITING_ACCEPTANCE** following independent Engineering Review and
+focused Verification. The decision covers these synthetic conditions only.
+
 ## Paired results
 
 Every cell with two values gives A-JIT / Preview. RMS is true lateral error
