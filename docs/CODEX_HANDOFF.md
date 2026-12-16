@@ -1,3 +1,36 @@
+# M1-C1 final controller specification
+
+Primary selects ASAP Preview for scoped synthetic Milestone 1 consolidation and
+accepts the CR-NIQ evidence with its original CONSEQUENTIAL_ROBUSTNESS_DEFICIT
+disposition. [Authoritative decision and documents](m1_consolidation/README.md).
+The Pi return separately demonstrates a measured-delay synthetic lap and an idle
+recorded-state replay with missed tracker/application timing. A-JIT had no
+supported calibration crossing in the characterized range. See the decision
+for the retained adverse comparisons, source/archive bindings and applicability.
+
+Work is documentation and read-only reconciliation at the exact CR-NIQ base.
+M1-C2 implementation is gated on Primary specification acceptance. No numerical
+trial, controller execution, compilation, hardware dispatch or frozen source change
+was performed. The approved Workbench break follows the final M1 freeze.
+
+Independent Engineering Review passed on the five specification files and the
+DECISIONS entry, after checking equations, source applicability, configured values,
+chronology, authority and port boundaries. The reviewed Git blob IDs in
+BLUEPRINT, CONTROLLER, INTERFACES, README, REGISTER and DECISIONS order are
+`4ccf727940b6f2515774c667c40935f71f0f3f8f`,
+`b52491cbea399bdd806c752cf53aeb1cee7453d2`,
+`b9ed060222728f429bc4188e9bfadbd123ffa9cb`,
+`55dcf42e4376a6e797a666368ef54b694e60f201`,
+`e9f50718bc24d411f613bd143e6ba40537c50c60` and
+`b5e62aad316e228e7fa8c2ab4437b0baa9ab9d0b`.
+
+**VERIFIED_AWAITING_ACCEPTANCE** for M1-C1 documentary scope. Focused
+Verification resolved all pinned objects, checked 55 specification links,
+verified all 467 frozen bindings, four G2G10 assets and both annotated tags,
+and checked the outer hashes and 222 CR-NIQ and 96 Pi indexed archive members.
+Staged scope and Git whitespace were checked separately. The verification
+covered documentary correspondence and preservation, with no numerical reruns.
+
 # CR-NIQ comparative qualification
 
 **VERIFIED_AWAITING_ACCEPTANCE** on ecde84cfaa763648e308ebe429c236396e75c0b8.

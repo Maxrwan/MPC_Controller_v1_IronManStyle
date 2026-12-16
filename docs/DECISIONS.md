@@ -1400,3 +1400,11 @@ condition. Use external retained states for the computational test so it
 requires no local plant workload. Primary acceptance, target grants, timing-informed
 closed-loop validation and any operating decision remain distinct.
 [Closure report](computation/architecture_closure/REPORT.md)
+
+## 2026-12-16 — M1-C1 selects ASAP Preview
+
+Primary accepts the CR-NIQ evidence and overrides the recommendation to retain A-JIT.
+The original `CONSEQUENTIAL_ROBUSTNESS_DEFICIT` is retained. ASAP Preview is the
+single synthetic Milestone 1 architecture. [Decision and specification](m1_consolidation/README.md)
+supersede earlier candidate-selection plans. Implementation begins under M1-C2 only after
+Primary accepts the specification.
