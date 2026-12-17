@@ -31,6 +31,9 @@ ASSETS = {
     f"{REFERENCE}/planning_validation.json": (
         "279582d2dcf37fdf4008ddc7f926109ef3d730a0e64c188d7003755d08871fa7"
     ),
+    f"{REFERENCE}/speed_polynomial.json": (
+        "f335e78fc6c735c952f49078077a573ee989dd2be71497e90451e34a79f2c7ea"
+    ),
     f"{REFERENCE}/track_source.json": TRACK_HASH,
 }
 
