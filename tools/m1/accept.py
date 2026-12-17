@@ -58,6 +58,8 @@ def run(stream, plant_file):
         history_capacity=128,
         now_ns=0,
     )
+    mapped_limits = threadpool_limits(limits=1)
+    require(all(pool["num_threads"] == 1 for pool in threadpool_info()), "THREAD_POOL")
     p, tire, _, _ = load_configuration(root / profile.VEHICLE)
     ref = session.reference
     plant = module.DynamicBicycleV2(p, ref.track, tire_physics=tire)
@@ -250,7 +252,7 @@ def run(stream, plant_file):
             )
             pending = t + ms * 10**6, result
 
-        candidates = [t + HALF, tick, session.next_service_ns()]
+        candidates = [t + HALF, tick, 40 * NS, session.next_service_ns()]
         candidates += [entry[0] for entry in (app, pending) if entry]
         following = min(v for v in candidates if v is not None and v > t)
         dt = (following - t) / NS
@@ -261,7 +263,22 @@ def run(stream, plant_file):
             t += round(dt * NS)
             integrated += dt * e**2
             x = after
-            record("finish", t=t, x=x.tolist(), pending_application=bool(app))
+            g = ref.track.sample(after[4])
+            clearance = min(g.left_width - after[5], g.right_width + after[5])
+            diag = plant.diagnostics(after, u)
+            utilization = max(diag.front_combined_utilization, diag.rear_combined_utilization)
+            require(clearance > 0 and utilization <= 1 + 1e-9, "TERMINAL_PHYSICAL_GATE")
+            min_clearance = min(min_clearance, clearance)
+            peak_utilization = max(peak_utilization, utilization)
+            record(
+                "finish",
+                crossing_ns=t,
+                endpoint_ns=following,
+                endpoint_x=x.tolist(),
+                clearance=clearance,
+                utilization=utilization,
+                pending_application=bool(app),
+            )
             break
         integrated += dt * e**2
         t, x = following, after
@@ -287,6 +304,7 @@ def run(stream, plant_file):
         x[4] >= ref.length and all(v <= lim for v, lim in zip((t / NS, *rms), LIMITS)),
         "LAP_OR_QUALITY_GATE",
     )
+    mapped_limits.restore_original_limits()
     return summary
 
 
