@@ -1,5 +1,7 @@
 # M1-C1 architecture decision
 
+[Final standalone synthetic release and acceptance · 1.0.1](recovery/README.md) · Pi payload admission pending.
+
 Primary accepts the CR-NIQ evidence, independent Engineering Review and Verification delivered at `9a799f7a1bbd612f33b66891186076ff6d022b38`. The prospective disposition remains **CONSEQUENTIAL_ROBUSTNESS_DEFICIT**. Primary overrides the recommendation to retain A-JIT and selects **ASAP Preview** as the sole Milestone 1 synthetic controller architecture. This specification is submitted for Primary acceptance. It establishes neither physical deployment readiness nor general superiority.
 
 - [Final controller specification](CONTROLLER.md) covers plant, NMPC, scheduling and tracking.

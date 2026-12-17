@@ -1,3 +1,13 @@
+# M1 synthetic freeze · apex-control-m1-v1.0.1
+
+[Authoritative release, installation, traces and limitations](m1_consolidation/recovery/README.md).
+Source 40b54a438924457983d51fac1cb8b493097a7a78 aligns the first stitch with
+predicted native motion. Independent review and focused Verification passed.
+Installed nominal lap 31.271040 s, peak activation lateral error 0.055063 m.
+Worker total 96.812562 s including the preserved failure below. The original
+Pi payload is separately provisioned and native admission remains pending.
+No physical, real-time or robustness qualification. Stop at the synthetic freeze.
+
 # M1 finalization attempt
 
 **M1_FINALIZATION_BLOCKED_SYNTHETIC_ACCEPTANCE.** The standalone candidate
