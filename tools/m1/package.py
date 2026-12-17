@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PREFIX = "apex/control/m1"
 DIST = f"apex_control-{VERSION}.dist-info"
 REQUIRED = dict(

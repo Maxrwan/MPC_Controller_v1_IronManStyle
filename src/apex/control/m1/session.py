@@ -312,7 +312,10 @@ class ControlSession:
                 return None
             stitch = now + round(NS * (self._delay.estimate() + profile.MARGIN))
             if startup:
-                anchor, prior, bound = estimate.state, latch.native, None
+                history = self._io.history_for(estimate.stamp_ns, now)
+                anchor = self.worker.startup_anchor(estimate, history, stitch)
+                self._eligibility.state(anchor)
+                bound = None
             else:
                 t = self._seconds(stitch)
                 prior = preceding_step(self._timeline, t, profile.NODE_PERIOD)
@@ -337,7 +340,7 @@ class ControlSession:
                 None if startup else prior.knot_s,
                 self._seed,
             )
-        except ValueError as error:
+        except (ValueError, RuntimeError, ArithmeticError) as error:
             if not startup and self._io.feedback_at(now) is not None:
                 # Missing feedback/history can recover within existing valid coverage.
                 # Missing prospective nominal coverage terminates renewal in this epoch.

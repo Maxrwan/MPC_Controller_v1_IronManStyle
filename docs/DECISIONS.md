@@ -1408,3 +1408,10 @@ The original `CONSEQUENTIAL_ROBUSTNESS_DEFICIT` is retained. ASAP Preview is the
 single synthetic Milestone 1 architecture. [Decision and specification](m1_consolidation/README.md)
 supersede earlier candidate-selection plans. Implementation begins under M1-C2 only after
 Primary accepts the specification.
+
+## M1 startup timestamp alignment
+
+Use the existing held-input V2 prediction from the source estimate to the initial
+ASAP stitch. A release snapshot assigned to that later time left persistent
+progress error. Preserve the original activation checks, nominal-only recurring
+anchors and prospective lease cuts. See [recovery protocol](m1_consolidation/recovery/PLAN.md).

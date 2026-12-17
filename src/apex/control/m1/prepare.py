@@ -86,10 +86,26 @@ class PreparationWorker:
     def __init__(self, controller):
         self._controller = controller
         self._planner = TrajectoryPlanner(controller, controller.track)
-        self._anchor = NominalAnchor(self._planner.predictor.step)
+        self._startup = self._planner.predictor
+        self._anchor = NominalAnchor(self._startup.step)
         self._planner.predictor = self._anchor
         self._planner.gain_builder = DenseGainBuilder(self._planner.gain_builder, self._dense)
         self._lock = Lock()
+
+    def startup_anchor(self, estimate, history, stitch_ns):
+        """Replay observed holds, then forecast the last input to the first stitch.
+
+        This prediction grants no authority and creates no latch record.
+        """
+        x = np.asarray(estimate.state)
+        t = estimate.stamp_ns
+        for i, latch in enumerate(history):
+            end = history[i + 1].stamp_ns if i + 1 < len(history) else stitch_ns
+            while t < end:
+                dt = min(end - t, 5_000_000)
+                x = self._startup._propagate(x, latch.native, dt / 1e9)
+                t += dt
+        return x
 
     def _dense(self, packet):
         return dense(
@@ -108,7 +124,7 @@ class PreparationWorker:
                 if request.warm_seed is not None
                 else None
             )
-            # Use the same fixed-anchor path for startup, with the genuine startup sample
+            # Use the same fixed-anchor path for startup, with the release-known forecast
             # and acknowledged input as its anchor. The scheduled start remains immutable.
             with steering_bounds(c.problem, request.first_bound):
                 packet, diagnostics = self._planner.prepare(

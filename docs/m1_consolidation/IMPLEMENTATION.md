@@ -25,7 +25,7 @@ For a deployed native host, set supported single-thread environment limits befor
 
 ## Conservative lifecycle choices
 
-Startup captures a fresh OK estimate and an acknowledged native hold. The solve uses that exact snapshot and fixes the first stitch prospectively like a recurring prepare, using the startup steering row. No prediction of physical motion or state teleport is used. Activation separately requires a fresh OK estimate, confirmed required held history, continuity against the packet at actual service time and 50 ms reserve. Recurring activation also requires a still-valid incumbent. Multiple due unserviced stitches invalidate the suffix rather than skipping intermediate activation.
+Startup captures a fresh OK estimate and an acknowledged native hold. From 1.0.1 the first immutable stitch uses the existing controller V2 predictor at intervals up to 5 ms, split at observed native changes since the estimate. Forecast the most recent hold to that stitch, without extending its authority or creating feedback. Keep the original source sample, previous native input and startup steering row. This affects startup only. Activation separately requires a fresh OK estimate, confirmed required held history, continuity against the packet at actual service time and 50 ms reserve. Recurring activation also requires a still-valid incumbent. Multiple due unserviced stitches invalidate the suffix rather than skipping intermediate activation.
 
 A successful commitment alone advances the warm seed. Only recurring commitments
 update the preparation-delay median, so the first recurring release uses the Pi

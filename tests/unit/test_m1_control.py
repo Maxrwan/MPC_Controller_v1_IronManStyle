@@ -149,7 +149,7 @@ def start(core):
     latch(session, EPOCH, 0)
     sample(session, EPOCH, 0)
     token = session.service(EPOCH)
-    assert token.first_bound is None and token.anchor == token.source_state
+    assert token.first_bound is None and token.anchor[4] > token.source_state[4]
     assert session.service(EPOCH) is None
     sample(session, EPOCH + 110_000_000, 1, (3, 0, 0, 0, 0.33, 0))
     done = EPOCH + 118_000_000
@@ -205,7 +205,8 @@ def test_frozen_graph_and_request_parity(core):
 def test_dense_exact_nodes_fractional_and_projection(core):
     session, _ = core
     token, _ = start(core)
-    packet = success(token, session).packet
+    straight = replace(token, anchor=(3.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+    packet = success(straight, session).packet
     t = packet.timestamps[1]
     timeline = Timeline((packet,))
     assert preceding_step(timeline, t, 0.1).elapsed_s == pytest.approx(0.1)
@@ -449,7 +450,7 @@ def test_worker_success_uses_real_admission_and_gains(core, monkeypatch):
             x.append(np.asarray(state).ravel())
         x = np.asarray(x).T
         # This raw feasible residual is allowed only within the unchanged bound tolerance.
-        x[4, 0] = -1e-10
+        x[4, 0] -= 1e-10
         assert np.allclose(p.ubg[steering_rows(p)], 0.09)
         return SolverResult(True, "Feasible_fixture", p.pack(x, u, np.zeros((2, 9))), {})
 
@@ -460,7 +461,7 @@ def test_worker_success_uses_real_admission_and_gains(core, monkeypatch):
     bounds = p.ubg.copy()
     result = session.worker.prepare(request)
     assert result.packet is not None, result.reason
-    assert result.packet.states[0, 4] == request.anchor[4] == 0
+    assert result.packet.states[0, 4] == request.anchor[4] > 0
     assert result.packet.gains.shape == (80, 4)
     assert np.array_equal(p.ubg, bounds)
     assert session.worker._controller.solution is None
@@ -652,3 +653,26 @@ def test_retained_preview_request_and_packet_correspondence(core, monkeypatch):
         np.testing.assert_allclose(result.packet.controls, historical["controls"], atol=1e-12)
         np.testing.assert_allclose(result.packet.gains, historical["gains"], rtol=1e-7, atol=1e-5)
         seed = result.warm_seed
+
+
+def test_startup_forecast_uses_original_estimate_and_piecewise_native_history(core):
+    session, solver = core
+    first = latch(session, EPOCH, 0)
+    sample(session, EPOCH, 0)
+    change = EPOCH + 7_000_000
+    second = replace(first, sequence=1, stamp_ns=change, delta_rad=0.005)
+    assert session.observe_latch(second, change)
+    token = session.service(change + 3_000_000)
+    assert token.source_state == (3, 0, 0, 0, 0, 0)
+    assert token.history_start_ns == EPOCH and token.previous == second.native
+    assert token.predecessor is None and token.warm_seed is None
+    x = np.asarray(token.source_state)
+    t = EPOCH
+    for end, hold in ((change, first), (token.stitch_ns, second)):
+        while t < end:
+            h = min(5_000_000, end - t)
+            k = session.reference.track.sample(x[4]).curvature
+            x = np.asarray(session.worker._anchor.step(x, hold.native, k, h / 1e9)[0]).ravel()
+            t += h
+    np.testing.assert_array_equal(token.anchor, x)
+    assert not solver.calls and session._io.history_for(EPOCH, change) == (first, second)
