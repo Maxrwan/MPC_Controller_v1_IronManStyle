@@ -1,0 +1,12 @@
+{
+  "returncode": 1,
+  "elapsed_s": 18.392767040990293,
+  "budget_s": 300.0,
+  "command": [
+    "/private/tmp/apex-m1-clean/bin/python",
+    "-I",
+    "/private/tmp/apex-m1-finalization/accept.py",
+    "/private/tmp/apex-m1-finalization/attempts/1/journal.jsonl",
+    "/private/tmp/apex-m1-finalization/plant.py"
+  ]
+}

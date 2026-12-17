@@ -1,3 +1,25 @@
+# M1 finalization attempt
+
+**M1_FINALIZATION_BLOCKED_SYNTHETIC_ACCEPTANCE.** The standalone candidate
+from `bde2369bcb0a663eaa3a0d296c5ebecbe4706425` passed clean install and
+package checks. All 14 current M1 Control regressions and Ruff passed.
+Independent Engineering Review confirmed the completed package checks and
+the failed nominal acceptance. Read-only Verification reconciled the raw
+journal, preserved worker prefix and identities, validated all 467 frozen
+bindings, and confirmed both original protected tags.
+
+The sole installed-controller attempt stopped at 4.390 s and 22.190162 m
+after plan 29 exceeded the 0.15 m lateral activation limit with 0.198539 m.
+The worker consumed 18.392767 of 300 s. All earlier activations passed.
+No replacement, scientific modification, automatic compilation, new target
+campaign, or M1 tag. The verified Pi receipt identifies the payload, which
+is unavailable locally. Its retrieval and actual consolidated native
+admission remain separate.
+
+[Candidate package, outcome and reproduction scope](m1_consolidation/release/RESULT.md)
+· [Installation and read-only Pi payload retrieval](m1_consolidation/release/INSTALL.md).
+Stop at the failed acceptance gate. M1 remains unfrozen.
+
 # M1-C2 consolidated controller
 
 **VERIFIED_AWAITING_ACCEPTANCE** for implementation and software scope.

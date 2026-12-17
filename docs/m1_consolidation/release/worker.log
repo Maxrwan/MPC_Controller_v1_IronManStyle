@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/private/tmp/apex-m1-finalization/accept.py", line 314, in <module>
+    result = run(stream, Path(sys.argv[2]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/apex-m1-finalization/accept.py", line 179, in run
+    require(not session._halted, f"{session._preparation}: {session._handoff}")
+  File "/private/tmp/apex-m1-finalization/accept.py", line 40, in require
+    raise RuntimeError(reason)
+RuntimeError: IN_FLIGHT: ACTIVATION_STATE_MISMATCH
