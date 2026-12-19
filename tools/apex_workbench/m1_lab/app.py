@@ -1,0 +1,205 @@
+"""Frozen M1 laboratory using the V2 Workbench renderer and theme."""
+
+import json
+from threading import Lock
+from time import monotonic
+
+import plotly.graph_objects as go
+import streamlit as st
+from plotly.subplots import make_subplots
+from streamlit.components.v1 import declare_component
+
+from tools.apex_workbench.lap import ui_theme
+from tools.apex_workbench.m1_lab import jobs, replay
+from tools.apex_workbench.m1_lab.sandbox import ASSETS, RESULTS, verify
+
+st.set_page_config(page_title="APEX Workbench · M1 laboratory", layout="wide")
+ui_theme.install()
+ui_theme.header()
+
+
+@st.cache_resource
+def admission():
+    return verify()
+
+
+@st.cache_resource
+def active_job():
+    return {"lock": Lock(), "task": None}
+
+
+def scratch(folder):
+    records = st.session_state.setdefault("m1_records", {})
+    if folder not in records:
+        if len(records) >= 4:
+            records.pop(next(iter(records)))
+        records[folder] = replay.Recording(folder.name)
+    return records[folder]
+
+
+def figure(recording):
+    fig = make_subplots(rows=3, cols=1, shared_xaxes=True)
+    for label, rows, x, y, index in (
+        ("Planning lateral error [m]", recording.states, "time", "error_y", 1),
+        ("Nominal δ [rad]", recording.proposals, "time", "nominal_delta", 2),
+        ("Unconstrained desired δ [rad]", recording.proposals, "time", "desired_delta", 2),
+        ("Proposed δ [rad]", recording.proposals, "time", "requested_delta", 2),
+        ("Applied δ [rad]", recording.applications, "application_time", "delta", 2),
+        ("Peak combined axle utilization [1]", recording.states, "time", "max_utilization", 3),
+    ):
+        fig.add_trace(go.Scatter(
+            name=label, x=[r[x] for r in rows], y=[r[y] for r in rows], mode="lines",
+            line_shape="hv" if index == 2 else "linear",
+        ), row=index, col=1)
+    fig.update_layout(template="plotly_dark", height=750, title="M1 recorded experiment")
+    fig.update_xaxes(title_text="Simulated time [s]", row=3)
+    return fig
+
+
+def retain(folder, recording):
+    manifest = folder / "retained.json"
+    if manifest.exists():
+        return
+    fig = figure(recording)
+    fig.write_html(folder / "plots.html", include_plotlyjs=True)
+    manifest.write_text(json.dumps(
+        dict(evidence="RETAINED", summary=recording.summary, worker_wall_s=recording.worker_wall_s,
+             disposition=recording.stop, journal="journal.jsonl", configuration="request.json",
+             plots="plots.html"), indent=2
+    ))
+
+
+try:
+    policy = admission()
+except (OSError, ValueError) as error:
+    st.error(f"M1 installation unavailable. {error}")
+    st.stop()
+
+ui_theme.heading("FROZEN CONTROLLER LABORATORY", "APEX Control 1.0.1")
+mode = st.segmented_control("Laboratory", ["M1 histories", "Synthetic execution"], default="M1 histories")
+component = declare_component("apex_m1_journal", path=str(ui_theme.ASSETS))
+with st.expander("Source, experimental scope and limits"):
+    st.markdown(
+        "Exact M1 synthetic profile with an independent frozen V2 plant and an exact-native "
+        "Simulation endpoint. Local execution uses the explicit CasADi/IPOPT backend. "
+        "Solver wall time, synthetic completion visibility and browser playback use separate clocks. "
+        "SCRATCH is disposable. Save a finished run to mark it RETAINED. "
+        "QUALIFIED requires a separate reviewed scientific protocol."
+    )
+    st.json(policy, expanded=False)
+    st.caption("SIRL is disabled. Weights, delays, vehicle parameters and disturbances are frozen in this mode.")
+
+if mode == "M1 histories":
+    source, point = st.columns(2)
+    label = source.selectbox("Retained M1 history", list(replay.HISTORIES))
+    anchor = point.selectbox("Inspect", ["Beginning", "Startup activation", "Plan 29 stitch"])
+    stem = replay.HISTORIES[label]
+    with st.spinner("Loading original native observations"):
+        record = replay.history(stem)
+    index = None
+    if anchor != "Beginning":
+        index = next(
+            i for i, row in enumerate(record.events)
+            if (row["kind"] == "activation" and row["active"] == (1 if anchor == "Startup activation" else 29))
+            or (anchor == "Plan 29 stitch" and stem == "failed" and row["kind"] == "failure")
+        )
+        row = record.events[index]["raw"]
+        if "actual_error" in row:
+            st.caption(
+                f"Activation truth minus nominal · progress {row['actual_error'][4]:+.6f} m "
+                f"· lateral {row['actual_error'][5]:+.6f} m"
+            )
+        else:
+            st.warning("At 4.390 s, the original run rejected plan 29 on activation state mismatch.")
+    component(valid=True, payload=record.payload(label), epoch=f"{stem}-{anchor}", seek_event=index,
+              key=f"m1-history-{stem}-{anchor}")
+    a, b = st.columns(2)
+    a.download_button("Download original journal", (ASSETS / f"{stem}.jsonl.gz").read_bytes(),
+                      file_name=f"m1-{stem}.jsonl.gz", mime="application/gzip")
+    trace = "corrected-prefix" if stem == "accepted" else "failed-tracking"
+    b.download_button("Download startup tracker trace", (ASSETS / f"{trace}.jsonl.gz").read_bytes(),
+                      file_name=f"{trace}.jsonl.gz", mime="application/gzip")
+else:
+    @st.fragment(run_every=0.75)
+    def live():
+        running = active_job()
+        task = running.get("task")
+        process = task[1] if task else None
+        busy = process is not None and process.poll() is None
+        left, right = st.columns(2)
+        length = left.selectbox("Duration", ["Transient", "Extended", "Full lap"], disabled=busy)
+        limits = {"Transient": (0.25, 5, 2), "Extended": (5, 40, 15)}
+        seconds = 40
+        if length in limits:
+            low, high, default = limits[length]
+            seconds = right.number_input("Simulated seconds", float(low), float(high), float(default),
+                                         step=0.25, disabled=busy)
+        else:
+            right.caption("Stops at first lap crossing or 40 simulated seconds.")
+        if st.button("Start scratch experiment", type="primary", disabled=busy):
+            with running["lock"]:
+                active = running["task"]
+                if active is None or active[1].poll() is not None:
+                    running["task"] = jobs.start(seconds)
+                task = running["task"]
+            folder, process, _ = task
+            busy = process.poll() is None
+        if busy:
+            folder, _, started = task
+            command = (folder / "action").read_text().split()[0]
+            pause, resume, step, cancel = st.columns(4)
+            if pause.button("Pause worker", disabled=command != "run"):
+                jobs.action(folder, "pause")
+            if resume.button("Resume worker", disabled=command not in ("pause", "step")):
+                jobs.action(folder, "run")
+            if step.button("Single simulation step", disabled=command not in ("pause", "step")):
+                jobs.action(folder, "step")
+            if cancel.button("Cancel", disabled=command == "cancel"):
+                jobs.action(folder, "cancel")
+            st.caption(f"Worker {command} · {monotonic()-started:.1f} wall s / 180 s · "
+                       "Pause and step take effect at the next native event boundary.")
+        candidates = sorted((p.name for p in RESULTS.iterdir() if p.is_dir() and not p.is_symlink()),
+                            reverse=True) if RESULTS.is_dir() else []
+        if not candidates:
+            st.info("Start a transient to watch the frozen controller drive the synthetic plant.")
+            return
+        name = task[0].name if busy else st.selectbox("Scratch and retained runs", candidates)
+        folder = RESULTS / name
+        record = scratch(folder)
+        record.tail(folder / "journal.jsonl")
+        running_this = busy and folder == task[0]
+        if not running_this and folder == (task[0] if task else None) and process.returncode:
+            st.error(f"Worker exited with status {process.returncode}. See the worker log.")
+        if not record.states:
+            st.info("Waiting for the initial plant state." if running_this else "No native state recorded.")
+        else:
+            saved = (folder / "retained.json").exists()
+            with st.expander("Run summary", expanded=not running_this):
+                st.json(record.summary or {"disposition": record.stop}, expanded=False)
+                if record.worker_wall_s is not None:
+                    st.caption(f"Worker wall time {record.worker_wall_s:.2f} s")
+            pacing = st.radio(
+                "Visualization", ["Follow latest state", "Play at 1× simulated time"],
+                horizontal=True, key=f"m1-pacing-{name}",
+            ) if running_this else None
+            label = "RETAINED" if saved else "SCRATCH · Synthetic M1"
+            component(valid=True, payload=record.payload(label), epoch=f"{name}-{saved}-{pacing}",
+                      live=running_this and pacing == "Follow latest state",
+                      paced=running_this and pacing == "Play at 1× simulated time",
+                      key=f"m1-scratch-{name}")
+            if not running_this and (record.worker_wall_s is not None or
+                                     (folder / "journal.jsonl").is_file()):
+                if st.button("Save as retained", disabled=saved):
+                    retain(folder, record)
+                    st.rerun(scope="fragment")
+                st.download_button("Download native journal", (folder / "journal.jsonl").read_bytes(),
+                                   file_name="m1-journal.jsonl")
+                if saved:
+                    st.download_button("Download synchronized plots", (folder / "plots.html").read_bytes(),
+                                       file_name="m1-plots.html", mime="text/html")
+        log = folder / "worker.log"
+        if log.exists() and not running_this:
+            with st.expander("Worker log"):
+                st.code(log.read_text(errors="replace")[-4000:])
+
+    live()

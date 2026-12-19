@@ -34,3 +34,21 @@ export function snapshot(data, time) {
   return { index, native, position, interpolated: f > 0, active,
     applied: ai >= 0 ? data.controls[ai] : null, requested: ri >= 0 ? data.controls[ri] : null };
 }
+
+
+// Each M1 event carries journal-order indexes, including events sharing a timestamp.
+export function m1Snapshot(data, time, selected = null) {
+  const eventIndex = selected ?? Math.max(0, lastAt(data.events, time));
+  const event = data.events[eventIndex];
+  const index = Math.max(0, event.state);
+  const native = data.states[index];
+  const find = id => data.packets.find(p => p.id === id);
+  const packet = find(event.active);
+  const active = packet && packet.times.at(-1) > time ? packet : null;
+  return {
+    index, eventIndex, event, native: {...native, mode: active ? 'trajectory' : 'no active trajectory'},
+    position: [native.x, native.y], active, queued: event.queued.map(find),
+    applied: data.controls[event.application] ?? null,
+    requested: data.proposals[event.proposal] ?? null,
+  };
+}

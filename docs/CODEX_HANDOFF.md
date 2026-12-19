@@ -2729,3 +2729,12 @@ spatial maps, uncertainty, residuals, nominal/identified predictions, learned gr
 comparisons. Then study estimation cost/scheduling/rate, asynchronous model adoption delay,
 HIL/bench execution where available, sensor/actuator latency, missed updates and uncertainty
 response. This mandatory future checkpoint remains in `PROJECT_ROADMAP.md`; do not implement it now.
+
+## WB-M1 frozen controller laboratory
+
+`WORK_COMPLETE_PENDING_REVIEW`. Open `Launch_APEX_Workbench_M1.command`.
+See [WB-M1 notes](workbench_m1_lab/README.md) for setup, first session and
+the single 5 s smoke. Focused independent checks used the matching accepted
+prefix and original journals. Manual full-lap execution is exposed within
+the scratch bounds and remains unexecuted for this assignment. Pi admission,
+physical deployment, SID and new controller research remain outside scope.

@@ -1,4 +1,4 @@
-import {ReplayClock,snapshot} from './clock.mjs';
+import {ReplayClock,snapshot,m1Snapshot} from './clock.mjs';
 import {instruments,progressIndex} from './instruments.mjs';
 import {SmoothCamera,fit,target,mapper,wheel,nodeView} from './camera.mjs';
 
@@ -11,6 +11,7 @@ const colors={plant:token('copper'),prediction:token('mint'),reference:token('li
 let data=null,epoch=null,clock=null,verified=0,raf=0,lastPaint=-Infinity,lastReadout=-Infinity,lastPlot=-Infinity;
 let camera=new SmoothCamera(),microCamera=new SmoothCamera(),moving=false,tableKey='',ratio=12,received=0;
 let segment=null,frames=0,lastFrame=null,maxGap=0,pending=null,waiting=false,historyXY=[];
+let selectedEvent=null, liveFollow=false, paceWhileAvailable=false;
 const height=()=>send('streamlit:setFrameHeight',{height:Math.ceil(document.body.getBoundingClientRect().height+16)});
 function size(canvas){
   const b=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);
@@ -37,6 +38,7 @@ function invalidate(message){
   $('nodes').replaceChildren();$('diagnostics').textContent='';$('readout').replaceChildren();
   for(const c of document.querySelectorAll('canvas'))c.getContext('2d').clearRect(0,0,c.width,c.height);height();
 }
+const current=()=>data.meta.m1?m1Snapshot(data,clock.time,selectedEvent):snapshot(data,clock.time);
 function packet(s){return $('packet').value==='active'?s.active:data.packets.find(p=>String(p.id)===$('packet').value)||null;}
 function drawHorizon(ctx,p,map,allLabels,selected){
   if(!p)return;
@@ -56,9 +58,16 @@ function drawTrack(s,p,now){
   for(const side of ['left','right','center'])path(ctx,data.track[side],map,colors[side],side==='center'?1:1.2);
   path(ctx,data.planning_reference,map,colors.reference,1);
   path(ctx,historyXY,map,colors.plant,2.4,s.index+1);
+  ctx.setLineDash([6,4]);
+  for(const queued of s.queued??[])path(ctx,queued.xy,map,colors.prediction,2);
+  ctx.setLineDash([]);
   drawHorizon(ctx,p,map,$('all-labels').checked,Number($('node').value));
   const xy=map(s.position);ctx.fillStyle=colors.plant;ctx.beginPath();ctx.arc(...xy,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle=token('text');ctx.lineWidth=1.3;ctx.stroke();
   ctx.fillStyle=token('muted');ctx.font='10px '+token('font');ctx.fillText(`GLOBAL XY [m] · ${fmt(w/frame.scale,1)} m visible width · schematic position marker`,14,h-14);
+  if(data.meta.m1){
+    const angle=s.native.psi+(s.applied?.delta??s.native.delta);
+    path(ctx,[xy,[xy[0]+13*Math.cos(angle),xy[1]-13*Math.sin(angle)]],p=>p,colors.plant,2);
+  }
   $('track').dataset.camera=JSON.stringify(frame);$('track').dataset.position=JSON.stringify(s.position);
 }
 function drawWheel(d){
@@ -79,6 +88,10 @@ function updateInstruments(s){
   const d=instruments(s,clock.time,data.meta);drawWheel(d);
   $('speed-value').textContent=fmt(s.native.vx,2);$('error-value').textContent=fmt(s.native.error_y,3);$('accel-value').textContent=fmt(s.applied?s.applied.a_cmd:s.native.a_cmd,2);
   for(const side of ['front','rear']){const v=s.native[side+'_utilization'];$(side+'-value').textContent=Number.isFinite(v)?fmt(v):'—';$(side+'-meter').hidden=!Number.isFinite(v);$(side+'-meter').value=Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;}
+  if(data.meta.m1){
+    $('m1-grip-value').textContent=fmt(s.native.max_utilization);
+    $('event-value').textContent=`${s.event.kind.replaceAll('_',' ')} · ${s.event.native_ns===null?'no native timestamp':fmt(s.event.time,9)+' s'} · ${s.eventIndex+1} / ${data.events.length}`;
+  }
   $('packet-value').textContent=s.active?'TVLQR · packet '+s.active.id:'No available valid trajectory';$('authority').textContent='Native mode: '+s.native.mode+' · t '+fmt(s.native.time)+' s';
   $('progress-value').textContent=d.fraction===null?'Unavailable':fmt(d.fraction*100,1)+'%';$('progress').value=d.fraction??0;$('lap-value').textContent=String(d.laps);
   $('lap-time').textContent=d.lapTime===null?'Partial launch crossing excluded':fmt(d.lapTime)+' s · last complete native lap';
@@ -114,29 +127,47 @@ function drawMicroscope(p,now,force){
 }
 function diagnostics(s,p){
   const n=nodeView(p,Number($('node').value));
-  $('diagnostics').textContent=JSON.stringify({plant_native_sample_time_s:s.native.time,active_packet:s.active?.id??null,inspected_packet:p?.id??null,inspection:$('packet').value==='active'?'Follow active packet':'Manual historical inspection',completion_time_s:p?.completion??null,recorded_valid:p?.valid??null,validation_reason:p?.reason??null,node:n,recorded_request:s.requested,recorded_application:s.applied,native_solver_diagnostics:p?.diagnostics??null,recorded_handoffs:p?.handoffs??null},null,2);
+  $('diagnostics').textContent=JSON.stringify({plant_native_sample_time_s:s.native.time,active_packet:s.active?.id??null,inspected_packet:p?.id??null,inspection:$('packet').value==='active'?'Follow active packet':'Manual historical inspection',completion_time_s:p?.completion??null,recorded_valid:p?.valid??null,validation_reason:p?.reason??null,node:n,recorded_request:s.requested,recorded_application:s.applied,native_solver_diagnostics:p?.diagnostics??null,recorded_handoffs:p?.handoffs??null,
+    ...(data.meta.m1?{native_event:s.event.raw??s.event.kind,native_state:s.native,
+      committed_future:s.queued.map(q=>q.id), limits:data.meta.limits}:{}),
+  },null,2);
 }
 function chart(id,rows,series,label){
   const {ctx,w,h}=size($(id)),values=rows.flatMap(r=>series.map(s=>r[s.y]).filter(Number.isFinite));if(!values.length)return;
   const low=Math.min(...values),high=Math.max(...values),pad=Math.max(.001,(high-low)*.12),start=clock.start,end=clock.end;
   const map=p=>[48+(p[0]-start)/(end-start||1)*(w-64),h-28-(p[1]-low+pad)/(high-low+2*pad)*(h-50)];
   ctx.fillStyle=token('surface');ctx.fillRect(0,0,w,h);
-  series.forEach(series=>{let prior=null;ctx.strokeStyle=series.color;ctx.lineWidth=1.5;ctx.beginPath();for(const row of rows){const x=row[series.x],y=row[series.y];if(!Number.isFinite(x)||!Number.isFinite(y)){prior=null;continue;}const p=map([x,y]);if(!prior)ctx.moveTo(...p);else{if(series.step)ctx.lineTo(p[0],prior[1]);ctx.lineTo(...p);}prior=p;}ctx.stroke();});
+  series.forEach(series=>{let prior=null;ctx.strokeStyle=series.color;ctx.lineWidth=1.5;ctx.beginPath();for(const row of (series.rows??rows)){const x=row[series.x],y=row[series.y];if(!Number.isFinite(x)||!Number.isFinite(y)){prior=null;continue;}const p=map([x,y]);if(!prior)ctx.moveTo(...p);else{if(series.step)ctx.lineTo(p[0],prior[1]);ctx.lineTo(...p);}prior=p;}ctx.stroke();});
   ctx.fillStyle=token('muted');ctx.font='11px '+token('font');ctx.fillText(label,12,15);ctx.fillText(`${fmt(start)} → ${fmt(end)} simulated s`,48,h-7);ctx.fillText(fmt(high),0,34);ctx.fillText(fmt(low),0,h-28);
   const x=map([clock.time,0])[0];ctx.strokeStyle=token('text');ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,22);ctx.lineTo(x,h-28);ctx.stroke();ctx.setLineDash([]);
 }
 function render(now,force=false){
-  if(!data||!clock)return;const s=snapshot(data,clock.time),p=packet(s);drawTrack(s,p,now);updateInstruments(s);drawMicroscope(p,now,force);
+  if(!data||!clock)return;const s=current(),p=packet(s);drawTrack(s,p,now);updateInstruments(s);drawMicroscope(p,now,force);
   const inspection=$('packet').value==='active'?(p?'Following available active packet '+p.id:'No active horizon available at this clock'):`Historical inspection · packet ${p?.id??'unavailable'} · ${p?.valid!==true?'not valid':!Number.isFinite(p.completion)||p.completion>clock.time?'not available at this replay time':'recorded completion reached'} · selection does not confer authority`;
-  $('horizon-status').textContent=inspection;$('inspection-note').textContent=inspection;
+  $('horizon-status').textContent=inspection+(s.queued?.length?` · Committed future ${s.queued.map(q=>q.id).join(', ')}`:'');$('inspection-note').textContent=inspection;
   $('timeline').value=s.index;$('timeline').setAttribute('aria-valuetext',fmt(s.native.time,6)+' seconds, native sample '+s.index);
-  $('time').textContent=`${fmt(clock.time)} / ${fmt(clock.end)} s · ${clock.playing?'Playing':'Paused'}`;Object.assign($('time').dataset,{replayTime:String(clock.time),playing:String(clock.playing)});
+  $('time').textContent=`${fmt(clock.time)} / ${fmt(clock.end)} s · ${liveFollow?'Following worker':clock.playing?'Playing':paceWhileAvailable?'Waiting for native events':'Paused'}`;Object.assign($('time').dataset,{replayTime:String(clock.time),playing:String(clock.playing)});
   $('play').textContent=clock.playing?'Pause':'Play';$('play').disabled=waiting||!clock.playing&&clock.time>=clock.end;$('back').disabled=s.index===0;$('next').disabled=s.index===data.states.length-1;
   if(force||now-lastReadout>=100){
     $('readout').replaceChildren(...[`Native t ${fmt(s.native.time,6)} s`,`vy ${fmt(s.native.vy)} m/s`,`r ${fmt(s.native.r)} rad/s`,`Latest application ${fmt(s.applied?.application_time,6)} s`,`Requested δ ${fmt(s.requested?.requested_delta,4)} rad`].map(text=>{const e=document.createElement('span');e.textContent=text;return e;}));
     if($('details').open)diagnostics(s,p);lastReadout=now;
   }
-  if($('traces').open&&(force||now-lastPlot>=200)){chart('error',data.states,[{x:'time',y:'error_y',color:colors.plant}],'Native racing-reference lateral error [m]');chart('command',data.controls,[{x:'time',y:'requested_delta',color:colors.reference,step:true},{x:'application_time',y:'delta',color:colors.prediction,step:true}],'Recorded request / applied steering [rad] · ZOH');lastPlot=now;}
+  if($('traces').open&&(force||now-lastPlot>=200)){
+    if(data.meta.m1){
+      chart('error',data.states,[{x:'time',y:'error_y',color:colors.plant}],'Reconstructed Planning lateral error [m]');
+      chart('command',[...data.proposals,...data.controls],[
+        {rows:data.proposals,x:'time',y:'nominal_delta',color:colors.reference,step:true},
+        {rows:data.proposals,x:'time',y:'desired_delta',color:colors.center,step:true},
+        {rows:data.proposals,x:'time',y:'requested_delta',color:colors.prediction,step:true},
+        {rows:data.controls,x:'application_time',y:'delta',color:colors.plant,step:true},
+      ],'Front steering [rad] · nominal lime / desired gray / proposed mint / applied copper');
+      chart('m1-acceleration',[...data.proposals,...data.controls],[
+        {rows:data.proposals,x:'time',y:'requested_a_cmd',color:colors.prediction,step:true},
+        {rows:data.controls,x:'application_time',y:'a_cmd',color:colors.plant,step:true},
+      ],'Fx/m [m/s²] · proposed mint / applied copper');
+      chart('m1-grip-trace',data.states,[{x:'time',y:'max_utilization',color:colors.plant}],
+        'Peak combined axle utilization [1]');
+    }else{chart('error',data.states,[{x:'time',y:'error_y',color:colors.plant}],'Native racing-reference lateral error [m]');chart('command',data.controls,[{x:'time',y:'requested_delta',color:colors.reference,step:true},{x:'application_time',y:'delta',color:colors.prediction,step:true}],'Recorded request / applied steering [rad] · ZOH');}lastPlot=now;}
 }
 function requestContinuation(){
   if(waiting||!data?.meta.next_window||!$('continue').checked)return;
@@ -150,30 +181,64 @@ function loop(now){
   if(clock.playing||moving)raf=requestAnimationFrame(loop);
 }
 function animate(){if(!raf)raf=requestAnimationFrame(loop);}
-function seek(index){pause();waiting=false;pending=null;$('transition-status').textContent='';clock.seek(data.states[Math.max(0,Math.min(data.states.length-1,index))].time);camera.wall=performance.now();microCamera.wall=camera.wall;render(performance.now(),true);animate();}
-$('play').onclick=()=>{if(clock.playing)pause();else{const now=performance.now();clock.play(now);startSegment(now);}render(performance.now(),true);animate();};
-$('restart').onclick=()=>seek(0);$('back').onclick=()=>seek(snapshot(data,clock.time).index-1);$('next').onclick=()=>seek(snapshot(data,clock.time).index+1);$('timeline').oninput=()=>seek(Number($('timeline').value));
+function seek(index){liveFollow=false;paceWhileAvailable=false;selectedEvent=null;pause();waiting=false;pending=null;$('transition-status').textContent='';clock.seek(data.states[Math.max(0,Math.min(data.states.length-1,index))].time);camera.wall=performance.now();microCamera.wall=camera.wall;render(performance.now(),true);animate();}
+$('play').onclick=()=>{liveFollow=false;paceWhileAvailable=false;selectedEvent=null;if(clock.playing)pause();else{const now=performance.now();clock.play(now);startSegment(now);}render(performance.now(),true);animate();};
+$('restart').onclick=()=>seek(0);$('back').onclick=()=>seek(current().index-1);$('next').onclick=()=>seek(current().index+1);$('timeline').oninput=()=>seek(Number($('timeline').value));
 $('speed').onchange=()=>{const now=performance.now();clock.advance(now);stopSegment(now);clock.rate(Number($('speed').value),now);if(clock.playing)startSegment(now);render(now,true);animate();};
 $('view').onchange=()=>{camera.wall=performance.now();render(performance.now(),true);animate();};
 $('packet').onchange=()=>{pause();$('node').value=0;tableKey='';render(performance.now(),true);animate();};
 for(const id of ['node','all-labels','show-radians','nominal'])$(id).oninput=()=>{render(performance.now(),true);animate();};
 $('ratio').oninput=()=>{const v=Number($('ratio').value);try{wheel(0,0,v);ratio=v;$('ratio-error').textContent='';render(performance.now(),true);animate();}catch(e){$('ratio-error').textContent=e.message;}};
-$('seek-progress').onclick=()=>{if($('progress-seek').value==='')return;const i=progressIndex(data.states,Number($('progress-seek').value),snapshot(data,clock.time).index);if(i===null)$('inspection-note').textContent='Progress seek unavailable: native progress is not monotone.';else seek(i);};
+$('seek-progress').onclick=()=>{if($('progress-seek').value==='')return;const i=progressIndex(data.states,Number($('progress-seek').value),current().index);if(i===null)$('inspection-note').textContent='Progress seek unavailable: native progress is not monotone.';else seek(i);};
+function seekEvent(offset){
+  liveFollow=false;paceWhileAvailable=false;pause();
+  selectedEvent=Math.max(0,Math.min(data.events.length-1,current().eventIndex+offset));
+  clock.seek(data.events[selectedEvent].time);
+  render(performance.now(),true);animate();
+}
+$('event-back').onclick=()=>seekEvent(-1);
+$('event-next').onclick=()=>seekEvent(1);
 document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(data){render(performance.now(),true);animate();}height();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',()=>pause());window.addEventListener('resize',()=>{if(data){render(performance.now(),true);animate();}height();});
-setInterval(()=>{if(data&&performance.now()-verified>4500){invalidate('Evidence recheck unavailable — replay cleared. Reopen the recording.');report({epoch,loaded:false});}},250);
+setInterval(()=>{if(data&&!data.meta.m1&&performance.now()-verified>4500){invalidate('Evidence recheck unavailable — replay cleared. Reopen the recording.');report({epoch,loaded:false});}},250);
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.data?.type!=='streamlit:render')return;const args=event.data.args;
   if(args?.valid!==true){invalidate(args?.error||'Evidence unavailable; replay cleared');return;}verified=performance.now();
+  if(data?.meta.m1 && args.payload && args.epoch===epoch && args.payload.events.length!==data.events.length){
+    data=args.payload;
+    clock.end=data.events.at(-1).time;
+    if(liveFollow)clock.seek(clock.end);
+    if(paceWhileAvailable && !clock.playing && clock.time<clock.end)clock.play(performance.now());
+    historyXY=data.states.map(s=>[s.x,s.y]);
+    $('timeline').max=data.states.length-1;
+    const selection=$('packet').value;
+    $('packet').replaceChildren(new Option('Follow active packet','active'),
+      ...data.packets.map(p=>new Option('Historical packet '+p.id,String(p.id))));
+    $('packet').value=selection;
+    $('coverage').textContent=`${data.coverage.samples} native samples · ${data.coverage.stop_reason}`;
+    render(performance.now(),true);animate();height();return;
+  }
   if(args.payload&&(!data||args.epoch!==epoch)){
     const resume=!!pending&&args.resume?.from_epoch===pending.epoch&&args.payload.states[0].time===pending.end&&$('continue').checked;
-    const rate=pending?.speed??1;pause();data=args.payload;epoch=args.epoch;clock=new ReplayClock(data.states[0].time,data.states.at(-1).time);clock.rate(rate,performance.now());
+    const rate=pending?.speed??1;pause();data=args.payload;epoch=args.epoch;clock=new ReplayClock(data.states[0].time,data.meta.m1?data.events.at(-1).time:data.states.at(-1).time);
+    selectedEvent=null;liveFollow=!!args.live;paceWhileAvailable=!!args.paced;
+    if(liveFollow)clock.seek(clock.end);
+    if(data.meta.m1 && Number.isInteger(args.seek_event)){
+      selectedEvent=args.seek_event;
+      clock.seek(data.events[selectedEvent].time);
+    }
+    for(const id of ['m1-events','m1-grip','m1-acceleration','m1-grip-trace'])$(id).hidden=!data.meta.m1;
+    document.querySelector('.continuation').hidden=!!data.meta.m1;
+    $('marker-note').textContent=data.meta.m1?'Vehicle position uses native samples. The front steering glyph is schematic. Dashed horizons show committed future trajectories.':'XY marker interpolates for display only and holds across recorded state kicks. Instruments use native states and actual command-application events.';
+    clock.rate(rate,performance.now());
     historyXY=data.states.map(s=>[s.x,s.y]);waiting=false;pending=null;tableKey='';$('transition-status').textContent=resume?'Continued after source verification; no simulated time added during the boundary pause.':'';
     $('speed').value=String(rate);$('timeline').max=data.states.length-1;$('timeline').value=0;$('packet').replaceChildren(new Option('Follow active packet','active'),...data.packets.map(p=>new Option('Historical packet '+p.id,String(p.id))));$('node').value=0;
     document.querySelector('main').hidden=false;$('notice').className='';received++;
     $('notice').textContent=`${data.meta.software_fixture?'SOFTWARE TRANSPORT FIXTURE — NO SCIENTIFIC EVIDENCE':'VERIFIED RECORDING'} · ${data.run_id} · ${data.coverage.samples.toLocaleString()} / ${data.meta.native_samples_total.toLocaleString()} native samples in this window`;
+    if(data.meta.m1)$('notice').textContent=data.meta.label;
     Object.assign($('notice').dataset,{epoch,payloadLoads:String(received)});$('coverage').removeAttribute('data-segment');$('coverage').textContent=`${data.coverage.samples} retained native samples; no endpoint extrapolation.`;
-    if(resume){clock.play(performance.now());startSegment(performance.now());}render(performance.now(),true);report({epoch,loaded:true});animate();height();
+    if(data.meta.m1)$('coverage').textContent=`${data.coverage.samples} native samples · ${data.coverage.stop_reason}`;
+    if(resume||paceWhileAvailable){clock.play(performance.now());startSegment(performance.now());}render(performance.now(),true);report({epoch,loaded:true});animate();height();
   }else if(!data)report({epoch:args.epoch,loaded:false});
 });
 new ResizeObserver(height).observe(document.body);send('streamlit:componentReady',{apiVersion:1});height();

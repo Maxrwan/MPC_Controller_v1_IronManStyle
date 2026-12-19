@@ -1,0 +1,19 @@
+{
+  "frozen_release": "apex-control-m1-v1.0.1",
+  "frozen_revision": "11ee315b0653213df494230d1fab8b28829b5550",
+  "backend": "Darwin ARM64 CasADi 3.8.1 / IPOPT explicit injection (no JIT)",
+  "mode": "Exact M1 synthetic profile",
+  "worker_wall_limit_s": 180,
+  "simulation_limit_s": 40,
+  "files": {
+    "worker.py": "bc31ee3e73eb9df6bffebfe1d4b662d3bb9e348437a9421089a30944a6b784d9",
+    "sandbox.py": "7694bc6baf76786e446eceeb05114463799d1db5e70ce7ee0dbd65815b936bd2",
+    "assets/accepted.jsonl.gz": "ad2facf3316436d7cfb740c8ed44fc1196dbb5f8487f4e1e8691d1ac22037326",
+    "assets/apex_control-1.0.1-py3-none-any.whl": "d35ca660b98db82189dc3f95b0d0249ffd084b08c3fe597e543fcb05e61b9529",
+    "assets/corrected-prefix.jsonl.gz": "ac852be6433adcf7d613f75b14c6a199fc86db89b34ffd06ec5da273351d78ab",
+    "assets/failed-tracking.jsonl.gz": "385013bb24dbe53cc212a17bbaf206d74d2e50ae16da8497fca578dd1401123b",
+    "assets/failed.jsonl.gz": "9e5a1eef2251a482bb68ad4835919fd283cfb66b84444236f8f757d23ea159d1",
+    "assets/identity.json": "c08047adbdb0ac18c51da5613ff2732226faa0cf0959d484c2ef79597761b3f6",
+    "assets/independent_v2.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d"
+  }
+}

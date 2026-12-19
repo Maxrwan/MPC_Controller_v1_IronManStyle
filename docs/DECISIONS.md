@@ -1587,3 +1587,11 @@ slots for ordinary user clicks. Check full-lap capacity once at explicit launch,
 scientific lease, excluding harmless UI/reference processes. Preserve runtime caps and source guards.
 Allow verified complete-enough failed operational evidence to be inspected descriptively without
 inventing summary or success. See [operational WORK](workbench_v2_operational/WORK.md).
+
+## WB-M1 uses a separate frozen laboratory
+
+WB-M1 reuses Workbench V2 presentation with a separate journal adapter and
+scratch worker. It composes the released M1 wheel with the explicit local
+numerical backend and an independently injected frozen V2 plant. Native
+journal order governs authority, events and applied commands. Historical
+Workbench policies remain attached to their original execution paths.
