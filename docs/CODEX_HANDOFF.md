@@ -2738,3 +2738,12 @@ the single 5 s smoke. Focused independent checks used the matching accepted
 prefix and original journals. Manual full-lap execution is exposed within
 the scratch bounds and remains unexecuted for this assignment. Pi admission,
 physical deployment, SID and new controller research remain outside scope.
+
+## WB-M2 controller microscopes
+
+`WORK_COMPLETE_PENDING_REVIEW`. Use `Launch_APEX_Workbench_M1.command` in the
+existing isolated Workbench checkout. The [laboratory notes](workbench_m1_lab/README.md#wb-m2-controller-microscopes)
+cover the microscopes, weights, comparison and two 3 s smoke runs. Exact-mode
+observations matched the accepted prefix. The two runs used 25.367 s worker
+wall. The final lab-only diagnostics containment change was verified without
+a further solve. The protected M1 release and historical policy remain intact.

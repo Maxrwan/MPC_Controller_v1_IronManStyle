@@ -10,7 +10,8 @@ from plotly.subplots import make_subplots
 from streamlit.components.v1 import declare_component
 
 from tools.apex_workbench.lap import ui_theme
-from tools.apex_workbench.m1_lab import jobs, replay
+from tools.apex_workbench.m1_lab import comparison, experiment_ui, jobs, microscope, replay
+from tools.apex_workbench.m1_lab.weights import baseline
 from tools.apex_workbench.m1_lab.sandbox import ASSETS, RESULTS, verify
 
 st.set_page_config(page_title="APEX Workbench · M1 laboratory", layout="wide")
@@ -35,6 +36,28 @@ def scratch(folder):
             records.pop(next(iter(records)))
         records[folder] = replay.Recording(folder.name)
     return records[folder]
+
+
+def run_requests():
+    if not RESULTS.is_dir():
+        return {}
+    found = {}
+    for path in sorted(RESULTS.iterdir(), reverse=True):
+        request = path / "request.json"
+        if not path.is_dir() or path.is_symlink() or not request.is_file():
+            continue
+        data = json.loads(request.read_text())
+        data.setdefault("configuration", baseline())
+        data["mode"] = data["configuration"]["mode"]
+        found[path.name] = data
+    return found
+
+
+def load_run(name):
+    folder = RESULTS / name
+    record = scratch(folder)
+    record.tail(folder / "journal.jsonl")
+    return record
 
 
 def figure(recording):
@@ -76,7 +99,7 @@ except (OSError, ValueError) as error:
     st.stop()
 
 ui_theme.heading("FROZEN CONTROLLER LABORATORY", "APEX Control 1.0.1")
-mode = st.segmented_control("Laboratory", ["M1 histories", "Synthetic execution"], default="M1 histories")
+mode = st.segmented_control("Laboratory", ["M1 histories", "Synthetic execution", "Compare runs"], default="M1 histories")
 component = declare_component("apex_m1_journal", path=str(ui_theme.ASSETS))
 with st.expander("Source, experimental scope and limits"):
     st.markdown(
@@ -87,7 +110,7 @@ with st.expander("Source, experimental scope and limits"):
         "QUALIFIED requires a separate reviewed scientific protocol."
     )
     st.json(policy, expanded=False)
-    st.caption("SIRL is disabled. Weights, delays, vehicle parameters and disturbances are frozen in this mode.")
+    st.caption("SIRL is disabled. Exact M1 settings, physical parameters and synthetic delays are fixed.")
 
 if mode == "M1 histories":
     source, point = st.columns(2)
@@ -119,13 +142,16 @@ if mode == "M1 histories":
     trace = "corrected-prefix" if stem == "accepted" else "failed-tracking"
     b.download_button("Download startup tracker trace", (ASSETS / f"{trace}.jsonl.gz").read_bytes(),
                       file_name=f"{trace}.jsonl.gz", mime="application/gzip")
-else:
+elif mode == "Compare runs":
+    comparison.view(run_requests(), load_run)
+elif mode == "Synthetic execution":
     @st.fragment(run_every=0.75)
     def live():
         running = active_job()
         task = running.get("task")
         process = task[1] if task else None
         busy = process is not None and process.poll() is None
+        configuration, note = experiment_ui.settings(busy)
         left, right = st.columns(2)
         length = left.selectbox("Duration", ["Transient", "Extended", "Full lap"], disabled=busy)
         limits = {"Transient": (0.25, 5, 2), "Extended": (5, 40, 15)}
@@ -140,7 +166,7 @@ else:
             with running["lock"]:
                 active = running["task"]
                 if active is None or active[1].poll() is not None:
-                    running["task"] = jobs.start(seconds)
+                    running["task"] = jobs.start(seconds, configuration, note)
                 task = running["task"]
             folder, process, _ = task
             busy = process.poll() is None
@@ -158,15 +184,17 @@ else:
                 jobs.action(folder, "cancel")
             st.caption(f"Worker {command} · {monotonic()-started:.1f} wall s / 180 s · "
                        "Pause and step take effect at the next native event boundary.")
-        candidates = sorted((p.name for p in RESULTS.iterdir() if p.is_dir() and not p.is_symlink()),
-                            reverse=True) if RESULTS.is_dir() else []
+        requests = run_requests()
+        candidates = list(requests)
         if not candidates:
             st.info("Start a transient to watch the frozen controller drive the synthetic plant.")
             return
-        name = task[0].name if busy else st.selectbox("Scratch and retained runs", candidates)
+        name = task[0].name if busy else st.selectbox(
+            "Scratch and retained runs", candidates,
+            format_func=lambda key: f"{requests[key]['mode']} · {key}",
+        )
         folder = RESULTS / name
-        record = scratch(folder)
-        record.tail(folder / "journal.jsonl")
+        record = load_run(name)
         running_this = busy and folder == task[0]
         if not running_this and folder == (task[0] if task else None) and process.returncode:
             st.error(f"Worker exited with status {process.returncode}. See the worker log.")
@@ -182,11 +210,19 @@ else:
                 "Visualization", ["Follow latest state", "Play at 1× simulated time"],
                 horizontal=True, key=f"m1-pacing-{name}",
             ) if running_this else None
-            label = "RETAINED" if saved else "SCRATCH · Synthetic M1"
-            component(valid=True, payload=record.payload(label), epoch=f"{name}-{saved}-{pacing}",
+            request = requests[name]
+            label = f"{'RETAINED' if saved else 'SCRATCH'} · {request['mode']}"
+            with st.expander("Recorded configuration and graph identity"):
+                st.json({"configuration": request["configuration"],
+                         "graph_sha256": (record.initial or {}).get("graph_sha256"),
+                         "backend": request["policy"]["backend"]})
+            selected = component(valid=True, payload=record.payload(label), epoch=f"{name}-{saved}-{pacing}",
                       live=running_this and pacing == "Follow latest state",
                       paced=running_this and pacing == "Play at 1× simulated time",
                       key=f"m1-scratch-{name}")
+            if not running_this:
+                microscope.panel(record, selected, name)
+                experiment_ui.note_editor(folder, request)
             if not running_this and (record.worker_wall_s is not None or
                                      (folder / "journal.jsonl").is_file()):
                 if st.button("Save as retained", disabled=saved):

@@ -22,7 +22,7 @@ def digest(path):
 
 
 def verify():
-    policy = json.loads((LAB / "policy.json").read_text())
+    policy = json.loads((LAB / "policy_m2.json").read_text())
     for name, expected in policy["files"].items():
         if digest(LAB / name) != expected:
             raise ValueError(f"WB-M1 source identity differs for {name}")

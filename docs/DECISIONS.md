@@ -1595,3 +1595,11 @@ scratch worker. It composes the released M1 wheel with the explicit local
 numerical backend and an independently injected frozen V2 plant. Native
 journal order governs authority, events and applied commands. Historical
 Workbench policies remain attached to their original execution paths.
+
+## WB-M2 keeps optimizer accounting in the laboratory
+
+The exact composer retains its release graph and backend-injection seam.
+Experimental weights build an isolated problem and gain builder from the
+same frozen classes, with an explicit local backend and distinct run
+identity. Lab capture observes the submitted NLP request and tracker outputs.
+The microscope reuses the original evaluation expressions after the solve.

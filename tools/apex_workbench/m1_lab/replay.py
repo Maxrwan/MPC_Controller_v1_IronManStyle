@@ -61,6 +61,10 @@ class Recording:
         self.events = []
         self.packets = {}
         self.requests = {}
+        self.optimizer = {}
+        self.preparations = {}
+        self.activations = []
+        self.initial = None
         self.proposals = []
         self.applications = []
         self.crossings = []
@@ -99,12 +103,18 @@ class Recording:
         t = self.last_time / NS
         plan = row.get("plan")
         displayed = {k: v for k, v in row.items() if k not in ("seed", "states", "controls")}
-        if kind == "state":
+        if kind == "initial":
+            self.initial = row
+        elif kind == "optimizer_inspection":
+            self.optimizer[plan] = row
+            displayed = {k: v for k, v in displayed.items() if k != "observation"}
+        elif kind == "state":
             self.state(row, t)
             displayed = None  # The complete native state is available from the state index.
         elif kind == "release":
             self.requests[plan] = row
         elif kind == "prepared":
+            self.preparations[plan] = {"time": t, "preparation_wall_s": row["wall_s"]}
             stitch = self.requests[plan]["stitch"]
             nodes = [node(x) for x in row["states"]]
             self.packets[plan] = dict(
@@ -120,18 +130,23 @@ class Recording:
             self.packets[plan]["commitment"] = t
             self.queued.append(plan)
         elif kind == "activation":
+            self.activations.append(dict(time=t, plan=plan, actual_error=row["actual_error"]))
             self.active = plan
             self.queued = [candidate for candidate in self.queued if candidate > plan]
         elif kind == "proposal":
+            displayed.pop("tracker", None)
             trace = self.prefix.get(self.last_time, {})
             command = row["command"]
             nominal = row.get("nominal")
+            tracker = row.get("tracker")
             self.last_proposal = dict(
                 time=t, plan=plan, requested_delta=command[0], requested_a_cmd=command[1],
                 nominal_delta=nominal[0] if nominal is not None else trace.get("nom_delta"),
                 nominal_a_cmd=nominal[1] if nominal is not None else None,
-                desired_delta=trace.get("desired"), preview_interval_rad=trace.get("interval"),
-                tracker_error=row.get("active_error", trace.get("error")), lease_ns=row["lease"],
+                desired_delta=(tracker or {}).get("desired", [trace.get("desired")])[0],
+                preview_interval_rad=(tracker or {}).get("preview_rad", trace.get("interval")),
+                tracker_error=(tracker or {}).get("error", row.get("active_error", trace.get("error"))),
+                tracker=tracker, lease_ns=row["lease"],
                 reserve_s=row.get("reserve_s"),
             )
             self.proposals.append(self.last_proposal)
@@ -140,7 +155,8 @@ class Recording:
             if self.last_proposal is None or round(self.last_proposal["time"] * NS) != receipt["proposal_id"]:
                 raise ValueError("Actual receipt does not match its proposal")
             self.applications.append(dict(
-                **self.last_proposal, application_time=t, **receipt["native_latched"],
+                **{k: v for k, v in self.last_proposal.items() if k != "tracker"},
+                application_time=t, **receipt["native_latched"],
             ))
         elif kind == "finish":
             self.state(dict(x=row["endpoint_x"], u=[self.states[-1]["delta"], self.states[-1]["a_cmd"]]

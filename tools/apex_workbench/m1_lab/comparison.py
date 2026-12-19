@@ -1,0 +1,179 @@
+"""Compare native clocks or measured progress over shared coverage."""
+
+import bisect
+from itertools import pairwise
+
+import plotly.graph_objects as go
+import streamlit as st
+from plotly.subplots import make_subplots
+
+SERIES = {
+    "Tracking": (
+        ("Planning lateral [m]", "states", "error_y"),
+        ("Planning heading [rad]", "states", "error_psi"),
+        ("Planning speed error [m/s]", "states", "error_vx"),
+        ("Active lateral [m]", "proposals", ("tracker_error", 5)),
+        ("Active heading [rad]", "proposals", ("tracker_error", 3)),
+        ("Active speed error [m/s]", "proposals", ("tracker_error", 0)),
+    ),
+    "Plant and application": (
+        ("Longitudinal speed [m/s]", "states", "vx"),
+        ("Applied steering [rad]", "applied", "delta"),
+        ("Elapsed application slew [rad/s]", "applied", "slew"),
+        ("Applied Fx/m [m/s²]", "applied", "a_cmd"),
+        ("Front combined utilization [1]", "states", "front_utilization"),
+        ("Rear combined utilization [1]", "states", "rear_utilization"),
+    ),
+    "Preparation and authority": (
+        ("Preparation wall [ms]", "released", "preparation_ms"),
+        ("Inequality rows within 10⁻⁶ of a bound [count]", "released", "near"),
+        ("Activation lateral truth error [m]", "activations", ("actual_error", 5)),
+        ("Activation heading truth error [rad]", "activations", ("actual_error", 3)),
+        ("Activation progress truth error [m]", "activations", ("actual_error", 4)),
+    ),
+}
+
+
+def near_bounds(observation):
+    if not observation or "constraints" not in observation:
+        return None
+    return sum(
+        lo != hi and ((lo is not None and v-lo <= 1e-6) or (hi is not None and hi-v <= 1e-6))
+        for v, lo, hi in zip(observation["constraints"], observation["constraint_lower"],
+                             observation["constraint_upper"], strict=True)
+    )
+
+
+def capture(record):
+    applied = []
+    initial = record.initial
+    if initial is not None:
+        applied.append(dict(time=0, delta=initial["native"][0], a_cmd=initial["native"][1]))
+    applied += [dict(row, time=row["application_time"]) for row in record.applications]
+    for a, b in pairwise(applied):
+        dt = b["time"] - a["time"]
+        b["slew"] = (b["delta"]-a["delta"])/dt if dt > 0 else None
+    released = [
+        dict(time=record.requests[plan]["t"]/1e9,
+             preparation_ms=row["preparation_wall_s"]*1000,
+             near=near_bounds(record.optimizer.get(plan, {}).get("observation")))
+        for plan, row in record.preparations.items()
+    ]
+    known = {row["time"] for row in released}
+    released += [
+        dict(time=record.requests[plan]["t"]/1e9, preparation_ms=row["preparation_wall_s"]*1000,
+             near=near_bounds(row["observation"]))
+        for plan, row in record.optimizer.items() if record.requests[plan]["t"]/1e9 not in known
+    ]
+    return dict(states=record.states, proposals=record.proposals, activations=record.activations,
+                released=sorted(released, key=lambda row: row["time"]), applied=applied)
+
+
+def progress_at(times, positions, time):
+    index = bisect.bisect_left(times, time)
+    if index < len(times) and times[index] == time:
+        return positions[index]
+    if not 0 < index < len(times):
+        return None
+    f = (time-times[index-1])/(times[index]-times[index-1])
+    return positions[index-1] + f*(positions[index]-positions[index-1])
+
+
+def plot(group, records, axis, domain):
+    fig = make_subplots(rows=len(group), cols=1, shared_xaxes=True,
+                        subplot_titles=[label for label, _, _ in group])
+    for (label, record), color in zip(records, ["#83ded2", "#efaf82"], strict=True):
+        captured = capture(record)
+        times = [r["time"] for r in record.states]
+        positions = [r["s_abs"] for r in record.states]
+        for i, (title, source, field) in enumerate(group, 1):
+            xs, ys = [], []
+            for row in captured[source]:
+                x = row["time"] if axis == "Simulated time [s]" else progress_at(times, positions, row["time"])
+                if x is None or not domain[0] <= x <= domain[1]:
+                    continue
+                if isinstance(field, tuple):
+                    vector = row.get(field[0])
+                    value = vector[field[1]] if vector is not None else None
+                else:
+                    value = row.get(field)
+                xs.append(x)
+                ys.append(value)
+            populated = any(v is not None for v in ys)
+            fig.add_trace(go.Scatter(
+                x=xs if populated else [None], y=ys if populated else [None],
+                name=label if populated else f"{label} · {title} unavailable",
+                legendgroup=label, showlegend=i == 1 or not populated, mode="markers"
+                if source in ("activations", "released") or field == "slew" else "lines",
+                line=dict(color=color, shape="hv" if source == "applied" else "linear"),
+                marker=dict(color=color, size=5),
+            ), row=i, col=1)
+    fig.update_layout(template="plotly_dark", height=160*len(group)+100, hovermode="x unified",
+                      margin=dict(t=60, l=20, r=25, b=30))
+    fig.update_xaxes(range=list(domain), title_text=axis, row=len(group))
+    return fig
+
+
+def view(runs, load):
+    if len(runs) < 2:
+        st.info("Run two experiments to compare their recorded prefixes.")
+        return
+    exact, experimental = st.columns(2)
+    available_baselines = [name for name, metadata in runs.items() if metadata["mode"] == "Exact frozen M1"]
+    available_experiments = [name for name, metadata in runs.items() if metadata["mode"] == "Experimental weights"]
+    if not available_baselines or not available_experiments:
+        st.info("Comparison requires an exact M1 baseline and an experimental-weight recording.")
+        return
+
+    def format_name(name):
+        return f"{name} · {runs[name]['stop_ns']/1e9:g} s requested"
+
+    a = exact.selectbox("Exact M1 baseline", available_baselines, format_func=format_name)
+    b = experimental.selectbox("Experimental recording", available_experiments, format_func=format_name)
+    records = [("Exact M1", load(a)), ("Experimental weights", load(b))]
+    if any(len(record.states) < 2 for _, record in records):
+        st.info("At least two native states are required in each recording.")
+        return
+    a_config, b_config = runs[a], runs[b]
+    changes = []
+    for group in ("nmpc", "tvlqr"):
+        for key, value in a_config["configuration"][group].items():
+            different = b_config["configuration"][group].get(key)
+            if value != different:
+                changes.append(f"{group.upper()} {key}: {value:g} → {different:g}")
+    st.caption("Weight changes · " + (", ".join(changes) if changes else "none recorded"))
+    unmatched = []
+    if a_config["stop_ns"] != b_config["stop_ns"]:
+        unmatched.append("different requested durations")
+    if a_config["policy"]["backend"] != b_config["policy"]["backend"]:
+        unmatched.append("different numerical backends")
+    if a_config["policy"]["frozen_revision"] != b_config["policy"]["frozen_revision"]:
+        unmatched.append("different frozen release")
+    if a_config["policy"]["files"].get("worker.py") != b_config["policy"]["files"].get("worker.py"):
+        unmatched.append("different worker revisions")
+    if unmatched:
+        st.warning("Unmatched conditions · " + ", ".join(unmatched))
+    axis = st.radio("Alignment", ["Simulated time [s]", "Unwrapped progress [m]"], horizontal=True)
+    field = "time" if axis == "Simulated time [s]" else "s_abs"
+    if field == "s_abs" and any(
+        any(a[field] > b[field] for a, b in pairwise(record.states)) for _, record in records
+    ):
+        st.warning("Progress alignment requires nondecreasing recorded progress in both runs.")
+        return
+    domain = max(r.states[0][field] for _, r in records), min(r.states[-1][field] for _, r in records)
+    for name, record in records:
+        st.caption(f"{name} · {record.stop} · {record.states[-1]['time']:.3f} s recorded · "
+                   f"{record.states[-1]['s_abs']:.3f} m progress")
+    if domain[0] >= domain[1]:
+        st.warning("No shared recording coverage on that axis.")
+        return
+    st.caption(f"Shared coverage {domain[0]:.3f}–{domain[1]:.3f} "
+               f"{'s' if field == 'time' else 'm'}. Traces stop at shared coverage; missing channels stay unavailable.")
+    if any(record.states[-1][field] > domain[1] or record.states[0][field] < domain[0] or
+           record.summary is None for _, record in records):
+        st.warning("Incomplete or unmatched recording coverage.")
+    if field == "s_abs":
+        st.caption("Event progress uses interpolation between native plant samples. State values are kept at native samples.")
+    selection = st.segmented_control("Signals", list(SERIES), default="Tracking")
+    if selection:
+        st.plotly_chart(plot(SERIES[selection], records, axis, domain), width="stretch")

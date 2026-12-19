@@ -23,7 +23,6 @@ from threadpoolctl import threadpool_info, threadpool_limits
 
 from apex.control.m1 import profile
 from apex.control.m1.assets import installed_assets
-from apex.control.m1.factory import compose
 from apex.control.m1.ports import ExactNativeSimulationPort
 from apex.control.m1.session import Selection
 from apex.control.m1.simulation_wire import SCHEMA, STATES
@@ -31,6 +30,9 @@ from apex.coordinates.angles import wrap_angle
 from apex.optimization.solvers.ipopt import IpoptSolver
 from apex.physics_v2.config import load_configuration
 from apex.supervision.native import NativeLatch
+
+from inspection import SolverCapture, TrackerCapture
+from weights import baseline, graph, session_for
 
 NS = 10**9
 TICK = 10_000_000
@@ -81,7 +83,7 @@ class RunGate:
             sleep(0.025)
 
 
-def run(stream, plant_file, stop_ns, gate, clock):
+def run(stream, plant_file, stop_ns, gate, clock, configuration):
     t = 0
     def record(event, **data):
         stream.write(json.dumps(dict(event=event, **data), allow_nan=False) + "\n")
@@ -91,15 +93,21 @@ def run(stream, plant_file, stop_ns, gate, clock):
     module = importlib.util.module_from_spec(source)
     source.loader.exec_module(module)
     root = installed_assets()
-    session = compose(
+    session = session_for(
         root,
-        lambda g: IpoptSolver(g, {"ipopt.warm_start_init_point": "yes"}),
+        configuration,
+        lambda problem: SolverCapture(problem, IpoptSolver(
+            problem, {"ipopt.warm_start_init_point": "yes"}
+        )),
         frame=FRAME,
         clock=CLOCK,
         latch_producer=PRODUCER,
         history_capacity=128,
         now_ns=0,
     )
+    controller = session.worker._controller
+    observer = TrackerCapture(session._tracker)
+    session._tracker.command = observer
     mapped_limits = threadpool_limits(limits=1)
     require(all(pool["num_threads"] == 1 for pool in threadpool_info()), "THREAD_POOL")
     p, tire, _, _ = load_configuration(root / profile.VEHICLE)
@@ -129,6 +137,8 @@ def run(stream, plant_file, stop_ns, gate, clock):
         startup_ms=143,
         recurring_ms=DELAYS,
         pools=threadpool_info(),
+        configuration=configuration,
+        graph_sha256=graph(controller.problem),
     )
     t = tick = 0
     pending = app = None
@@ -250,6 +260,10 @@ def run(stream, plant_file, stop_ns, gate, clock):
                     bisect.bisect_right(active.timestamps, now + 1e-10) - 1,
                     len(active.controls) - 1,
                 )
+                try:
+                    tracking = observer.inspect(session, now, u[0], proposal.command)
+                except (ValueError, RuntimeError, ArithmeticError, TypeError, KeyError) as error:
+                    tracking = {"unavailable": str(error)}
                 record(
                     "proposal",
                     t=t,
@@ -258,6 +272,7 @@ def run(stream, plant_file, stop_ns, gate, clock):
                     lease=proposal.valid_until_ns,
                     nominal=active.controls[interval].tolist(),
                     reserve_s=reserve,
+                    tracker=tracking,
                 )
                 require(
                     session.observe_selection(
@@ -296,6 +311,12 @@ def run(stream, plant_file, stop_ns, gate, clock):
             result = session.worker.prepare(token)
             duration = monotonic() - start
             durations.append(duration)
+            try:
+                observation = controller.solver.evaluate(result, controller)
+            except (ValueError, RuntimeError, ArithmeticError, TypeError, KeyError) as error:
+                observation = {"unavailable": str(error)}
+            record("optimizer_inspection", plan=token.plan_id, preparation_wall_s=duration,
+                   observation=observation, preparation_disposition=result.reason)
             require(result.packet is not None, f"PREPARATION: {result.reason}")
             packet = result.packet
             record(
@@ -385,7 +406,7 @@ def main(folder):
         with (folder / "journal.jsonl").open("x") as stream, threadpool_limits(limits=1):
             try:
                 run(stream, ASSETS / "independent_v2.py", duration_ns,
-                    RunGate(folder / "action"), clock)
+                    RunGate(folder / "action"), clock, request.get("configuration", baseline()))
             except Cancelled:
                 stream.write(json.dumps(dict(event="cancelled", t=clock[0])) + "\n")
             except Exception as error:

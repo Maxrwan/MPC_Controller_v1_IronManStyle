@@ -12,6 +12,7 @@ let data=null,epoch=null,clock=null,verified=0,raf=0,lastPaint=-Infinity,lastRea
 let camera=new SmoothCamera(),microCamera=new SmoothCamera(),moving=false,tableKey='',ratio=12,received=0;
 let segment=null,frames=0,lastFrame=null,maxGap=0,pending=null,waiting=false,historyXY=[];
 let selectedEvent=null, liveFollow=false, paceWhileAvailable=false;
+const hitPoints={};
 const height=()=>send('streamlit:setFrameHeight',{height:Math.ceil(document.body.getBoundingClientRect().height+16)});
 function size(canvas){
   const b=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);
@@ -61,6 +62,8 @@ function drawTrack(s,p,now){
   ctx.setLineDash([6,4]);
   for(const queued of s.queued??[])path(ctx,queued.xy,map,colors.prediction,2);
   ctx.setLineDash([]);
+  hitPoints.track=p?.xy.map(map)??[];
+  if(data.meta.m1)$('track').dataset.predictionNodes=JSON.stringify(hitPoints.track);
   drawHorizon(ctx,p,map,$('all-labels').checked,Number($('node').value));
   const xy=map(s.position);ctx.fillStyle=colors.plant;ctx.beginPath();ctx.arc(...xy,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle=token('text');ctx.lineWidth=1.3;ctx.stroke();
   ctx.fillStyle=token('muted');ctx.font='10px '+token('font');ctx.fillText(`GLOBAL XY [m] · ${fmt(w/frame.scale,1)} m visible width · schematic position marker`,14,h-14);
@@ -103,6 +106,7 @@ function drawMicroscope(p,now,force){
   const {ctx,w,h}=size($('microscope'));ctx.fillStyle=token('surface');ctx.fillRect(0,0,w,h);
   if(p){
     const goal=fit([...p.xy,...(p.microscope??[]).map(n=>n.reference_xy)],w,h,.4,1.2),frame=microCamera.update(goal,now),map=mapper(frame,w,h);
+    hitPoints.microscope=p.xy.map(map);
     moving=moving||cameraMoving(frame,goal);drawHorizon(ctx,p,map,$('all-labels').checked,Number($('node').value));
     const n=nodeView(p,Number($('node').value)),point=map(p.xy[n.index]);
     if(n.reference){
@@ -112,7 +116,7 @@ function drawMicroscope(p,now,force){
       ctx.strokeStyle=colors.plant;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(...point,17,-n.reference.reference_heading_rad,-n.reference.reference_heading_rad-n.reference.heading_error_rad,n.reference.heading_error_rad>0);ctx.stroke();
     }
     ctx.fillStyle=token('muted');ctx.font='10px '+token('font');ctx.fillText('World XY [m] · connectors: lateral tracking error · heading glyph lengths schematic',12,h-12);
-  }else{ctx.fillStyle=token('muted');ctx.font='13px '+token('font');ctx.fillText('No active available horizon at this replay time',16,32);}
+  }else{hitPoints.microscope=[];ctx.fillStyle=token('muted');ctx.font='13px '+token('font');ctx.fillText('No active available horizon at this replay time',16,32);}
   const key=[epoch,p?.id,$('node').value,$('show-radians').checked].join('/');
   if(!force&&key===tableKey)return;tableKey=key;
   $('node').max=p?p.states.length-1:0;
@@ -124,6 +128,55 @@ function drawMicroscope(p,now,force){
   $('node-state').textContent=n?`[vx, vy, r, eψ, s_abs, e_y] = [${n.state.map(v=>fmt(v,4)).join(', ')}] in SI units.`:'';
   $('reference-status').textContent=data.meta.microscope_status+' · Racing-reference tracking errors, not actual-future prediction residuals. Native NMPC preview is not reconstructed. Heading glyphs are schematic.';
   $('nodes').replaceChildren(...(p?p.states.map((_,i)=>{const v=nodeView(p,i),row=document.createElement('tr');for(const text of [i,fmt(v.time),fmt(v.reference?.lateral_error_m,4),fmt(v.reference?.heading_error_rad*180/Math.PI,2),v.control?fmt(v.control[0],4):'— terminal',v.control?fmt(v.control[1]):'—']){const cell=document.createElement('td');cell.textContent=String(text);row.appendChild(cell);}if(i===n.index)row.className='selected';return row;}):[]));
+}
+function trackerReadout(s){
+  if(!$('tracker-details').open)return;
+  const item=s.requested, trace=item?.tracker;
+  const addRows=(id, rows)=>$(id).replaceChildren(...rows.map(fields=>{
+    const tr=document.createElement('tr');
+    for(const value of fields){
+      const td=document.createElement('td');
+      td.textContent=value;
+      tr.append(td);
+    }
+    return tr;
+  }));
+  const detailed=!!trace?.gain;
+  const nativeTime=item?.time;
+  const corresponds=s.applied?.time===nativeTime;
+  const cancelled=s.event?.kind==='stitch_lease_cancellation';
+  const preview=item?.preview_interval_rad;
+  const previewText=preview?.length===2?`[${fmt(preview[0],5)}, ${fmt(preview[1],5)}] rad`:'unavailable';
+  const difference=detailed?item.requested_delta-trace.ordinary_slew_limited_rad:null;
+  let why='Native tracker internals are unavailable at the current sample.';
+  if(detailed){
+    why=`Proposal at ${fmt(nativeTime,6)} s. Committed preview ${Math.abs(difference)>1e-10
+      ?'changed ordinary slew-limited δ by '+fmt(difference,5)+' rad'
+      :'preserved ordinary slew-limited δ'}.`;
+  }
+  if(cancelled)why+=' Native application canceled at the lease cut.';
+  $('tracker-note').textContent=why;
+  const axes=['vx [m/s]','vy [m/s]','r [rad/s]','eψ [rad]','s_abs [m]','e_y [m]'];
+  const gainIndex=[-1,2,3,1,-1,0];
+  addRows('tracker-rows',detailed?axes.map((axis,i)=>[
+    axis,fmt(trace.actual[i],5),fmt(trace.nominal_state[i],5),fmt(trace.error[i],5),
+    gainIndex[i]<0?'—':fmt(trace.gain[gainIndex[i]],5),
+    gainIndex[i]<0?'—':fmt(trace.lateral_feedback_terms[gainIndex[i]],5),
+  ]):[]);
+  addRows('steering-rows',[
+    ['Nominal δ [rad]',fmt(item?.nominal_delta,5)],
+    ['Unconstrained desired δ [rad]',fmt(item?.desired_delta,5)],
+    ['Magnitude-limited δ [rad]',fmt(trace?.magnitude_limited_rad,5)],
+    ['Immediate slew-limited δ [rad]',fmt(trace?.ordinary_slew_limited_rad,5)],
+    ['Committed projection interval',previewText],
+    ['Final proposed δ [rad]',fmt(item?.requested_delta,5)],
+    ['Applied δ for this proposal [rad]',fmt(corresponds?s.applied?.delta:null,5)],
+    ['Current held δ [rad]',fmt(s.applied?.delta??s.native.delta,5)],
+    ['Nominal Fx/m [m/s²]',fmt(item?.nominal_a_cmd,5)],
+    ['Longitudinal feedback correction [m/s²]',fmt(trace?.longitudinal_correction_mps2,5)],
+    ['Final proposed Fx/m [m/s²]',fmt(item?.requested_a_cmd,5)],
+    ['Current applied Fx/m [m/s²]',fmt(s.applied?.a_cmd??s.native.a_cmd,5)],
+  ]);
 }
 function diagnostics(s,p){
   const n=nodeView(p,Number($('node').value));
@@ -150,7 +203,9 @@ function render(now,force=false){
   $('play').textContent=clock.playing?'Pause':'Play';$('play').disabled=waiting||!clock.playing&&clock.time>=clock.end;$('back').disabled=s.index===0;$('next').disabled=s.index===data.states.length-1;
   if(force||now-lastReadout>=100){
     $('readout').replaceChildren(...[`Native t ${fmt(s.native.time,6)} s`,`vy ${fmt(s.native.vy)} m/s`,`r ${fmt(s.native.r)} rad/s`,`Latest application ${fmt(s.applied?.application_time,6)} s`,`Requested δ ${fmt(s.requested?.requested_delta,4)} rad`].map(text=>{const e=document.createElement('span');e.textContent=text;return e;}));
-    if($('details').open)diagnostics(s,p);lastReadout=now;
+    if($('details').open)diagnostics(s,p);
+    if(data.meta.m1)trackerReadout(s);
+    lastReadout=now;
   }
   if($('traces').open&&(force||now-lastPlot>=200)){
     if(data.meta.m1){
@@ -186,7 +241,27 @@ $('play').onclick=()=>{liveFollow=false;paceWhileAvailable=false;selectedEvent=n
 $('restart').onclick=()=>seek(0);$('back').onclick=()=>seek(current().index-1);$('next').onclick=()=>seek(current().index+1);$('timeline').oninput=()=>seek(Number($('timeline').value));
 $('speed').onchange=()=>{const now=performance.now();clock.advance(now);stopSegment(now);clock.rate(Number($('speed').value),now);if(clock.playing)startSegment(now);render(now,true);animate();};
 $('view').onchange=()=>{camera.wall=performance.now();render(performance.now(),true);animate();};
-$('packet').onchange=()=>{pause();$('node').value=0;tableKey='';render(performance.now(),true);animate();};
+function reportInspection(){
+  if(!data?.meta.m1)return;
+  const p=packet(current());
+  if(p)report({epoch,loaded:true,inspection:{packet:p.id,node:Number($('node').value)}});
+}
+$('packet').onchange=()=>{pause();$('node').value=0;tableKey='';render(performance.now(),true);animate();reportInspection();};
+$('node').onchange=reportInspection;
+for(const id of ['track','microscope'])$(id).onclick=event=>{
+  if(!data?.meta.m1)return;
+  const rect=$(id).getBoundingClientRect();
+  const x=event.clientX-rect.left,y=event.clientY-rect.top;
+  let closest=-1,distance=18;
+  for(const [i,point] of (hitPoints[id]??[]).entries()){
+    const d=Math.hypot(x-point[0],y-point[1]);
+    if(d<distance){closest=i;distance=d;}
+  }
+  if(closest<0)return;
+  liveFollow=false;paceWhileAvailable=false;pause();
+  $('node').value=closest;
+  render(performance.now(),true);animate();reportInspection();
+};
 for(const id of ['node','all-labels','show-radians','nominal'])$(id).oninput=()=>{render(performance.now(),true);animate();};
 $('ratio').oninput=()=>{const v=Number($('ratio').value);try{wheel(0,0,v);ratio=v;$('ratio-error').textContent='';render(performance.now(),true);animate();}catch(e){$('ratio-error').textContent=e.message;}};
 $('seek-progress').onclick=()=>{if($('progress-seek').value==='')return;const i=progressIndex(data.states,Number($('progress-seek').value),current().index);if(i===null)$('inspection-note').textContent='Progress seek unavailable: native progress is not monotone.';else seek(i);};
@@ -227,7 +302,7 @@ window.addEventListener('message',event=>{
       selectedEvent=args.seek_event;
       clock.seek(data.events[selectedEvent].time);
     }
-    for(const id of ['m1-events','m1-grip','m1-acceleration','m1-grip-trace'])$(id).hidden=!data.meta.m1;
+    for(const id of ['m1-events','m1-grip','m1-acceleration','m1-grip-trace','tracker-details'])$(id).hidden=!data.meta.m1;
     document.querySelector('.continuation').hidden=!!data.meta.m1;
     $('marker-note').textContent=data.meta.m1?'Vehicle position uses native samples. The front steering glyph is schematic. Dashed horizons show committed future trajectories.':'XY marker interpolates for display only and holds across recorded state kicks. Instruments use native states and actual command-application events.';
     clock.rate(rate,performance.now());
