@@ -1611,3 +1611,11 @@ over the frozen baseline. Track and Planning identity remain shared. State
 kicks enter the runner's event queue and observation perturbations enter the
 feedback sample path. Logical availability changes completion visibility
 while the native M1 coordinator retains release and deadline authority.
+
+## WB-SID fits fixed offline input histories
+
+Workbench SID uses genuine V2 propagation in a straight chart with synthetic
+truth separated from the training observation interface. The estimator fits
+training records only and reports local sensitivity separately from held-out
+prediction and synthetic parameter recovery. Its offline candidate export has
+its own identity. SID and racing workers share one execution lock.

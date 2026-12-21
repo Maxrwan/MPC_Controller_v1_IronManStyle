@@ -12,6 +12,7 @@ from streamlit.components.v1 import declare_component
 from tools.apex_workbench.lap import ui_theme
 from tools.apex_workbench.m1_lab import comparison, experiment_ui, jobs, microscope, replay
 from tools.apex_workbench.m1_lab.weights import baseline
+from tools.apex_workbench.m1_lab.sid import ui as sid_ui
 from tools.apex_workbench.m1_lab.sandbox import ASSETS, RESULTS, verify
 
 st.set_page_config(page_title="APEX Workbench · M1 laboratory", layout="wide")
@@ -106,7 +107,7 @@ except (OSError, ValueError) as error:
     st.stop()
 
 ui_theme.heading("FROZEN CONTROLLER LABORATORY", "APEX Control 1.0.1")
-mode = st.segmented_control("Laboratory", ["M1 histories", "Synthetic execution", "Compare runs"], default="M1 histories")
+mode = st.segmented_control("Laboratory", ["M1 histories", "Synthetic execution", "Compare runs", "System Identification"], default="M1 histories")
 component = declare_component("apex_m1_journal", path=str(ui_theme.ASSETS))
 with st.expander("Source, experimental scope and limits"):
     st.markdown(
@@ -149,6 +150,8 @@ if mode == "M1 histories":
     trace = "corrected-prefix" if stem == "accepted" else "failed-tracking"
     b.download_button("Download startup tracker trace", (ASSETS / f"{trace}.jsonl.gz").read_bytes(),
                       file_name=f"{trace}.jsonl.gz", mime="application/gzip")
+elif mode == "System Identification":
+    sid_ui.render(active_job())
 elif mode == "Compare runs":
     comparison.view(run_requests(), load_run)
 elif mode == "Synthetic execution":
@@ -158,7 +161,10 @@ elif mode == "Synthetic execution":
         task = running.get("task")
         process = task[1] if task else None
         busy = process is not None and process.poll() is None
-        configuration, note, invalid = experiment_ui.settings(busy)
+        sid_active = sid_ui.active(running.get("sid_task"))
+        if sid_active:
+            st.info("A System Identification worker is active.")
+        configuration, note, invalid = experiment_ui.settings(busy or sid_active)
         left, right = st.columns(2)
         length = left.selectbox("Duration", ["Transient", "Extended", "Full lap"], disabled=busy)
         limits = {"Transient": (0.25, 5, 2), "Extended": (5, 40, 15)}
@@ -169,14 +175,15 @@ elif mode == "Synthetic execution":
                                          step=0.25, disabled=busy)
         else:
             right.caption("Stops at first lap crossing or 40 simulated seconds.")
-        if st.button("Start scratch experiment", type="primary", disabled=busy or invalid is not None):
+        if st.button("Start scratch experiment", type="primary", disabled=busy or sid_active or invalid is not None):
             with running["lock"]:
                 active = running["task"]
-                if active is None or active[1].poll() is not None:
+                if not sid_ui.active(active) and not sid_ui.active(running.get("sid_task")):
                     running["task"] = jobs.start(seconds, configuration, note)
                 task = running["task"]
-            folder, process, _ = task
-            busy = process.poll() is None
+            if task is not None:
+                folder, process, _ = task
+                busy = process.poll() is None
         if busy:
             folder, _, started = task
             command = (folder / "action").read_text().split()[0]

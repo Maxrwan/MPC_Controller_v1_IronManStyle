@@ -2756,3 +2756,12 @@ the high-DPI trace correction, treatment controls, the three developer runs
 and prefix comparison limits. The exact baseline was reused from WB-M2.
 The rejected timing experiment remains a stopped prefix. No further numerical
 run, full-lap exercise, Pi benchmarking or SIRL execution was performed.
+
+## WB-SID offline identification
+
+`WORK_COMPLETE_PENDING_REVIEW`. Run the existing Workbench launcher and open
+[System Identification](workbench_sid/README.md). The three bounded smoke cases
+demonstrate noise-free stiffness recovery, weak low-slip identifiability, and
+noisy independent validation. The frozen M1 wheel, tag, Workbench history, and
+prior execution policies remain available. Physical SID and deployment remain
+outside this delivery.
