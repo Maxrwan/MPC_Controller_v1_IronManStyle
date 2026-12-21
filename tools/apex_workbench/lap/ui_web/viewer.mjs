@@ -11,17 +11,23 @@ const colors={plant:token('copper'),prediction:token('mint'),reference:token('li
 let data=null,epoch=null,clock=null,verified=0,raf=0,lastPaint=-Infinity,lastReadout=-Infinity,lastPlot=-Infinity;
 let camera=new SmoothCamera(),microCamera=new SmoothCamera(),moving=false,tableKey='',ratio=12,received=0;
 let segment=null,frames=0,lastFrame=null,maxGap=0,pending=null,waiting=false,historyXY=[];
-let selectedEvent=null, liveFollow=false, paceWhileAvailable=false;
+let selectedEvent=null, liveFollow=false, paceWhileAvailable=false,historyBreaks=[];
 const hitPoints={};
-const height=()=>send('streamlit:setFrameHeight',{height:Math.ceil(document.body.getBoundingClientRect().height+16)});
+let publishedHeight=null;
+function height(){
+  const measured=Math.ceil(document.body.getBoundingClientRect().height+16);
+  if(measured===publishedHeight)return;
+  publishedHeight=measured;
+  send('streamlit:setFrameHeight',{height:measured});
+}
 function size(canvas){
   const b=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,b.width,b.height);
   return {ctx,w:b.width,h:b.height};
 }
-function path(ctx,points,map,color,width=1.5,end=points.length){
-  if(!end)return;ctx.beginPath();for(let i=0;i<end;i++){const p=map(points[i]);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+function path(ctx,points,map,color,width=1.5,end=points.length,breaks=[]){
+  if(!end)return;ctx.beginPath();for(let i=0;i<end;i++){const p=map(points[i]);i&&!breaks[i]?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
 }
 function cameraMoving(a,b){return !!a&&!!b&&(Math.hypot(a.x-b.x,a.y-b.y)*b.scale>.1||Math.abs(Math.log(a.scale/b.scale))>.001);}
 function stopSegment(now){
@@ -58,7 +64,7 @@ function drawTrack(s,p,now){
   ctx.fillStyle=token('surface');ctx.fillRect(0,0,w,h);
   for(const side of ['left','right','center'])path(ctx,data.track[side],map,colors[side],side==='center'?1:1.2);
   path(ctx,data.planning_reference,map,colors.reference,1);
-  path(ctx,historyXY,map,colors.plant,2.4,s.index+1);
+  path(ctx,historyXY,map,colors.plant,2.4,s.index+1,historyBreaks);
   ctx.setLineDash([6,4]);
   for(const queued of s.queued??[])path(ctx,queued.xy,map,colors.prediction,2);
   ctx.setLineDash([]);
@@ -155,6 +161,7 @@ function trackerReadout(s){
       :'preserved ordinary slew-limited δ'}.`;
   }
   if(cancelled)why+=' Native application canceled at the lease cut.';
+  if(detailed)why+=' Tracker states and errors refer to feedback supplied to the controller.';
   $('tracker-note').textContent=why;
   const axes=['vx [m/s]','vy [m/s]','r [rad/s]','eψ [rad]','s_abs [m]','e_y [m]'];
   const gainIndex=[-1,2,3,1,-1,0];
@@ -190,7 +197,7 @@ function chart(id,rows,series,label){
   const low=Math.min(...values),high=Math.max(...values),pad=Math.max(.001,(high-low)*.12),start=clock.start,end=clock.end;
   const map=p=>[48+(p[0]-start)/(end-start||1)*(w-64),h-28-(p[1]-low+pad)/(high-low+2*pad)*(h-50)];
   ctx.fillStyle=token('surface');ctx.fillRect(0,0,w,h);
-  series.forEach(series=>{let prior=null;ctx.strokeStyle=series.color;ctx.lineWidth=1.5;ctx.beginPath();for(const row of (series.rows??rows)){const x=row[series.x],y=row[series.y];if(!Number.isFinite(x)||!Number.isFinite(y)){prior=null;continue;}const p=map([x,y]);if(!prior)ctx.moveTo(...p);else{if(series.step)ctx.lineTo(p[0],prior[1]);ctx.lineTo(...p);}prior=p;}ctx.stroke();});
+  series.forEach(series=>{let prior=null;ctx.strokeStyle=series.color;ctx.lineWidth=1.5;ctx.beginPath();for(const row of (series.rows??rows)){const x=row[series.x],y=row[series.y];if(row.jump_before)prior=null;if(!Number.isFinite(x)||!Number.isFinite(y)){prior=null;continue;}const p=map([x,y]);if(!prior)ctx.moveTo(...p);else{if(series.step)ctx.lineTo(p[0],prior[1]);ctx.lineTo(...p);}prior=p;}ctx.stroke();});
   ctx.fillStyle=token('muted');ctx.font='11px '+token('font');ctx.fillText(label,12,15);ctx.fillText(`${fmt(start)} → ${fmt(end)} simulated s`,48,h-7);ctx.fillText(fmt(high),0,34);ctx.fillText(fmt(low),0,h-28);
   const x=map([clock.time,0])[0];ctx.strokeStyle=token('text');ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,22);ctx.lineTo(x,h-28);ctx.stroke();ctx.setLineDash([]);
 }
@@ -284,7 +291,7 @@ window.addEventListener('message',event=>{
     clock.end=data.events.at(-1).time;
     if(liveFollow)clock.seek(clock.end);
     if(paceWhileAvailable && !clock.playing && clock.time<clock.end)clock.play(performance.now());
-    historyXY=data.states.map(s=>[s.x,s.y]);
+    historyXY=data.states.map(s=>[s.x,s.y]);historyBreaks=data.states.map(s=>s.jump_before);
     $('timeline').max=data.states.length-1;
     const selection=$('packet').value;
     $('packet').replaceChildren(new Option('Follow active packet','active'),
@@ -306,7 +313,7 @@ window.addEventListener('message',event=>{
     document.querySelector('.continuation').hidden=!!data.meta.m1;
     $('marker-note').textContent=data.meta.m1?'Vehicle position uses native samples. The front steering glyph is schematic. Dashed horizons show committed future trajectories.':'XY marker interpolates for display only and holds across recorded state kicks. Instruments use native states and actual command-application events.';
     clock.rate(rate,performance.now());
-    historyXY=data.states.map(s=>[s.x,s.y]);waiting=false;pending=null;tableKey='';$('transition-status').textContent=resume?'Continued after source verification; no simulated time added during the boundary pause.':'';
+    historyXY=data.states.map(s=>[s.x,s.y]);historyBreaks=data.states.map(s=>s.jump_before);waiting=false;pending=null;tableKey='';$('transition-status').textContent=resume?'Continued after source verification; no simulated time added during the boundary pause.':'';
     $('speed').value=String(rate);$('timeline').max=data.states.length-1;$('timeline').value=0;$('packet').replaceChildren(new Option('Follow active packet','active'),...data.packets.map(p=>new Option('Historical packet '+p.id,String(p.id))));$('node').value=0;
     document.querySelector('main').hidden=false;$('notice').className='';received++;
     $('notice').textContent=`${data.meta.software_fixture?'SOFTWARE TRANSPORT FIXTURE — NO SCIENTIFIC EVIDENCE':'VERIFIED RECORDING'} · ${data.run_id} · ${data.coverage.samples.toLocaleString()} / ${data.meta.native_samples_total.toLocaleString()} native samples in this window`;

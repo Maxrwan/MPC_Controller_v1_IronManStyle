@@ -64,6 +64,9 @@ class Recording:
         self.optimizer = {}
         self.preparations = {}
         self.activations = []
+        self.disturbances = []
+        self.jumps = []
+        self.failure = None
         self.initial = None
         self.proposals = []
         self.applications = []
@@ -91,6 +94,7 @@ class Recording:
             error_vx=vx-ref["v_ref_mps"], delta=row["u"][0], a_cmd=row["u"][1],
             max_utilization=row["utilization"], clearance=row["clearance"], grip=grip,
             front_utilization=grip.get("front"), rear_utilization=grip.get("rear"),
+            jump_before=bool(self.jumps and time == self.jumps[-1]),
         ))
 
     def append(self, row):
@@ -108,6 +112,10 @@ class Recording:
         elif kind == "optimizer_inspection":
             self.optimizer[plan] = row
             displayed = {k: v for k, v in displayed.items() if k != "observation"}
+        elif kind in ("plant_state_kick", "observation_disturbance"):
+            self.disturbances.append(dict(row, time=t))
+            if kind == "plant_state_kick":
+                self.jumps.append(t)
         elif kind == "state":
             self.state(row, t)
             displayed = None  # The complete native state is available from the state index.
@@ -166,6 +174,8 @@ class Recording:
             self.crossings.append(dict(time_s=crossing, interval_s=crossing, complete_circuit=True))
         elif kind in ("failure", "cancelled"):
             self.stop = row.get("reason", "Cancelled at native event boundary")
+            if kind == "failure":
+                self.failure = row
             self.active = None
             self.queued = []
         elif kind == "summary":
@@ -194,13 +204,14 @@ class Recording:
         track, _, boundaries, planning = geometry()
         return dict(
             run_id=self.stem, states=self.states, events=self.events, proposals=self.proposals,
-            controls=self.applications, packets=list(self.packets.values()), jumps=[],
+            controls=self.applications, packets=list(self.packets.values()), jumps=self.jumps,
             track=boundaries, planning_reference=planning,
             coverage=dict(samples=len(self.states), stop_reason=self.stop),
             meta=dict(
                 m1=True, label=label, track_length_m=track.length, native_samples_total=len(self.states),
                 sectors=[], lap_crossings=self.crossings,
                 microscope_status="Reconstructed XY and Planning errors from retained Frenet states",
+                disturbances=[row for row in self.disturbances if row["first"]],
                 limits=dict(
                     steering_rad=[profile.LOWER[0], profile.UPPER[0]],
                     fx_over_m_mps2=[profile.LOWER[1], profile.UPPER[1]],

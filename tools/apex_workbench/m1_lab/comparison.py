@@ -7,6 +7,8 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
+from . import robustness, treatment_ui
+
 SERIES = {
     "Tracking": (
         ("Planning lateral [m]", "states", "error_y"),
@@ -15,6 +17,8 @@ SERIES = {
         ("Active lateral [m]", "proposals", ("tracker_error", 5)),
         ("Active heading [rad]", "proposals", ("tracker_error", 3)),
         ("Active speed error [m/s]", "proposals", ("tracker_error", 0)),
+        ("Truth minus active prediction, lateral [m]", "matched_truth", "truth_lateral"),
+        ("Truth minus active prediction, speed [m/s]", "matched_truth", "truth_vx"),
     ),
     "Plant and application": (
         ("Longitudinal speed [m/s]", "states", "vx"),
@@ -26,6 +30,9 @@ SERIES = {
     ),
     "Preparation and authority": (
         ("Preparation wall [ms]", "released", "preparation_ms"),
+        ("Scheduled logical availability [ms]", "released", "availability_ms"),
+        ("Stitch lead from release [ms]", "released", "stitch_ms"),
+        ("Remaining reserve at proposal [s]", "proposals", "reserve_s"),
         ("Inequality rows within 10⁻⁶ of a bound [count]", "released", "near"),
         ("Activation lateral truth error [m]", "activations", ("actual_error", 5)),
         ("Activation heading truth error [rad]", "activations", ("actual_error", 3)),
@@ -65,7 +72,14 @@ def capture(record):
              near=near_bounds(row["observation"]))
         for plan, row in record.optimizer.items() if record.requests[plan]["t"]/1e9 not in known
     ]
+    by_time = {request["t"]/1e9: request for request in record.requests.values()}
+    for row in released:
+        request = by_time[row["time"]]
+        delay = request.get("availability_delay_ns")
+        row["availability_ms"] = delay / 1e6 if delay is not None else None
+        row["stitch_ms"] = (request["stitch"] - request["t"]) / 1e6
     return dict(states=record.states, proposals=record.proposals, activations=record.activations,
+                matched_truth=robustness.truth_tracking(record),
                 released=sorted(released, key=lambda row: row["time"]), applied=applied)
 
 
@@ -88,6 +102,7 @@ def plot(group, records, axis, domain):
         positions = [r["s_abs"] for r in record.states]
         for i, (title, source, field) in enumerate(group, 1):
             xs, ys = [], []
+            last_time = None
             for row in captured[source]:
                 x = row["time"] if axis == "Simulated time [s]" else progress_at(times, positions, row["time"])
                 if x is None or not domain[0] <= x <= domain[1]:
@@ -97,8 +112,14 @@ def plot(group, records, axis, domain):
                     value = vector[field[1]] if vector is not None else None
                 else:
                     value = row.get(field)
+                if last_time is not None and source in ("states", "proposals", "matched_truth") and any(
+                    last_time < kick <= row["time"] for kick in record.jumps
+                ):
+                    xs.append(x)
+                    ys.append(None)
                 xs.append(x)
                 ys.append(value)
+                last_time = row["time"]
             populated = any(v is not None for v in ys)
             fig.add_trace(go.Scatter(
                 x=xs if populated else [None], y=ys if populated else [None],
@@ -108,6 +129,11 @@ def plot(group, records, axis, domain):
                 line=dict(color=color, shape="hv" if source == "applied" else "linear"),
                 marker=dict(color=color, size=5),
             ), row=i, col=1)
+        for event in record.disturbances:
+            if event["first"]:
+                mark = event["time"] if axis == "Simulated time [s]" else event["progress_m"]
+                if domain[0] <= mark <= domain[1]:
+                    fig.add_vline(x=mark, line_color=color, line_dash="dot", line_width=1)
     fig.update_layout(template="plotly_dark", height=160*len(group)+100, hovermode="x unified",
                       margin=dict(t=60, l=20, r=25, b=30))
     fig.update_xaxes(range=list(domain), title_text=axis, row=len(group))
@@ -130,7 +156,8 @@ def view(runs, load):
 
     a = exact.selectbox("Exact M1 baseline", available_baselines, format_func=format_name)
     b = experimental.selectbox("Experimental recording", available_experiments, format_func=format_name)
-    records = [("Exact M1", load(a)), ("Experimental weights", load(b))]
+    label = "WB-M3 treatment" if runs[b]["configuration"].get("treatments") else "Experimental weights"
+    records = [("Exact M1", load(a)), (label, load(b))]
     if any(len(record.states) < 2 for _, record in records):
         st.info("At least two native states are required in each recording.")
         return
@@ -141,7 +168,8 @@ def view(runs, load):
             different = b_config["configuration"][group].get(key)
             if value != different:
                 changes.append(f"{group.upper()} {key}: {value:g} → {different:g}")
-    st.caption("Weight changes · " + (", ".join(changes) if changes else "none recorded"))
+    treatments = treatment_ui.summary(b_config["configuration"])
+    st.caption("Treatment differences · " + (" · ".join(changes+treatments) if changes or treatments else "none recorded"))
     unmatched = []
     if a_config["stop_ns"] != b_config["stop_ns"]:
         unmatched.append("different requested durations")
@@ -174,6 +202,16 @@ def view(runs, load):
         st.warning("Incomplete or unmatched recording coverage.")
     if field == "s_abs":
         st.caption("Event progress uses interpolation between native plant samples. State values are kept at native samples.")
+    with st.expander("Recorded-prefix metrics"):
+        st.caption(f"Recovery uses absolute Planning lateral error ≤ {robustness.RECOVERY_BAND_M:.2f} m "
+                   f"for at least {robustness.RECOVERY_DWELL_S:.2f} s after a kick or the end of observation treatment. "
+                   "The reported time is first band entry, confirmed by the dwell. "
+                   "Each metric uses its own recorded prefix.")
+        st.dataframe([robustness.metrics(label, record, capture(record)["applied"])
+                      for label, record in records], hide_index=True)
     selection = st.segmented_control("Signals", list(SERIES), default="Tracking")
+    if selection == "Tracking":
+        st.caption("Active error uses controller feedback. Truth minus active prediction uses matching "
+                   "native sample times and is a closed-loop difference.")
     if selection:
         st.plotly_chart(plot(SERIES[selection], records, axis, domain), width="stretch")

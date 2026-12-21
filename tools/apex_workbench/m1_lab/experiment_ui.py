@@ -4,14 +4,17 @@ import json
 
 import streamlit as st
 
+from . import treatment_ui
 from .weights import COST_LABELS, DESIGN_LABELS, EXPERIMENT, EXACT, baseline, parse
 
 
 def settings(disabled):
-    mode = st.radio("Controller mode", [EXACT, EXPERIMENT], horizontal=True, disabled=disabled)
+    mode = st.radio("Controller mode", [EXACT, EXPERIMENT], horizontal=True, disabled=disabled,
+                    format_func=lambda mode: "Experimental" if mode == EXPERIMENT else mode)
     configuration = baseline(mode)
     if mode == EXPERIMENT:
-        with st.expander("Experimental weights", expanded=True):
+        configuration["treatments"] = treatment_ui.edit(disabled)
+        with st.expander("Experimental weights"):
             generation = st.session_state.get("weight_generation", 0)
             if st.button("Reset to M1 weights", disabled=disabled):
                 generation += 1
@@ -37,16 +40,29 @@ def settings(disabled):
                         help=f"Frozen M1 default {normal:g}. The design weight is the inverse square of this scale.",
                         key=f"tvlqr-{key}-{generation}", disabled=disabled,
                     )
-                _, design = parse(configuration)
+                _, design = parse({k: v for k, v in configuration.items() if k != "treatments"})
                 q, r = design.weights()
                 st.caption(f"Q diagonal {', '.join(f'{value:g}' for value in q.diagonal())} · "
                            f"R {r[0, 0]:g}. Order is lateral position, heading, lateral velocity, yaw rate.")
             st.caption("This mode builds an isolated local IPOPT problem and TVLQR gain schedule. "
                        "The run remains experimental after resetting to the M1 defaults.")
+    invalid = None
+    if mode == EXPERIMENT:
+        try:
+            parse(configuration)
+            items = treatment_ui.summary(configuration)
+            nominal = baseline()
+            for group in ("nmpc", "tvlqr"):
+                items += [f"{group.upper()} {key} {nominal[group][key]:g} → {v:g}"
+                          for key, v in configuration[group].items() if nominal[group][key] != v]
+            st.caption("Differences from exact M1 · " + (" · ".join(items) if items else "Baseline values"))
+        except ValueError as error:
+            invalid = str(error)
+            st.error(invalid)
     with st.expander("Optional note for the next run"):
         hypothesis = st.text_input("Hypothesis or expected behavior", disabled=disabled, max_chars=800)
         changed = st.text_input("Changed parameter", disabled=disabled, max_chars=400)
-    return configuration, {"hypothesis": hypothesis, "changed_parameter": changed}
+    return configuration, {"hypothesis": hypothesis, "changed_parameter": changed}, invalid
 
 
 def note_editor(folder, request):

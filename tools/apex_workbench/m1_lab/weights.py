@@ -13,6 +13,12 @@ from apex.control.mpc.controller import MPCController
 from apex.control.mpc.cost import CostScales
 from apex.control.mpc.problem import MPCProblem
 from apex.control.trajectory.tracker import TrajectoryTracker
+from apex.physics_v2.symbolic import SymbolicBicycleV2
+
+if __package__:
+    from .treatments import settings, vehicle_pair
+else:
+    from treatments import settings, vehicle_pair
 
 EXACT = "Exact frozen M1"
 EXPERIMENT = "Experimental weights"
@@ -47,6 +53,7 @@ def parse(configuration):
         raise ValueError("Unknown controller mode")
     if mode == EXACT and configuration != baseline():
         raise ValueError("Exact frozen M1 weights must match the release")
+    settings(configuration)
     costs = CostScales(**configuration["nmpc"])
     design = DesignScales(**configuration["tvlqr"])
     for key, value in configuration["nmpc"].items():
@@ -72,15 +79,16 @@ def session_for(root, configuration, solver_factory, **transport):
     template = compose(root, lambda _: None, **transport)
     base = template.worker._controller.problem
     reference = template.reference
-    problem = MPCProblem(base.parameters, replace(base.config, costs=costs),
-                         prediction_model=base.model)
-    controller = MPCController(base.parameters, reference.track, solver_factory(problem),
+    parameters, _, tire = vehicle_pair(settings(configuration)["physics"])
+    predictor = base.model if parameters == base.parameters else SymbolicBicycleV2(parameters, tire)
+    problem = MPCProblem(parameters, replace(base.config, costs=costs), prediction_model=predictor)
+    controller = MPCController(parameters, reference.track, solver_factory(problem),
                                problem, reference, racing_reference=reference)
     worker = PreparationWorker(controller)
     worker._planner.gain_builder.original.q, worker._planner.gain_builder.original.r = design.weights()
-    tracker = TrajectoryTracker(base.parameters, profile.LOWER, profile.UPPER)
+    tracker = TrajectoryTracker(parameters, profile.LOWER, profile.UPPER)
     session = ControlSession(
-        worker, tracker, Eligibility(base.parameters, base.config.tire_physics, reference.track),
+        worker, tracker, Eligibility(parameters, tire, reference.track),
         reference, track_id=template._transport["track_id"], track_hash=template._transport["track_hash"],
         **transport,
     )

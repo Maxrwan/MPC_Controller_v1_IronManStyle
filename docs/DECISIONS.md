@@ -1603,3 +1603,11 @@ Experimental weights build an isolated problem and gain builder from the
 same frozen classes, with an explicit local backend and distinct run
 identity. Lab capture observes the submitted NLP request and tracker outputs.
 The microscope reuses the original evaluation expressions after the solve.
+
+## WB-M3 treats vehicle, feedback and timing independently
+
+The experimental runner builds each V2 vehicle side from a validated registry
+over the frozen baseline. Track and Planning identity remain shared. State
+kicks enter the runner's event queue and observation perturbations enter the
+feedback sample path. Logical availability changes completion visibility
+while the native M1 coordinator retains release and deadline authority.

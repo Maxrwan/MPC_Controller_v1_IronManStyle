@@ -2747,3 +2747,12 @@ cover the microscopes, weights, comparison and two 3 s smoke runs. Exact-mode
 observations matched the accepted prefix. The two runs used 25.367 s worker
 wall. The final lab-only diagnostics containment change was verified without
 a further solve. The protected M1 release and historical policy remain intact.
+
+## WB-M3 interactive robustness laboratory
+
+`WORK_COMPLETE_PENDING_REVIEW`. Use the existing Workbench launcher.
+[WB-M3 notes](workbench_m1_lab/README.md#wb-m3-robustness-experiments) describe
+the high-DPI trace correction, treatment controls, the three developer runs
+and prefix comparison limits. The exact baseline was reused from WB-M2.
+The rejected timing experiment remains a stopped prefix. No further numerical
+run, full-lap exercise, Pi benchmarking or SIRL execution was performed.

@@ -70,8 +70,15 @@ def figure(recording):
         ("Applied δ [rad]", recording.applications, "application_time", "delta", 2),
         ("Peak combined axle utilization [1]", recording.states, "time", "max_utilization", 3),
     ):
+        xv, yv = [], []
+        for row in rows:
+            if row.get("jump_before") and xv:
+                xv.append(row[x])
+                yv.append(None)
+            xv.append(row[x])
+            yv.append(row[y])
         fig.add_trace(go.Scatter(
-            name=label, x=[r[x] for r in rows], y=[r[y] for r in rows], mode="lines",
+            name=label, x=xv, y=yv, mode="lines",
             line_shape="hv" if index == 2 else "linear",
         ), row=index, col=1)
     fig.update_layout(template="plotly_dark", height=750, title="M1 recorded experiment")
@@ -110,7 +117,7 @@ with st.expander("Source, experimental scope and limits"):
         "QUALIFIED requires a separate reviewed scientific protocol."
     )
     st.json(policy, expanded=False)
-    st.caption("SIRL is disabled. Exact M1 settings, physical parameters and synthetic delays are fixed.")
+    st.caption("SIRL is disabled. Exact M1 settings are fixed. Experimental changes use a separately identified session.")
 
 if mode == "M1 histories":
     source, point = st.columns(2)
@@ -151,7 +158,7 @@ elif mode == "Synthetic execution":
         task = running.get("task")
         process = task[1] if task else None
         busy = process is not None and process.poll() is None
-        configuration, note = experiment_ui.settings(busy)
+        configuration, note, invalid = experiment_ui.settings(busy)
         left, right = st.columns(2)
         length = left.selectbox("Duration", ["Transient", "Extended", "Full lap"], disabled=busy)
         limits = {"Transient": (0.25, 5, 2), "Extended": (5, 40, 15)}
@@ -162,7 +169,7 @@ elif mode == "Synthetic execution":
                                          step=0.25, disabled=busy)
         else:
             right.caption("Stops at first lap crossing or 40 simulated seconds.")
-        if st.button("Start scratch experiment", type="primary", disabled=busy):
+        if st.button("Start scratch experiment", type="primary", disabled=busy or invalid is not None):
             with running["lock"]:
                 active = running["task"]
                 if active is None or active[1].poll() is not None:
@@ -191,7 +198,10 @@ elif mode == "Synthetic execution":
             return
         name = task[0].name if busy else st.selectbox(
             "Scratch and retained runs", candidates,
-            format_func=lambda key: f"{requests[key]['mode']} · {key}",
+            format_func=lambda key: (
+                f"{'WB-M3 treatment' if requests[key]['configuration'].get('treatments') else requests[key]['mode']}"
+                f" · {key}"
+            ),
         )
         folder = RESULTS / name
         record = load_run(name)
@@ -211,11 +221,16 @@ elif mode == "Synthetic execution":
                 horizontal=True, key=f"m1-pacing-{name}",
             ) if running_this else None
             request = requests[name]
-            label = f"{'RETAINED' if saved else 'SCRATCH'} · {request['mode']}"
+            experiment_label = "WB-M3 treatment" if request["configuration"].get("treatments") else request["mode"]
+            label = f"{'RETAINED' if saved else 'SCRATCH'} · {experiment_label}"
             with st.expander("Recorded configuration and graph identity"):
                 st.json({"configuration": request["configuration"],
                          "graph_sha256": (record.initial or {}).get("graph_sha256"),
-                         "backend": request["policy"]["backend"]})
+                         "backend": request["policy"]["backend"],
+                         "effective_vehicles": (record.initial or {}).get("effective_vehicles"),
+                         "effective_treatments": (record.initial or {}).get("effective_treatments"),
+                         "timing_source": (record.initial or {}).get("timing_source"),
+                         "planning_sha256": (record.initial or {}).get("planning_sha256")})
             selected = component(valid=True, payload=record.payload(label), epoch=f"{name}-{saved}-{pacing}",
                       live=running_this and pacing == "Follow latest state",
                       paced=running_this and pacing == "Play at 1× simulated time",

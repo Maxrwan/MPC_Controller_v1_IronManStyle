@@ -127,7 +127,11 @@ def panel(record, feedback, key):
                 st.info("Post-solve accounting is unavailable for this attempt.")
         with constraints:
             if "constraints" in obs:
-                st.caption("Margins use each row’s stated units. A negative margin is a violated bound.")
+                st.caption("M1 uses direct multiple shooting with eight 100 ms prediction intervals, "
+                           "each with four 25 ms RK4 integration substeps. RK4 stage-speed and "
+                           "Frenet-denominator constraints are existing model-domain guards. "
+                           "Control nodes are the interval boundaries. "
+                           "Margins use each row’s stated units. A negative margin is a violated bound.")
                 st.dataframe(constraint_rows(k, obs), hide_index=True)
             else:
                 st.info("Evaluated constraints are unavailable for this attempt.")

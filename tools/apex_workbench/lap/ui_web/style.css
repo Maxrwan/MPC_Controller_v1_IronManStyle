@@ -355,7 +355,8 @@ pre {
   max-height:400px;
   overflow:auto
 }
-#error,#command {
+/* Layout is independent of the device-pixel backing store used for painting. */
+#traces canvas {
   width:100%;
   height:190px;
   display:block

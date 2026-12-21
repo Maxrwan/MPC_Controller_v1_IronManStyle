@@ -145,3 +145,62 @@ final handler was reviewed without repeating either numerical run.
 Chrome verified direct horizon-node selection, the post-solve objective panel,
 a native steering-preview change at 0.350 s, weight reset, and both comparison
 axes using the recorded pair.
+
+## WB-M3 robustness experiments
+
+In **Synthetic execution → Experimental**, open **Vehicle, disturbances and
+timing**. Select a preset or edit a treatment. The editor shows the six
+canonical V2 parameters and their SI defaults, the selected side, and the
+effective changes before launch. Model-and-plant applies the same treatment on
+both sides. The other modes vary one side while the other uses M1 values.
+The track and offline Planning reference stay fixed. V2 rebuilds static and
+dynamic axle loads and tire shape factors from the effective parameters.
+Controller changes also rebuild the prediction model, constraint bounds,
+terminal design, startup predictor, TVLQR Jacobians, and eligibility.
+
+Choose a direct state kick or an observation-only bias or seeded noise.
+An off-grid time kick adds a runner event at the requested time. A progress
+trigger fires at the first eligible native boundary at or above the target.
+Observation triggers use the 100 Hz feedback samples. Noise uses a seeded,
+clipped Gaussian with the selected sigma. The journal records time, unwrapped
+progress, channel, signed offset, and before/after states. A direct kick is
+a state change. External force and moment injection remain outside this scope.
+Track and plot paths break at a recorded kick.
+
+Preparation timing can use M1's pattern, a constant, an ordered sequence, or
+260 archived Pi readiness observations. The archive member and hashes are
+captured in the Pi selection. The Pi profile keeps M1's 143 ms startup and
+uses the retained recurring observations as synthetic availability, cycling
+only if exhausted. Host solver wall time stays separate. A missed deadline
+uses the native coordinator's rejection and remains visible as a stopped
+prefix. The tracker period stays at 10 ms, with SIRL disabled.
+
+**Compare runs** reuses exact M1 scratch baselines from WB-M2. Compare Planning
+and feedback error, truth minus active prediction at matching sample times,
+applied inputs and elapsed slew, axle utilization, release/stitch timing,
+activation errors, reserve and deadline disposition. Recovery reports first
+entry into a ±0.05 m Planning lateral band after the kick or end of observation
+treatment, confirmed by 0.20 s of consecutive native in-band coverage. A run
+that ends before the dwell is established reports unavailable recovery.
+
+### WB-M3 verification
+
+Chrome at 2× device scale reproduced the original trace expansion. The two
+M1-only canvases had intrinsic layout dimensions and their redraws doubled
+their bitmap dimensions repeatedly. The iframe viewport reached 4,917,603 px
+during playback. All four traces now have layout dimensions independent of
+the bitmap. Chrome rechecked both histories through expansion, collapse,
+responsive resize, and playback with all traces painted and bounded heights.
+
+Three authorized smokes reused the existing exact baseline. Controller-only
+front cornering stiffness 36 N/rad and yaw inertia 0.028 kg m² changed the
+NLP graph and left the plant at baseline for 2.000 s. Plant-only friction
+0.85 retained the frozen graph and ran 2.000 s with a +0.05 m lateral kick at
+0.703 s. Ordered 143/310/135 ms availability and seeded velocity observation
+noise produced a native overdue stop at 0.302461483 s. Plan 2 recorded no
+completion or commitment. Independent review matched the physics identities,
+kick sequence, noise samples and deadline decision to the journals. Combined
+worker wall time was 44.884 s, with 49.698 s observed by the outer supervisor.
+An evidence-only branch for rejected completions was source-reviewed after
+the runs. Focused software and browser checks consumed no additional solves.
+The frozen wheel, tag, journals and WB-M1/WB-M2 policies remain intact.

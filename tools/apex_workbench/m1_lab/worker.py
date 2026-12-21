@@ -3,7 +3,6 @@
 import bisect
 import fcntl
 import importlib.util
-import itertools
 import json
 import math
 import resource
@@ -28,16 +27,15 @@ from apex.control.m1.session import Selection
 from apex.control.m1.simulation_wire import SCHEMA, STATES
 from apex.coordinates.angles import wrap_angle
 from apex.optimization.solvers.ipopt import IpoptSolver
-from apex.physics_v2.config import load_configuration
 from apex.supervision.native import NativeLatch
 
 from inspection import SolverCapture, TrackerCapture
+from treatments import Disturbance, availability, effective_identity, settings, timing_values, vehicle_pair
 from weights import baseline, graph, session_for
 
 NS = 10**9
 TICK = 10_000_000
 HALF = TICK // 2
-DELAYS = (143, 164, 136, 167, 152, 146, 161, 138)
 LIMITS = (31.811606446352375, 0.048165573037023145, 0.1003029532918043, 0.4152726422529295)
 CLOCK, FRAME, TRACK, PRODUCER = (
     "nominal-simulation",
@@ -105,12 +103,16 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
         history_capacity=128,
         now_ns=0,
     )
+    treatment = settings(configuration)
+    disturbance = Disturbance(treatment["disturbance"])
+    delay = availability(treatment["timing"])
+    startup_ms, recurring_ms, timing_source = timing_values(treatment["timing"])
     controller = session.worker._controller
     observer = TrackerCapture(session._tracker)
     session._tracker.command = observer
     mapped_limits = threadpool_limits(limits=1)
     require(all(pool["num_threads"] == 1 for pool in threadpool_info()), "THREAD_POOL")
-    p, tire, _, _ = load_configuration(root / profile.VEHICLE)
+    _, p, tire = vehicle_pair(treatment["physics"])
     ref = session.reference
     plant = module.DynamicBicycleV2(p, ref.track, tire_physics=tire)
     port = ExactNativeSimulationPort(
@@ -134,8 +136,13 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
         "initial",
         state=x.tolist(),
         native=u,
-        startup_ms=143,
-        recurring_ms=DELAYS,
+        startup_ms=startup_ms,
+        recurring_ms=recurring_ms,
+        timing_source=timing_source,
+        effective_vehicles=effective_identity(treatment["physics"]),
+        effective_treatments=treatment,
+        planning_sha256=profile.REFERENCE_HASH,
+        track_sha256=profile.TRACK_HASH,
         pools=threadpool_info(),
         configuration=configuration,
         graph_sha256=graph(controller.problem),
@@ -147,11 +154,13 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
     min_clearance, min_reserve, peak_utilization = math.inf, math.inf, 0.0
     integrated = np.zeros(3)
     durations = []
-    delay = itertools.cycle(DELAYS)
     while t < stop_ns and x[4] < ref.length:
         clock[0] = t
         gate()
         now = t / NS
+        x, kick = disturbance.apply(t, x, observation=False)
+        if kick is not None:
+            record("plant_state_kick", t=t, **kick)
         r = ref.sample(x[4])
         e = np.array(
             [x[5] - r["e_y_ref_m"], wrap_angle(x[3] - r["e_psi_ref_rad"]), x[0] - r["v_ref_mps"]]
@@ -205,6 +214,9 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
 
         sample = t == tick
         if sample:
+            observed, perturbation = disturbance.apply(t, x, observation=True)
+            if perturbation is not None:
+                record("observation_disturbance", t=t, **perturbation)
             require(
                 port.observe_feedback(
                     dict(
@@ -216,7 +228,7 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
                         clock_id=CLOCK,
                         frame_id=FRAME,
                         track_id=TRACK,
-                        state=dict(zip(STATES, x.tolist())),
+                        state=dict(zip(STATES, observed.tolist())),
                         health=dict(valid=True, status="healthy"),
                     ),
                     t,
@@ -229,13 +241,22 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
             pending = None
             record("completion", t=t, plan=result.request.plan_id, reason=result.reason)
             token = session.complete(result, t, lambda: t)
-            require(
-                session._preparation == "COMMITTED" or token is not None,
-                f"COMMIT: {session._preparation}",
-            )
+            if session._preparation != "COMMITTED" and token is None:
+                record(
+                    "authority_stop", t=t, preparation=session._preparation, handoff=session._handoff,
+                    remaining_reserve_s=active.horizon_end_time - now if active is not None else None,
+                    pending_plan_id=result.request.plan_id,
+                )
+                raise RuntimeError(f"COMMIT: {session._preparation}")
             record("commitment", t=t, plan=result.request.plan_id)
         else:
             token = session.service(t)
+        if session._halted:
+            record(
+                "authority_stop", t=t, preparation=session._preparation, handoff=session._handoff,
+                remaining_reserve_s=active.horizon_end_time - now if active is not None else None,
+                pending_plan_id=pending[1].request.plan_id if pending else None,
+            )
         require(not session._halted, f"{session._preparation}: {session._handoff}")
         if session._active is not active:
             active = session._active
@@ -297,12 +318,14 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
                 app = t + HALF, proposal, proposal.valid_until_ns in cuts
         if token:
             releases += 1
-            ms = 143 if token.predecessor is None else next(delay)
+            delay_ns = delay(token.predecessor is None)
             record(
                 "release",
                 t=t,
                 plan=token.plan_id,
                 stitch=token.stitch_ns,
+                availability_ns=t + delay_ns,
+                availability_delay_ns=delay_ns,
                 first_bound=token.first_bound,
                 anchor=token.anchor,
                 previous=token.previous,
@@ -327,9 +350,9 @@ def run(stream, plant_file, stop_ns, gate, clock, configuration):
                 controls=packet.controls.tolist(),
                 seed=result.warm_seed.hex(),
             )
-            pending = t + ms * 10**6, result
+            pending = t + delay_ns, result
 
-        candidates = [t + HALF, tick, stop_ns, session.next_service_ns()]
+        candidates = [t + HALF, tick, stop_ns, session.next_service_ns(), disturbance.boundary(t)]
         candidates += [entry[0] for entry in (app, pending) if entry]
         following = min(v for v in candidates if v is not None and v > t)
         dt = (following - t) / NS
