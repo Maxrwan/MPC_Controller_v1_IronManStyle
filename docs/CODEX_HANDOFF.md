@@ -1,3 +1,17 @@
+# M1 Simulation SDK source intake
+
+**WORK_COMPLETE_PENDING_REVIEW.** [Source comparison, compatibility matrix and bounded
+API proposal](m1_simulation_sdk/SOURCE_INTAKE.md). Simulation a888fb5 and Planning 4fc96a6
+were inspected read-only. All 109 bundle hashes match. A valid Plan 14 committed with
+a stitch 8.714290 ms after Plan 13's Integration source authority expired, with
+641.714290 ms of nominal horizon left. A deadline argument under the recorded policy
+would reject earlier. The frozen wheel's composition and observation identity are
+asset-pinned, so Levine integration stops at the Primary decision for an additive
+initialization-only binding. Local preview and obstacle authority remain later gates.
+Zero numerical expenditure. No SDK archive or new controller release at this gate.
+
+---
+
 # M1 synthetic freeze · apex-control-m1-v1.0.1
 
 [Authoritative release, installation, traces and limitations](m1_consolidation/recovery/README.md).
