@@ -1,0 +1,11 @@
+{"event": "numerical_pools", "wall_ns": 1145640647043208, "mapped": []}
+{"event": "dispatch", "wall_ns": 1145640676639666, "plan_id": 1, "release_ns": 10000000, "stitch_ns": 169461482, "visible_after_ns": 153000000, "predecessor": null}
+{"event": "prepare_result", "wall_ns": 1145641028735708, "plan_id": 1, "release_ns": 10000000, "stitch_ns": 169461482, "completion_wall_ns": 1145641028720291, "wall_s": 0.3517069579102099, "process_cpu_s": 0.15628499999999979, "seed_supplied": false, "packet_valid": true, "reason": ""}
+{"event": "dispatch", "wall_ns": 1145642394938750, "plan_id": 2, "release_ns": 153000000, "stitch_ns": 312461482, "visible_after_ns": 296000000, "predecessor": 1}
+{"event": "prepare_result", "wall_ns": 1145642531982666, "plan_id": 2, "release_ns": 153000000, "stitch_ns": 312461482, "completion_wall_ns": 1145642531978791, "wall_s": 0.13656904106028378, "process_cpu_s": 0.13239099999999993, "seed_supplied": true, "packet_valid": true, "reason": ""}
+{"event": "dispatch", "wall_ns": 1145644100788791, "plan_id": 3, "release_ns": 296000000, "stitch_ns": 479000000, "visible_after_ns": 460000000, "predecessor": 2}
+{"event": "prepare_result", "wall_ns": 1145644235929833, "plan_id": 3, "release_ns": 296000000, "stitch_ns": 479000000, "completion_wall_ns": 1145644235926125, "wall_s": 0.13503983314149082, "process_cpu_s": 0.13332600000000006, "seed_supplied": true, "packet_valid": true, "reason": ""}
+{"event": "dispatch", "wall_ns": 1145646072470875, "plan_id": 4, "release_ns": 460000000, "stitch_ns": 653500000, "visible_after_ns": 596000000, "predecessor": 3}
+{"event": "prepare_result", "wall_ns": 1145646320549333, "plan_id": 4, "release_ns": 460000000, "stitch_ns": 653500000, "completion_wall_ns": 1145646320545250, "wall_s": 0.24705825001001358, "process_cpu_s": 0.23823000000000016, "seed_supplied": true, "packet_valid": true, "reason": ""}
+{"event": "dispatch", "wall_ns": 1145647700244000, "plan_id": 5, "release_ns": 596000000, "stitch_ns": 779000000, "visible_after_ns": 763000000, "predecessor": 4}
+{"event": "prepare_result", "wall_ns": 1145648162621375, "plan_id": 5, "release_ns": 596000000, "stitch_ns": 779000000, "completion_wall_ns": 1145648162618125, "wall_s": 0.4621925838291645, "process_cpu_s": 0.4507690000000002, "seed_supplied": true, "packet_valid": false, "reason": "Maximum_Iterations_Exceeded"}

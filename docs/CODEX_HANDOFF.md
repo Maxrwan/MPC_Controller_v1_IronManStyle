@@ -1,3 +1,20 @@
+# M1 Simulation SDK packaged · Levine Gate A blocked
+
+**WORK_COMPLETE_PENDING_REVIEW for software delivery. Numerical acceptance
+blocked.** [SDK verification and raw evidence](m1_simulation_sdk/VERIFICATION.md).
+The separately identified Levine composition uses the authorized Gym vehicle and
+the original Control wheel with 386 constraint rows, frozen warm starts, timing
+and authority. Archive installation passed on native Darwin ARM64 and emulated
+Linux AMD64. Focused tests and independent source/archive/event review passed.
+
+The one authorized bounded execution attempted 1.000 s and contained at 0.753 s.
+Plan 5 returned `Maximum_Iterations_Exceeded` with the original cap. Four exact
+stitches and 57 genuine synthetic receipts reconcile. The second run remains
+unused. No target Gym/ROS, commanded Localization or obstacle qualification.
+Review the experimental archive and retained failure before any numerical work.
+
+---
+
 # M1 Simulation SDK source intake
 
 **WORK_COMPLETE_PENDING_REVIEW.** [Source comparison, compatibility matrix and bounded

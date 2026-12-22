@@ -1,0 +1,51 @@
+{
+  "a_cmd_mps2_minmax": [
+    -0.23126099328580513,
+    -0.03258553972250717
+  ],
+  "actual_activation_ns_by_plan": {
+    "1": 169461482,
+    "2": 312461482,
+    "3": 479000000,
+    "4": 653500000
+  },
+  "attempt": 1,
+  "cancelled_selections": 2,
+  "delta_rad_minmax": [
+    -0.014735874233482221,
+    0.032157367645468546
+  ],
+  "elapsed_simulated_s": 0.753,
+  "elapsed_steering_rate_max_radps": 1.0,
+  "episode_to_final_log_wall_s_estimate": 12.70671534538269,
+  "failed_plan_id": 5,
+  "failed_plan_stitch_ns": 779000000,
+  "failed_tick_ns": 763000000,
+  "host": "Darwin ARM64 CPython 3.12.14",
+  "independent_review": "PASS, scoped source and failed-closed evidence only",
+  "last_application_ns": 755000000,
+  "native_receipts": 57,
+  "origin_ns": 10000000,
+  "planned_simulated_s": 1.0,
+  "preparation_cpu_s_sum": 1.1110010000000001,
+  "preparation_wall_s_sum": 1.3325666659511626,
+  "raw_sha256": {
+    "journal.jsonl": "a6d166358e963a8b0a0fceb936fde327f926a5877e1dc41cd37f4b92e7b5c4fb",
+    "worker.log": "0df41fb14ef8cc1eb8c5c03b5d976da1d39c6def6c8783a4771e7d4ac44649c3"
+  },
+  "reason": "Maximum_Iterations_Exceeded",
+  "release_ns": 596000000,
+  "sampled_scalar_mps_max": 1.0,
+  "sampled_vx_mps_minmax": [
+    0.9160941528022764,
+    1.0
+  ],
+  "scope": "source-exact Simulation NumPy fixture plant with managed Bridge rolling pose; actual held-input receipts through SDK AF_UNIX",
+  "second_attempt": "not run",
+  "single_thread_pool_observation": [],
+  "source_revision": "d09a6620bf7c85bb882abdaee8af3d2ade417787",
+  "status": "FAILED_CONTAINED",
+  "tested_archive_sha256": "44b8ecc17beab1f8c0b97c7fb13d961fc066db292cbe6d3e53ab44106da1a177",
+  "valid_results": 4,
+  "wall_estimate_scope": "journal creation to fail-closed tick logged; final cleanup not separately timed"
+}

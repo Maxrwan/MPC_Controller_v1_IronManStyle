@@ -6,6 +6,10 @@ The composition identifies itself as `apex.m1-simulation-sdk/levine-1`. The refe
 producer/derivative metadata declares offline structural validity and lacks driving
 approval. Use this distribution for bounded synthetic compatibility work.
 
+**Operating status.** The packaged Levine smoke contained a Plan 5 IPOPT
+iteration-limit failure at 0.753 simulated seconds. This is an experimental SDK
+with Gate A numerical acceptance blocked. See [verification](VERIFICATION.md).
+
 ## Install
 
 Extract the entire ZIP. From the extracted directory, run:
