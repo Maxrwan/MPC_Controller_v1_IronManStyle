@@ -1,3 +1,17 @@
+# M1 Simulation SDK Plan 5 diagnosis
+
+**WORK_COMPLETE_PENDING_REVIEW.** [Plan 5 report and evidence](m1_simulation_sdk/PLAN5_DIAGNOSIS.md).
+The SDK trace identifies the iteration-cap failure and timing. It lacks the exact
+nominal anchor, predecessor seed and raw solver residuals. Coupled derivatives
+show material 25 ms prediction amplification. The identical-input Plan 5 proxy
+converged at 88 iterations with RK4×4 and 20 with RK4×8. The same coarse model
+also exhausted the cap from a feasible cold precursor proxy. Three isolated NLP
+workers used 5.607961 s aggregate wall. No closed loop or runtime changes.
+Primary review is required for a distinct Levine RK4×8 compatibility candidate.
+Keep RK4×4 primary and withhold the remaining closed-loop smoke.
+
+---
+
 # M1 Simulation SDK packaged · Levine Gate A blocked
 
 **WORK_COMPLETE_PENDING_REVIEW for software delivery. Numerical acceptance
