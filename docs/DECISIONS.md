@@ -1,5 +1,16 @@
 # Architectural decisions
 
+## Levine SDK exploratory numerical diagnostics
+
+The isolated Levine RK4×8 fixture records sampled local stability,
+conditioning and refinement warnings without using them as rejection rules.
+The former supplementary 0.65 m/s floor is removed from this fixture. Original
+optimizer admission, the 0.5–6 m/s domain, interpolation validity, physical
+constraints and native execution authority remain hard. The observed
+five-second synthetic result leaves formal numerical qualification open.
+Frozen M1 and the primary configuration retain RK4×4. See the
+[exploratory delivery report](m1_simulation_sdk/LEVINE_EXPLORATORY_RESULT.md).
+
 ## Experimental ASAP steering preview
 
 Keep the S2 numerical increment bounds and original TVLQR. Use only committed

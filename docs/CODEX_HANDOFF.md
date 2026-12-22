@@ -1,3 +1,17 @@
+# Levine RK4×8 exploratory SDK delivery
+
+**VERIFIED_AWAITING_ACCEPTANCE for synthetic integration.** The exact packaged
+Levine exploratory SDK completed five simulated seconds on its first
+authorized attempt. All 34 solves passed original admission. There were 32
+exact activations and 471 native receipts. The run used 65.956 s all-in.
+Projected accuracy and sensitivity warnings were retained. The independent
+plant emitted no numerical warnings. Formal numerical qualification,
+Gym/ROS, commanding Localization, obstacle avoidance and physical operation
+remain open. The [delivery report](m1_simulation_sdk/LEVINE_EXPLORATORY_RESULT.md)
+links the exact tested package, replacement instructions and retained evidence.
+
+---
+
 # Levine RK4×8 SDK compatibility result
 
 **WORK_COMPLETE_PENDING_REVIEW for candidate and retained evidence. Gate A

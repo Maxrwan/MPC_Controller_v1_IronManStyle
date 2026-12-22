@@ -455,7 +455,11 @@ def warning_episodes(plans, plant, activations, apps, ticks, origin):
         for name, value in row["values"].items():
             key = (row.get("plan_id"), row["scope"], name, row["severity"])
             groups.setdefault(key, []).append((row["time_ns"], value))
-    ends = [row["time_ns"] for row in ticks]
+    final_tick = ticks[-1]["time_ns"] if ticks else None
+    active_intervals = {}
+    for i, row in enumerate(activations):
+        end = activations[i + 1]["time_ns"] if i + 1 < len(activations) else final_tick
+        active_intervals[row["plan_id"]] = (row["time_ns"], end)
     for (plan, scope, metric, severity), points in groups.items():
         points.sort(key=lambda point: point[0])
         # Split by gaps beyond the sampling cadence of this scope.
@@ -468,8 +472,17 @@ def warning_episodes(plans, plant, activations, apps, ticks, origin):
             values = [value for _, value in subset if value is not None]
             first, last = subset[0][0], subset[-1][0]
             start = i
-            yield_event = dict(
+            authority = active_intervals.get(plan)
+            yield dict(
                 plan_id=plan,
+                sampled_on="predicted_path" if plan is not None else "observed_plant",
+                plan_active_ns=authority,
+                predicted_samples_during_plan_authority=sum(
+                    authority is not None and authority[0] <= time < authority[1]
+                    for time, _ in subset
+                )
+                if plan is not None
+                else None,
                 scope=scope,
                 metric=metric,
                 severity=severity,
@@ -483,9 +496,8 @@ def warning_episodes(plans, plant, activations, apps, ticks, origin):
                     (r["time_ns"] for r in activations if r["time_ns"] > last), None
                 ),
                 native_receipts_after=sum(r["time_ns"] > last for r in apps),
-                run_last_tick_ns=ends[-1] if ends else None,
+                run_last_tick_ns=final_tick,
             )
-            yield yield_event
 
 
 def spread(times):

@@ -1,0 +1,58 @@
+{
+  "result": "exploratory_completed",
+  "numerical_qualification": "not_assessed",
+  "simulated_s": 5.0,
+  "worker_wall_s": 64.04955816711299,
+  "steps": 1054,
+  "native_receipts": 471,
+  "cancelled": 13,
+  "min_centerline_clearance_m": 0.3768711688790351,
+  "max_axle_utilization": 0.1922225496948277,
+  "max_abs_steering_rate_rad_s": 1.0000000000000009,
+  "max_vx_mps": 1.2214163835135423,
+  "max_scalar_speed_mps": 1.222286598679057,
+  "activations": 32,
+  "numerical_diagnostics": {
+    "counts": {
+      "plant_boundary": 1055,
+      "plant_integration": 1054,
+      "native_latch": 471
+    },
+    "min_vx_mps": {
+      "plant_boundary": 0.585635309035272,
+      "native_latch": 0.585635309035272
+    },
+    "peak": {
+      "plant_boundary": {
+        "fast_rk4_gain": 0.80570145551576,
+        "map_condition": 3.2475949442415115,
+        "state_gap": 5.2409608124359686e-05,
+        "sensitivity_gap": 0.007470457042641132,
+        "fine_state_gap": 1.08998974845953e-07,
+        "fine_sensitivity_gap": 1.4983149068650783e-05
+      },
+      "plant_integration": {
+        "plant_state_gap": 0.00010923603683732352
+      },
+      "native_latch": {
+        "fast_rk4_gain": 0.8057017291609332,
+        "map_condition": 3.247303241437645,
+        "state_gap": 0.00010923603683732352,
+        "sensitivity_gap": 0.007360404414941406,
+        "fine_state_gap": 2.1956184492744057e-07,
+        "fine_sensitivity_gap": 1.4817225695830759e-05
+      }
+    },
+    "warnings": {}
+  },
+  "tracking_rms": {
+    "lateral_error_m": 0.024895922628088256,
+    "heading_error_rad": 0.05638232507457458,
+    "speed_error_mps": 0.19139237730765699
+  },
+  "tracking_peak_abs": {
+    "lateral_error_m": 0.05021992331838371,
+    "heading_error_rad": 0.13016487396875265,
+    "speed_error_mps": 0.4143338838837797
+  }
+}
