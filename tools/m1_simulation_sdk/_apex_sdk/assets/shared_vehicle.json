@@ -1,6 +1,6 @@
 {
   "schema": "apex.vehicle.shared/1",
-  "profile_id": "apex.m1-simulation-sdk/levine-1",
+  "profile_id": "apex.m1-simulation-sdk/levine-rk8-1",
   "qualification": "synthetic_only",
   "commands": {
     "fields": [
@@ -52,7 +52,7 @@
     "min_vx_mps": 0.5,
     "horizon_steps": 8,
     "prediction_dt_s": 0.1,
-    "prediction_substeps": 4,
+    "prediction_substeps": 8,
     "tracker_dt_s": 0.01,
     "ASAP_R_reserves": {
       "utilization": 0.8,

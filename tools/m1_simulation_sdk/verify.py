@@ -34,20 +34,31 @@ def main():
     from apex_sim import _set_single_thread
 
     _set_single_thread()
-    from apex.physics_v2.config import load_configuration
-
     from _apex_sdk.composition import admit_reference, graph_identity, make_problem
+    from _apex_sdk.qualification import reference_screen
+
+    from apex.physics_v2.config import load_configuration
 
     parameters, tire, _, _ = load_configuration(ROOT / "_apex_sdk/assets/vehicle.json")
     track, reference, clearance = admit_reference()
-    predicted = graph_identity(make_problem(parameters, tire))
+    problem = make_problem(parameters, tire)
+    predicted = graph_identity(problem)
     if predicted != manifest["prediction"]:
         raise ValueError("Installed prediction graph differs")
-    print(json.dumps(dict(
-        profile=manifest["wire_identity"]["profile"], prediction=predicted,
-        reference_rows=len(reference.table), period_m=track.length,
-        sampled_cg_clearance_m=clearance, scope="optimizer-free",
-    ), indent=2))
+    print(
+        json.dumps(
+            dict(
+                profile=manifest["wire_identity"]["profile"],
+                prediction=predicted,
+                reference_rows=len(reference.table),
+                period_m=track.length,
+                sampled_cg_clearance_m=clearance,
+                scope="optimizer-free",
+                sampled_reference_neighborhood=reference_screen(problem.model, track, reference),
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

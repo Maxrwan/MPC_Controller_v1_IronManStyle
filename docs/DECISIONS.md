@@ -1434,3 +1434,14 @@ The current Levine derivative is experimental and lacks driving approval. The
 existing Simulation native bridge and containment remain external dependencies.
 Typed Localization ingestion is separate from ground truth. Active local reference,
 obstacle execution authority and scheduler changes are outside this composition.
+
+## Levine-only RK4×8 numerical compatibility candidate
+
+Primary authorized an RK4×8 variant solely for the experimental Levine SDK.
+The nominal predictor and dense interpolant use a 12.5 ms step ceiling.
+The horizon, model, weights, original constraint types and bounds, IPOPT
+options, seed policy, startup and TVLQR methodology, handoffs and authority
+rules are preserved. The 642-row NLP includes the original domain guards
+at the additional stages. A separate prospective screen contains the
+synthetic qualification outside the optimizer. Frozen M1, Workbench and the
+primary racing and intended physical configurations retain RK4×4.

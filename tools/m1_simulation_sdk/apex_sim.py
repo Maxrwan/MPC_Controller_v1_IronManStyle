@@ -13,8 +13,12 @@ from _apex_sdk.integrity import verify_installation
 __all__ = ["open_session"]
 
 THREAD_SETTINGS = (
-    "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
-    "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
 )
 
 
@@ -24,9 +28,8 @@ def _set_single_thread():
 
 
 def _open_session(**configuration):
-    from threadpoolctl import threadpool_info, threadpool_limits
-
     from _apex_sdk.session import Simulation
+    from threadpoolctl import threadpool_info, threadpool_limits
 
     # Apply to already-loaded pools and recheck after loading the pinned plugin.
     threadpool_limits(limits=1)
@@ -41,8 +44,17 @@ def _open_session(**configuration):
     return session
 
 
-def open_session(*, now_ns, epoch, frame="map", clock="nominal-simulation", endpoint_id="gym-native",
-                 latch_producer="gym-native", feedback_source="ground_truth", wake_owner=None):
+def open_session(
+    *,
+    now_ns,
+    epoch,
+    frame="map",
+    clock="nominal-simulation",
+    endpoint_id="gym-native",
+    latch_producer="gym-native",
+    feedback_source="ground_truth",
+    wake_owner=None,
+):
     """Open one SDK session in a dedicated process with one serialized owner.
 
     Use service() at the exact returned event times. An external selector and
@@ -51,23 +63,36 @@ def open_session(*, now_ns, epoch, frame="map", clock="nominal-simulation", endp
     _set_single_thread()
     verify_installation()
     return _open_session(
-        now_ns=now_ns, epoch=epoch, frame=frame, clock=clock, endpoint_id=endpoint_id,
-        latch_producer=latch_producer, feedback_source=feedback_source, wake_owner=wake_owner,
+        now_ns=now_ns,
+        epoch=epoch,
+        frame=frame,
+        clock=clock,
+        endpoint_id=endpoint_id,
+        latch_producer=latch_producer,
+        feedback_source=feedback_source,
+        wake_owner=wake_owner,
     )
 
 
-def _worker(sock, epoch, origin, log, *, synthetic_selector):
+def _worker(sock, epoch, origin, log, *, synthetic_selector, qualification):
     from apex_sdk_ipc import ProtocolError, receive, send
 
     manifest = verify_installation()
     from apex.control.m1.simulation_wire import fields
 
-    session = _open_session(now_ns=origin, epoch=epoch, log=log)
+    session = _open_session(now_ns=origin, epoch=epoch, log=log, qualification=qualification)
     seq, now, reset = 0, origin, False
     offer = None
     try:
-        send(sock, dict(ready=True, epoch=epoch, session=session.session_id,
-                        identity=manifest["wire_identity"]))
+        send(
+            sock,
+            dict(
+                ready=True,
+                epoch=epoch,
+                session=session.session_id,
+                identity=manifest["wire_identity"],
+            ),
+        )
         while True:
             try:
                 message = receive(sock)
@@ -76,8 +101,13 @@ def _worker(sock, epoch, origin, log, *, synthetic_selector):
                     return
                 raise
             time_ns = message.get("time_ns")
-            if (message.get("epoch") != epoch or type(message.get("seq")) is not int
-                    or message["seq"] != seq or type(time_ns) is not int or time_ns < now):
+            if (
+                message.get("epoch") != epoch
+                or type(message.get("seq")) is not int
+                or message["seq"] != seq
+                or type(time_ns) is not int
+                or time_ns < now
+            ):
                 raise ProtocolError("IPC_IDENTITY_SEQUENCE_OR_TIME")
             op = message.get("op")
             now = time_ns
@@ -144,19 +174,42 @@ def _worker(sock, epoch, origin, log, *, synthetic_selector):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fd", required=True, type=int, help="inherited AF_UNIX socketpair descriptor")
+    parser.add_argument(
+        "--fd", required=True, type=int, help="inherited AF_UNIX socketpair descriptor"
+    )
     parser.add_argument("--epoch", required=True)
-    parser.add_argument("--origin", required=True, type=int, help="genuine reset time in integer ns")
-    parser.add_argument("--synthetic-selector", action="store_true",
-                        help="explicit legacy lockstep nominal-selection fixture")
+    parser.add_argument(
+        "--origin", required=True, type=int, help="genuine reset time in integer ns"
+    )
+    parser.add_argument(
+        "--synthetic-selector",
+        action="store_true",
+        help="explicit legacy lockstep nominal-selection fixture",
+    )
+    parser.add_argument(
+        "--qualification",
+        action="store_true",
+        help="apply the SDK synthetic numerical screening to admitted packets",
+    )
     args = parser.parse_args()
     _set_single_thread()
+
     # Parent is the sole owner of simulation time. Work wall time is only evidence.
     def log(event, **fields):
-        print(json.dumps(dict(event=event, wall_ns=monotonic_ns(), **fields), allow_nan=False), flush=True)
+        print(
+            json.dumps(dict(event=event, wall_ns=monotonic_ns(), **fields), allow_nan=False),
+            flush=True,
+        )
 
     with socket.socket(fileno=args.fd) as peer:
-        _worker(peer, args.epoch, args.origin, log, synthetic_selector=args.synthetic_selector)
+        _worker(
+            peer,
+            args.epoch,
+            args.origin,
+            log,
+            synthetic_selector=args.synthetic_selector,
+            qualification=args.qualification,
+        )
 
 
 if __name__ == "__main__":

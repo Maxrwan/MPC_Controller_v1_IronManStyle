@@ -3,15 +3,14 @@
 from hashlib import sha256
 
 import numpy as np
+
 from apex.control.m1 import profile
 from apex.control.m1.eligibility import Eligibility
-from apex.control.m1.prepare import PreparationWorker, steering_rows
 from apex.control.m1.session import ControlSession
 from apex.control.mpc.controller import MPCController
 from apex.control.mpc.cost import CostScales
 from apex.control.mpc.problem import MPCConfig, MPCProblem
 from apex.control.trajectory.tracker import TrajectoryTracker
-from apex.optimization.solvers.ipopt import IpoptSolver
 from apex.physics_v2.config import load_configuration
 from apex.physics_v2.symbolic import SymbolicBicycleV2
 from apex.supervision.vehicle_profile import load_vehicle_profile, verify_nominal_profile
@@ -19,6 +18,7 @@ from apex.supervision.vehicle_profile import load_vehicle_profile, verify_nomina
 from ._vendor.planning_adapter.reference import MPCReferenceAdapter
 from ._vendor.planning_adapter.track import ApexTrackAdapter
 from .integrity import ROOT, SDK_ID, read_manifest
+from .preparation import SUBSTEPS, LevinePreparation, RecordedIpopt, steering_rows
 
 
 def admit_reference():
@@ -46,7 +46,7 @@ def make_problem(parameters, tire):
         MPCConfig(
             horizon=profile.HORIZON,
             dt=profile.NODE_PERIOD,
-            substeps=profile.SUBSTEPS,
+            substeps=SUBSTEPS,
             tire_physics=tire,
             costs=CostScales(lateral=2),
             tracker_margin=0.08,
@@ -69,7 +69,7 @@ def graph_identity(problem):
     }
 
 
-def compose(*, clock, frame, producer, now_ns, worker_type=PreparationWorker, solver_factory=None):
+def compose(*, clock, frame, producer, now_ns, worker_type=LevinePreparation, solver_factory=None):
     manifest = read_manifest()
     assets = ROOT / "_apex_sdk/assets"
     params, tire, _, _ = load_configuration(assets / "vehicle.json")
@@ -79,7 +79,7 @@ def compose(*, clock, frame, producer, now_ns, worker_type=PreparationWorker, so
     if graph != manifest["prediction"]:
         raise ValueError("SDK_PREDICTION_GRAPH_OR_BOUNDS_MISMATCH")
     if solver_factory is None:
-        solver_factory = lambda prob: IpoptSolver(prob, {"ipopt.warm_start_init_point": "yes"})
+        solver_factory = RecordedIpopt
     controller = MPCController(
         params, track, solver_factory(problem), problem, reference, racing_reference=reference
     )

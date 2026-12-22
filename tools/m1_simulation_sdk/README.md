@@ -2,13 +2,18 @@
 
 This SDK binds the original APEX Control 1.0.1 implementation to the Simulation team's
 Gym-derived vehicle and its supplied `phase01-integration-v1` Levine global reference.
-The composition identifies itself as `apex.m1-simulation-sdk/levine-1`. The reference's
+The composition identifies itself as `apex.m1-simulation-sdk/levine-rk8-1`. The reference's
 producer/derivative metadata declares offline structural validity and lacks driving
 approval. Use this distribution for bounded synthetic compatibility work.
 
-**Operating status.** The packaged Levine smoke contained a Plan 5 IPOPT
-iteration-limit failure at 0.753 simulated seconds. This is an experimental SDK
-with Gate A numerical acceptance blocked. See [verification](VERIFICATION.md).
+**Operating scope.** This separate RK4×8 composition covers bounded synthetic
+Levine global-reference work. It uses eight 12.5 ms nominal RK4 steps per
+100 ms shooting interval and the same dense interpolation ceiling. The
+original SDK archive and primary M1 RK4×4 release are separate. The fixture's
+prospective screen is 7.9–17.0 m progress, 0.65–1.50 m/s forward speed,
+Frenet denominator at least 0.50 and fast-mode substep gain below one.
+Those checks apply outside the unchanged optimizer bounds. See
+[verification](VERIFICATION.md) for the tested result and limits.
 
 ## Install
 
@@ -112,14 +117,14 @@ example, separate from Gym/ROS execution and vehicle validation.
 
 | Symptom | Check |
 |---|---|
-| Package, dependency, graph or assets refused | Run `.venv/bin/python -EBs verify.py`. Use the matching locked wheels and original asset set. The manifest records provenance and the 88/123/386 graph layout. |
+| Package, dependency, graph or assets refused | Run `.venv/bin/python -EBs verify.py`. Use the matching locked wheels and original asset set. The manifest records provenance and the 88/123/642 graph layout. |
 | No first proposal | Verify actual startup hold, healthy fresh state, correct map/Levine identity and rolling dynamic eligibility. The 0.5–6 m/s model domain and original 40 ms scheduling margin are in force. |
 | Deadline, activation or permit rejected | Service the exact nanosecond event, confirm receipt arrival in the same logical event and inspect the logged reason. A committed stitch cuts earlier leases. Retiming and replaying an expired permit are invalid. |
 | Localization timing or health rejected | Preserve the source message and shared clock. Never relabel a delayed estimate as synchronous ground truth or fall back silently. |
 | Active local/obstacle reference requested | This SDK only admits one global reference at startup. Preserve Integration's obstacle invalidation and expiry containment in all local modes. Immutable per-request preview, native feedforward, hard corridor semantics and source execution authority require a separate contract. |
 
 The SDK uses ±0.4 rad steering, 1 rad/s steering rate, −3..+2 m/s² longitudinal
-input, Physics V2, eight 100 ms RK4×4 intervals, frozen costs and TVLQR methods,
+input, Physics V2, eight 100 ms RK4×8 intervals, frozen costs and TVLQR methods,
 shifted primal warm starts, ASAP scheduling and disabled SIRL. The host verifies
 the original wheel and SDK assets for reproducibility. Python processes and
 file checks provide integrity checks in the intended deployment workflow.

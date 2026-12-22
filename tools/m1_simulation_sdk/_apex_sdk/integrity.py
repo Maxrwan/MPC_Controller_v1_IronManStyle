@@ -10,11 +10,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SDK_ID = "apex.m1-simulation-sdk/levine-1"
+SDK_ID = "apex.m1-simulation-sdk/levine-rk8-1"
 FROZEN_COMMIT = "11ee315b0653213df494230d1fab8b28829b5550"
 WHEEL_NAME = "apex_control-1.0.1-py3-none-any.whl"
 WHEEL_SHA256 = "d35ca660b98db82189dc3f95b0d0249ffd084b08c3fe597e543fcb05e61b9529"
-MANIFEST_SHA256 = "9539e22f149d4003cb54e6c9dc59784553d0b93e1d7079c3add9aef75401a6ed"
+MANIFEST_SHA256 = "72ec99541107535b72bda070fe027ca57ac540595d046b2924d4d599eabe3792"
 
 
 def digest(path):

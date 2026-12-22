@@ -3,12 +3,10 @@
 import itertools
 import threading
 from dataclasses import dataclass
-from time import monotonic, monotonic_ns, process_time
 from types import SimpleNamespace
 
 from apex.control.m1 import profile
 from apex.control.m1.ports import ExactNativeSimulationPort, stamp
-from apex.control.m1.prepare import PreparationWorker
 from apex.control.m1.runtime import AsyncPreparation
 from apex.control.m1.session import Selection
 from apex.control.m1.simulation_wire import feedback, fields, number
@@ -17,6 +15,7 @@ from apex.supervision.native import NS, NativeLatch
 
 from .composition import compose
 from .integrity import SDK_ID
+from .preparation import LevinePreparation
 
 TRACK = "levine"
 TRACK_HASH = "a44e46d238cf50c2"
@@ -41,30 +40,6 @@ class Offer:
     a_cmd_mps2: float
 
 
-class LoggedPreparation(PreparationWorker):
-    def __init__(self, controller, log):
-        super().__init__(controller)
-        self.__log = log
-
-    def prepare(self, request):
-        start = monotonic()
-        cpu = process_time()
-        result = super().prepare(request)
-        self.__log(
-            "prepare_result",
-            plan_id=request.plan_id,
-            release_ns=request.release_ns,
-            stitch_ns=request.stitch_ns,
-            completion_wall_ns=monotonic_ns(),
-            wall_s=monotonic() - start,
-            process_cpu_s=process_time() - cpu,
-            seed_supplied=request.warm_seed is not None,
-            packet_valid=result.packet is not None and bool(result.packet.valid),
-            reason=result.reason,
-        )
-        return result
-
-
 class FixturePreparation(AsyncPreparation):
     """Withhold real results to the accepted logical availability floor."""
 
@@ -78,8 +53,11 @@ class FixturePreparation(AsyncPreparation):
         delay_ms = DELAYS_MS[0] if request.predecessor is None else next(self.delays)
         self.visible_after = request.release_ns + delay_ms * 1_000_000
         self.log(
-            "dispatch", plan_id=request.plan_id, release_ns=request.release_ns,
-            stitch_ns=request.stitch_ns, visible_after_ns=self.visible_after,
+            "dispatch",
+            plan_id=request.plan_id,
+            release_ns=request.release_ns,
+            stitch_ns=request.stitch_ns,
+            visible_after_ns=self.visible_after,
             predecessor=request.predecessor,
         )
         super().dispatch(request)
@@ -96,12 +74,27 @@ class FixturePreparation(AsyncPreparation):
 class Simulation:
     """One immutable configuration and one owner thread per endpoint epoch."""
 
-    def __init__(self, *, now_ns, epoch, frame=FRAME, clock=CLOCK, endpoint_id=ENDPOINT,
-                 latch_producer=ENDPOINT, feedback_source="ground_truth", wake_owner=None,
-                 log=None, _solver_factory=None):
+    def __init__(
+        self,
+        *,
+        now_ns,
+        epoch,
+        frame=FRAME,
+        clock=CLOCK,
+        endpoint_id=ENDPOINT,
+        latch_producer=ENDPOINT,
+        feedback_source="ground_truth",
+        wake_owner=None,
+        log=None,
+        qualification=False,
+        _solver_factory=None,
+    ):
         if type(now_ns) is not int or now_ns < 0:
             raise ValueError("SDK_INVALID_ORIGIN")
-        if not all(isinstance(value, str) and value for value in (epoch, clock, endpoint_id, latch_producer)):
+        if not all(
+            isinstance(value, str) and value
+            for value in (epoch, clock, endpoint_id, latch_producer)
+        ):
             raise ValueError("SDK_EXPLICIT_ENDPOINT_IDENTITIES_REQUIRED")
         if frame != FRAME or feedback_source not in ("ground_truth", "localization"):
             raise ValueError("SDK_FRAME_OR_FEEDBACK_MODE_UNSUPPORTED")
@@ -119,13 +112,21 @@ class Simulation:
         self.__fresh = False
         self.__log = log or (lambda *args, **kwargs: None)
         self.__session, self.__clearance = compose(
-            clock=clock, frame=frame, producer=latch_producer, now_ns=now_ns,
-            worker_type=lambda controller: LoggedPreparation(controller, self.__log),
+            clock=clock,
+            frame=frame,
+            producer=latch_producer,
+            now_ns=now_ns,
+            worker_type=lambda controller: LevinePreparation(controller, log, qualification),
             solver_factory=_solver_factory,
         )
         self.__port = ExactNativeSimulationPort(
-            self.__session, clock=clock, frame=frame, track_id=TRACK,
-            producer=latch_producer, epoch=epoch, endpoint_id=endpoint_id,
+            self.__session,
+            clock=clock,
+            frame=frame,
+            track_id=TRACK,
+            producer=latch_producer,
+            epoch=epoch,
+            endpoint_id=endpoint_id,
         )
         self.__runtime = FixturePreparation(
             self.__session, lambda: self.__now, wake_owner or (lambda: None), self.__log
@@ -160,13 +161,27 @@ class Simulation:
         if self.__seeded or now_ns != self.__origin:
             raise ValueError("SDK_STARTUP_HOLD_WRONG_EPOCH_OR_TIME")
         fields(readback, ("time_ns", "application_id", "native_latched"))
-        if (type(readback["time_ns"]) is not int or readback["time_ns"] != now_ns
-                or type(readback["application_id"]) is not int or readback["application_id"] != 0):
+        if (
+            type(readback["time_ns"]) is not int
+            or readback["time_ns"] != now_ns
+            or type(readback["application_id"]) is not int
+            or readback["application_id"] != 0
+        ):
             raise ValueError("SDK_STARTUP_ENDPOINT_READBACK_MISMATCH")
         native = fields(readback["native_latched"], ("delta", "a_cmd"))
         self.__port.observe_external_latch(
-            NativeLatch(self.__producer, self.__epoch, 0, now_ns, now_ns + STARTUP_HOLD_NS,
-                        self.__clock, "EXTERNAL", None, number(native["delta"]), number(native["a_cmd"])),
+            NativeLatch(
+                self.__producer,
+                self.__epoch,
+                0,
+                now_ns,
+                now_ns + STARTUP_HOLD_NS,
+                self.__clock,
+                "EXTERNAL",
+                None,
+                number(native["delta"]),
+                number(native["a_cmd"]),
+            ),
             now_ns,
         )
         self.__seeded = True
@@ -177,13 +192,23 @@ class Simulation:
             raise ValueError("SDK_GROUND_TRUTH_SOURCE_UNAVAILABLE")
         try:
             state = feedback(wire, clock=self.__clock, frame=self.__frame, track=TRACK)
-            if round(wire["valid_time"] * NS) != now_ns or (now_ns - self.__origin) % profile.TRACKER_NS:
+            if (
+                round(wire["valid_time"] * NS) != now_ns
+                or (now_ns - self.__origin) % profile.TRACKER_NS
+            ):
                 raise ValueError("SDK_TRUTH_ACQUISITION_TIME_MISMATCH")
             estimate = SimpleNamespace(
                 header=SimpleNamespace(stamp=stamp(now_ns), frame_id=self.__frame),
-                track_id=TRACK, track_hash=TRACK_HASH, sequence_id=wire["sample_id"],
-                schema_version=ESTIMATE_SCHEMA, stamp_us=now_ns // 1000, publish_us=now_ns // 1000,
-                mode=1, flags=0, valid_for_ms=10, **dict(zip(ESTIMATE_STATE, state)),
+                track_id=TRACK,
+                track_hash=TRACK_HASH,
+                sequence_id=wire["sample_id"],
+                schema_version=ESTIMATE_SCHEMA,
+                stamp_us=now_ns // 1000,
+                publish_us=now_ns // 1000,
+                mode=1,
+                flags=0,
+                valid_for_ms=10,
+                **dict(zip(ESTIMATE_STATE, state)),
             )
         except (TypeError, ValueError, KeyError):
             self.__fresh = False
@@ -221,8 +246,14 @@ class Simulation:
         if self.__session.take_publication(output, now_ns) is None:
             return None
         proposal = output.proposal
-        self.__offer = Offer(SDK_ID, self.session_id, proposal.stamp_ns, proposal.valid_until_ns,
-                             proposal.plan_id, *proposal.command)
+        self.__offer = Offer(
+            SDK_ID,
+            self.session_id,
+            proposal.stamp_ns,
+            proposal.valid_until_ns,
+            proposal.plan_id,
+            *proposal.command,
+        )
         return self.__offer
 
     def select(self, offer, now_ns, *, valid_until_ns, driver="nominal", state="NOMINAL"):
@@ -231,8 +262,16 @@ class Simulation:
         if type(valid_until_ns) is not int or offer is None or offer != self.__offer:
             raise ValueError("SDK_SELECTION_OFFER_MISMATCH")
         return self.__session.observe_selection(
-            Selection(self.session_id, offer.stamp_ns, now_ns, valid_until_ns,
-                      driver, self.__frame, profile.PROFILE, state),
+            Selection(
+                self.session_id,
+                offer.stamp_ns,
+                now_ns,
+                valid_until_ns,
+                driver,
+                self.__frame,
+                profile.PROFILE,
+                state,
+            ),
             now_ns,
         )
 
