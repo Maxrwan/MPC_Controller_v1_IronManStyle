@@ -74,13 +74,15 @@ def open_session(
     )
 
 
-def _worker(sock, epoch, origin, log, *, synthetic_selector, qualification):
+def _worker(sock, epoch, origin, log, *, synthetic_selector, exploratory_diagnostics):
     from apex_sdk_ipc import ProtocolError, receive, send
 
     manifest = verify_installation()
     from apex.control.m1.simulation_wire import fields
 
-    session = _open_session(now_ns=origin, epoch=epoch, log=log, qualification=qualification)
+    session = _open_session(
+        now_ns=origin, epoch=epoch, log=log, exploratory_diagnostics=exploratory_diagnostics
+    )
     seq, now, reset = 0, origin, False
     offer = None
     try:
@@ -187,11 +189,13 @@ def main():
         help="explicit legacy lockstep nominal-selection fixture",
     )
     parser.add_argument(
-        "--qualification",
+        "--exploratory-diagnostics",
         action="store_true",
-        help="apply the SDK synthetic numerical screening to admitted packets",
+        help="record numerical warnings in the isolated synthetic fixture",
     )
     args = parser.parse_args()
+    if args.exploratory_diagnostics and not args.synthetic_selector:
+        parser.error("--exploratory-diagnostics requires --synthetic-selector")
     _set_single_thread()
 
     # Parent is the sole owner of simulation time. Work wall time is only evidence.
@@ -208,7 +212,7 @@ def main():
             args.origin,
             log,
             synthetic_selector=args.synthetic_selector,
-            qualification=args.qualification,
+            exploratory_diagnostics=args.exploratory_diagnostics,
         )
 
 

@@ -2,18 +2,18 @@
 
 This SDK binds the original APEX Control 1.0.1 implementation to the Simulation team's
 Gym-derived vehicle and its supplied `phase01-integration-v1` Levine global reference.
-The composition identifies itself as `apex.m1-simulation-sdk/levine-rk8-1`. The reference's
+The composition identifies itself as `apex.m1-simulation-sdk/levine-rk8-exploratory-1`. The reference's
 producer/derivative metadata declares offline structural validity and lacks driving
 approval. Use this distribution for bounded synthetic compatibility work.
 
 **Operating scope.** This separate RK4×8 composition covers bounded synthetic
 Levine global-reference work. It uses eight 12.5 ms nominal RK4 steps per
 100 ms shooting interval and the same dense interpolation ceiling. The
-original SDK archive and primary M1 RK4×4 release are separate. The fixture's
-prospective screen is 7.9–17.0 m progress, 0.65–1.50 m/s forward speed,
-Frenet denominator at least 0.50 and fast-mode substep gain below one.
-Those checks apply outside the unchanged optimizer bounds. See
-[verification](VERIFICATION.md) for the tested result and limits.
+original SDK archive and primary M1 RK4×4 release are separate. The standalone
+fixture records supplementary numerical warnings without using them to reject
+admitted trajectories. Its original 0.5–6 m/s controller domain and model,
+constraint, handoff and application protections still apply. See
+[verification](VERIFICATION.md) for execution evidence and scope.
 
 ## Install
 

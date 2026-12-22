@@ -115,19 +115,19 @@ class LevinePreparation(PreparationWorker):
 
     M1 1.0.1 binds its original 386-row steering guard and step size inside
     PreparationWorker.prepare. This explicit SDK binding changes those two
-    discretization-dependent details and adds evidence/qualification checks.
+    discretization-dependent details and adds diagnostic evidence.
     The installed controller, startup predictor, planner and gain builder
     remain the frozen implementations.
     """
 
-    def __init__(self, controller, log=None, qualification=False):
+    def __init__(self, controller, log=None, exploratory_diagnostics=False):
         super().__init__(controller)
         self.log = log
-        self.neighborhood = None
-        if qualification:
-            from .qualification import NumericalNeighborhood
+        self.numerical = None
+        if exploratory_diagnostics:
+            from .exploratory import NumericalDiagnostics
 
-            self.neighborhood = NumericalNeighborhood(controller.problem.model)
+            self.numerical = NumericalDiagnostics(controller.problem.model, prediction=True)
 
     def _dense(self, packet):
         return dense(packet, self._anchor.step, DENSE_STEP_S, profile.MAX_SPEED)
@@ -141,7 +141,7 @@ class LevinePreparation(PreparationWorker):
         if isinstance(solver, RecordedIpopt):
             solver.evidence = None
         diagnostics = {}
-        screen = None
+        screen = screen_wall_s = dense_samples = None
         result = Prepared(request, reason="PREPARATION_INCOMPLETE")
         try:
             self._anchor.request = request
@@ -171,17 +171,31 @@ class LevinePreparation(PreparationWorker):
                 result = Prepared(request, reason="QUALIFICATION_SLACK_EXCEEDED")
             else:
                 packet = self._dense(packet)
-                if self.neighborhood is not None:
-                    screen = self.neighborhood.prediction(controller.problem, packet)
+                if self.numerical is not None:
+                    # Preserve the hard frozen interpolant checks at the fixture's gain times.
+                    dense_samples = [packet.sample(time) for time in packet.gain_times]
                 seed = controller.problem.pack(*controller.solution).astype("<f8").tobytes()
                 result = Prepared(request, packet, seed)
         except (ValueError, RuntimeError, ArithmeticError) as error:
             result = Prepared(request, reason=f"PREPARATION_FAILED: {error}")
         finally:
-            evidence = getattr(solver, "evidence", None)
-            controller.solution = None
-            self._anchor.request = None
-            self._lock.release()
+            try:
+                if self.numerical is not None and result.packet is not None:
+                    from .exploratory import PROBE_ERRORS
+
+                    screen_start = monotonic()
+                    try:
+                        screen = self.numerical.prediction(
+                            controller.problem, result.packet, dense_samples
+                        )
+                    except PROBE_ERRORS as error:
+                        screen = {"severity": "warning", "unavailable": str(error)}
+                    screen_wall_s = monotonic() - screen_start
+            finally:
+                evidence = getattr(solver, "evidence", None)
+                controller.solution = None
+                self._anchor.request = None
+                self._lock.release()
         if self.log is not None:
             token = asdict(request)
             seed = token.pop("warm_seed")
@@ -210,7 +224,8 @@ class LevinePreparation(PreparationWorker):
                         "planner_total_time",
                     )
                 },
-                neighborhood=screen,
+                numerical_diagnostics=screen,
+                numerical_diagnostics_wall_s=screen_wall_s,
                 admitted_seed_le=None if result.warm_seed is None else result.warm_seed.hex(),
                 packet_timestamps=None
                 if result.packet is None

@@ -235,17 +235,18 @@
     "_apex_sdk/assets/reference/adapter_manifest.json": "de1a1d36ee7d4f295c3e2f4c5350e4109c375e44cb0180c4d3fce99a422460c6",
     "_apex_sdk/assets/reference/planning_reference.csv": "5766760c2bc85f0475bb8a82266be489bd50632154ce5343d0670750f79f0180",
     "_apex_sdk/assets/reference/planning_reference_meta.json": "36f0b97dfd05f2e9f83b32b831cf52142224c57fc8205eeafb3cb31c84420fe5",
-    "_apex_sdk/assets/shared_vehicle.json": "0b98bfea81a8e238de84a44ca3a5b85063cbb3ce9698ce1f58a7881542d3a56b",
+    "_apex_sdk/assets/shared_vehicle.json": "0722200b3b810f267d0a4d247a933ca131371c2740f3c8b82d872773e0bd1dc4",
     "_apex_sdk/assets/sources.json": "f46bb44c75c8d215143791d7d044a70bdd9d5722b9e04714bdc3458d0052e610",
     "_apex_sdk/assets/vehicle.json": "c5fd616dc233826b9e50d48ef32d1b51103f3f61a1c7a1eb785c705c4f3b138c",
     "_apex_sdk/composition.py": "22b7031728f0ce3ab8dff5113fc408595e742fbe81947de63e8df3c0098f4490",
-    "_apex_sdk/preparation.py": "cb4c7b569354e7d1bf742d925f5f0ce2e91112c08975f2650e98e640e7ae9399",
+    "_apex_sdk/exploratory.py": "b418daa83efaa062daea708bcd4fedc07af45a124a3efa78e2c1650a2c41bc78",
+    "_apex_sdk/preparation.py": "8697157da2f5a29791c24a8578240aee24d67b424ceb19b87fb4efacf0f794c6",
     "_apex_sdk/qualification.py": "27a55867c45ab8f5ea99f8bf2595617062039d2398bff9d04b2d2512acdd9cc6",
-    "_apex_sdk/session.py": "0c51960254f58ba85716f86c86f9d169b4107879887ff174a203742b033ba48d",
+    "_apex_sdk/session.py": "5e35dae18b5d081f37dc9810594b641c231f2f7be322056e9ca3b45d58769a83",
     "apex_sdk_ipc.py": "5242979211cd74ae78fd18ac09b945f46273bba37118ea40648d66a4112fb88c",
-    "apex_sim.py": "d4dab34ae4f56d1a30d9a6df42d6fc0f1a67e24ba655914ac4063fb938094838",
+    "apex_sim.py": "a7333f2d2d778379e50ae6456299411727f1cc0b19a2d3d54fe7d1fa4255ac12",
     "compat/simulation-a888fb5.patch": "cb3830bfc513b0cec8898152f12e58777f4a1e3b0d4bf7978c8f74bbe61d4fd2",
-    "example.py": "89db4c00ff98365fcc110fc12a04508ffbb3599b19adb2d056fed7e7795252e9",
+    "example.py": "711f207f3a54d0701e0e6918a2cbee3fbcb26093bde68beb8fd8842f3ad491ee",
     "requirements-darwin-arm64.lock": "d012df085b5d12c40dc615fa1b3b9b9ab2370b4a53ed008a713acedc44b454e0",
     "requirements-linux-x86_64.lock": "da88d5862a1521871075e410945331136e2c2f692b1a4edf81feb09749677e2b",
     "verify.py": "7a24eb9b587334f3c145f4fca76d469b6537cc0abce2f21510b2b1af346ad642"
@@ -253,6 +254,11 @@
   "frozen_release": "apex-control-m1-v1.0.1",
   "frozen_revision": "11ee315b0653213df494230d1fab8b28829b5550",
   "frozen_wheel_sha256": "d35ca660b98db82189dc3f95b0d0249ffd084b08c3fe597e543fcb05e61b9529",
+  "numerical_diagnostics": {
+    "formal_qualification": "not_assessed",
+    "policy": "warning_only",
+    "scope": "isolated_synthetic_fixture"
+  },
   "planning_revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a",
   "prediction": {
     "bounds_sha256": "fc63f6dc05301ab51594b1b8dcadbf9c0917e040af497ab5f299fb0a3bbc7e69",
@@ -263,28 +269,14 @@
       642
     ]
   },
-  "qualification": "experimental_synthetic_global_reference_only",
+  "qualification": "exploratory_synthetic_global_reference_only",
   "schema": "apex.m1-simulation-sdk.manifest/1",
   "simulation_revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14",
-  "test_neighborhood": {
-    "fast_continuous_real_max_per_s": -20,
-    "fast_mode_step_polynomial_abs_lt": 1.0,
-    "forward_mps": [
-      0.65,
-      1.5
-    ],
-    "min_frenet_denominator": 0.5,
-    "physical_bounds_unchanged": true,
-    "progress_m": [
-      7.9,
-      17.0
-    ]
-  },
   "wire_identity": {
     "boundary": "4b4ba85fac93f3ba",
     "feedback_source": "ground_truth",
     "graph": "e6ed31e5d9144f57bba4df5aeeff61180a2cb14bd0729907fb7ce290012d0655",
-    "profile": "apex.m1-simulation-sdk/levine-rk8-1",
+    "profile": "apex.m1-simulation-sdk/levine-rk8-exploratory-1",
     "reference": "5766760c2bc85f0475bb8a82266be489bd50632154ce5343d0670750f79f0180",
     "track": "a44e46d238cf50c2",
     "units": {

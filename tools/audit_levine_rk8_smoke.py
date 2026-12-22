@@ -18,18 +18,51 @@ def same(left, right):
     np.testing.assert_array_equal(left, right)
 
 
-def plant_readback(ticks, samples, apps, track, params, tire, problem, origin, hold, order):
+def plant_readback(
+    ticks,
+    samples,
+    apps,
+    track,
+    params,
+    tire,
+    problem,
+    origin,
+    hold,
+    order,
+    *,
+    exploratory,
+    warnings,
+):
     """Replay only the retained native input and time grid, with no controller."""
     model = DynamicBicycleV2(params, track, tire_physics=tire)
-    screen = NumericalNeighborhood(problem.model)
+    screen = (
+        NumericalDiagnostics(problem.model) if exploratory else NumericalNeighborhood(problem.model)
+    )
+    probes = []
     x = np.array([samples[origin]["state"][key] for key in order])
     held = [hold["native_latched"][key] for key in ("delta", "a_cmd")]
     acts = {row["time_ns"]: row["receipt"]["native_latched"] for row in apps}
     clearance, utilization = [], []
 
-    def observe():
+    def warn(scope, values):
+        if values:
+            probes.append(
+                dict(
+                    event="numerical_warning",
+                    time_ns=now,
+                    severity="warning",
+                    scope=scope,
+                    values=values,
+                    state=x.tolist(),
+                )
+            )
+
+    def observe(scope):
         g = track.sample(x[4])
-        screen.observe(x, held, g.curvature)
+        if exploratory:
+            warn(scope, screen.observe(scope, x, held, g.curvature))
+        else:
+            screen.observe(x, held, g.curvature)
         clearance.append(min(g.left_width - x[5], g.right_width + x[5]))
         d = model.diagnostics(x, held)
         utilization.append(max(d.front_combined_utilization, d.rear_combined_utilization))
@@ -38,17 +71,22 @@ def plant_readback(ticks, samples, apps, track, params, tire, problem, origin, h
     for tick in ticks:
         target = tick["time_ns"]
         if target > now:
-            x = model.step(x, held, (target - now) / 1e9)
+            before, dt = x, (target - now) / 1e9
+            x = model.step(before, held, dt)
             now = target
-        observe()
+            if exploratory:
+                warn("plant_integration", screen.plant_step(model, before, held, dt, x))
+        observe("plant_boundary")
         if now in acts:
             held = [acts[now][key] for key in ("delta", "a_cmd")]
-            observe()
+            observe("native_latch")
         if now in samples:
             same(x, [samples[now]["state"][key] for key in order])
     assert min(clearance) > 0 and max(utilization) <= 1 + 1e-9
+    if warnings is not None:
+        assert probes == warnings
     return dict(
-        neighborhood=screen.summary(),
+        diagnostics=screen.summary(),
         min_cg_clearance_m=min(clearance),
         max_grip_utilization=max(utilization),
         terminal_state=x.tolist(),
@@ -69,6 +107,9 @@ def audit(run, sdk):
     model_step = ActuationPredictor(problem.model, track).step
     terminal = TerminalSchedule(params)
     origin = 10_000_000
+    exploratory = any(row["event"] == "exploratory_configuration" for row in trace)
+    diagnostic = NumericalDiagnostics(problem.model, prediction=True) if exploratory else None
+    retained_plan7 = None
     terms = {"vx", "vy", "r", "e_psi", "s_abs", "e_y"}
     state_order = ("vx", "vy", "r", "e_psi", "s_abs", "e_y")
     ground_truth = {
@@ -165,10 +206,16 @@ def audit(run, sdk):
                         curvatures=unpack(row["packet_curvatures"]),
                     )
                     packets[plan] = dense(packet, model_step, DENSE_STEP_S, 6.0)
-                    nominal = NumericalNeighborhood(problem.model).prediction(
-                        problem, packets[plan]
-                    )
-                    assert nominal == row["neighborhood"]
+                    if exploratory:
+                        assert (
+                            read_prediction(diagnostic, problem, packets[plan])
+                            == row["numerical_diagnostics"]
+                        )
+                    else:
+                        nominal = NumericalNeighborhood(problem.model).prediction(
+                            problem, packets[plan]
+                        )
+                        assert nominal == row["neighborhood"]
                 elif row["admission"] and row["admission"]["accepted"]:
                     raw = unpack(optimizer["native_result"]["x"])
                     z, verified = admit_optimizer_output(problem, raw, param, anchor, preview)
@@ -198,6 +245,36 @@ def audit(run, sdk):
                         if first_breach is not None:
                             break
                     assert first_breach is not None
+                    if plan == 7:
+                        times = (
+                            (request["release_ns"] - origin) / 1e9
+                            + (request["stitch_ns"] - request["release_ns"]) / 1e9
+                            + np.arange(9) * 0.1
+                        )
+                        gain_times = np.arange(times[0], times[-1] - 1e-9, 0.01)
+                        packet = TrajectoryPacket(
+                            plan,
+                            0.0,
+                            0.0,
+                            times[0],
+                            0.0,
+                            times,
+                            state.T,
+                            command.T,
+                            request["source_state"],
+                            anchor,
+                            optimizer["status"],
+                            0.0,
+                            0.0,
+                            gain_times=gain_times,
+                            gains=np.zeros((len(gain_times), 4)),
+                            curvatures=preview.values[0],
+                        )
+                        retained_plan7 = read_prediction(
+                            NumericalDiagnostics(problem.model, prediction=True),
+                            problem,
+                            dense(packet, model_step, DENSE_STEP_S, 6.0),
+                        )
                     rejected_admitted[plan] = dict(
                         first_breach=first_breach,
                         minimum_prediction_stage_vx_mps=min(float(g[0].min()) for g in stages),
@@ -263,9 +340,14 @@ def audit(run, sdk):
         assert not any(row["reply"]["halted"] for row in ticks)
         assert summaries[0]["min_centerline_clearance_m"] > 0
         assert summaries[0]["max_axle_utilization"] <= 1 + 1e-9
-        assert summaries[0]["neighborhood"]["max_fast_substep_gain"] < 1
+        if exploratory:
+            assert summaries[0]["result"] == "exploratory_completed"
+            assert summaries[0]["numerical_qualification"] == "not_assessed"
+            assert all(row["packet_valid"] for row in plans.values())
+        else:
+            assert summaries[0]["neighborhood"]["max_fast_substep_gain"] < 1
         assert len(offers) - len(apps) - summaries[0]["cancelled"] in (0, 1)
-        result = "pass"
+        result = "exploratory_completed" if exploratory else "pass"
     assert len(permits) == len(acks) == len(apps)
     cancellations = [row for row in trace if row["event"] == "selection_expired"]
     if rejected_admitted:
@@ -286,8 +368,18 @@ def audit(run, sdk):
         row["optimizer"]["optimizer_wall_s"] for row in plans.values() if row["optimizer"]
     ]
     preparation_wall = [row["wall_s"] for row in plans.values()]
+    plant_warnings = [row for row in trace if row["event"] == "numerical_warning"]
     return dict(
         result=result,
+        retained_plan7=retained_plan7,
+        prediction_diagnostics={
+            plan: row["numerical_diagnostics"]["summary"]
+            for plan, row in plans.items()
+            if (row.get("numerical_diagnostics") or {}).get("summary")
+        },
+        warning_episodes=list(
+            warning_episodes(plans, plant_warnings, activations, apps, ticks, origin)
+        ),
         plant_boundary_readback=plant_readback(
             ticks,
             ground_truth,
@@ -299,6 +391,8 @@ def audit(run, sdk):
             origin,
             initial_hold[0],
             state_order,
+            exploratory=exploratory or retained_plan7 is not None,
+            warnings=plant_warnings if exploratory else None,
         )
         if ticks and ground_truth and initial_hold
         else None,
@@ -326,10 +420,72 @@ def audit(run, sdk):
         max_ipopt_iterations=max((row["iterations"] for row in stats), default=None),
         optimizer_wall_s_min_median_max=spread(optimizer_wall),
         preparation_wall_s_min_median_max=spread(preparation_wall),
+        prediction_diagnostic_wall_s_min_median_max=spread(
+            [
+                row["numerical_diagnostics_wall_s"]
+                for row in plans.values()
+                if row.get("numerical_diagnostics_wall_s") is not None
+            ]
+        ),
+        optimizer_wall_s_total=sum(optimizer_wall),
+        preparation_wall_s_total=sum(preparation_wall),
         final_prepare_statuses={k: row["reason"] for k, row in plans.items()},
         summary=summaries[0] if summaries else None,
         containment=[row for row in trace if row["event"] == "containment"],
     )
+
+
+def read_prediction(screen, problem, packet):
+    samples = [packet.sample(time) for time in packet.gain_times]
+    return screen.prediction(problem, packet, samples)
+
+
+def warning_episodes(plans, plant, activations, apps, ticks, origin):
+    """Report sampled warning spans and continued observed operation."""
+    rows = []
+    for plan, row in plans.items():
+        diagnostics = row.get("numerical_diagnostics") or {}
+        rows.extend(
+            dict(item, plan_id=plan, time_ns=origin + item["time_from_origin_ns"])
+            for item in diagnostics.get("warnings", ())
+        )
+    rows.extend(plant)
+    groups = {}
+    for row in rows:
+        for name, value in row["values"].items():
+            key = (row.get("plan_id"), row["scope"], name, row["severity"])
+            groups.setdefault(key, []).append((row["time_ns"], value))
+    ends = [row["time_ns"] for row in ticks]
+    for (plan, scope, metric, severity), points in groups.items():
+        points.sort(key=lambda point: point[0])
+        # Split by gaps beyond the sampling cadence of this scope.
+        gap = 100_000_000 if scope == "shooting" else 10_000_000
+        start = 0
+        for i in range(1, len(points) + 1):
+            if i < len(points) and points[i][0] - points[i - 1][0] <= gap:
+                continue
+            subset = points[start:i]
+            values = [value for _, value in subset if value is not None]
+            first, last = subset[0][0], subset[-1][0]
+            start = i
+            yield_event = dict(
+                plan_id=plan,
+                scope=scope,
+                metric=metric,
+                severity=severity,
+                first_ns=first,
+                last_ns=last,
+                sampled_span_ns=last - first,
+                samples=len(subset),
+                unavailable_samples=len(subset) - len(values),
+                peak=max(values, default=None),
+                next_activation_ns=next(
+                    (r["time_ns"] for r in activations if r["time_ns"] > last), None
+                ),
+                native_receipts_after=sum(r["time_ns"] > last for r in apps),
+                run_last_tick_ns=ends[-1] if ends else None,
+            )
+            yield yield_event
 
 
 def spread(times):
@@ -348,6 +504,7 @@ if __name__ == "__main__":
     import numpy as np
     from _apex_sdk._vendor.fixture_plant import DynamicBicycleV2
     from _apex_sdk.composition import admit_reference, graph_identity, make_problem
+    from _apex_sdk.exploratory import NumericalDiagnostics
     from _apex_sdk.preparation import DENSE_STEP_S, steering_bounds
     from _apex_sdk.qualification import NumericalNeighborhood
 

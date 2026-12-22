@@ -29,10 +29,10 @@ def require(ok, reason):
 class Plant:
     """Own the state and held native command. The worker sees only observations."""
 
-    def __init__(self, session, track, reference):
+    def __init__(self, session, track, reference, log):
         import numpy as np
         from _apex_sdk._vendor.fixture_plant import DynamicBicycleV2
-        from _apex_sdk.qualification import NumericalNeighborhood
+        from _apex_sdk.exploratory import NumericalDiagnostics
 
         from apex.physics_v2.config import load_configuration
         from apex.physics_v2.symbolic import SymbolicBicycleV2
@@ -40,7 +40,8 @@ class Plant:
         params, tire, _, _ = load_configuration(ROOT / "_apex_sdk/assets/vehicle.json")
         self.model = DynamicBicycleV2(params, track, tire_physics=tire)
         self.track, self.reference = track, reference
-        self.neighborhood = NumericalNeighborhood(SymbolicBicycleV2(params, tire))
+        self.numerical = NumericalDiagnostics(SymbolicBicycleV2(params, tire))
+        self.log = log
         geometry, line = track.sample(8.0), reference.sample(8.0)
         e_y = line["e_y_ref_m"]
         # Use the managed Bridge's initial world pose and genuine Frenet projection.
@@ -59,6 +60,7 @@ class Plant:
         self.min_clearance = math.inf
         self.max_utilization = self.max_slew = self.max_vx = self.max_scalar = 0.0
         self.observe(self.held)
+        self.probe("plant_boundary", self.held)
 
     def hold_report(self):
         return dict(
@@ -87,14 +89,35 @@ class Plant:
         require(
             0 < target - self.now <= OFFSET_NS and target <= self.hold_until, "PLANT_HOLD_OR_STEP"
         )
-        self.state = self.model.step(self.state, self.held, (target - self.now) / NS)
+        before = self.state
+        dt = (target - self.now) / NS
+        self.state = self.model.step(before, self.held, dt)
         self.now = target
         self.steps += 1
         self.observe(self.held)
+        self.warn(
+            "plant_integration",
+            self.numerical.plant_step(self.model, before, self.held, dt, self.state),
+        )
+        self.probe("plant_boundary", self.held)
+
+    def warn(self, scope, values):
+        if values:
+            self.log(
+                "numerical_warning",
+                time_ns=self.now,
+                scope=scope,
+                severity="warning",
+                values=values,
+                state=self.state.tolist(),
+            )
+
+    def probe(self, scope, held):
+        curvature = self.track.sample(float(self.state[4])).curvature
+        self.warn(scope, self.numerical.observe(scope, self.state, held, curvature))
 
     def observe(self, held):
         geom = self.track.sample(float(self.state[4]))
-        self.neighborhood.observe(self.state, held, geom.curvature)
         clearance = min(geom.left_width - self.state[5], geom.right_width + self.state[5])
         self.min_clearance = min(self.min_clearance, float(clearance))
         d = self.model.diagnostics(self.state, held)
@@ -143,6 +166,7 @@ class Plant:
         self.applied_ns, self.application_id = self.now, permit["application_id"]
         self.last_proposal = permit["proposal_id"]
         self.hold_until = self.now + 50_000_000
+        self.probe("native_latch", self.held)
         result = {
             key: permit[key]
             for key in ("schema", "session", "endpoint_id", "application_id", "proposal_id")
@@ -193,7 +217,7 @@ def run(seconds, output):
                     "--origin",
                     str(ORIGIN_NS),
                     "--synthetic-selector",
-                    "--qualification",
+                    "--exploratory-diagnostics",
                 ],
                 pass_fds=(child.fileno(),),
                 stdout=worker_log,
@@ -215,14 +239,14 @@ def run(seconds, output):
             peer.sock.settimeout(2)
             log("ready", **ready)
             log(
-                "qualification",
+                "exploratory_configuration",
                 duration_s=seconds,
                 example_wall_cap_s=WALL_CAP_S,
                 manifest_sha256=hashlib.sha256(
                     (ROOT / "composition.json").read_bytes()
                 ).hexdigest(),
             )
-            plant = Plant(ready["session"], track, reference)
+            plant = Plant(ready["session"], track, reference, log)
             now = next_sample = ORIGIN_NS
             end = now + round(seconds * NS)
             startup_hold = plant.hold_report()
@@ -314,7 +338,8 @@ def run(seconds, output):
 
         require(peer.process.returncode == 0, "WORKER_EXIT")
         summary = dict(
-            result="pass",
+            result="exploratory_completed",
+            numerical_qualification="not_assessed",
             simulated_s=seconds,
             worker_wall_s=time.monotonic() - started,
             steps=plant.steps,
@@ -326,7 +351,7 @@ def run(seconds, output):
             max_vx_mps=plant.max_vx,
             max_scalar_speed_mps=plant.max_scalar,
             activations=len(activations),
-            neighborhood=plant.neighborhood.summary(),
+            numerical_diagnostics=plant.numerical.summary(),
             tracking_rms={
                 key: math.sqrt(sum(e * e for e in values) / len(values))
                 for key, values in errors.items()

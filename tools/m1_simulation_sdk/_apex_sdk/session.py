@@ -86,7 +86,7 @@ class Simulation:
         feedback_source="ground_truth",
         wake_owner=None,
         log=None,
-        qualification=False,
+        exploratory_diagnostics=False,
         _solver_factory=None,
     ):
         if type(now_ns) is not int or now_ns < 0:
@@ -116,7 +116,9 @@ class Simulation:
             frame=frame,
             producer=latch_producer,
             now_ns=now_ns,
-            worker_type=lambda controller: LevinePreparation(controller, log, qualification),
+            worker_type=lambda controller: LevinePreparation(
+                controller, log, exploratory_diagnostics
+            ),
             solver_factory=_solver_factory,
         )
         self.__port = ExactNativeSimulationPort(

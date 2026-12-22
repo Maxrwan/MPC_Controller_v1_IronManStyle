@@ -13,6 +13,7 @@ import pytest
 SDK = Path(__file__).resolve().parents[2] / "tools/m1_simulation_sdk"
 sys.path.insert(0, str(SDK))
 from _apex_sdk.composition import admit_reference, graph_identity, make_problem  # noqa: E402
+from _apex_sdk.exploratory import NumericalDiagnostics  # noqa: E402
 from _apex_sdk.integrity import digest, read_manifest  # noqa: E402
 from _apex_sdk.preparation import (  # noqa: E402
     CapturedBackend,
@@ -117,6 +118,18 @@ def test_protected_assets_graph_and_reference():
         NumericalNeighborhood(problem.model).observe(
             [0.5, 0.0, 0.0, 0.0, 8.0, 0.0], [0.0, 0.0], 0.0
         )
+
+
+def test_exploratory_warnings_do_not_enforce_historical_speed_floor():
+    params, tire, _, _ = load_configuration(SDK / "_apex_sdk/assets/vehicle.json")
+    problem = make_problem(params, tire)
+    probe = NumericalDiagnostics(problem.model, prediction=True)
+    state = [0.5, 0.0, 0.0, 0.0, 8.0, 0.0]
+    warnings = probe.observe("stage", state, [0.0, 0.0], 0.0)
+    assert warnings["fast_rk4_gain"] > 1.0
+    assert warnings["sensitivity_gap"] > 0.05
+    assert probe.summary()["min_vx_mps"]["stage"] == 0.5
+    assert probe.summary()["warnings"]["stage"]["fast_rk4_gain"] == 1
 
 
 def test_refinement_preserves_common_bounds_and_steering():
