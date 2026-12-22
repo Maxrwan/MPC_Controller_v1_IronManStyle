@@ -1,0 +1,184 @@
+{
+  "schema": "apex.vehicle.v2.1",
+  "model_version": "physics-refinement-v2.1",
+  "name": "experimental_gym_native_v1",
+  "coordinates": "CG; body x forward/y left; yaw CCW; SI; vx,vy,r,e_psi,s_abs,e_y",
+  "parameters": {
+    "mass": {
+      "value": 3.74,
+      "unit": "kg",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "yaw_inertia": {
+      "value": 0.04712,
+      "unit": "kg m^2",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "wheelbase": {
+      "value": 0.3302,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "lf": {
+      "value": 0.15875,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "lr": {
+      "value": 0.17145,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "cg_height": {
+      "value": 0.074,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        0,
+        1
+      ]
+    },
+    "vehicle_width": {
+      "value": 0.31,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "vehicle_length": {
+      "value": 0.58,
+      "unit": "m",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "front_cornering_stiffness": {
+      "value": 94.27424262155307,
+      "unit": "N/rad",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "rear_cornering_stiffness": {
+      "value": 100.94891169196731,
+      "unit": "N/rad",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "tire_road_friction_coefficient": {
+      "value": 1.0489,
+      "unit": "1",
+      "category": "derived",
+      "source": "Gym defaults; Cf0=mu*C_Sf*m*g*lr/L, Cr0=mu*C_Sr*m*g*lf/L; experimental, not measured",
+      "range": [
+        0.01,
+        3
+      ]
+    },
+    "maximum_steering_angle": {
+      "value": 0.4,
+      "unit": "rad",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1.570796326794
+      ]
+    },
+    "maximum_steering_rate": {
+      "value": 1.0,
+      "unit": "rad/s",
+      "category": "synthetic",
+      "source": "SIM-READY-V1 TrackerConfig steering_rate; synthetic actuator bound",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_acceleration": {
+      "value": 2.0,
+      "unit": "m/s^2",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_braking_deceleration": {
+      "value": 3.0,
+      "unit": "m/s^2",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    },
+    "maximum_speed": {
+      "value": 6.0,
+      "unit": "m/s",
+      "category": "synthetic",
+      "source": "configs/vehicles/synthetic_dynamic_test_vehicle.yaml; synthetic software fixture",
+      "range": [
+        1e-12,
+        1000
+      ]
+    }
+  },
+  "tire": {
+    "model": "reduced_pacejka_circle_v2",
+    "longitudinal_allocation": "normal_load_proportional_body_x",
+    "front_shape": 1.3,
+    "rear_shape": 1.3,
+    "demand_margin": 0.0001
+  },
+  "assumptions": {
+    "experimental": [
+      "Not team-approved or physically qualified",
+      "V2 reduced Pacejka shape 1.3 and force allocation retained; static small-slip slopes derived from Gym",
+      "Controller envelope retained: delta +/-0.4, rate 1, acceleration [-3,2], speed <=6; Gym hardware limits not used to widen gates",
+      "Native held steering bypasses stock delay/PID only in future opt-in backend",
+      "No equality to Gym nonlinear or CGBlend dynamics claimed"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_vendor/apex_track/__init__.py": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/apex_track/__init__.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/apex_track/boundary_io.py": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/apex_track/boundary_io.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/apex_track/frenet.py": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/apex_track/frenet.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/apex_track/track.py": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/apex_track/track.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/fixture_plant.py": {
+    "path": "tools/mpc_m1/release_plant.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/planning_adapter/reference.py": {
+    "adaptation": "relative import within the SDK namespace",
+    "path": "tools/planning_adapter/reference.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/planning_adapter/track.py": {
+    "adaptation": "relative import within the SDK namespace",
+    "path": "tools/planning_adapter/track.py",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "_vendor/t5_reference/__init__.py": {
+    "path": "t5_reference/__init__.py",
+    "revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a"
+  },
+  "_vendor/t5_reference/export.py": {
+    "path": "t5_reference/export.py",
+    "revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a"
+  },
+  "_vendor/t5_reference/loader.py": {
+    "path": "t5_reference/loader.py",
+    "revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a"
+  },
+  "_vendor/t5_reference/mapping.py": {
+    "path": "t5_reference/mapping.py",
+    "revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a"
+  },
+  "assets/levine/boundaries.csv": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/tracks/levine/boundaries.csv",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/levine/centerline.csv": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/tracks/levine/centerline.csv",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/levine/track.yaml": {
+    "path": "handover/mpc_current/payload/apex_ws/src/grad_perception/apex_track/tracks/levine/track.yaml",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/reference/adapter_manifest.json": {
+    "path": "handover/mpc_current/payload/runs/planning_mpc_integration/phase01_planning/integration/adapter_manifest.json",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/reference/planning_reference.csv": {
+    "path": "handover/mpc_current/payload/runs/planning_mpc_integration/phase01_planning/integration/planning_reference.csv",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/reference/planning_reference_meta.json": {
+    "path": "handover/mpc_current/payload/runs/planning_mpc_integration/phase01_planning/integration/planning_reference_meta.json",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/shared_vehicle.json": {
+    "adaptation": "distinct SDK profile ID; identical physical and nominal parameters",
+    "path": "tools/mpc_m1/experimental_gym_v1/shared_vehicle.json",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  },
+  "assets/vehicle.json": {
+    "path": "tools/mpc_m1/experimental_gym_v1/vehicle.json",
+    "revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14"
+  }
+}

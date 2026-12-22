@@ -1,0 +1,277 @@
+{
+  "architecture": {
+    "application_offset_s": 0.005,
+    "asap_margin_s": 0.04,
+    "body_force_over_mass_bounds_mps2": [
+      -3,
+      2
+    ],
+    "forward_velocity_domain_mps": [
+      0.5,
+      6
+    ],
+    "horizon_steps": 8,
+    "initialization": "shifted-primal-from-committed-seed",
+    "interval_s": 0.1,
+    "max_steering_rad": 0.4,
+    "max_steering_rate_radps": 1.0,
+    "rk4_substeps": 4,
+    "sirl": "disabled",
+    "tracker_period_s": 0.01
+  },
+  "backend": {
+    "artifact": "built-in local wheel; no JIT and no Pi payload",
+    "package": "casadi==3.8.1",
+    "plugin": "ipopt"
+  },
+  "environments": {
+    "darwin-arm64": {
+      "solver_files": {
+        "casadi/_casadi.so": "a481b9625cfb28fc4bd31d99d880fba5af5d17f9fce4b02f3adc2139dbbb54e0",
+        "casadi/libCoinUtils.3.11.12.dylib": "ad326de5761ff011f3937072a62cbefd32acc9988643086d264a7107d6a8cbf1",
+        "casadi/libCoinUtils.3.dylib": "035d2ee27d6195569132ff1d7dbdd2a2f6b59f9b17c66dcd93f33bc3dd94ba5f",
+        "casadi/libCoinUtils.dylib": "952eedd78a7e743f384d4ea82355cd5adc68c31f0d1a61e81e98a1552ef97b50",
+        "casadi/libblasfeo.0.1.4.2.dylib": "404ef62de1b77e160946ad88d69cb31d2237e190bd089e11f87edc1bf3e92b26",
+        "casadi/libblasfeo.0.dylib": "ca264da152aa581cc9ba5ab28923944df2e1bc09922b3c8ced507d0745073521",
+        "casadi/libblasfeo.dylib": "1b8b6e5adf4cfe2e128f10124a744fda6be709316e7ede342c4709191a460fa7",
+        "casadi/libcasadi.dylib": "ddaa21be193f12af7dbd746e3fd06b28129876a47a15bed3bc7fa47da7d7c397",
+        "casadi/libcasadi_blas_blasfeo.3.7.dylib": "5616146394577640182256f7a18c4e4e4658a2436f75d27d1e88de80890f0fc9",
+        "casadi/libcasadi_blas_blasfeo.dylib": "c29977dd7e4762c55478198deab97643536e9065ee1c8f211ee105c1683f09ec",
+        "casadi/libcasadi_blas_classic.3.7.dylib": "30ee2990abec4364720be611a906afa86a1bab5d9a93b4231790ba62bb1231b3",
+        "casadi/libcasadi_blas_classic.dylib": "10d672376e8f5dfbb245997dafd3db51f8a898c6458def1a98991260211eb0b8",
+        "casadi/libcasadi_linsol_lapacklu.3.7.dylib": "9ff9f17fad43697100437266d78ab1fe854d4f237abf55dc78a1af1789d77d8d",
+        "casadi/libcasadi_linsol_lapacklu.dylib": "a15ee5093df5753a1d885c247ad7866e65b797e236554aa6790bd56e807bf5b9",
+        "casadi/libcasadi_linsol_lapackqr.3.7.dylib": "950b454208213c7d65196998c5e106b9f7284366d1869c5bdebaa7caf7662008",
+        "casadi/libcasadi_linsol_lapackqr.dylib": "28c2c0e76209cda6f46a3ef515f98463f36145d155c20c8105dc8359418afbca",
+        "casadi/libcasadi_linsol_mumps.3.7.dylib": "d2026ff93b497c6b53249640ef822c72b8f03ab658c0a10a1e1e0f16bf67e1d6",
+        "casadi/libcasadi_linsol_mumps.dylib": "56841650e50d29cc4c74c7ee1d09d6ff3b0a3b878ecc774dd1c865a81d8c26c0",
+        "casadi/libcasadi_nlpsol_ipopt.3.7.dylib": "240a0fc021ed28f0e2c924adf692dfad8f27fa55bf3313ecf0d0112ca670564d",
+        "casadi/libcasadi_nlpsol_ipopt.dylib": "decc24f754078f9dd6a11cc62a92548688c976b4eaa8d781365b09bd4c593a00",
+        "casadi/libcoinmetis.2.dylib": "bd07d22b970b1f23ff63e2c5f55d6d4e99817862f0a000074cd6e9c778b43cb6",
+        "casadi/libcoinmetis.dylib": "d03de325043e9ab070f0846919d72ef3224e21f3f8c647f7e9cac994b81e7ce9",
+        "casadi/libcoinmumps.3.dylib": "605f428773deb1e02f0a5586e802e7b9bfd3558dde6cc0a3b2df3677381bb8a7",
+        "casadi/libcoinmumps.dylib": "cd710f40545a7e2eea011138585a8833c34587895f8126f8e52fdeb8e61fe5a5",
+        "casadi/libgcc_s.1.1.dylib": "3d177417460ecf5b7ec8a13b857a9a32e109b4e0695e1836dd2d3980b943e0f1",
+        "casadi/libgfortran.5.dylib": "d79dd424bf4138d0311367e75270daf2e98a7fba91e4d14771782b6718124230",
+        "casadi/libipopt.3.dylib": "52b11cd1c7bdc9fd4d502d568337e40ff03dba86c05375a90d429b2afa1298f3",
+        "casadi/libipopt.dylib": "55fb28fd83f22765d231c83cd79432f57cf821740e386c6a14760869477d9f34",
+        "casadi/libquadmath.0.dylib": "d64cab1ceb6b4d52b53d3c74a5ea7e59167c1e178c4eedb2465aa262d5bf4628",
+        "casadi/libsipopt.3.dylib": "7e68d35931d254387c3b9a1a221d2478f7615b64d10787a70fa686fd5b311db6",
+        "casadi/libsipopt.dylib": "d51b9ef2c0c7c03f95e3c4ce2a5d2b8f729d37f086e8159aadcbdc800f9e1507"
+      },
+      "wheels": [
+        {
+          "filename": "casadi-3.8.1-cp311-abi3-macosx_11_0_arm64.whl",
+          "name": "casadi",
+          "sha256": "67bb7c3fd247cd840521d820aba9d7021d4d60d61732861d53ada20844a9410a",
+          "version": "3.8.1"
+        },
+        {
+          "filename": "numpy-2.5.3-cp312-cp312-macosx_14_0_arm64.whl",
+          "name": "numpy",
+          "sha256": "a72f874bc9e10e4b8f80426fb49716d5141f64442a0c8418065093ec8017fbb0",
+          "version": "2.5.3"
+        },
+        {
+          "filename": "scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl",
+          "name": "scipy",
+          "sha256": "7bbf207c4453ce1ad2e00b17313852b33310b83090c2311bdaf97f93c0380d12",
+          "version": "1.18.1"
+        },
+        {
+          "filename": "pandas-3.0.6-cp312-cp312-macosx_11_0_arm64.whl",
+          "name": "pandas",
+          "sha256": "9dab635a549e58a053c7b0fa054dc0bd7be22f0ed9a720f4a85d5fb993276172",
+          "version": "3.0.6"
+        },
+        {
+          "filename": "psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+          "name": "psutil",
+          "sha256": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979",
+          "version": "7.2.2"
+        },
+        {
+          "filename": "threadpoolctl-3.7.0-py3-none-any.whl",
+          "name": "threadpoolctl",
+          "sha256": "cd8b60b5641b45c67bbf73c64c843235fc2d8a480c87389f52f5dbee893b86be",
+          "version": "3.7.0"
+        },
+        {
+          "filename": "pyyaml-6.0.3-cp312-cp312-macosx_11_0_arm64.whl",
+          "name": "PyYAML",
+          "sha256": "fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0",
+          "version": "6.0.3"
+        },
+        {
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "name": "python-dateutil",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "version": "2.9.0.post0"
+        },
+        {
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "name": "six",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "version": "1.17.0"
+        }
+      ]
+    },
+    "linux-x86_64": {
+      "solver_files": {
+        "casadi/_casadi.so": "ae021cb93437d85c905dc31d4131675adf5e7d4c8ce90058fe16a0e491f33cfd",
+        "casadi/libCoinUtils.so": "c69d7c32be8dd6734d9f4215b0f4f74ed8fda195a85272e2c74ee273ded18433",
+        "casadi/libCoinUtils.so.3": "c69d7c32be8dd6734d9f4215b0f4f74ed8fda195a85272e2c74ee273ded18433",
+        "casadi/libCoinUtils.so.3.11.12": "c69d7c32be8dd6734d9f4215b0f4f74ed8fda195a85272e2c74ee273ded18433",
+        "casadi/libblasfeo.so": "d5e46ed2a80cea78d713c8aecb4cc808c97754a506f234b7cdc5e5566c0cd881",
+        "casadi/libblasfeo.so.0": "d5e46ed2a80cea78d713c8aecb4cc808c97754a506f234b7cdc5e5566c0cd881",
+        "casadi/libblasfeo.so.0.1.4.2": "d5e46ed2a80cea78d713c8aecb4cc808c97754a506f234b7cdc5e5566c0cd881",
+        "casadi/libcasadi-tp-openblas.so": "1db62e06884f323a17a2963cf079f8319ded57eea0082b9eaeef23a394ffef99",
+        "casadi/libcasadi-tp-openblas.so.0": "1db62e06884f323a17a2963cf079f8319ded57eea0082b9eaeef23a394ffef99",
+        "casadi/libcasadi-tp-openblas.so.0.3": "1db62e06884f323a17a2963cf079f8319ded57eea0082b9eaeef23a394ffef99",
+        "casadi/libcasadi.so": "3ceaf7771926741d0f7b8a4cc21908ea10342b3c909b454b2e93ae5e3cb5f529",
+        "casadi/libcasadi.so.3.7": "3ceaf7771926741d0f7b8a4cc21908ea10342b3c909b454b2e93ae5e3cb5f529",
+        "casadi/libcasadi_blas_blasfeo.so": "80de90970227372411d5da8c3b7dda4be5ee69ea3fab82f84f7c5a6e08b53c94",
+        "casadi/libcasadi_blas_blasfeo.so.3.7": "80de90970227372411d5da8c3b7dda4be5ee69ea3fab82f84f7c5a6e08b53c94",
+        "casadi/libcasadi_blas_classic.so": "3977356dbde9034746d3539aa0a3122495b4f5db5d8a3ba1f2ad2fd596c1d7cc",
+        "casadi/libcasadi_blas_classic.so.3.7": "3977356dbde9034746d3539aa0a3122495b4f5db5d8a3ba1f2ad2fd596c1d7cc",
+        "casadi/libcasadi_linsol_lapacklu.so": "cf42fe572c12682e282284fbf4d22dbb5ed13ebb1c132588a60cdd198a44cb5d",
+        "casadi/libcasadi_linsol_lapacklu.so.3.7": "cf42fe572c12682e282284fbf4d22dbb5ed13ebb1c132588a60cdd198a44cb5d",
+        "casadi/libcasadi_linsol_lapackqr.so": "3e66012ba91d398663adb02fee0182d02216812c451152e0860923b35d8de6dc",
+        "casadi/libcasadi_linsol_lapackqr.so.3.7": "3e66012ba91d398663adb02fee0182d02216812c451152e0860923b35d8de6dc",
+        "casadi/libcasadi_linsol_mumps.so": "d57e6c38326c062f36740423b4a7d63ba51755f2912043c920a26ae6a6259b2e",
+        "casadi/libcasadi_linsol_mumps.so.3.7": "d57e6c38326c062f36740423b4a7d63ba51755f2912043c920a26ae6a6259b2e",
+        "casadi/libcasadi_nlpsol_ipopt.so": "88954d24590008e61b6c22ea899516714d57d82eb31ff05b16fb549db915c7b4",
+        "casadi/libcasadi_nlpsol_ipopt.so.3.7": "88954d24590008e61b6c22ea899516714d57d82eb31ff05b16fb549db915c7b4",
+        "casadi/libcoinmetis.so": "1166d99729c033579a6b1712087cd37676d45e6f6c80f4a9696702871f1b37b5",
+        "casadi/libcoinmetis.so.2": "1166d99729c033579a6b1712087cd37676d45e6f6c80f4a9696702871f1b37b5",
+        "casadi/libcoinmetis.so.2.0.0": "1166d99729c033579a6b1712087cd37676d45e6f6c80f4a9696702871f1b37b5",
+        "casadi/libcoinmumps.so": "2ad7cda63081746f7f691008fb2b230eb83d7f0f5ce6bebc906a14955ea9b4ec",
+        "casadi/libcoinmumps.so.3": "2ad7cda63081746f7f691008fb2b230eb83d7f0f5ce6bebc906a14955ea9b4ec",
+        "casadi/libcoinmumps.so.3.0.12": "2ad7cda63081746f7f691008fb2b230eb83d7f0f5ce6bebc906a14955ea9b4ec",
+        "casadi/libgfortran-8f1e9814.so.5.0.0": "a95cc4ac4afad889f2d83088f46b5e6fa6cd5efd729db887e1e639147ec55b73",
+        "casadi/libgomp-870cb1d0.so.1.0.0": "4dae993cb6da9101fc2cfef827306dd03b892011d2e2789c8e44828ca9f2583c",
+        "casadi/libipopt.so": "5a1a307f94687cdf9d3c2e76a9faa24a16e76b7b4f8931e7a311741876a27a8c",
+        "casadi/libipopt.so.3": "5a1a307f94687cdf9d3c2e76a9faa24a16e76b7b4f8931e7a311741876a27a8c",
+        "casadi/libipopt.so.3.14.19": "5a1a307f94687cdf9d3c2e76a9faa24a16e76b7b4f8931e7a311741876a27a8c",
+        "casadi/libquadmath-828275a7.so.0.0.0": "71bdc2ec57ab2fc939360597968f73230426b1c6764048e62a2cb6c8d8c3a1fd",
+        "casadi/libsipopt.so": "b64a5da71e5f5c30255bd63106f56f0d4531e621ea8c022e7b8730086e050d1d",
+        "casadi/libsipopt.so.3": "b64a5da71e5f5c30255bd63106f56f0d4531e621ea8c022e7b8730086e050d1d",
+        "casadi/libsipopt.so.3.14.19": "b64a5da71e5f5c30255bd63106f56f0d4531e621ea8c022e7b8730086e050d1d"
+      },
+      "wheels": [
+        {
+          "filename": "casadi-3.8.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+          "name": "casadi",
+          "sha256": "99c32594513bec827ba51e6b24f6d84bb94abbf95f7fe9c2b924f62bec3e02ea",
+          "version": "3.8.1"
+        },
+        {
+          "filename": "numpy-2.5.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "name": "numpy",
+          "sha256": "b7e18c623bb5c95acb3b3328861272816ba199fb531921c5d6d0b675f1fde9e3",
+          "version": "2.5.3"
+        },
+        {
+          "filename": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "name": "scipy",
+          "sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+          "version": "1.18.1"
+        },
+        {
+          "filename": "pandas-3.0.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "name": "pandas",
+          "sha256": "0704044b676496b8350e023b09f174a26772456c974a2b11c36bebb558c9490d",
+          "version": "3.0.6"
+        },
+        {
+          "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+          "name": "psutil",
+          "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+          "version": "7.2.2"
+        },
+        {
+          "filename": "threadpoolctl-3.7.0-py3-none-any.whl",
+          "name": "threadpoolctl",
+          "sha256": "cd8b60b5641b45c67bbf73c64c843235fc2d8a480c87389f52f5dbee893b86be",
+          "version": "3.7.0"
+        },
+        {
+          "filename": "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "name": "PyYAML",
+          "sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+          "version": "6.0.3"
+        },
+        {
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "name": "python-dateutil",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "version": "2.9.0.post0"
+        },
+        {
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "name": "six",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "version": "1.17.0"
+        }
+      ]
+    }
+  },
+  "files": {
+    "_apex_sdk/_vendor/apex_track/__init__.py": "5924a6756d1ca612ef06e48a7fac62ed2ee1354e24b04f621370b8b8a4385de3",
+    "_apex_sdk/_vendor/apex_track/boundary_io.py": "756668965a4903e73b3d06ccb89953505feb95a4c78e340bc15886a601bb043d",
+    "_apex_sdk/_vendor/apex_track/frenet.py": "4038790d2264a453af2dde02bf2020302b9169d57a348179d5f2d2072618f1e6",
+    "_apex_sdk/_vendor/apex_track/track.py": "c3685d0d4d53b3fb61502b06882972347eaaef877d484ad37e48725f8e7b0e07",
+    "_apex_sdk/_vendor/fixture_plant.py": "33bf2d8def2bb088b4e5f08029b85a2be85cb6f33181e1363b25598f4a91d50d",
+    "_apex_sdk/_vendor/planning_adapter/reference.py": "88d9b83891c15a3f5430deb7afd92313dfdc39f347c117371cf2511870129a0a",
+    "_apex_sdk/_vendor/planning_adapter/track.py": "e8b7fc94ed598dfeb1cfb1927ec8238a30aa86df02f52de05b2173559fb20bce",
+    "_apex_sdk/_vendor/t5_reference/__init__.py": "e4444958d12d5a37ce86d93b4d957f248f836dba7e31cbbd3c1183d571e9e4f7",
+    "_apex_sdk/_vendor/t5_reference/export.py": "f26706208afe8c4f9c5b40cb50c7819702d99c6a6ae0db5ae3ec4448c85c549f",
+    "_apex_sdk/_vendor/t5_reference/loader.py": "f9b816cde511ad0d6f619cf43678f206b08220b2aadc18c16fd4f94ff8e049c4",
+    "_apex_sdk/_vendor/t5_reference/mapping.py": "3f28ce0173a6105ce7afe1dc5e15ab377609f07276dacddb08d2508d7abf82c3",
+    "_apex_sdk/assets/levine/boundaries.csv": "29e75858630831e674df3310450ca3539a5ee8d86504d1314f29d63183229992",
+    "_apex_sdk/assets/levine/centerline.csv": "6aa0863d872b94de2300a7e9aa7906b4c40d0e619109cecd40edc475a669f246",
+    "_apex_sdk/assets/levine/track.yaml": "10ea2a66012166a1e134b41f4c87b17d91bde98e589a2377ccfc618b99fe3555",
+    "_apex_sdk/assets/reference/adapter_manifest.json": "de1a1d36ee7d4f295c3e2f4c5350e4109c375e44cb0180c4d3fce99a422460c6",
+    "_apex_sdk/assets/reference/planning_reference.csv": "5766760c2bc85f0475bb8a82266be489bd50632154ce5343d0670750f79f0180",
+    "_apex_sdk/assets/reference/planning_reference_meta.json": "36f0b97dfd05f2e9f83b32b831cf52142224c57fc8205eeafb3cb31c84420fe5",
+    "_apex_sdk/assets/shared_vehicle.json": "be46507128b6b3f2d36cd4d84b0b02234b698c10261bc6d076f8f1e38716ab3d",
+    "_apex_sdk/assets/sources.json": "dfbb3fcb43f5d99f5d36055e3d4d2f0e9424407b885e646c723e329388fe3005",
+    "_apex_sdk/assets/vehicle.json": "c5fd616dc233826b9e50d48ef32d1b51103f3f61a1c7a1eb785c705c4f3b138c",
+    "_apex_sdk/composition.py": "6e23fbff5290155706a6af18b520658e9cf26a4c77aa405a7c56b35ab4deda73",
+    "_apex_sdk/session.py": "0bcd52c2647574adf624763b5a933530a2c5a23075ad21003cd1d04fbb1bc9bc",
+    "apex_sdk_ipc.py": "5242979211cd74ae78fd18ac09b945f46273bba37118ea40648d66a4112fb88c",
+    "apex_sim.py": "e5af3d177735d72ca6ca5563be806db9123856740a3ccd9e551bb20b38a8cc39",
+    "compat/simulation-a888fb5.patch": "cb3830bfc513b0cec8898152f12e58777f4a1e3b0d4bf7978c8f74bbe61d4fd2",
+    "example.py": "fa1192e0650d543ae24a51202c3c386fe84e9f1821666c71a6d3c3615847133f",
+    "requirements-darwin-arm64.lock": "d012df085b5d12c40dc615fa1b3b9b9ab2370b4a53ed008a713acedc44b454e0",
+    "requirements-linux-x86_64.lock": "da88d5862a1521871075e410945331136e2c2f692b1a4edf81feb09749677e2b"
+  },
+  "frozen_release": "apex-control-m1-v1.0.1",
+  "frozen_revision": "11ee315b0653213df494230d1fab8b28829b5550",
+  "frozen_wheel_sha256": "d35ca660b98db82189dc3f95b0d0249ffd084b08c3fe597e543fcb05e61b9529",
+  "planning_revision": "4fc96a641da7f209b8580b4bb3cd7ec0fbf94c3a",
+  "prediction": {
+    "bounds_sha256": "10d4fe3e5aa36b87e8d69b6f437a50c86181ea2949c42d365cba79234feaa4b1",
+    "graph": "5eb78e76379f0a77540ee9ef311c747828660b52b55688f8c8b0d03b23acbd2f",
+    "layout": [
+      88,
+      123,
+      386
+    ]
+  },
+  "qualification": "experimental_synthetic_global_reference_only",
+  "schema": "apex.m1-simulation-sdk.manifest/1",
+  "simulation_revision": "a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14",
+  "wire_identity": {
+    "boundary": "4b4ba85fac93f3ba",
+    "feedback_source": "ground_truth",
+    "graph": "5eb78e76379f0a77540ee9ef311c747828660b52b55688f8c8b0d03b23acbd2f",
+    "profile": "apex.m1-simulation-sdk/levine-1",
+    "reference": "5766760c2bc85f0475bb8a82266be489bd50632154ce5343d0670750f79f0180",
+    "track": "a44e46d238cf50c2",
+    "units": {
+      "a_cmd": "m/s^2 (Fx/m)",
+      "delta": "rad"
+    }
+  }
+}

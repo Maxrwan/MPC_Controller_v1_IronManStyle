@@ -1,0 +1,135 @@
+--- a/scripts/humble/m1_gym_session.py
++++ b/scripts/humble/m1_gym_session.py
+@@ -1,6 +1,5 @@
+ """Managed experimental Gym/M1 coordinator; default is zero-step validation."""
+ import argparse
+-import ast
+ import json
+ import os
+ from pathlib import Path
+@@ -24,20 +23,15 @@
+ sys.path.insert(0,str(ROOT/'tools/mpc_m1'))
+ from permit_binding import native_envelope
+ from gym_trial_modes import mode, FIVE, LEVINE_LENGTH, lap_complete, SHADOW_STATIONARY, HISTORICAL_STATIONARY, PERCEPTION_STATIC, PLANNING_STATIC
+-sys.path.insert(0,str(ROOT/'runs/planning_mpc_integration/phase03_ipc'))
+-from protocol import send,receive
++# The SDK's framing/lifecycle module is stdlib-only for the Humble process.
++SDK_ROOT=Path(os.environ['APEX_SIM_SDK_ROOT']).resolve()
++SDK_PYTHON=Path(os.environ['APEX_SIM_SDK_PYTHON']).absolute()
++sys.path.insert(0,str(SDK_ROOT))
++from apex_sdk_ipc import Peer,receive
+
+
+ def require(ok,reason):
+     if not ok:raise ValueError(reason)
+-
+-
+-# Reuse the established Peer.call and cleanup implementation, without importing
+-# Python 3.12 controller dependencies into the ROS process.
+-tree=ast.parse((ROOT/'tools/mpc_m1/route.py').read_text())
+-cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Peer')
+-exec(compile(ast.fix_missing_locations(ast.Module(body=[cls],type_ignores=[])),
+-             '<existing-peer-lifecycle>', 'exec'))
+
+
+ def synchronize_initial_odom(command,odom,origin,pump,timeout=5.,ready=None):
+@@ -78,56 +72,26 @@
+
+
+ class GymPeer(Peer):
+-    def __init__(self,output,log,origin,*,refined=True,sustained=False,renew,local_reference=False,estimated_feedback=False,preroll_owner=None,original_minimum=False,runtime_upper=False,protection06=False):
++    def __init__(self,output,log,origin,*,renew):
+         self.epoch=uuid.uuid4().hex;self.seq=0;self.log=log
++        expected=json.loads((SDK_ROOT/'composition.json').read_text())['wire_identity']
+         self.sock,child=socket.socketpair(socket.AF_UNIX);self.sock.settimeout(45)
+         try:
+             with (output/'worker.log').open('w') as stream:
+-                self.process=subprocess.Popen([str(ROOT/'runs/phase15b_mpc_m1/venv/bin/python'),'-IB',
+-                    str(ROOT/'tools/mpc_m1/gym_worker.py'),'--fd',str(child.fileno()),
+-                    '--epoch',self.epoch,'--origin',str(origin),
+-                    *([] if refined else ['--original-prediction']),
+-                    *(['--sustained'] if sustained else []),*(['--local-reference'] if local_reference else []),*(['--estimated-feedback'] if estimated_feedback else []),
+-                    *(['--preroll-owner',preroll_owner] if preroll_owner else []),
+-                    *(['--original-minimum'] if original_minimum else []),
+-                    *(['--runtime-upper'] if runtime_upper else []),
+-                    *(['--protection06'] if protection06 else [])],pass_fds=(child.fileno(),),
+-                    stdout=stream,stderr=subprocess.STDOUT)
+-        finally:child.close()
++                self.process=subprocess.Popen(
++                    [str(SDK_PYTHON),'-EBs',str(SDK_ROOT/'apex_sim.py'),
++                     '--fd',str(child.fileno()),'--epoch',self.epoch,'--origin',str(origin),
++                     '--synthetic-selector'],
++                    pass_fds=(child.fileno(),),stdout=stream,stderr=subprocess.STDOUT)
++        except BaseException:
++            self.sock.close()
++            raise
++        finally:
++            child.close()
+         try:
+             ready=receive_startup(self.sock,renew)
+-            profile_dir=ROOT/'tools/mpc_m1/experimental_gym_v1'
+-            identity=json.loads((profile_dir/'identity.json').read_text())
+-            binding=(json.loads((profile_dir/'runtime_identity.json').read_text())['sustained_prediction' if sustained else 'refined_prediction']
+-                     if refined else dict(id=identity['profile'],graph_sha256=identity['expected_graph_sha256']))
+-            if original_minimum:
+-                from original_minimum import identity as minimum_identity
+-                binding=minimum_identity()
+-                require(binding['status']=='offline-qualified','original-minimum qualification')
+-            if runtime_upper:
+-                from runtime_upper import identity as upper_identity
+-                binding=upper_identity()
+-                require(binding['status']=='offline-qualified','runtime upper qualification')
+-            if protection06:
+-                from original_velocity import identity as velocity_identity
+-                binding=velocity_identity()
+-            expected=dict(profile=binding['id'],graph=binding['graph_sha256'],
+-                track='a44e46d238cf50c2',reference=identity['assets'][str(ROOT/'runs/planning_mpc_integration/phase01_planning/integration/planning_reference.csv')],
+-                units=dict(delta='rad',a_cmd='m/s^2 (Fx/m)'))
+-            if estimated_feedback:expected['feedback_source']='localization'
+-            if original_minimum:expected.update(feedback_minimum=.5,prediction_bounds_hash=binding['bounds_sha256'])
+-            if runtime_upper:expected.update(feedback_ceiling=1.05,scalar_ceiling=1.079)
+-            if protection06:
+-                from protection06 import identity as protection_identity
+-                expected.update(feedback_minimum=.5,feedback_ceiling=6.,scalar_ceiling=None,
+-                    prediction_bounds_hash=binding['bounds_sha256'],protection_identity=protection_identity())
+-            if preroll_owner:
+-                from preroll import PROFILE
+-                expected.update(startup_profile=PROFILE,preroll_owner=preroll_owner)
+-            if local_reference:
+-                expected.update(reference='experimental-gym-local-snapshot/0.1',reference_contract='experimental-gym-local-snapshot/0.1')
+-            require(ready.get('ready') and ready.get('epoch')==self.epoch and ready.get('identity')==expected,
+-                    'worker/profile identity')
++            require(ready.get('ready') and ready.get('epoch')==self.epoch
++                    and ready.get('identity')==expected,'worker/SDK identity')
+             self.session=ready['session'];self.sock.settimeout(2)
+             log('worker_ready',**ready)
+         except BaseException:
+@@ -135,6 +99,8 @@
+
+
+ def run(output,approval):
++    require(approval in ('Validate at rest',APPROVAL,EXTENDED_APPROVAL),
++            'SDK supports only the explicit ground-truth global-reference modes')
+     trial=mode(approval)
+     driving=approval not in ('Validate at rest',SHADOW_STATIONARY,HISTORICAL_STATIONARY,PERCEPTION_STATIC,PLANNING_STATIC,'Validate estimated-state interface at rest')
+     duration_ns,wall_budget=trial.duration_ns,trial.wall_budget
+@@ -296,9 +262,7 @@
+                 shadow.observe_truth(initial['feedback']);barriers.service(origin)
+             start_progress=initial['feedback']['state']['s_abs']
+             log('active_reference_startup' if local else 'estimated_feedback_startup',origin_ns=origin,stationary_warmup_steps=100,velocity_reset_fixture=True)
+-        peer=GymPeer(output,log,origin,refined=approval!=APPROVAL,sustained=trial.sustained,
+-                     renew=lambda:command('pause'),local_reference=trial.active_reference,estimated_feedback=trial.estimated_feedback,
+-                     preroll_owner=owner if trial.pre_roll else None,original_minimum=trial.original_minimum,runtime_upper=trial.runtime_upper,protection06=trial.protection06)
++        peer=GymPeer(output,log,origin,renew=lambda:command('pause'))
+         command('pause')
+         if trial.protection06:
+             from protection06 import identity as protection_identity
+@@ -348,7 +312,7 @@
+             else:
+                 hold=command('initialize',session=peer.session,epoch=peer.epoch)['hold']
+                 if local:local.send_latest(peer,origin,perception.outputs)
+-                peer.call('hold',origin,native=[hold['native_latched'][k] for k in ('delta','a_cmd')])
++                peer.call('hold',origin,hold=hold)
+             gate=EstimatedStateGate(origin,minimum_vx=.5 if trial.original_minimum or trial.protection06 else .55,
+                 maximum_vx=6. if trial.protection06 else (1.05 if trial.runtime_upper else 1.),
+                 scalar_maximum=None if trial.protection06 else (1.079 if trial.runtime_upper else 1.031)) if estimates else None

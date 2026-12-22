@@ -1415,3 +1415,22 @@ Use the existing held-input V2 prediction from the source estimate to the initia
 ASAP stitch. A release snapshot assigned to that later time left persistent
 progress error. Preserve the original activation checks, nominal-only recurring
 anchors and prospective lease cuts. See [recovery protocol](m1_consolidation/recovery/PLAN.md).
+
+## M1 Simulation SDK Levine initialization binding
+
+Primary authorizes the SDK's distinct `apex.m1-simulation-sdk/levine-1` composition.
+It admits the pinned Gym-derived vehicle and Levine global reference at initialization.
+The frozen wheel remains authoritative for Physics V2, M1 optimization and tracking,
+eligibility, ASAP release and stitches, original warm starts and exact-native history.
+Separate initialization wires the new parameters through every parameter-dependent
+component and identifies its 88-variable, 123-parameter, 386-constraint graph.
+The public boundary exposes only observations, serialized events, proposals, native
+permits and receipts, diagnostics and lifecycle. Selection and application remain
+external. The fixture records host timings independently of logical availability.
+The role of the original M1 family token inside `ControlSession` is unchanged.
+The SDK handshake identifies the deployment, including reference, geometry and graph.
+
+The current Levine derivative is experimental and lacks driving approval. The
+existing Simulation native bridge and containment remain external dependencies.
+Typed Localization ingestion is separate from ground truth. Active local reference,
+obstacle execution authority and scheduler changes are outside this composition.
