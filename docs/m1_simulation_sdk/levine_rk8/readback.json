@@ -1,0 +1,119 @@
+{
+  "cancelled": 2,
+  "captured_requests": 7,
+  "containment": [
+    {
+      "event": "containment",
+      "reason": "ValueError: PREPARATION_FAILED: interval 2, stage 17: LEVINE_NUMERICAL_NEIGHBORHOOD: vx=0.6482520647640703, s=9.198831536788264, D=0.886156607460981",
+      "time_ns": 1061000000
+    }
+  ],
+  "exact_activations": 6,
+  "final_prepare_statuses": {
+    "1": "",
+    "2": "",
+    "3": "",
+    "4": "",
+    "5": "",
+    "6": "",
+    "7": "PREPARATION_FAILED: interval 2, stage 17: LEVINE_NUMERICAL_NEIGHBORHOOD: vx=0.6482520647640703, s=9.198831536788264, D=0.886156607460981"
+  },
+  "last_simulation_ns": 1061000000,
+  "ledger": {
+    "archive_sha256": "28f2adb366cf62ed28310d11c19b09cbd2bb0597c69f45579f1455787f190b8d",
+    "attempts": 1,
+    "candidate_revision": "b3306d9f39433756ca55544951d7fe32716f7f96",
+    "exit_code": 1,
+    "expired": false,
+    "inner_watchdog_s": 65.0,
+    "outer_wall_s": 15.944756124867126,
+    "outer_watchdog_s": 75.0,
+    "prior_wall_reserve_s": 22.0,
+    "requested_simulated_s": 5.0
+  },
+  "max_ipopt_iterations": 24,
+  "max_sampled_grip_utilization": 0.06568895093604614,
+  "max_slew_radps": 1.0000000000000002,
+  "min_sampled_cg_clearance_m": 0.6903476248220981,
+  "offers": 90,
+  "optimizer_wall_s_min_median_max": [
+    0.10202254191972315,
+    0.12551708309911191,
+    0.16749466699548066
+  ],
+  "pending_dispatches": [],
+  "plant_boundary_readback": {
+    "max_grip_utilization": 0.0884618314087873,
+    "min_cg_clearance_m": 0.6903476248220981,
+    "neighborhood": {
+      "max_fast_substep_gain": 0.5200833080852323,
+      "min_frenet_denominator": 0.9496510757910198,
+      "progress_range_m": [
+        8.000000000000044,
+        8.970981087365542
+      ],
+      "samples": 309,
+      "vx_range_mps": [
+        0.7853487331628988,
+        1.0
+      ]
+    },
+    "terminal_state": [
+      0.7853487331628988,
+      0.017224266749420757,
+      0.10827123590808878,
+      0.1297716287234283,
+      8.970981087365542,
+      0.10420409749936797
+    ]
+  },
+  "preparation_wall_s_min_median_max": [
+    0.16216279100626707,
+    0.18050666712224483,
+    0.23325070808641613
+  ],
+  "receipts": 87,
+  "rejected_admitted": {
+    "7": {
+      "first_breach": {
+        "interval": 2,
+        "reason": "PREPARATION_FAILED: interval 2, stage 17: LEVINE_NUMERICAL_NEIGHBORHOOD: vx=0.6482520647640703, s=9.198831536788264, D=0.886156607460981",
+        "stage": 17,
+        "state": [
+          0.6482520647640703,
+          0.05469404124734768,
+          0.33436601670678445,
+          0.055944238411154854,
+          9.198831536788264,
+          0.1356686598980356
+        ]
+      },
+      "frozen_admission_recomputed": true,
+      "ipopt_iterations": 24,
+      "minimum_prediction_stage_vx_mps": 0.6131269428475983,
+      "primal_infeasibility": 3.8324188267324644e-10
+    }
+  },
+  "result": "failed_contained",
+  "sample_tracking": {
+    "heading_error_rad": {
+      "peak_abs": 0.04909443805642022,
+      "rms": 0.020439637958609362
+    },
+    "lateral_error_m": {
+      "peak_abs": 0.00991074048506227,
+      "rms": 0.0045176517595221415
+    },
+    "speed_error_mps": {
+      "peak_abs": 0.21413488026899974,
+      "rms": 0.08789508417588629
+    }
+  },
+  "sampled_plant_vx_range_mps": [
+    0.7858651197310003,
+    1.0
+  ],
+  "summary": null,
+  "truth_samples": 106,
+  "valid_packets": 6
+}

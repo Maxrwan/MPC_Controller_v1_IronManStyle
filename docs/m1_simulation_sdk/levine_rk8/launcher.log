@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/apex-sdk-levine-rk8-01a29b23/APEX_M1_Simulation_SDK/example.py", line 352, in <module>
+    main()
+  File "/private/tmp/apex-sdk-levine-rk8-01a29b23/APEX_M1_Simulation_SDK/example.py", line 348, in main
+    run(args.seconds, args.output)
+  File "/private/tmp/apex-sdk-levine-rk8-01a29b23/APEX_M1_Simulation_SDK/example.py", line 267, in run
+    require(not tick["halted"] and (not active or tick["active"]), tick["status"])
+  File "/private/tmp/apex-sdk-levine-rk8-01a29b23/APEX_M1_Simulation_SDK/example.py", line 26, in require
+    raise ValueError(reason)
+ValueError: PREPARATION_FAILED: interval 2, stage 17: LEVINE_NUMERICAL_NEIGHBORHOOD: vx=0.6482520647640703, s=9.198831536788264, D=0.886156607460981

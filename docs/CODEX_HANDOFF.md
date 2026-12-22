@@ -1,3 +1,16 @@
+# Levine RK4×8 SDK compatibility result
+
+**WORK_COMPLETE_PENDING_REVIEW for candidate and retained evidence. Gate A
+failed.** The sole remaining five-second attempt contained at 1.051 s when
+Plan 7's first out-of-neighborhood stage fell to 0.648252 m/s. All seven
+optimizations converged under the original 100-iteration cap, and six plans
+activated at exact stitches with 87 native receipts. Outer wall 15.944756 s.
+Independent Engineering Review and exact optimizer-free readback passed.
+[Candidate, guard and evidence](m1_simulation_sdk/LEVINE_RK8_RESULT.md).
+No retry or corrected distribution. Original archive and frozen M1 are intact.
+
+---
+
 # M1 Simulation SDK Plan 5 diagnosis
 
 **WORK_COMPLETE_PENDING_REVIEW.** [Plan 5 report and evidence](m1_simulation_sdk/PLAN5_DIAGNOSIS.md).
