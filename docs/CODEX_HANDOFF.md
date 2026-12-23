@@ -1,3 +1,34 @@
+# Levine variable velocity reference
+
+**VERIFIED_AWAITING_ACCEPTANCE** for offline reference and SDK compatibility.
+The [reference SDK ZIP](../exports/levine_velocity_profile/APEX_Levine_Variable_Velocity_Reference.zip)
+has SHA-256 `ad11ff691ae7ce56a66a9a00bb32f73f03dcaa9bd214611776b6a0ff5b133ae2`.
+It preserves the effective footprint-restored Levine geometry and packages a
+1.0355–6.0000 m/s speed reference with a 19.752 s nominal lap. The frozen
+controller, prediction graph and bounds, and original SDK archive are
+preserved. The SDK reference now supplies a variable speed and the frozen
+preview derives its corresponding yaw rate. The native force target stays zero.
+
+[Installation and rollback](../scripts/levine_velocity_profile/README.md)
+use side-by-side SDK directories. The [engineering validation](../scripts/levine_velocity_profile/VALIDATION.md)
+records the local no-slip CG steering limitation and the assumptions behind
+the point-mass and SDK steering checks. Reproduce the ZIP with
+`uv run python -m scripts.levine_velocity_profile.build /path/to/simulation-checkout /path/to/output.zip`
+from Control. The Simulation checkout must contain commit
+`a888fb5dfc9fce44c2d5ab4dc6ce0e68194d3b14`. This build is developer tooling.
+The Simulation team installs the supplied ZIP directly.
+
+Engineering Review compared both archives and verified every preserved
+geometry field, protected file, and runtime setting. Focused Verification
+covered the exact extracted loader and native preview, periodic lookup,
+manifest and CSV tamper rejection, coordinator patch applicability, a
+byte-identical local rebuild, and rollback to the original 1 m/s loader.
+The installer and optimizer-free SDK verification passed on Darwin ARM64
+and in a Linux x86-64 container. All 24 focused tests passed, including
+reproduction of the Task 007A fixture. No controller, Gym or hardware trial ran.
+
+---
+
 # Levine RK4×8 exploratory SDK delivery
 
 **VERIFIED_AWAITING_ACCEPTANCE for synthetic integration.** The exact packaged

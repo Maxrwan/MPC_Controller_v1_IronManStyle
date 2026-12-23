@@ -11,6 +11,22 @@ from apex.coordinates.angles import wrap_angle
 from apex.planning_reference.track import load_track
 
 
+def periodic_speed_sweep(speed_cap, ds_line, *, acceleration, braking):
+    """Apply the Task 007A cyclic feasibility passes on an endpoint-excluded grid."""
+    speed = speed_cap.copy()
+    for _ in range(30):
+        before = speed.copy()
+        for i in range(len(speed)):
+            j = (i + 1) % len(speed)
+            speed[j] = min(speed[j], np.sqrt(speed[i] ** 2 + 2 * acceleration * ds_line[i]))
+        for i in range(len(speed) - 1, -1, -1):
+            j = (i + 1) % len(speed)
+            speed[i] = min(speed[i], np.sqrt(speed[j] ** 2 + 2 * braking * ds_line[i]))
+        if np.max(abs(before - speed)) < 1e-12:
+            break
+    return speed
+
+
 def generate(folder):
     folder = Path(folder)
     track, source, identity = load_track(folder / "track_source.json")
@@ -48,16 +64,7 @@ def generate(folder):
     # Conservative curvature envelope and cyclic acceleration/braking feasibility passes.
     speed = np.minimum(3.0, np.sqrt(1.5 / np.maximum(abs(curvature[:-1]), 1e-6)))
     ds_line = np.linalg.norm(np.diff(xy, axis=0), axis=1)
-    for _ in range(30):
-        before = speed.copy()
-        for i in range(len(speed)):
-            j = (i + 1) % len(speed)
-            speed[j] = min(speed[j], np.sqrt(speed[i] ** 2 + 2 * 0.4 * ds_line[i]))
-        for i in range(len(speed) - 1, -1, -1):
-            j = (i + 1) % len(speed)
-            speed[i] = min(speed[i], np.sqrt(speed[j] ** 2 + 2 * 0.6 * ds_line[i]))
-        if np.max(abs(before - speed)) < 1e-12:
-            break
+    speed = periodic_speed_sweep(speed, ds_line, acceleration=0.4, braking=0.6)
     speed = np.r_[speed, speed[0]]
     starts = [(anchors[i], name) for i, name in source["sector_anchor_indices"]]
     sectors = [next(name for start, name in reversed(starts) if x >= start - 1e-8) for x in s[:-1]]
