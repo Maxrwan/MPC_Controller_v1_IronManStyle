@@ -1619,3 +1619,12 @@ truth separated from the training observation interface. The estimator fits
 training records only and reports local sensitivity separately from held-out
 prediction and synthetic parameter recovery. Its offline candidate export has
 its own identity. SID and racing workers share one execution lock.
+
+## HF-P0 proposes an independent double-track plant (pending Primary review)
+
+Use SlipX L2 as an opt-in reference plant, with the matched V2 bicycle as the
+regression baseline and a separately sourced future APEX-specific profile.
+First establish bounded body-longitudinal force realization with plant truth and
+honest latch history. Stock SlipX actuator characterization and a calibrated APEX
+actuator endpoint require distinct experimental identities. See the
+[HF-P0 recommendation](workbench_m1_lab/HF_P0_RECOMMENDATION.md).

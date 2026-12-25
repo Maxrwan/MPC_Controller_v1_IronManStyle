@@ -1,3 +1,16 @@
+# HF-P0 handoff — higher-fidelity plant selection
+
+**WORK_COMPLETE_PENDING_REVIEW** on `codex/workbench-high-fidelity`. Parent
+`4ced26de43ff9df9bddebe8d11a2c97120e968fa`. The
+[HF-P0 recommendation](workbench_m1_lab/HF_P0_RECOMMENDATION.md) selects SlipX L2
+with its provisional reference vehicle and an admission condition for realizing
+the Workbench native force command. Source and Mac ARM64 import checks are
+complete. The deliverable changes documentation only. HF-W1, numerical
+qualification, hardware measurements and physical validation await their own
+authorization.
+
+---
+
 # Current handoff — V2 accepted-interactive operational
 
 **WORKBENCH_V2_ACCEPTED_INTERACTIVE_OPERATIONAL.** Branch `codex/workbench-v2-ui`.
