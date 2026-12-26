@@ -1,0 +1,26 @@
+SlipX revision 468490f5cf46386ad9fce463336deedd559b6912
+Darwin 25.5.0 arm64
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+cmake version 4.4.5
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.12.14
+attrs==26.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+numpy==2.5.3
+packaging==26.4
+pathspec==0.12.1
+pybind11==3.0.2
+pyyaml==6.0.5
+referencing==0.37.0
+rpds-py==2026.12.2
+scikit-build-core==0.11.6
+scipy==1.18.1
+slipx @ file://slipx-0.3.0-cp312-cp312-macosx_26_0_arm64.whl
+typing-extensions==4.16.0
+f8de6e2df5f355143bcda89dad8a2ed94715c3119f820ae43adae7dc8ae6f136  slipx-0.3.0-cp312-cp312-macosx_26_0_arm64.whl
+1cae7f61dd891b849bed0eb71ea81bb81d5266b42e342337c37166e6948b5668  apex-l2.patch

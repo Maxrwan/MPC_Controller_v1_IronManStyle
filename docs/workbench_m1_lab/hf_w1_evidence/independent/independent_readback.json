@@ -1,0 +1,131 @@
+{
+  "reviewed_revision": "b722267abd2175932e1f269143700c2444b8789e",
+  "trace_count": 17,
+  "accepted_trace_count": 15,
+  "accepted_stage_counts_a_b": [
+    23455,
+    17740
+  ],
+  "mode_a_stage_order": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "endpoint"
+  ],
+  "mode_a_stage_counts": [
+    4691,
+    4691,
+    4691,
+    4691,
+    4691
+  ],
+  "max_mode_a_force_residual_n": [
+    9.989517419928262e-07,
+    9.987893938856462e-07,
+    9.997203375133878e-07,
+    9.99458219075322e-07,
+    9.989517419928262e-07
+  ],
+  "physical_limits": {
+    "reconstructed_motion_error": 4.440892098500626e-16,
+    "load_balance_error_n": 0.0,
+    "utilization": 1.0000000000000002
+  },
+  "original_straight_stock_coverage": {
+    "max_abs_tire_force_gap_n": 4.085620730620576e-14,
+    "min_delivered_torque_nm": -0.38500000000000006,
+    "esc_saturated_substeps": 0,
+    "prospective_criterion": "max_abs_tire_force_gap_n > 1e-6",
+    "pass": false
+  },
+  "off_grid_remainders": {
+    "count": 38,
+    "shortest_ns": 125351
+  },
+  "rejections": {
+    "a_unavailable": {
+      "status": "force_unavailable",
+      "committed_ns": 0,
+      "evaluations": 34,
+      "target_n": -10.5,
+      "best_trial_body_force_n": -9.628678580313604
+    },
+    "a_low_speed": {
+      "status": "domain",
+      "committed_ns": 0,
+      "evaluations": 0
+    }
+  },
+  "byte_equal_same_build_mode_a_repeat": true,
+  "refinements": {
+    "a_straight": {
+      "max_component_difference": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.4283687000424834e-13,
+        0.0
+      ],
+      "event_count": 123
+    },
+    "a_left": {
+      "max_component_difference": [
+        1.211036515513797e-08,
+        1.3678973906361414e-07,
+        1.4749222196908107e-06,
+        3.743716359139171e-08,
+        8.203786094895804e-09,
+        3.480498966812462e-08
+      ],
+      "event_count": 100
+    },
+    "a_combined": {
+      "max_component_difference": [
+        3.6053400265245727e-09,
+        7.178706681876257e-08,
+        4.001315165036434e-07,
+        6.247041994811298e-09,
+        1.559445905741086e-10,
+        8.816301785841141e-10
+      ],
+      "event_count": 20
+    },
+    "b_straight": {
+      "max_component_difference": [
+        3.9968028886505635e-15,
+        0.0,
+        0.0,
+        0.0,
+        4.085620730620576e-14,
+        0.0
+      ],
+      "event_count": 123
+    },
+    "b_left": {
+      "max_component_difference": [
+        1.2704308716138257e-09,
+        1.3002131635134022e-08,
+        1.675472957986604e-07,
+        1.9192656353084203e-09,
+        1.3741541238232458e-10,
+        8.496956471759631e-10
+      ],
+      "event_count": 100
+    },
+    "b_combined": {
+      "max_component_difference": [
+        4.1456441834952784e-08,
+        2.8785644073936467e-07,
+        1.6237616851377812e-06,
+        3.4651157054810255e-08,
+        2.2316228864838195e-09,
+        5.990178172932126e-09
+      ],
+      "event_count": 20
+    }
+  },
+  "mirror_max_absolute_difference": 0.0,
+  "lap_seam_advance_m": 0.09999762666953416
+}

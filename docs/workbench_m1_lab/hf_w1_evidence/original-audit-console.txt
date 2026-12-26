@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/marwansaber/.codex/worktrees/workbench-high-fidelity/MPC_Controller_v1_IronManStyle/tools/apex_workbench/m1_lab/higher_fidelity/check_evidence.py", line 207, in <module>
+    print(json.dumps(audit(args.folder), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/marwansaber/.codex/worktrees/workbench-high-fidelity/MPC_Controller_v1_IronManStyle/tools/apex_workbench/m1_lab/higher_fidelity/check_evidence.py", line 184, in audit
+    traces = {name: check_trace(read(folder / f"{name}.jsonl.gz"), stats) for name in consumed}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marwansaber/.codex/worktrees/workbench-high-fidelity/MPC_Controller_v1_IronManStyle/tools/apex_workbench/m1_lab/higher_fidelity/check_evidence.py", line 157, in check_trace
+    require(any(
+  File "/Users/marwansaber/.codex/worktrees/workbench-high-fidelity/MPC_Controller_v1_IronManStyle/tools/apex_workbench/m1_lab/higher_fidelity/check_evidence.py", line 32, in require
+    raise ValueError(message)
+ValueError: straight stock force gap

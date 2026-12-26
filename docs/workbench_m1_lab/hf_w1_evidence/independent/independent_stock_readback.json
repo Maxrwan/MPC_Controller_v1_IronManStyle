@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "reviewed_revision": "0b5300e5b06df9101537e541e82ef0a1e87f4941",
+  "traces": {
+    "b_stock_limit": {
+      "step_ns": 1000000,
+      "intervals": 27,
+      "total_substeps": 131,
+      "braking_substeps": 109,
+      "braking_stage_and_endpoint_samples": 545,
+      "braking_tire_saturated_stage_count": 0,
+      "braking_peak_tire_utilization": 0.4830441965377259,
+      "braking_torque_nm_range": [
+        -0.4,
+        -0.4
+      ],
+      "requested_braking_force_n": -10.5,
+      "realized_braking_force_n_range": [
+        -8.000000000000028,
+        -7.999999999999972
+      ],
+      "realized_minus_requested_n_range": [
+        2.4999999999999716,
+        2.5000000000000284
+      ],
+      "braking_resistance_n_range": [
+        0.6264562808938585,
+        0.6494858440936999
+      ],
+      "off_grid_substep_remainders_ns": [
+        375351,
+        624649
+      ],
+      "reconstructed_stage_motion_error": 0.0
+    },
+    "b_stock_limit_half": {
+      "step_ns": 500000,
+      "intervals": 27,
+      "total_substeps": 261,
+      "braking_substeps": 218,
+      "braking_stage_and_endpoint_samples": 1090,
+      "braking_tire_saturated_stage_count": 0,
+      "braking_peak_tire_utilization": 0.4830441965377259,
+      "braking_torque_nm_range": [
+        -0.4,
+        -0.4
+      ],
+      "requested_braking_force_n": -10.5,
+      "realized_braking_force_n_range": [
+        -8.000000000000028,
+        -7.999999999999972
+      ],
+      "realized_minus_requested_n_range": [
+        2.4999999999999716,
+        2.5000000000000284
+      ],
+      "braking_resistance_n_range": [
+        0.626456280893858,
+        0.6494858440936997
+      ],
+      "off_grid_substep_remainders_ns": [
+        375351,
+        124649
+      ],
+      "reconstructed_stage_motion_error": 0.0
+    }
+  },
+  "refinement_component_max_difference": [
+    5.773159728050814e-15,
+    0.0,
+    0.0,
+    0.0,
+    2.3092638912203256e-14,
+    0.0
+  ],
+  "refinement_component_limits": [
+    0.002,
+    0.002,
+    0.008,
+    0.001,
+    0.001,
+    0.001
+  ]
+}

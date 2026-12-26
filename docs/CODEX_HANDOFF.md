@@ -1,11 +1,12 @@
-# HF-W1 WORK — SlipX reference plant
+# HF-W1 verification — SlipX reference plant
 
-**WORK_COMPLETE_PENDING_REVIEW** on `codex/workbench-high-fidelity`.
-See the [WORK record](workbench_m1_lab/HF_W1_WORK.md) and
-[prospective protocol](workbench_m1_lab/HF_W1_PROTOCOL.md). The isolated
-headless plant exposes Mode A and stock Mode B with native stage telemetry.
-The bounded scripted matrix follows independent review. HF-W2 remains a
-separate authorization.
+**VERIFIED_AWAITING_ACCEPTANCE** on `codex/workbench-high-fidelity`.
+[Verification and HF-W2 handoff](workbench_m1_lab/HF_W1_VERIFICATION.md) covers
+reviewed revisions `b722267abd2175932e1f269143700c2444b8789e` and
+`0b5300e5b06df9101537e541e82ef0a1e87f4941`. The 19/20 trace campaign retained
+the original stock coverage miss and satisfied it through a reviewed additive
+pair. Mode A’s largest accepted force residual was 0.99972 µN. Mac ARM64,
+optimizer-free and headless. HF-W2 awaits Primary authorization.
 
 ---
 

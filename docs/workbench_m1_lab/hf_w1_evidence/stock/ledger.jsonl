@@ -1,0 +1,7 @@
+{"event":"stock_supplement","original_revision":"b722267abd2175932e1f269143700c2444b8789e","revision":"0b5300e5b06df9101537e541e82ef0a1e87f4941"}
+{"event":"consumed","trace":"b_stock_limit","max_step_ns":1000000}
+{"event":"outcome","trace":"b_stock_limit","status":"ok"}
+{"event":"readback_passed","trace":"b_stock_limit","braking_force_gap_n":[2.4999999999999716,2.5000000000000284]}
+{"event":"consumed","trace":"b_stock_limit_half","max_step_ns":500000}
+{"event":"outcome","trace":"b_stock_limit_half","status":"ok"}
+{"event":"readback_passed","trace":"b_stock_limit_half","braking_force_gap_n":[2.4999999999999716,2.5000000000000284]}
