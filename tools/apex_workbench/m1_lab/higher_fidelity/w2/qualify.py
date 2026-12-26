@@ -3,7 +3,6 @@
 import argparse
 from dataclasses import replace
 import json
-from math import exp
 from pathlib import Path
 import shutil
 import subprocess
@@ -150,7 +149,7 @@ def extrema(ref):
     return float(points[speeds.argmin()]), float(points[speeds.argmax()])
 
 
-def modal_rows(ref, params, problem, tvlqr, terminal):
+def modal_rows(ref, problem, tvlqr, terminal):
     minimum_s, maximum_s = extrema(ref)
     points = np.unique(np.r_[np.linspace(0, ref.length, 65, endpoint=False), minimum_s, maximum_s])
     fx = jacobian(problem.model.derivative)
@@ -219,7 +218,7 @@ def evaluate(config, output):
     ), prediction_model=model)
     tvlqr = TVLQR(model, reference.track, profile.TRACKER_PERIOD)
     terminal = TerminalSchedule(p, alpha_vy=controls.alpha_vy, alpha_r=controls.alpha_r)
-    modal = modal_rows(reference, p, problem, tvlqr, terminal)
+    modal = modal_rows(reference, problem, tvlqr, terminal)
     nmpc_peak = max(max(abs(x) for x in row["nmpc"]) for row in modal)
     tracking_peak = max(max(abs(x) for x in row["tvlqr"]) for row in modal)
     tracking_error = max(max(abs(x - y) for x, y in zip(row["tvlqr"], row["tvlqr_exact"])) for row in modal)
@@ -250,11 +249,16 @@ def main():
     config = json.loads(CONFIG.read_text())
     result = evaluate(config, args.output)
     dump(args.output / "qualification.json", result)
+    qualified = (result["nmpc_decay_gate"] and result["tvlqr_decay_gate"] and result["tvlqr_damping_gate"]
+                 and result["initial"]["pass_"] and result["frames"]["pass_"]
+                 and result["geometry"]["maximum_delta_rad_at_approved_wheelbase"] <= 0.4
+                 and result["geometry"]["maximum_delta_rate_rad_s_at_approved_wheelbase"] <= 1)
     dump(args.output / "attempt_ledger.json", dict(
-        status="BLOCKED_BEFORE_CLOSED_LOOP" if not result["nmpc_decay_gate"] else "QUALIFICATION_REVIEW_REQUIRED",
+        status="QUALIFICATION_REVIEW_REQUIRED" if qualified else "BLOCKED_BEFORE_CLOSED_LOOP",
         smoke_attempts=0, lap_attempts=0, closed_loop_worker_wall_seconds=0,
     ))
+    return 0 if qualified else 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
