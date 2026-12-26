@@ -145,7 +145,6 @@ def qualify():
     events = []
     plant = DiscreteSlipX(p, ref.track, lambda event, **data: events.append(dict(event=event, **data)))
     plant.reset(x)
-    plant.latch((0.0,0.0), 0)
     half = DiscreteSlipX(p, ref.track, lambda *a, **k: None, max_step_ns=500_000)
     half.reset(x)
 
