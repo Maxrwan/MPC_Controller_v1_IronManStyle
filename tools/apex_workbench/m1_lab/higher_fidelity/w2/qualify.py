@@ -94,7 +94,7 @@ def qualify_frames(ref):
     for s in positions:
         sample = ref.sample(float(s))
         pose = frenet_to_global(ref.track, s, sample["e_y_ref_m"], sample["e_psi_ref_rad"])
-        projected = project_pose(ref.track, pose, previous_s_abs=s - 0.003)
+        projected = project_pose(ref.track, pose, previous_s_abs=max(0.0, s - 0.003))
         rows.append([
             float(s), projected.s_abs, projected.e_y, projected.e_psi,
             abs(projected.s_abs - s),
