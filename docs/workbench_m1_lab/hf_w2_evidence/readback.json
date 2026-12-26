@@ -1,0 +1,47 @@
+{
+  "reviewed_revision": "ba27b4d0abbbe3f09714bd4eaad28022fe143f71",
+  "nmpc_block_confirmed": true,
+  "decay_coefficients": [
+    240.0,
+    430.08
+  ],
+  "real_negative_rk4_boundary_magnitude": 2.785293563405282,
+  "nmpc_minimum_stable_yaw_probe_speed_mps": 3.860275319365143,
+  "startup": {
+    "s_m": 0.0,
+    "speed_mps": 2.63476525459,
+    "continuous_per_s": [
+      -91.08970887706153,
+      -163.2327583076943
+    ],
+    "nmpc": [
+      0.047962142982759595,
+      898.2552390439921
+    ],
+    "nmpc_exact": [
+      0.00011066854691038408,
+      8.145005466346953e-08
+    ],
+    "tvlqr": [
+      0.40235568529816657,
+      0.19782503523511813
+    ],
+    "tvlqr_half": [
+      0.40217321643554693,
+      0.1955778584739417
+    ],
+    "tvlqr_exact": [
+      0.40216328599329215,
+      0.1954740620926002
+    ]
+  },
+  "reference_csv_byte_identity": true,
+  "worst_tvlqr_modal_gap": 0.07660207472401266,
+  "modal_rows_verified": 67,
+  "closed_loop_attempts": {
+    "status": "BLOCKED_BEFORE_CLOSED_LOOP",
+    "smoke_attempts": 0,
+    "lap_attempts": 0,
+    "closed_loop_worker_wall_seconds": 0
+  }
+}

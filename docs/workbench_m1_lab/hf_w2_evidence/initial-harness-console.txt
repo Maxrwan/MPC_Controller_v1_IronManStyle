@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w2/qualify.py", line 264, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w2/qualify.py", line 250, in main
+    result = evaluate(config, args.output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w2/qualify.py", line 211, in evaluate
+    frames = qualify_frames(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w2/qualify.py", line 97, in qualify_frames
+    projected = project_pose(ref.track, pose, previous_s_abs=s - 0.003)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "installed-wheel/apex/coordinates/frenet.py", line 58, in project_pose
+    point = project_point(track, pose.x, pose.y, previous_s_abs=previous_s_abs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "installed-wheel/apex/coordinates/frenet.py", line 50, in project_point
+    s_abs = None if previous_s_abs is None else unwrap_progress(s, previous_s_abs, track.length)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "installed-wheel/apex/track/progress.py", line 56, in unwrap_progress
+    lap_index(previous_s_abs, length)
+  File "installed-wheel/apex/track/progress.py", line 36, in lap_index
+    raise ValueError("s_abs must be finite and nonnegative")
+ValueError: s_abs must be finite and nonnegative
+Generated 3097 samples; length 154.76345492731022 speed 1.114634639384629 3.0

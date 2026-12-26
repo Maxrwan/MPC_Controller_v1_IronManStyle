@@ -1,3 +1,15 @@
+# HF-W2 numerical prerequisite stop
+
+**BLOCKED_BEFORE_CLOSED_LOOP** on `codex/workbench-high-fidelity`. The authorized
+A1/A2 reference regeneration, matching audit and numerical screen are complete.
+Independent review of `ba27b4d0abbbe3f09714bd4eaad28022fe143f71` confirmed that
+the frozen NMPC RK4 map amplifies yaw at startup and that TVLQR misses the
+prospective damping screen. Closed-loop consumption was 0 smoke attempts,
+0 lap attempts and 0 worker-wall seconds.
+[Result, evidence and HF-W3 handoff](workbench_m1_lab/HF_W2_RESULT.md)
+
+---
+
 # HF-W1 verification — SlipX reference plant
 
 **VERIFIED_AWAITING_ACCEPTANCE** on `codex/workbench-high-fidelity`.
