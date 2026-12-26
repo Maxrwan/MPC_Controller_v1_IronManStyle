@@ -31,8 +31,8 @@ def check_stock_trace(path, max_step_ns, stats):
             require(substep["esc_saturated"] and abs(substep["drive_torque_nm"] + 0.4) <= 1e-12,
                     "stock braking torque cap")
             for stage in substep["stages"]:
-                require(abs(stage["body_fx"] + 8.0) <= 1e-10 and stage["dvx"] < 0,
-                        "stock realized body force and motion sign")
+                require(abs(stage["body_fx"] + 8.0) <= 1e-10 and stage["dvx"] < 0
+                        and not any(stage["saturated"]), "stock realized force in unsaturated grip")
                 gaps.append(stage["body_fx"] - row["requested_body_force_n"])
     require(gaps and all(abs(gap - 2.5) <= 1e-10 for gap in gaps), "straight stock force gap")
     return accepted, [min(gaps), max(gaps)]
