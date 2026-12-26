@@ -1,0 +1,30 @@
+{
+  "experiment": "HF-W2-A",
+  "status": "pre_execution_qualification_only",
+  "accepted_parent": "6899b5fe31c66c5f1eaa66881b475904711aac74",
+  "slipx_revision": "468490f5cf46386ad9fce463336deedd559b6912",
+  "frozen_wheel_sha256": "d35ca660b98db82189dc3f95b0d0249ffd084b08c3fe597e543fcb05e61b9529",
+  "reference": {
+    "historical": "configs/planning/task007b/gamma_1p000",
+    "track_sha256": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55",
+    "historical_csv_sha256": "f1c582bb0667ae7aa8393c66eb0b811ad45ae9cdd9e496634f7c06015fdd27c4",
+    "generator": "scripts/task007a/generate.py",
+    "gamma": 1.0
+  },
+  "v2_parameters": {
+    "mass": 3.5,
+    "yaw_inertia": 0.05,
+    "wheelbase": 0.32,
+    "lf": 0.16,
+    "lr": 0.16,
+    "cg_height": 0.06,
+    "maximum_steering_angle": 0.4,
+    "front_cornering_stiffness": 420.0,
+    "rear_cornering_stiffness": 420.0,
+    "tire_road_friction_coefficient": 1.05
+  },
+  "slipx_nominal_friction": {
+    "mu_x0": 1.05,
+    "mu_y0": 1.05
+  }
+}
