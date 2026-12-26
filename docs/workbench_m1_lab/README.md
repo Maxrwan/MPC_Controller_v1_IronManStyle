@@ -204,3 +204,26 @@ worker wall time was 44.884 s, with 49.698 s observed by the outer supervisor.
 An evidence-only branch for rejected completions was source-reviewed after
 the runs. Focused software and browser checks consumed no additional solves.
 The frozen wheel, tag, journals and WB-M1/WB-M2 policies remain intact.
+
+## HF-W1 SlipX headless plant
+
+From the repository root, build with Git, `uv`, CMake, a native C++ compiler
+and Python 3.12.14. Use a fresh build directory.
+
+```sh
+tools/apex_workbench/m1_lab/higher_fidelity/build.sh /tmp/apex-hf-w1
+PYTHONPATH=src /tmp/apex-hf-w1/venv/bin/python \
+  -m tools.apex_workbench.m1_lab.higher_fidelity \
+  run straight --mode A --output /tmp/apex-hf-straight-a.jsonl.gz
+```
+
+Use `--mode B` and a fresh output filename for stock actuator characterization.
+Use `run --help` for the other scripted fixtures and the half-step option. The
+headless path writes a gzip JSONL journal with held commands, accepted plant
+intervals, four RK4 stages plus endpoints, and any rejected interval. An
+endpoint records canonical Frenet truth and world pose. Mode A isolates the
+force realization and rate-limited steering. Mode B reports stock actuator
+demand and achieved force independently. These fixtures are scripted and keep
+NMPC and TVLQR inactive. See the [protocol](HF_W1_PROTOCOL.md) and [WORK record](HF_W1_WORK.md).
+
+The ordinary M1 Workbench uses `./Launch_APEX_Workbench_M1.command`.

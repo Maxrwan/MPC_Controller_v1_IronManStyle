@@ -1,3 +1,14 @@
+# HF-W1 WORK — SlipX reference plant
+
+**WORK_COMPLETE_PENDING_REVIEW** on `codex/workbench-high-fidelity`.
+See the [WORK record](workbench_m1_lab/HF_W1_WORK.md) and
+[prospective protocol](workbench_m1_lab/HF_W1_PROTOCOL.md). The isolated
+headless plant exposes Mode A and stock Mode B with native stage telemetry.
+The bounded scripted matrix follows independent review. HF-W2 remains a
+separate authorization.
+
+---
+
 # HF-P0 handoff — higher-fidelity plant selection
 
 **WORK_COMPLETE_PENDING_REVIEW** on `codex/workbench-high-fidelity`. Parent

@@ -1,0 +1,470 @@
+diff --git a/src/bindings/slipx/src/bindings.cpp b/src/bindings/slipx/src/bindings.cpp
+index fc3a9b5..3b26fe5 100644
+--- a/src/bindings/slipx/src/bindings.cpp
++++ b/src/bindings/slipx/src/bindings.cpp
+@@ -412,6 +412,8 @@ PYBIND11_MODULE(_slipx, m) {
+                      "road wheel angle, positive left [rad]")
+       .def_readwrite("accel_cmd", &DriveInput::accel_cmd,
+                      "longitudinal acceleration demand [m/s^2]")
++      .def_readwrite("apex_stage_trace", &DriveInput::apex_stage_trace)
++      .def_readwrite("apex_force_mode", &DriveInput::apex_force_mode)
+       .def("__repr__", [](const DriveInput& u) {
+         std::ostringstream o;
+         o << "DriveInput(steer_cmd=" << u.steer_cmd
+@@ -419,12 +421,49 @@ PYBIND11_MODULE(_slipx, m) {
+         return o.str();
+       });
+ 
++  py::enum_<ApexStageStatus>(m, "ApexStageStatus")
++      .value("ok", ApexStageStatus::ok)
++      .value("domain", ApexStageStatus::domain)
++      .value("invalid", ApexStageStatus::invalid)
++      .value("wheel_unload", ApexStageStatus::wheel_unload)
++      .value("force_unavailable", ApexStageStatus::force_unavailable);
++
++  py::class_<ApexForceStage>(m, "ApexForceStage")
++      .def_readonly("status", &ApexForceStage::status)
++      .def_readonly("fraction", &ApexForceStage::fraction)
++      .def_readonly("motion", &ApexForceStage::motion)
++      .def_readonly("steer", &ApexForceStage::steer)
++      .def_readonly("demand", &ApexForceStage::demand)
++      .def_readonly("body_fx", &ApexForceStage::body_fx)
++      .def_readonly("body_fy", &ApexForceStage::body_fy)
++      .def_readonly("resistance", &ApexForceStage::resistance)
++      .def_readonly("yaw_moment", &ApexForceStage::yaw_moment)
++      .def_readonly("dvx", &ApexForceStage::dvx)
++      .def_readonly("dr", &ApexForceStage::dr)
++      .def_readonly("evaluations", &ApexForceStage::evaluations)
++      .def_readonly("force_evaluated", &ApexForceStage::force_evaluated)
++      .def_readonly("fx", &ApexForceStage::fx)
++      .def_readonly("fy", &ApexForceStage::fy)
++      .def_readonly("fz", &ApexForceStage::fz)
++      .def_readonly("fx_max", &ApexForceStage::fx_max)
++      .def_readonly("fy_max", &ApexForceStage::fy_max)
++      .def_readonly("alpha", &ApexForceStage::alpha)
++      .def_readonly("kappa", &ApexForceStage::kappa)
++      .def_readonly("vx_wheel", &ApexForceStage::vx_wheel)
++      .def_readonly("alpha_lag", &ApexForceStage::alpha_lag)
++      .def_readonly("saturated", &ApexForceStage::saturated);
++
+   py::class_<StepDiagnostics>(
+       m, "StepDiagnostics",
+       "Optional per-step diagnostics (CORE-12): why the car did what it did.\n\n"
+       "Quantities a tier cannot represent are NaN, never zero. A plot of L0 "
+       "slip angles is empty, which is the correct answer to the question.")
+       .def(py::init<>())
++      .def_readonly("apex_status", &StepDiagnostics::apex_status)
++      .def_property_readonly("apex_stages", [](const StepDiagnostics& d) {
++        return std::vector<ApexForceStage>(d.apex_stages.begin(),
++                                         d.apex_stages.begin() + d.apex_stage_count);
++      })
+       .def_readonly("alpha", &StepDiagnostics::alpha, "per-wheel slip angle [rad]")
+       .def_readonly("kappa", &StepDiagnostics::kappa, "per-wheel slip ratio [-]")
+       .def_readonly("fx", &StepDiagnostics::fx, "[N]")
+diff --git a/src/core/slipx_core/include/slipx/state.hpp b/src/core/slipx_core/include/slipx/state.hpp
+index 4f1708a..34f025a 100644
+--- a/src/core/slipx_core/include/slipx/state.hpp
++++ b/src/core/slipx_core/include/slipx/state.hpp
+@@ -93,6 +93,8 @@ struct DriveInput {
+                              // (CORE-08); at L0 and L1 it is applied
+                              // directly, subject to accel_max and
+                              // decel_max.                          [m/s^2]
++  bool apex_stage_trace = false;  // opt-in readback of every RK4 force evaluation
++  bool apex_force_mode = false;  // L2 HF-W1, bounded ideal body-force request
+ };
+ 
+ // Optional per-step diagnostics (CORE-12). Passing nullptr costs nothing, so
+@@ -102,7 +104,33 @@ struct DriveInput {
+ // Quantities a tier cannot represent are set to NaN, not to zero. Zero is a
+ // plausible slip angle and would be silently believed; NaN is loud. A plot of
+ // L0 slip angles is empty, which is the correct answer to the question.
++// APEX HF-W1 stage readback of the force evaluation actually consumed by L2.
++enum class ApexStageStatus { ok, domain, invalid, wheel_unload, force_unavailable };
++
++struct ApexForceStage {
++  ApexStageStatus status = ApexStageStatus::ok;
++  double fraction = 0.0;  // time within this substep, endpoint is a fifth sample
++  std::array<double, 3> motion{};  // vx, vy, yaw rate
++  double steer = 0.0;
++  double demand = 0.0;  // upstream longitudinal demand before allocation [N]
++  double body_fx = 0.0;
++  double body_fy = 0.0;
++  double resistance = 0.0;
++  double yaw_moment = 0.0;
++  double dvx = 0.0;
++  double dr = 0.0;
++  unsigned evaluations = 0;
++  bool force_evaluated = false;
++  std::array<double, kWheelCount> fx{}, fy{}, fz{}, fx_max{}, fy_max{};
++  std::array<double, kWheelCount> alpha{}, kappa{}, vx_wheel{}, alpha_lag{};
++  std::array<bool, kWheelCount> saturated{};
++};
++
+ struct StepDiagnostics {
++  std::array<ApexForceStage, 5> apex_stages{};
++  unsigned apex_stage_count = 0;
++  ApexStageStatus apex_status = ApexStageStatus::ok;
++
+   std::array<double, kWheelCount> alpha{};  // slip angle, ISO sign  [rad]
+   std::array<double, kWheelCount> kappa{};  // slip ratio              [-]
+   std::array<double, kWheelCount> fx{};     // longitudinal tyre force [N]
+diff --git a/src/core/slipx_core/src/l2_double_track.cpp b/src/core/slipx_core/src/l2_double_track.cpp
+index ec273f6..c89cc23 100644
+--- a/src/core/slipx_core/src/l2_double_track.cpp
++++ b/src/core/slipx_core/src/l2_double_track.cpp
+@@ -99,7 +99,9 @@
+ // Validity: forward motion, as at L1, with params.v_eps flooring the speed in
+ // every slip denominator. Below roughly v_eps, use L0.
+ 
++#include <algorithm>
+ #include <array>
++#include <stdexcept>
+ #include <cmath>
+ 
+ #include "models_internal.hpp"
+@@ -139,6 +141,7 @@ struct TyreBudget {
+ 
+ // Everything the derivative needs that does not change within a step.
+ struct StepConstants {
++  bool apex_force_mode = false;
+   double delta_cmd = 0.0;  // travel-clipped steering command         [rad]
+   double fx_demand = 0.0;  // longitudinal force demand after the ESC
+                            // and battery limits (ADR-0031)             [N]
+@@ -189,6 +192,9 @@ struct Forces {
+   std::array<double, kWheelCount> fz{};       //                         [N]
+   std::array<double, kWheelCount> vx_wheel{}; // wheel centre, body x  [m/s]
+   std::array<bool, kWheelCount> saturated{};
++  std::array<double, kWheelCount> fx_max{}, fy_max{};
++  double body_fx = 0.0;
++  double body_fy = 0.0;
+   double ax = 0.0;                            //                    [m/s^2]
+   double ay = 0.0;                            //                    [m/s^2]
+   double mz = 0.0;                            // yaw moment          [N m]
+@@ -255,7 +261,17 @@ class DoubleTrackL2 final : public VehicleModel {
+       speed_sat = true;
+     }
+ 
++    const bool stage_trace = u.apex_stage_trace || u.apex_force_mode;
++    if (stage_trace && (out == nullptr || integrator_ != Integrator::kRK4)) {
++      throw std::invalid_argument("APEX stage readback requires RK4 and diagnostics");
++    }
++    if (out != nullptr) {
++      reset_diagnostics(*out, Tier::L2_DoubleTrack);
++      out->apex_stage_count = 0;
++      out->apex_status = ApexStageStatus::ok;
++    }
+     StepConstants c;
++    c.apex_force_mode = u.apex_force_mode;
+     c.delta_cmd = delta_cmd;
+     for (unsigned i = 0; i < kWheelCount; ++i) {
+       wheel_offset(i, &c.wheel_x[i], &c.wheel_y[i]);
+@@ -335,17 +351,17 @@ class DoubleTrackL2 final : public VehicleModel {
+     // voltage, solved in closed form from V^2 - ocv V + R P = 0 (upper root).
+     // A negative discriminant means the demand exceeds the pack's maximum
+     // deliverable power, and V clamps to the peak-power point ocv/2.
+-    const double p1 = electrical_power(esc_budget(ocv));
++    const double p1 = c.apex_force_mode ? 0.0 : electrical_power(esc_budget(ocv));
+     double v_pack = ocv;
+     const double rp = params_.pack_internal_resistance * p1;
+     if (rp != 0.0) {
+       const double disc = ocv * ocv - 4.0 * rp;
+       v_pack = (disc >= 0.0) ? 0.5 * (ocv + std::sqrt(disc)) : 0.5 * ocv;
+     }
+-    const double t_budget = esc_budget(v_pack);
++    const double t_budget = c.apex_force_mode ? 0.0 : esc_budget(v_pack);
+     const double p2 = electrical_power(t_budget);
+     const double pack_current = p2 / v_pack;
+-    const bool esc_sat = (t_budget != t_cmd);
++    const bool esc_sat = !c.apex_force_mode && (t_budget != t_cmd);
+ 
+     c.fx_demand = t_budget / params_.wheel_radius;
+     c.soc_rate = -pack_current / (3600.0 * params_.pack_capacity_ah);
+@@ -387,24 +403,62 @@ class DoubleTrackL2 final : public VehicleModel {
+     y[kYaw] = s.yaw;
+     y[kSteer] = s.steer;
+ 
++    // Reuse the upstream RK4 stage order. The ideal servo is an analytic
++    // travel/rate-limited ramp sampled at each stage, including both midpoints.
++    constexpr std::array<double, 4> rk4_time{0.0, 0.5, 0.5, 1.0};
++    const auto ideal_steer = [&](double fraction) {
++      const double travel = fraction * dt * kApexSteerRate;
++      return s.steer + clamp(delta_cmd - s.steer, -travel, travel);
++    };
++    unsigned stage_index = 0;
++    struct RejectedStage {};
++    const auto evaluate = [&](StateVec<kN> q, double fraction, Forces* f) {
++      if (c.apex_force_mode) q[kSteer] = ideal_steer(fraction);
++      if (!stage_trace) {
++        return derivative(q, c, f);
++      }
++      auto& stage = out->apex_stages[out->apex_stage_count++];
++      stage = ApexForceStage{};
++      stage.fraction = fraction;
++      const auto d = apex_stage(q, c, params_.mass * u.accel_cmd, f, &stage);
++      if (stage.status != ApexStageStatus::ok) {
++        out->apex_status = stage.status;
++        throw RejectedStage{};
++      }
++      return d;
++    };
+     const auto deriv = [&](const StateVec<kN>& q) {
+       Forces f;
+-      return derivative(q, c, &f);
++      const double fraction = rk4_time[stage_index++];
++      return evaluate(q, fraction, &f);
+     };
+ 
+-    integrate<kN>(integrator_, y, dt, kNVel, deriv);
+-
+-    // The mechanical end stop, inelastic: travel clamps and the rate dies at
+-    // the stop (ADR-0031). The command is already inside the travel, so this
+-    // only engages on overshoot.
+-    if (y[kSteer] > params_.steer_max) {
+-      y[kSteer] = params_.steer_max;
+-      y[kSteerRate] = 0.0;
+-    } else if (y[kSteer] < -params_.steer_max) {
+-      y[kSteer] = -params_.steer_max;
+-      y[kSteerRate] = 0.0;
++    Forces f;
++    StateVec<kN> d{};
++    try {
++      // Zero duration is a one-evaluation algebraic probe. It preserves state.
++      if (c.apex_force_mode && dt == 0.0) {
++        evaluate(y, 0.0, &f);
++        return;
++      }
++      integrate<kN>(integrator_, y, dt, kNVel, deriv);
++      if (c.apex_force_mode) {
++        y[kSteer] = ideal_steer(1.0);
++        y[kSteerRate] = y[kSteer] == delta_cmd
++            ? 0.0 : std::copysign(kApexSteerRate, delta_cmd - s.steer);
++      }
++      if (y[kSteer] > params_.steer_max) {
++        y[kSteer] = params_.steer_max;
++        y[kSteerRate] = 0.0;
++      } else if (y[kSteer] < -params_.steer_max) {
++        y[kSteer] = -params_.steer_max;
++        y[kSteerRate] = 0.0;
++      }
++      y[kSoc] = clamp(y[kSoc], 0.0, 1.0);
++      d = evaluate(y, 1.0, &f);
++    } catch (const RejectedStage&) {
++      return;  // Caller receives the failing trial and the unchanged input state.
+     }
+-    y[kSoc] = clamp(y[kSoc], 0.0, 1.0);
+ 
+     s.vel_body.x = y[kVx];
+     s.vel_body.y = y[kVy];
+@@ -419,12 +473,8 @@ class DoubleTrackL2 final : public VehicleModel {
+     s.soc = y[kSoc];
+     // Algebraic, like the per-wheel Fz: a reported consequence of this step's
+     // load, not a degree of freedom (ADR-0031).
+-    s.pack_v = v_pack;
++    if (!c.apex_force_mode) s.pack_v = v_pack;
+ 
+-    // Reported at the end of the step, so the numbers describe the state the
+-    // caller now holds. Same convention as L0 and L1.
+-    Forces f;
+-    const StateVec<kN> d = derivative(y, c, &f);
+ 
+     // Wheel speeds follow from the reported slip ratio rather than from a
+     // rotational state (ADR-0027). kappa = (omega R - v) / v, so
+@@ -436,7 +486,6 @@ class DoubleTrackL2 final : public VehicleModel {
+     for (unsigned i = 0; i < kWheelCount; ++i) s.Fz[i] = f.fz[i];
+ 
+     if (out != nullptr) {
+-      reset_diagnostics(*out, Tier::L2_DoubleTrack);
+       for (unsigned i = 0; i < kWheelCount; ++i) {
+         out->alpha[i] = f.alpha[i];
+         out->kappa[i] = f.kappa[i];
+@@ -638,7 +687,7 @@ class DoubleTrackL2 final : public VehicleModel {
+     const double f_drag = params_.drag_coeff * vx * std::fabs(vx);
+     const double f_roll = params_.roll_resist * params_.mass * kGravity *
+                           std::tanh(vx / params_.v_eps);
+-    kin.resistance = f_drag + f_roll;
++    kin.resistance = c.apex_force_mode ? 0.0 : f_drag + f_roll;
+ 
+     return kin;
+   }
+@@ -690,6 +739,8 @@ class DoubleTrackL2 final : public VehicleModel {
+ 
+       f->alpha[i] = kin.wheel[i].alpha;
+       f->fz[i] = loads.fz[i];
++      f->fx_max[i] = budget[i].fx_max;
++      f->fy_max[i] = budget[i].fy_max;
+       f->vx_wheel[i] = kin.wheel[i].vxw;
+     }
+ 
+@@ -772,6 +823,8 @@ class DoubleTrackL2 final : public VehicleModel {
+ 
+     // Drag and rolling resistance, computed once per derivative rather than
+     // once per load pass: neither depends on a vertical load.
++    f->body_fx = fx_body;
++    f->body_fy = fy_body;
+     fx_body -= kin.resistance;
+ 
+     f->ax = fx_body / params_.mass;
+@@ -781,10 +834,7 @@ class DoubleTrackL2 final : public VehicleModel {
+     f->transfer_lat = loads.transfer_lat;
+   }
+ 
+-  StateVec<kN> derivative(const StateVec<kN>& q, const StepConstants& c,
+-                          Forces* f) const {
+-    // What both passes agree about, worked out once.
+-    const Kinematics kin = kinematics(q, c);
++  void force_map(const StepConstants& c, const Kinematics& kin, Forces* f) const {
+ 
+     // Pass one: static loads, to get an acceleration to transfer load with.
+     // The budget at those loads is a per-step constant, so it arrives ready.
+@@ -797,7 +847,17 @@ class DoubleTrackL2 final : public VehicleModel {
+     std::array<TyreBudget, kWheelCount> budget;
+     budget_at(c, loads, &budget);
+     evaluate_forces(c, kin, loads, budget, f);
++  }
++
++  StateVec<kN> derivative(const StateVec<kN>& q, const StepConstants& c,
++                          Forces* f) const {
++    force_map(c, kinematics(q, c), f);
++    return rates(q, c, *f);
++  }
+ 
++  StateVec<kN> rates(const StateVec<kN>& q, const StepConstants& c,
++                     const Forces& force) const {
++    const Forces* f = &force;
+     StateVec<kN> d{};
+     d[kVx] = f->ax + q[kVy] * q[kR];
+     d[kVy] = f->ay - q[kVx] * q[kR];
+@@ -821,6 +881,10 @@ class DoubleTrackL2 final : public VehicleModel {
+                     2.0 * params_.steer_damping * wn * q[kSteerRate];
+ 
+     // Per-step constant: the electrical loop closed once at the entry state.
++    if (c.apex_force_mode) {
++      d[kSteer] = 0.0;
++      d[kSteerRate] = 0.0;
++    }
+     d[kSoc] = c.soc_rate;
+ 
+     const double cos_yaw = std::cos(q[kYaw]);
+@@ -832,6 +896,122 @@ class DoubleTrackL2 final : public VehicleModel {
+     return d;
+   }
+ 
++  static constexpr double kApexSteerRate = 1.0;  // rad/s, frozen M1 envelope
++  static constexpr double kForceTolerance = 1e-6;  // N
++  static constexpr unsigned kGridCells = 32;
++  static constexpr unsigned kBisectSteps = 32;
++
++  // The reference RWD/spool map can develop plateaus and load-transfer
++  // turning points. Find a sign change on a bounded grid before bisection.
++  // A missing root certificate is a rejected request, never a clipped input.
++  void invert_force(StepConstants c, const Kinematics& kin, double target,
++                    Forces* best, ApexForceStage* stage) const {
++    double best_error = HUGE_VAL;
++    const auto error = [&](double demand) {
++      c.fx_demand = demand;
++      Forces candidate;
++      force_map(c, kin, &candidate);
++      ++stage->evaluations;
++      const double residual = candidate.body_fx - target;
++      if (std::isfinite(residual) && std::fabs(residual) < best_error) {
++        best_error = std::fabs(residual);
++        *best = candidate;
++        stage->demand = demand;
++      }
++      return residual;
++    };
++    error(target);
++    if (best_error <= kForceTolerance) return;
++    const double bound = 3.0 * params_.mass * kGravity;
++    double nearest = HUGE_VAL;
++    double lo = 0.0, hi = 0.0, lo_error = 0.0;
++    double previous = -bound, previous_error = error(previous);
++    for (unsigned i = 1; i <= kGridCells; ++i) {
++      const double point = -bound + 2.0 * bound * i / kGridCells;
++      const double residual = error(point);
++      if (best_error <= kForceTolerance) return;
++      const double distance = std::fabs(0.5 * (point + previous) - target);
++      if (std::isfinite(residual) && std::isfinite(previous_error) &&
++          std::signbit(residual) != std::signbit(previous_error) && distance < nearest) {
++        nearest = distance;
++        lo = previous;
++        hi = point;
++        lo_error = previous_error;
++      }
++      previous = point;
++      previous_error = residual;
++    }
++    for (unsigned i = 0; i < kBisectSteps && hi > lo; ++i) {
++      const double mid = 0.5 * (lo + hi);
++      const double residual = error(mid);
++      if (best_error <= kForceTolerance) return;
++      if (!std::isfinite(residual)) break;
++      if (std::signbit(residual) == std::signbit(lo_error)) {
++        lo = mid;
++      } else {
++        hi = mid;
++      }
++    }
++    stage->status = std::isfinite(best_error)
++        ? ApexStageStatus::force_unavailable : ApexStageStatus::invalid;
++  }
++
++  StateVec<kN> apex_stage(const StateVec<kN>& q, const StepConstants& c, double target,
++                           Forces* f, ApexForceStage* stage) const {
++    stage->motion = {q[kVx], q[kVy], q[kR]};
++    stage->steer = q[kSteer];
++    for (unsigned i = 0; i < kWheelCount; ++i) stage->alpha_lag[i] = q[kLag0 + i];
++    if (!std::all_of(q.begin(), q.end(), [](double x) { return std::isfinite(x); }) ||
++        !std::isfinite(target)) {
++      stage->status = ApexStageStatus::invalid;
++      return {};
++    }
++    const Kinematics kin = kinematics(q, c);
++    for (unsigned i = 0; i < kWheelCount; ++i) {
++      stage->vx_wheel[i] = kin.wheel[i].vxw;
++      const bool front = i == kFrontLeft || i == kFrontRight;
++      const double vx_contact = front
++          ? kin.wheel[i].vxw * kin.cos_delta +
++                (q[kVy] + q[kR] * c.wheel_x[i]) * kin.sin_delta
++          : kin.wheel[i].vxw;
++      if (q[kVx] < params_.v_eps || q[kVx] > 6.0 ||
++          kin.wheel[i].vxw < params_.v_eps || vx_contact < params_.v_eps) {
++        stage->status = ApexStageStatus::domain;
++      }
++    }
++    if (stage->status != ApexStageStatus::ok) return {};
++    if (c.apex_force_mode) {
++      invert_force(c, kin, target, f, stage);
++    } else {
++      force_map(c, kin, f);
++      stage->demand = c.fx_demand;
++      stage->evaluations = 1;
++    }
++    if (stage->status == ApexStageStatus::invalid) return {};
++    stage->force_evaluated = true;
++    const auto d = rates(q, c, *f);
++    stage->body_fx = f->body_fx;
++    stage->body_fy = f->body_fy;
++    stage->resistance = kin.resistance;
++    stage->yaw_moment = f->mz;
++    stage->dvx = d[kVx];
++    stage->dr = d[kR];
++    stage->fx = f->fx;
++    stage->fy = f->fy;
++    stage->fz = f->fz;
++    stage->fx_max = f->fx_max;
++    stage->fy_max = f->fy_max;
++    stage->alpha = f->alpha;
++    stage->kappa = f->kappa;
++    stage->saturated = f->saturated;
++    if (!std::all_of(d.begin(), d.end(), [](double x) { return std::isfinite(x); })) {
++      stage->status = ApexStageStatus::invalid;
++    } else if (std::any_of(f->fz.begin(), f->fz.end(), [](double fz) { return fz <= 0.0; })) {
++      stage->status = ApexStageStatus::wheel_unload;
++    }
++    return d;
++  }
++
+   VehicleParams params_;
+   Integrator integrator_;
+ };

@@ -1628,3 +1628,12 @@ First establish bounded body-longitudinal force realization with plant truth and
 honest latch history. Stock SlipX actuator characterization and a calibrated APEX
 actuator endpoint require distinct experimental identities. See the
 [HF-P0 recommendation](workbench_m1_lab/HF_P0_RECOMMENDATION.md).
+
+## HF-W1 isolates higher-fidelity plant execution from controller authority
+
+Use a pinned SlipX L2 patch to solve the existing wheel-demand map at each
+RK4 stage. A failed force or domain check rejects the trial without advancing
+the committed plant state. Use integer-nanosecond holds and log stage forces
+and canonical Frenet truth. Mode B retains the stock upstream actuator model.
+The opt-in headless path carries no controller receipts or solver activity.
+See the [HF-W1 protocol](workbench_m1_lab/HF_W1_PROTOCOL.md).
