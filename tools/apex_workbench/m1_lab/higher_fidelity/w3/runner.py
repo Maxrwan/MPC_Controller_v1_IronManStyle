@@ -135,18 +135,35 @@ def qualify():
     modes = modal_rows(ref, problem, TVLQR(problem.model, ref.track, 0.01), TerminalSchedule(p))
     max_nmpc = max(abs(v) for row in modes for v in row["nmpc"])
     max_tvlqr_error = max(abs(a-b) for row in modes for a,b in zip(row["tvlqr"],row["tvlqr_exact"]))
-    if max_nmpc >= 1 or max_tvlqr_error > 0.05:
+    # Analytic small-slip boundary at the prospective lower rolling speed.
+    from ..w2.qualify import rk_stability
+    yaw_pole = -(p.front_cornering_stiffness*p.lf**2 + p.rear_cornering_stiffness*p.lr**2) / p.yaw_inertia / MIN_QUALIFIED_SPEED
+    floor_multiplier = abs(rk_stability(yaw_pole * profile.NODE_PERIOD / profile.SUBSTEPS)) ** profile.SUBSTEPS
+    if max(max_nmpc, floor_multiplier) >= 1 or max_tvlqr_error > 0.05:
         raise ValueError("Frozen map suitability")
     x = starting_state(ref)
     events = []
     plant = DiscreteSlipX(p, ref.track, lambda event, **data: events.append(dict(event=event, **data)))
     plant.reset(x)
     plant.latch((0.0,0.0), 0)
+    half = DiscreteSlipX(p, ref.track, lambda *a, **k: None, max_step_ns=500_000)
+    half.reset(x)
+
+    def preflight(endpoint):
+        next_x = endpoint.step(x, (0.0, 0.0), 0.005)
+        endpoint.latch((0.005, 0.1), 5_000_000)
+        return endpoint.step(next_x, (0.005, 0.1), 0.004321123)
+
+    refinement = float(np.max(abs(preflight(plant) - preflight(half))))
+    if refinement > 1e-5:
+        raise ValueError("C2 half-step qualification")
     common = Bicycle(p,ref.track,tire,lambda *a,**k: None)
     common.diagnostics(x, (0.0, 0.0))
     common.latch((0.0,0.0),0)
-    return dict(graph=GRAPH, reference=digest(REFERENCE/"planning_reference.csv"), initial=x.tolist(),
-                projection_error=frames["max_error_s_y_psi"], max_nmpc_mode=max_nmpc,
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    return dict(revision=revision, passed=True, floor_yaw_multiplier=floor_multiplier,
+                graph=GRAPH, reference=digest(REFERENCE/"planning_reference.csv"), initial=x.tolist(),
+                plant_half_step_max_error=refinement, projection_error=frames["max_error_s_y_psi"], max_nmpc_mode=max_nmpc,
                 max_tvlqr_damping_error=max_tvlqr_error, startup_probe=events)
 
 
@@ -163,10 +180,15 @@ def one(kind, duration, output):
     return summary
 
 
-def campaign(output, revision):
+def campaign(output, revision, qualification):
     current = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     if current != revision:
         raise ValueError("Reviewed source identity differs")
+    certificate = json.loads(qualification.read_text())
+    if not (certificate["passed"] is True and certificate["revision"] == current
+            and certificate["graph"] == GRAPH
+            and certificate["reference"] == digest(REFERENCE/"planning_reference.csv")):
+        raise ValueError("Exact-source qualification required")
     output.mkdir()
     ledger = output / "ledger.jsonl"
     elapsed = 0.0
@@ -181,24 +203,29 @@ def campaign(output, revision):
             limit = int(min(225, 900-elapsed))
             if limit <= 0:
                 break
-            log(event="consumed", kind=kind, simulated_s_limit=duration, wall_s_limit=limit)
+            claim = json.dumps(dict(kind=kind, duration=duration, output=str(file.absolute()), revision=current))
+            log(event="consumed", kind=kind, simulated_s_limit=duration, wall_s_limit=limit, claim=claim)
             start = monotonic()
             with file.with_suffix(".stderr").open("x") as stderr:
                 try:
                     result = subprocess.run([sys.executable, "-m", __spec__.name, "_worker",
                                              kind, str(duration), str(file)], stdout=stderr,
-                                            stderr=stderr, timeout=limit, check=False)
+                                            stderr=stderr, timeout=limit, check=False,
+                                            env=os.environ | {"APEX_HF_W3_CLAIM": claim})
                     code = result.returncode
                 except subprocess.TimeoutExpired:
                     code = "worker_wall_timeout"
             elapsed += monotonic()-start
             summary = None
             peak = np.zeros(3)
+            solver_failures = 0
             if file.exists():
                 reference = load_reference(REFERENCE)
                 with file.open() as records_file:
                     for line in records_file:
                         row = json.loads(line)
+                        if row["event"] == "optimizer_inspection":
+                            solver_failures += (row.get("observation") or {}).get("success") is not True
                         if row["event"] == "summary":
                             summary = row
                         if row["event"] == "state":
@@ -207,11 +234,11 @@ def campaign(output, revision):
                             heading = (x[3]-ref["e_psi_ref_rad"]+np.pi)%(2*np.pi)-np.pi
                             peak = np.maximum(peak, abs(np.array([x[5]-ref["e_y_ref_m"], heading,
                                                                   x[0]-ref["v_ref_mps"]])))
-            passed = bool(code == 0 and summary and summary["activations"] > 0 and summary["applications"] > 0
+            passed = bool(code == 0 and not solver_failures and summary and summary["activations"] > 0 and summary["applications"] > 0
                           and summary["min_clearance_m"] >= 0.08 and peak[0] <= .25 and peak[1] <= .35
                           and (summary["simulated_s"] == duration if duration == 3 else summary["lap_s"] is not None))
             log(event="outcome", kind=kind, exit=code, passed=passed, aggregate_wall_s=elapsed,
-                peak_errors=peak.tolist(), summary=summary)
+                peak_errors=peak.tolist(), solver_failures=solver_failures, summary=summary)
             if not passed:
                 return 2
     return 0
@@ -226,17 +253,26 @@ def main():
         kind, duration, output = args
         if (kind, int(duration)) not in ATTEMPTS:
             raise ValueError("Invalid admitted trial")
+        lease = os.environ.pop("APEX_HF_W3_CLAIM", "")
+        if not lease:
+            raise ValueError("Worker requires a campaign reservation")
+        claim = json.loads(lease)
+        ledger = [json.loads(line) for line in (Path(output).parent/"ledger.jsonl").read_text().splitlines()]
+        if (ledger[-1].get("claim") != lease or claim["kind"] != kind or claim["duration"] != int(duration)
+                or claim["output"] != str(Path(output).absolute())):
+            raise ValueError("Worker reservation differs")
         one(kind, int(duration), Path(output))
         return 0
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("reviewed_revision")
+    parser.add_argument("qualification", type=Path)
     options = parser.parse_args([mode, *args])
     lock = ROOT / "results/workbench-m1-lab/.worker.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return campaign(options.output, options.reviewed_revision)
+        return campaign(options.output, options.reviewed_revision, options.qualification)
 
 
 if __name__ == "__main__":
