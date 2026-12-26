@@ -98,6 +98,7 @@ def check_trace(rows, stats):
             require(row["t_ns"] == time and row["command"] == command_schedule.pop(time), "command chronology")
             command = row["command"]
             continue
+        require(row["requested_body_force_n"] == MASS * command[1], "force-request units and mass")
         if event == "rejected_interval":
             require(row["t_ns"] == time and row["command"] == command, "rejection chronology")
             require(row["last_committed_truth"] == (accepted[time]["truth"] if time else initial["state"]),
@@ -151,6 +152,12 @@ def check_trace(rows, stats):
                 row = next(row for row in accepted.values() if row["command"][1] == acceleration)
                 stage = row["substeps"][0]["stages"][0]
                 require(sign * (sum(stage["fz"][:2]) - WEIGHT / 2) > 0, "longitudinal load transfer sign")
+                require(acceleration * stage["dvx"] > 0, "straight force and motion sign")
+        else:
+            require(any(
+                abs(row["substeps"][-1]["stages"][-1]["body_fx"] - MASS * row["command"][1]) > FORCE_TOL_N
+                for row in accepted.values()
+            ), "straight stock force gap")
     if case == "combined" and ideal:
         require(any(s["body_fx"] < 0 and any(s["saturated"]) for row in accepted.values()
                     for substep in row["substeps"] for s in substep["stages"]), "combined braking saturation")
