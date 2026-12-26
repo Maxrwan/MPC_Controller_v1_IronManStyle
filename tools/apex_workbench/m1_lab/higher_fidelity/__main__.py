@@ -103,6 +103,8 @@ def main():
     if args.operation == "campaign":
         return _campaign(args.output)
     mode = MODE_A if args.mode == "A" else MODE_B
+    if mode == MODE_B and CASES[args.scenario].expected == "force_unavailable":
+        parser.error("The force-unavailable fixture is specific to mode A")
     status = run_trace(args.output, mode, args.scenario, 500_000 if args.half_step else 1_000_000)
     print(status)
     return int(status != CASES[args.scenario].expected)
