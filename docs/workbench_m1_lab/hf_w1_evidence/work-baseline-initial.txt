@@ -1,0 +1,8 @@
+WORK baseline attempt. Observed collection failure excerpt from terminal stderr.
+
+ImportError while loading tools/apex_workbench/tests/conftest.py.
+tools/apex_workbench/plots.py imports plotly.graph_objects.
+ModuleNotFoundError: No module named 'plotly'
+
+The test selection did not run on that attempt. The final baseline run used
+the documented Workbench dependencies and passed. See baseline-tests.txt.
