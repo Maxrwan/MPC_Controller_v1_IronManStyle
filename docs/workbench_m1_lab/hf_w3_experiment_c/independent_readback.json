@@ -1,0 +1,111 @@
+{
+  "trace_sha256": {
+    "1_C1_3s.jsonl": "23054901c8a9e584c538f1602114c34ba8483dee1dda25e642326c10b99b877c",
+    "2_C2_3s.jsonl": "027dfdb67a15af59006398eccc416632d134ff54380b731969db7bb2137d1696"
+  },
+  "common_state_time_ns": [
+    0,
+    302461482
+  ],
+  "common_state_count": 65,
+  "terminal_progress_m": [
+    0.783216175495199,
+    0.7816631994630546
+  ],
+  "common_time_max_abs_c2_minus_c1": [
+    0.00039460460114160156,
+    0.05323852547097757,
+    0.7231925073307268,
+    0.0585034343172155,
+    0.0015529760321443264,
+    0.011497227173326935
+  ],
+  "released_plan_identity": [
+    true,
+    true,
+    true
+  ],
+  "prepared_plan_identity": [
+    {
+      "plan": 1,
+      "same_seed": true,
+      "same_states": true,
+      "same_controls": true
+    },
+    {
+      "plan": 2,
+      "same_seed": true,
+      "same_states": true,
+      "same_controls": true
+    },
+    {
+      "plan": 3,
+      "same_seed": true,
+      "same_states": true,
+      "same_controls": true
+    }
+  ],
+  "c2_applied": 14,
+  "c2_successful_preparations": 3,
+  "terminal_c2": [
+    2.641419311565836,
+    0.08440654334683237,
+    0.2365229672105527,
+    -0.15264760849692438,
+    0.7816631994630546,
+    -0.1807445906333042
+  ],
+  "discard": {
+    "event": "authority_stop",
+    "t": 302461482,
+    "preparation": "IN_FLIGHT",
+    "handoff": "ACTIVATION_STATE_MISMATCH",
+    "remaining_reserve_s": 0.657,
+    "pending_plan_id": 3
+  },
+  "comparison_estimate_ns": 300000000,
+  "plan_first_node": [
+    2.643647194748556,
+    0.03278462974759505,
+    1.2792709724249751,
+    -0.05241119454027879,
+    0.7841834572990317,
+    -0.16032134553768645
+  ],
+  "forecast_yaw_residual_radps": -1.0474315078810625,
+  "forecast_yaw_excess_radps": 0.04743150788106254,
+  "estimate_activation_residual": [
+    -0.0025751948546539616,
+    0.04934564163908832,
+    -1.0474315078810625,
+    -0.10026020609146302,
+    -0.008877518013657437,
+    -0.01963717328437306
+  ],
+  "exact_time_activation_residual": [
+    -0.0022278831827198253,
+    0.05162191359923732,
+    -1.0427480052144225,
+    -0.10023641395664562,
+    -0.002520257835977091,
+    -0.020423245095617742
+  ],
+  "activation_bounds": [
+    0.5,
+    0.5,
+    1,
+    0.2,
+    0.75,
+    0.15
+  ],
+  "force_residual_max_n": 9.928462109051739e-07,
+  "last_c2_applied_t_ns": 295000000,
+  "last_c2_held": {
+    "delta": 0.13999999999999999,
+    "a_cmd": 0.12159655230645895
+  },
+  "c2_inverse_eval_count": 37967,
+  "c2_plant_interval_seconds": 0.47740479139611125,
+  "c2_grip_peak": 0.6377102237302631,
+  "rejected_activation_plan": 2
+}

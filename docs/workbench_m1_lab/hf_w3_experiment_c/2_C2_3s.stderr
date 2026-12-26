@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w3/runner.py", line 278, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w3/runner.py", line 263, in main
+    one(kind, int(duration), Path(output))
+  File "tools/apex_workbench/m1_lab/higher_fidelity/w3/runner.py", line 174, in one
+    summary = ns["run"](stream, LAB/"assets/independent_v2.py", duration*10**9, lambda: None,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/apex_workbench/m1_lab/worker.py (HF-W3 isolated composition)", line 264, in run
+  File "tools/apex_workbench/m1_lab/worker.py (HF-W3 isolated composition)", line 50, in require
+RuntimeError: IN_FLIGHT: ACTIVATION_STATE_MISMATCH

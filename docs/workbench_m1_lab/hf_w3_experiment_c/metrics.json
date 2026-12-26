@@ -1,0 +1,142 @@
+{
+  "1_C1_3s": {
+    "end_sample_s": 3.0,
+    "progress_m": 8.561111739732851,
+    "peak_error": [
+      0.07296742484252036,
+      0.11116523396060218,
+      0.1023651928585756
+    ],
+    "rms_error": [
+      0.028419317505367157,
+      0.03316310414394319,
+      0.04672155901100469
+    ],
+    "clearance_m": 0.37003412332890917,
+    "peak_reported_grip": 0.37429419952593035,
+    "activations": 19,
+    "applied": 275,
+    "prediction_nodes": 148,
+    "node_prediction_rmse": [
+      0.014439758962851766,
+      0.0037415155904406707,
+      0.07061565907812391,
+      0.010651178658050781,
+      0.0053319561153415945,
+      0.010173901137241946
+    ],
+    "mean_optimizer_wall_s": 0.05748782905284315,
+    "successful_solves": 20,
+    "solve_status": [
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded"
+    ],
+    "mean_preparation_s": 0.0897305789985694,
+    "mean_plant_interval_s": 0.005250058625,
+    "max_force_residual_n": null,
+    "inverse_evaluations": 0,
+    "last_event": "summary",
+    "stop": null,
+    "summary": {
+      "event": "summary",
+      "simulated_s": 3.0,
+      "lap_s": null,
+      "stop_reason": "Configured time reached",
+      "rms_tracking": [
+        0.028419342147944008,
+        0.033162711389062696,
+        0.04672160524444959
+      ],
+      "progress_m": 8.561111739732851,
+      "activations": 19,
+      "releases": 20,
+      "applications": 275,
+      "stitch_lease_cancellations": 9,
+      "min_clearance_m": 0.37003412332890917,
+      "max_utilization": 0.37429419952593035,
+      "min_reserve_s": 0.624,
+      "summed_preparation_wall_s": 1.794611579971388,
+      "pending_at_finish": true,
+      "quality_limits": [
+        31.811606446352375,
+        0.048165573037023145,
+        0.1003029532918043,
+        0.4152726422529295
+      ]
+    }
+  },
+  "2_C2_3s": {
+    "end_sample_s": 0.302461482,
+    "progress_m": 0.7816631994630546,
+    "peak_error": [
+      0.06324979374765524,
+      0.16083457651507693,
+      0.08455636960347546
+    ],
+    "rms_error": [
+      0.029479383928126345,
+      0.09765233168316304,
+      0.06225764817628033
+    ],
+    "clearance_m": 0.3692554093666959,
+    "peak_reported_grip": 0.6377102237302631,
+    "activations": 1,
+    "applied": 14,
+    "prediction_nodes": 3,
+    "node_prediction_rmse": [
+      0.0013853585167501357,
+      0.03458337164970788,
+      0.6938187216397399,
+      0.06899290061210452,
+      0.001747797134691248,
+      0.014048165708297302
+    ],
+    "mean_optimizer_wall_s": 0.042671902726093926,
+    "successful_solves": 3,
+    "solve_status": [
+      "Solve_Succeeded",
+      "Solve_Succeeded",
+      "Solve_Succeeded"
+    ],
+    "mean_preparation_s": 0.07302626369831462,
+    "mean_plant_interval_s": 0.007459449865564238,
+    "max_force_residual_n": 9.928462109051739e-07,
+    "inverse_evaluations": 37967,
+    "last_event": "run_failed",
+    "stop": "IN_FLIGHT: ACTIVATION_STATE_MISMATCH",
+    "summary": null
+  },
+  "common_smoke_time": {
+    "end_s": 0.302461482,
+    "rms": {
+      "1_C1_3s": [
+        0.024570504053507917,
+        0.07569708958338557,
+        0.06204157439350476
+      ],
+      "2_C2_3s": [
+        0.029475652184249742,
+        0.09764630875095483,
+        0.06225124542048626
+      ]
+    }
+  }
+}

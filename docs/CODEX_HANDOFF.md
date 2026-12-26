@@ -1,3 +1,12 @@
+# HF-W3 Experiment C and numerical study
+
+C1 passed the 3 s smoke. C2 stopped at plan 2 activation with a yaw-rate
+mismatch beyond the frozen bound. Two attempts, no laps, 69.71 worker-wall
+seconds. [Experiment C and AWD handoff](workbench_m1_lab/HF_W3_RESULT.md) ·
+[Fixed RK4 study](workbench_m1_lab/HF_W3_NUMERICS.md).
+
+---
+
 # HF-W2 numerical prerequisite stop
 
 **BLOCKED_BEFORE_CLOSED_LOOP** on `codex/workbench-high-fidelity`. The authorized
