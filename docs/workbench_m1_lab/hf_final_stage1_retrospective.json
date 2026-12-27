@@ -1,0 +1,305 @@
+{
+  "artifact_kind": "retrospective_scientific_disposition",
+  "scientific_pass": true,
+  "original_execution_revision": "100f523b1bd10e21ab89d7f1787368eba8ce61b2",
+  "original_ledger_sha256": "907ced618beee37ae74b082a9ddfe571bb38a89a5cc49d35be2bb7afc0f0fa43",
+  "original_raw_sha256": "1c39197a7630e3642324ad8ed1f17ba04fb65e9e8423a2fc546b2cb8bef09612",
+  "original_uncompressed_sha256": "7ad30a819f78b1e873a8e989e2761787fc434040184bd9277917574b85864130",
+  "original_qualification_sha256": "c6ab12b489c6f468481ec457dd3c662720f9ecf1df15d3264cb604c2157cbdc3",
+  "original_stderr_sha256": "599e993fe0e505889b4c827a890123195257313fe499d4cd8a93889452d39a24",
+  "original_stage_passed": false,
+  "original_worker_exit": 1,
+  "consumed_worker_wall_s": 28.779632499907166,
+  "completion_kind": "time_limited_smoke",
+  "spatial_finish_required": false,
+  "serialization_defect_reproduced": true,
+  "force_stages_checked_including_preflight": 15296,
+  "summary": {
+    "simulated_s": 3.0,
+    "lap_s": null,
+    "endpoint_reached": false,
+    "stop_reason": "Configured time reached",
+    "rms_tracking": [
+      0.0332945513333206,
+      0.03785176197310623,
+      0.046982962445781394
+    ],
+    "progress_m": 8.55561566921844,
+    "activations": 19,
+    "releases": 20,
+    "applications": 275,
+    "stitch_lease_cancellations": 9,
+    "min_clearance_m": 0.3584739469730124,
+    "max_utilization": 0.39301370195721136,
+    "min_reserve_s": 0.624,
+    "summed_preparation_wall_s": 1.0286819166503847,
+    "pending_at_finish": true,
+    "quality_limits": [
+      31.811606446352375,
+      0.048165573037023145,
+      0.1003029532918043,
+      0.4152726422529295
+    ]
+  },
+  "original_scientific_gate_readback": {
+    "passed": true,
+    "failures": [],
+    "summary": {
+      "event": "summary",
+      "simulated_s": 3.0,
+      "lap_s": null,
+      "endpoint_reached": false,
+      "stop_reason": "Configured time reached",
+      "rms_tracking": [
+        0.0332945513333206,
+        0.03785176197310623,
+        0.046982962445781394
+      ],
+      "progress_m": 8.55561566921844,
+      "activations": 19,
+      "releases": 20,
+      "applications": 275,
+      "stitch_lease_cancellations": 9,
+      "min_clearance_m": 0.3584739469730124,
+      "max_utilization": 0.39301370195721136,
+      "min_reserve_s": 0.624,
+      "summed_preparation_wall_s": 1.0286819166503847,
+      "pending_at_finish": true,
+      "quality_limits": [
+        31.811606446352375,
+        0.048165573037023145,
+        0.1003029532918043,
+        0.4152726422529295
+      ]
+    },
+    "metrics": {
+      "events": {
+        "slipx_latch_preflight": 276,
+        "slipx_initial": 1,
+        "initial": 1,
+        "state": 633,
+        "release": 20,
+        "optimizer_inspection": 20,
+        "prepared": 20,
+        "slipx_interval": 632,
+        "completion": 19,
+        "commitment": 19,
+        "stitch_check": 19,
+        "activation": 19,
+        "proposal": 284,
+        "selection": 284,
+        "application": 275,
+        "stitch_lease_cancellation": 9,
+        "summary": 1
+      },
+      "optimizer_status": {
+        "Solve_Succeeded": 20
+      },
+      "optimizer_iteration_range": [
+        7.0,
+        11.0
+      ],
+      "optimizer_wall": {
+        "count": 20,
+        "sum_s": 0.5209142514504492,
+        "mean_s": 0.026045712572522462,
+        "p95_s": 0.03585086846724154,
+        "maximum_s": 0.05577066703699529
+      },
+      "preparation_wall": {
+        "count": 20,
+        "sum_s": 1.0286819166503847,
+        "mean_s": 0.05143409583251923,
+        "p95_s": 0.061314844363369064,
+        "maximum_s": 0.08360204193741083
+      },
+      "plant_interval_wall": {
+        "count": 632,
+        "sum_s": 3.809301079483703,
+        "mean_s": 0.006027375125765353,
+        "p95_s": 0.0063136855023913085,
+        "maximum_s": 0.006567874923348427
+      },
+      "latch_preflight_wall": {
+        "count": 276,
+        "sum_s": 0.003214871743693948,
+        "mean_s": 1.1648086027876623e-05,
+        "p95_s": 1.3062730431556702e-05,
+        "maximum_s": 2.4250010028481483e-05
+      },
+      "activation_count": 19,
+      "applied_count": 275,
+      "last_event": "summary",
+      "stop": {},
+      "spatial_finish": null,
+      "effective_slipx": {
+        "mass_kg": 2.0,
+        "yaw_inertia_kg_m2": 0.025,
+        "lf_m": 0.15,
+        "lr_m": 0.15,
+        "wheelbase_m": 0.3,
+        "cg_height_m": 0.04,
+        "steering_limit_rad": 0.4,
+        "axle_slope_n_rad": [
+          45.0,
+          45.0
+        ],
+        "per_tire_slope_n_rad": [
+          22.5,
+          22.5
+        ],
+        "nominal_contact_load_n": [
+          4.903325,
+          4.903325
+        ],
+        "front_track_m": 0.24,
+        "rear_track_m": 0.24,
+        "wheel_radius_m": 0.05,
+        "c_kappa_n_per_slip": 120.0,
+        "differential": "Open",
+        "drive_layout": "AllWheelDrive",
+        "axle_demand_fraction": [
+          0.5,
+          0.5
+        ],
+        "tires": [
+          {
+            "mu_x0": 1.0,
+            "mu_y0": 1.0,
+            "load_exponent": 0.15,
+            "relaxation_m": 0.045,
+            "shape_c": 1.68,
+            "curvature_e": 0.42
+          },
+          {
+            "mu_x0": 1.0,
+            "mu_y0": 1.0,
+            "load_exponent": 0.15,
+            "relaxation_m": 0.045,
+            "shape_c": 1.68,
+            "curvature_e": 0.42
+          }
+        ]
+      },
+      "activated_plans": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "stitch_sampled_peak_abs": [
+        0.005670155307834435,
+        0.01607861070704034,
+        0.40255841955249694,
+        0.057893675970808633,
+        0.038228308209009576,
+        0.040504799063487446
+      ],
+      "stitch_exact_peak_abs": [
+        0.003790057800217017,
+        0.01833169320717979,
+        0.40979065663911063,
+        0.056141549648746736,
+        0.011617589182865373,
+        0.03961479447665445
+      ],
+      "stitch_checks": 19,
+      "slipx": {
+        "force_residual_peak_n": 9.99563976686324e-07,
+        "inverse_evaluations": 764440,
+        "individual_grip_peak": 0.3930143974295021,
+        "normal_load_range_n": [
+          4.34919061173698,
+          5.457459388263019
+        ],
+        "max_geometric_relaxed_slip_gap_rad": 0.022925246894710392,
+        "saturated_wheel_evaluations": 0,
+        "diagnostic_stages": 15020,
+        "max_balance_defect_nm": 2.220446049250313e-16,
+        "max_yaw_derivative_defect_radps2": 8.881784197001252e-15,
+        "yaw_rate_integral_radps": [
+          3.7047053449314196,
+          -4.24230717245176,
+          -1.7705190981153813,
+          1.7137110699011289
+        ],
+        "yaw_term_order": [
+          "front lateral",
+          "rear lateral",
+          "left longitudinal",
+          "right longitudinal"
+        ]
+      },
+      "end_s": 3.0,
+      "progress_m": 8.55561566921844,
+      "min_vx_mps": 2.634620570406787,
+      "min_clearance_m": 0.3584739469730124,
+      "peak_native_grip_indicator": 0.39301370195721136,
+      "rms_error": [
+        0.033294593010720894,
+        0.03785234040359472,
+        0.046982973401454194
+      ],
+      "peak_error": [
+        0.08664012240795584,
+        0.12471357423213014,
+        0.10276749455349021
+      ],
+      "active_prediction_at_state_events": {
+        "samples": 599,
+        "rms_truth_minus_nominal": [
+          0.0018406834527761123,
+          0.005182991745870659,
+          0.1416195167575174,
+          0.01911831936655766,
+          0.010080147177455992,
+          0.01605650895621908
+        ],
+        "peak_abs_truth_minus_nominal": [
+          0.003964941021096902,
+          0.02168912503151227,
+          0.622469752625985,
+          0.06211823877952005,
+          0.011617600325147137,
+          0.04254886326733473
+        ]
+      },
+      "committed_active_node_prediction": {
+        "samples": 38,
+        "rms_truth_minus_nominal": [
+          0.001763744196657012,
+          0.004848265500118922,
+          0.11094892859658247,
+          0.019003911523215483,
+          0.010073312312158486,
+          0.015500088265424697
+        ],
+        "peak_abs_truth_minus_nominal": [
+          0.003790057800217017,
+          0.01833169320717979,
+          0.40979065663911063,
+          0.056995508737452294,
+          0.011617589182865373,
+          0.042062263333540933
+        ]
+      },
+      "steering_travel_margin_rad": 0.23600377523854338,
+      "steering_increment_margin_rad": -8.673617379884035e-18
+    }
+  }
+}

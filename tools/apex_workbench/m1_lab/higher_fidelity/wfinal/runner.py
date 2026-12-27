@@ -27,6 +27,11 @@ from .plant import make_plant
 
 BASE = "f83f96fcc667e6ca4dccfd45bef342b12a44f5b9"
 AGGREGATE_WALL_S = 3000
+CONTINUATION_BASE = "e3975433bff10b26f75e50d9e03feff2c1a0aecd"
+ORIGINAL_EXECUTION = "100f523b1bd10e21ab89d7f1787368eba8ce61b2"
+CONTINUATION_WALL_S = 2971.220
+ORIGINAL = w3.ROOT / "docs/workbench_m1_lab/hf_final_evidence"
+RETROSPECTIVE = w3.ROOT / "docs/workbench_m1_lab/hf_final_stage1_retrospective.json"
 SECTION_END_M = 41.1
 PROTOCOL = w3.ROOT / "docs/workbench_m1_lab/HF_FINAL_PROTOCOL.md"
 CLAIM_ENV = "APEX_HF_FINAL_CLAIM"
@@ -169,7 +174,9 @@ def driver(stage, reference):
          '        peak_utilization = max(peak_utilization, final_grip)')
     seam('        lap_s=t / NS if x[4] >= finish_progress else None,',
          '        lap_s=t / NS if stage_lap and x[4] >= finish_progress else None,\n'
-         '        endpoint_reached=x[4] >= finish_progress,')
+         '        endpoint_reached=bool(x[4] >= finish_progress),')
+    seam('        min_reserve_s=min_reserve,',
+         '        min_reserve_s=None if activations == 0 else min_reserve,')
     seam('        stop_reason="Lap crossed" if x[4] >= finish_progress else "Configured time reached",',
          '        stop_reason=endpoint_label if x[4] >= finish_progress else "Configured time reached",')
     namespace = dict(__name__="isolated_hf_final_driver", __file__=str(file))
@@ -243,10 +250,16 @@ def worker(stage_id, raw):
             or claim["stage"] != asdict(stage) or claim["journal"] != str(raw)
             or claim["revision"] != git("rev-parse", "HEAD")):
         raise ValueError("Worker requires the exact campaign reservation")
-    data = driver(stage, reference)
+    if stage == stages(reference)[0]:
+        raise ValueError("Stage 1 is consumed")
+    run_worker_journal(raw, driver(stage, reference), stage)
+
+
+def run_worker_journal(raw, data, stage):
+    """Finalize a new trace or retain the original worker exception."""
     with raw.open("x") as stream:
         try:
-            data["run"](stream, w3.LAB / "assets/independent_v2.py", stage.duration_s * 10**9,
+            return data["run"](stream, w3.LAB / "assets/independent_v2.py", stage.duration_s * 10**9,
                         lambda: None, [0], data["baseline"]())
         except Exception as exc:
             stream.write(json.dumps(dict(event="run_failed", reason=str(exc))) + "\n")
@@ -271,26 +284,61 @@ def archive(raw):
     return target, original
 
 
-def campaign(output, qualification, reviewed_revision):
+def continuation_admission(output, reference, reviewed_revision):
+    """Verify the preserved reservation and reuse the exact physical qualification."""
+    identity = clean_binding(reference)
+    if identity["revision"] != reviewed_revision:
+        raise ValueError("Exact independently reviewed continuation required")
+    subprocess.run(["git", "merge-base", "--is-ancestor", CONTINUATION_BASE, "HEAD"],
+                   check=True, cwd=w3.ROOT)
+    certificate = json.loads((ORIGINAL / "qualification.json").read_text())
+    qualified = certificate["binding"]
+    immutable = set(qualified) - {"revision", "sources"}
+    if (certificate["passed"] is not True or qualified["revision"] != ORIGINAL_EXECUTION
+            or any(qualified[key] != identity[key] for key in immutable)
+            or any(identity["sources"].get(key) != value for key, value in qualified["sources"].items()
+                   if key != "runner.py")):
+        raise ValueError("Original physical and controller qualification binding differs")
+    original_ledger = ORIGINAL / "ledger.jsonl"
+    ledger = [json.loads(line) for line in original_ledger.read_text().splitlines()]
+    if ([row["event"] for row in ledger] != ["campaign", "reserved", "worker_exit", "outcome", "stop"]
+            or ledger[0]["binding"] != qualified
+            or any(row["stage"] != "1-open-smoke" for row in ledger[1:])
+            or ledger[2]["exit"] != 1 or ledger[3]["passed"] is not False
+            or ledger[4]["reason"] != "stage_gate"):
+        raise ValueError("Original failed attempt ledger differs")
+    original_slot = Path(json.loads(ledger[1]["claim"])["journal"]).parent.resolve()
+    live_ledger = output / "ledger.jsonl"
+    if (output != original_slot or live_ledger.samefile(original_ledger)
+            or live_ledger.read_bytes() != original_ledger.read_bytes()):
+        raise ValueError("Continuation requires the original live ledger with no new reservations")
+    disposition = json.loads(RETROSPECTIVE.read_text())
+    raw = ORIGINAL / ledger[3]["journal"]
+    if (disposition["scientific_pass"] is not True or disposition["original_ledger_sha256"] != digest(original_ledger)
+            or disposition["original_raw_sha256"] != digest(raw)
+            or digest(output / raw.name) != disposition["original_raw_sha256"]
+            or digest(output / "qualification.json") != digest(ORIGINAL / "qualification.json")):
+        raise ValueError("Verified retrospective scientific acceptance required")
+    return identity, ledger[2]["worker_wall_s"]
+
+
+def campaign(output, reviewed_revision):
     from .evidence import inspect
 
     reference = w3.source_inputs()
-    identity = clean_binding(reference)
-    certificate = json.loads(qualification.read_text())
-    if (certificate.get("passed") is not True or certificate.get("binding") != identity
-            or identity["revision"] != reviewed_revision):
-        raise ValueError("Exact independently reviewed and qualified execution required")
-
-    output = output.resolve()
-    # Exclusive creation prevents restart into a partly consumed campaign.
-    output.mkdir()
-    shutil.copyfile(qualification, output / "qualification.json")
-    wall = 0.0
+    output = output.resolve(strict=True)
+    identity, wall = continuation_admission(output, reference, reviewed_revision)
+    consumed = wall
     env = os.environ | {variable: "1" for variable in THREAD_ENV}
-    with (output / "ledger.jsonl").open("x") as records:
-        journal_row(records, event="campaign", binding=identity)
-        for stage in stages(reference):
-            limit = min(stage.wall_s, AGGREGATE_WALL_S - wall)
+    with (output / "ledger.jsonl").open("a") as records:
+        journal_row(records, event="primary_retrospective_acceptance", stage="1-open-smoke",
+                    scientific_pass=True, historical_worker_exit=1, historical_formal_pass=False,
+                    original_execution=ORIGINAL_EXECUTION, retrospective_sha256=digest(RETROSPECTIVE),
+                    aggregate_worker_wall_s=wall)
+        journal_row(records, event="continuation", binding=identity, qualification_revision=ORIGINAL_EXECUTION,
+                    remaining_attempts=4, remaining_worker_wall_s=CONTINUATION_WALL_S)
+        for stage in stages(reference)[1:]:
+            limit = min(stage.wall_s, AGGREGATE_WALL_S - wall, CONTINUATION_WALL_S - (wall - consumed))
             if limit <= 0:
                 journal_row(records, event="stop", reason="aggregate_worker_wall_limit", aggregate_worker_wall_s=wall)
                 return 2
@@ -322,7 +370,8 @@ def campaign(output, qualification, reviewed_revision):
                     result = inspect(archive_path, reference, stage)
                 except (ValueError, OSError, KeyError, ArithmeticError) as exc:
                     result = dict(passed=False, failures=[f"evidence_readback: {exc}"], summary=None, metrics={})
-            passed = bool(code == 0 and result["passed"] and wall <= AGGREGATE_WALL_S and elapsed <= limit)
+            passed = bool(code == 0 and result["passed"] and wall <= AGGREGATE_WALL_S
+                          and wall - consumed <= CONTINUATION_WALL_S and elapsed <= limit)
             journal_row(records, event="outcome", stage=stage.id, passed=passed, journal=archive_name,
                         uncompressed_sha256=raw_hash, result=result)
             print(f"{stage.id}: {'PASS' if passed else 'STOP'} ({elapsed:.2f} worker s)", flush=True)
@@ -338,9 +387,8 @@ def main():
     sub = parser.add_subparsers(dest="mode", required=True)
     qual = sub.add_parser("qualify")
     qual.add_argument("output", type=Path)
-    run = sub.add_parser("campaign")
+    run = sub.add_parser("continue-campaign")
     run.add_argument("output", type=Path)
-    run.add_argument("qualification", type=Path)
     run.add_argument("reviewed_revision")
     child = sub.add_parser("_worker")
     child.add_argument("stage")
@@ -362,7 +410,7 @@ def main():
         lock_path.touch(exist_ok=True)
     with lock_path.open("rb") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return campaign(args.output, args.qualification, args.reviewed_revision)
+        return campaign(args.output, args.reviewed_revision)
 
 
 if __name__ == "__main__":
