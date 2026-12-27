@@ -1,3 +1,21 @@
+# HF-W3-R1 Experiment C yaw-mismatch diagnosis
+
+**VERIFIED_AWAITING_ACCEPTANCE** for the bounded diagnosis on
+`codex/workbench-high-fidelity`, based on
+`924e43270ceb60c12f1ed03dba8be98af2fde44d`. Independent review and focused
+evidence readback support dual-axle spool scrub as the dominant source of
+the C2 yaw mismatch. Opening the differential recovered 98.3% of the
+common-input terminal yaw gap. Four optimizer-free traces consumed 1.607
+worker-wall seconds and reproduced the C2 baseline exactly. The original
+C evidence and separate RK4 investigation are preserved. No controller
+source or configurations changed and no optimizer or closed-loop run was
+executed. Primary decision pending on the proposed open-AWD replacement
+smoke and the treatment of physically locked drivetrains.
+[Diagnosis and replacement gate](workbench_m1_lab/HF_W3_R1_DIAGNOSIS.md) ·
+[Evidence and focused checks](workbench_m1_lab/hf_w3_r1/README.md)
+
+---
+
 # HF-W3 Experiment C and numerical study
 
 C1 passed the 3 s smoke. C2 stopped at plan 2 activation with a yaw-rate
