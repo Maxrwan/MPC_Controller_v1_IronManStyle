@@ -1,0 +1,891 @@
+{
+  "passed": true,
+  "binding": {
+    "revision": "100f523b1bd10e21ab89d7f1787368eba8ce61b2",
+    "accepted_base": "f83f96fcc667e6ca4dccfd45bef342b12a44f5b9",
+    "graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+    "reference": "f1c582bb0667ae7aa8393c66eb0b811ad45ae9cdd9e496634f7c06015fdd27c4",
+    "track": "5f4d1734d7fec7de56d346e8f90bf272a3de9c05ac42f76cd49004e7f9183e55",
+    "protocol": "30523bd511d849face902872991f5edfb8605d9fea6969e790cd35dd8ae66c0a",
+    "worker": "55e49373a69d030f9d33b27dda7fbc1f47142d380abf4fed9cfa8c8c3aa166a1",
+    "slipx_version": "0.3.0",
+    "slipx_binary": "75b41da0956d582bdf648596b304d961055e3a8f9414fbe400e482a40d44d39e",
+    "sources": {
+      "__init__.py": "9c90aef7058aa06857e84d6d7fbdddad53a0891c1d5448386704228322dca2a1",
+      "evidence.py": "148b8bb95bb0b6970dadb6235d0b902eb90c9d55b73c7f14fb6dff1464934124",
+      "plant.py": "439063e40c5e9e4a2f912c203dce2372bb7f4fc2cd1722780eb016c43051f30b",
+      "qualify.py": "999c8c6761c9b2f136fbd3dacd2bad2747eea8738144b99e9e3e188a25189a10",
+      "runner.py": "641febc33f253c069c89d8a9b6baea5e440d822f479937ec6365682fb92c50c3",
+      "test_plant.py": "113765f1c901bab410540845d0ac119aebe0b6947cca7503371f798f1f0aabe5",
+      "test_runner.py": "5e3ef667a7fa15bb9a5d3c1c84444789d69c95a867e14a705daf2aa0eac9d170"
+    },
+    "stages": [
+      {
+        "id": "1-open-smoke",
+        "plant": "C2-OPEN",
+        "duration_s": 3,
+        "wall_s": 225,
+        "progress_m": null,
+        "lap": false
+      },
+      {
+        "id": "2-final-smoke",
+        "plant": "C2-FINAL",
+        "duration_s": 3,
+        "wall_s": 225,
+        "progress_m": null,
+        "lap": false
+      },
+      {
+        "id": "3-final-section",
+        "plant": "C2-FINAL",
+        "duration_s": 20,
+        "wall_s": 600,
+        "progress_m": 41.1,
+        "lap": false
+      },
+      {
+        "id": "4-final-lap",
+        "plant": "C2-FINAL",
+        "duration_s": 90,
+        "wall_s": 1200,
+        "progress_m": 154.76345492731022,
+        "lap": true
+      },
+      {
+        "id": "5-v2-lap",
+        "plant": "C1",
+        "duration_s": 90,
+        "wall_s": 1200,
+        "progress_m": 154.76345492731022,
+        "lap": true
+      }
+    ],
+    "aggregate_worker_wall_s": 3000
+  },
+  "checks": {
+    "passed": true,
+    "graph": "da68e0214944dbe6e6df857a3db26b91617c06d0f21963899b57239459a8c0d8",
+    "slipx_reference_sha256": {
+      "car.yaml": "9d860999179e0fe916c206775fc475c231699f05bc958a7d391a50cc7d418575",
+      "dynamics.yaml": "6b68ea722d93a2426bcebc169308ce281119329593dc433f4b347bf203d3d751",
+      "limits.yaml": "7d23ebe658ce5e59d080ffbfd25d263e924a9970821336b3f956d5cd5230408d",
+      "provenance.yaml": "03b772a8b7395af609efd3e3c216a347ebc9c5b7da5fb005935cedcb56760c3e",
+      "sensors.yaml": "461ea580914e1083958c5726ea8a434b81c2aad02e32a1e22f0cd100bc7cd66a",
+      "tyres/sponge_carpet.yaml": "fdab0b8248a098d3c9133936f7fc2faffb195933fbea2e1504f0901a76a0cc32"
+    },
+    "initial": [
+      2.63476525459,
+      0.0,
+      0.5565047719611866,
+      -0.09678921322589984,
+      0.0,
+      -0.0815680079953
+    ],
+    "configurations": {
+      "C2-SPOOL": {
+        "id": "C2-SPOOL",
+        "mode": "A_constrained_body_force",
+        "tier": "L2_DoubleTrack",
+        "integrator": "RK4",
+        "max_step_ns": 1000000,
+        "quantities": {
+          "mass_kg": 2.0,
+          "yaw_inertia_kg_m2": 0.025,
+          "lf_m": 0.15,
+          "lr_m": 0.15,
+          "wheelbase_m": 0.3,
+          "cg_height_m": 0.04,
+          "steering_limit_rad": 0.4,
+          "axle_slope_n_rad": [
+            45.0,
+            45.0
+          ],
+          "per_tire_slope_n_rad": [
+            22.5,
+            22.5
+          ],
+          "nominal_contact_load_n": [
+            4.903325,
+            4.903325
+          ],
+          "front_track_m": 0.24,
+          "rear_track_m": 0.24,
+          "wheel_radius_m": 0.05,
+          "c_kappa_n_per_slip": 120.0,
+          "differential": "Spool",
+          "drive_layout": "AllWheelDrive",
+          "axle_demand_fraction": [
+            0.5,
+            0.5
+          ],
+          "tires": [
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.045,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            },
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.045,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            }
+          ]
+        },
+        "effective_l2": {
+          "mass": 2.0,
+          "izz": 0.025,
+          "ixx": 0.0125,
+          "iyy": 0.035,
+          "lf": 0.15,
+          "lr": 0.15,
+          "track_front": 0.24,
+          "track_rear": 0.24,
+          "h_cog": 0.04,
+          "wheel_radius": 0.05,
+          "c_alpha_f": 45.0,
+          "c_alpha_r": 45.0,
+          "mu_clip": 1.0,
+          "c_kappa": 120.0,
+          "accel_max": 8.0,
+          "decel_max": 12.0,
+          "v_max": 20.0,
+          "steer_max": 0.4,
+          "drag_coeff": 0.015,
+          "roll_resist": 0.015,
+          "provenance": "Provisional",
+          "v_eps": 0.5,
+          "layout": "AllWheelDrive",
+          "differential": "Spool",
+          "lsd_preload": 0.0,
+          "torque_stall": 2.0,
+          "omega_free": 480.0,
+          "torque_per_amp": 0.01,
+          "drive_efficiency": 0.85,
+          "current_max": 120.0,
+          "regen_current_max": 40.0,
+          "pack_nominal_v": 11.1,
+          "pack_v_full": 12.6,
+          "pack_v_empty": 9.9,
+          "pack_capacity_ah": 5.2,
+          "pack_internal_resistance": 0.02,
+          "steer_rate_max": 10.0,
+          "steer_bandwidth": 45.0,
+          "steer_damping": 0.7,
+          "tyre_front.mu_y0": 1.0,
+          "tyre_front.mu_x0": 1.0,
+          "tyre_front.k_mu": 0.15,
+          "tyre_front.relax_length": 0.045,
+          "tyre_front.shape_c": 1.68,
+          "tyre_front.curvature_e": 0.42,
+          "tyre_rear.mu_y0": 1.0,
+          "tyre_rear.mu_x0": 1.0,
+          "tyre_rear.k_mu": 0.15,
+          "tyre_rear.relax_length": 0.045,
+          "tyre_rear.shape_c": 1.68,
+          "tyre_rear.curvature_e": 0.42
+        }
+      },
+      "C2-OPEN": {
+        "id": "C2-OPEN",
+        "mode": "A_constrained_body_force",
+        "tier": "L2_DoubleTrack",
+        "integrator": "RK4",
+        "max_step_ns": 1000000,
+        "quantities": {
+          "mass_kg": 2.0,
+          "yaw_inertia_kg_m2": 0.025,
+          "lf_m": 0.15,
+          "lr_m": 0.15,
+          "wheelbase_m": 0.3,
+          "cg_height_m": 0.04,
+          "steering_limit_rad": 0.4,
+          "axle_slope_n_rad": [
+            45.0,
+            45.0
+          ],
+          "per_tire_slope_n_rad": [
+            22.5,
+            22.5
+          ],
+          "nominal_contact_load_n": [
+            4.903325,
+            4.903325
+          ],
+          "front_track_m": 0.24,
+          "rear_track_m": 0.24,
+          "wheel_radius_m": 0.05,
+          "c_kappa_n_per_slip": 120.0,
+          "differential": "Open",
+          "drive_layout": "AllWheelDrive",
+          "axle_demand_fraction": [
+            0.5,
+            0.5
+          ],
+          "tires": [
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.045,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            },
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.045,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            }
+          ]
+        },
+        "effective_l2": {
+          "mass": 2.0,
+          "izz": 0.025,
+          "ixx": 0.0125,
+          "iyy": 0.035,
+          "lf": 0.15,
+          "lr": 0.15,
+          "track_front": 0.24,
+          "track_rear": 0.24,
+          "h_cog": 0.04,
+          "wheel_radius": 0.05,
+          "c_alpha_f": 45.0,
+          "c_alpha_r": 45.0,
+          "mu_clip": 1.0,
+          "c_kappa": 120.0,
+          "accel_max": 8.0,
+          "decel_max": 12.0,
+          "v_max": 20.0,
+          "steer_max": 0.4,
+          "drag_coeff": 0.015,
+          "roll_resist": 0.015,
+          "provenance": "Provisional",
+          "v_eps": 0.5,
+          "layout": "AllWheelDrive",
+          "differential": "Open",
+          "lsd_preload": 0.0,
+          "torque_stall": 2.0,
+          "omega_free": 480.0,
+          "torque_per_amp": 0.01,
+          "drive_efficiency": 0.85,
+          "current_max": 120.0,
+          "regen_current_max": 40.0,
+          "pack_nominal_v": 11.1,
+          "pack_v_full": 12.6,
+          "pack_v_empty": 9.9,
+          "pack_capacity_ah": 5.2,
+          "pack_internal_resistance": 0.02,
+          "steer_rate_max": 10.0,
+          "steer_bandwidth": 45.0,
+          "steer_damping": 0.7,
+          "tyre_front.mu_y0": 1.0,
+          "tyre_front.mu_x0": 1.0,
+          "tyre_front.k_mu": 0.15,
+          "tyre_front.relax_length": 0.045,
+          "tyre_front.shape_c": 1.68,
+          "tyre_front.curvature_e": 0.42,
+          "tyre_rear.mu_y0": 1.0,
+          "tyre_rear.mu_x0": 1.0,
+          "tyre_rear.k_mu": 0.15,
+          "tyre_rear.relax_length": 0.045,
+          "tyre_rear.shape_c": 1.68,
+          "tyre_rear.curvature_e": 0.42
+        }
+      },
+      "C2-FINAL": {
+        "id": "C2-FINAL",
+        "mode": "A_constrained_body_force",
+        "tier": "L2_DoubleTrack",
+        "integrator": "RK4",
+        "max_step_ns": 1000000,
+        "quantities": {
+          "mass_kg": 2.0,
+          "yaw_inertia_kg_m2": 0.025,
+          "lf_m": 0.15,
+          "lr_m": 0.15,
+          "wheelbase_m": 0.3,
+          "cg_height_m": 0.04,
+          "steering_limit_rad": 0.4,
+          "axle_slope_n_rad": [
+            45.0,
+            45.0
+          ],
+          "per_tire_slope_n_rad": [
+            22.5,
+            22.5
+          ],
+          "nominal_contact_load_n": [
+            4.903325,
+            4.903325
+          ],
+          "front_track_m": 0.182,
+          "rear_track_m": 0.182,
+          "wheel_radius_m": 0.038,
+          "c_kappa_n_per_slip": 68.6,
+          "differential": "Open",
+          "drive_layout": "AllWheelDrive",
+          "axle_demand_fraction": [
+            0.5,
+            0.5
+          ],
+          "tires": [
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.02,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            },
+            {
+              "mu_x0": 1.0,
+              "mu_y0": 1.0,
+              "load_exponent": 0.15,
+              "relaxation_m": 0.02,
+              "shape_c": 1.68,
+              "curvature_e": 0.42
+            }
+          ]
+        },
+        "effective_l2": {
+          "mass": 2.0,
+          "izz": 0.025,
+          "ixx": 0.0125,
+          "iyy": 0.035,
+          "lf": 0.15,
+          "lr": 0.15,
+          "track_front": 0.182,
+          "track_rear": 0.182,
+          "h_cog": 0.04,
+          "wheel_radius": 0.038,
+          "c_alpha_f": 45.0,
+          "c_alpha_r": 45.0,
+          "mu_clip": 1.0,
+          "c_kappa": 68.6,
+          "accel_max": 8.0,
+          "decel_max": 12.0,
+          "v_max": 20.0,
+          "steer_max": 0.4,
+          "drag_coeff": 0.015,
+          "roll_resist": 0.015,
+          "provenance": "Provisional",
+          "v_eps": 0.5,
+          "layout": "AllWheelDrive",
+          "differential": "Open",
+          "lsd_preload": 0.0,
+          "torque_stall": 2.0,
+          "omega_free": 480.0,
+          "torque_per_amp": 0.01,
+          "drive_efficiency": 0.85,
+          "current_max": 120.0,
+          "regen_current_max": 40.0,
+          "pack_nominal_v": 11.1,
+          "pack_v_full": 12.6,
+          "pack_v_empty": 9.9,
+          "pack_capacity_ah": 5.2,
+          "pack_internal_resistance": 0.02,
+          "steer_rate_max": 10.0,
+          "steer_bandwidth": 45.0,
+          "steer_damping": 0.7,
+          "tyre_front.mu_y0": 1.0,
+          "tyre_front.mu_x0": 1.0,
+          "tyre_front.k_mu": 0.15,
+          "tyre_front.relax_length": 0.02,
+          "tyre_front.shape_c": 1.68,
+          "tyre_front.curvature_e": 0.42,
+          "tyre_rear.mu_y0": 1.0,
+          "tyre_rear.mu_x0": 1.0,
+          "tyre_rear.k_mu": 0.15,
+          "tyre_rear.relax_length": 0.02,
+          "tyre_rear.shape_c": 1.68,
+          "tyre_rear.curvature_e": 0.42
+        }
+      }
+    },
+    "trials": {
+      "C2-OPEN": {
+        "axle_slope_n_per_rad": [
+          44.999999999996774,
+          44.999999999996774
+        ],
+        "reset": {
+          "event": "slipx_initial",
+          "t": 0,
+          "state": [
+            2.63476525459,
+            0.0,
+            0.5565047719611866,
+            -0.09678921322589984,
+            0.0,
+            -0.0815680079953
+          ],
+          "alpha_lag": [
+            0.032494871631616906,
+            0.030889412887477152,
+            -0.032494871631616906,
+            -0.030889412887477152
+          ],
+          "omega_w": [
+            51.35969363909315,
+            54.030916544506844,
+            51.35969363909315,
+            54.030916544506844
+          ],
+          "parameters": {
+            "mass_kg": 2.0,
+            "yaw_inertia_kg_m2": 0.025,
+            "lf_m": 0.15,
+            "lr_m": 0.15,
+            "wheelbase_m": 0.3,
+            "cg_height_m": 0.04,
+            "steering_limit_rad": 0.4,
+            "axle_slope_n_rad": [
+              45.0,
+              45.0
+            ],
+            "per_tire_slope_n_rad": [
+              22.5,
+              22.5
+            ],
+            "nominal_contact_load_n": [
+              4.903325,
+              4.903325
+            ],
+            "front_track_m": 0.24,
+            "rear_track_m": 0.24,
+            "wheel_radius_m": 0.05,
+            "c_kappa_n_per_slip": 120.0,
+            "differential": "Open",
+            "drive_layout": "AllWheelDrive",
+            "axle_demand_fraction": [
+              0.5,
+              0.5
+            ],
+            "tires": [
+              {
+                "mu_x0": 1.0,
+                "mu_y0": 1.0,
+                "load_exponent": 0.15,
+                "relaxation_m": 0.045,
+                "shape_c": 1.68,
+                "curvature_e": 0.42
+              },
+              {
+                "mu_x0": 1.0,
+                "mu_y0": 1.0,
+                "load_exponent": 0.15,
+                "relaxation_m": 0.045,
+                "shape_c": 1.68,
+                "curvature_e": 0.42
+              }
+            ]
+          }
+        },
+        "neutral_stage": {
+          "fraction": 0.0,
+          "motion": [
+            2.63476525459,
+            0.0,
+            0.5565047719611866
+          ],
+          "steer": 0.0,
+          "demand": 0.0,
+          "body_fx": 0.0,
+          "body_fy": 0.0,
+          "resistance": 0.0,
+          "yaw_moment": -0.4248402872151138,
+          "dvx": 0.0,
+          "dr": -16.99361148860455,
+          "evaluations": 1,
+          "force_evaluated": true,
+          "fx": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fy": [
+            -0.7257511059994524,
+            -0.6903831847175936,
+            0.7257511059994524,
+            0.6903831847175936
+          ],
+          "fz": [
+            4.903325,
+            4.903325,
+            4.903325,
+            4.903325
+          ],
+          "fx_max": [
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999
+          ],
+          "fy_max": [
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999
+          ],
+          "alpha": [
+            0.032494871631616906,
+            0.030889412887477152,
+            -0.032494871631616906,
+            -0.030889412887477152
+          ],
+          "kappa": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vx_wheel": [
+            2.5679846819546577,
+            2.7015458272253423,
+            2.5679846819546577,
+            2.7015458272253423
+          ],
+          "alpha_lag": [
+            0.032494871631616906,
+            0.030889412887477152,
+            -0.032494871631616906,
+            -0.030889412887477152
+          ],
+          "saturated": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "status": "ok",
+          "unloaded": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "utilization": [
+            0.14801203387486095,
+            0.14079898532477325,
+            0.14801203387486095,
+            0.14079898532477325
+          ]
+        },
+        "neutral_moments": {
+          "max_wheel_utilization": 0.14801203387486092,
+          "force_residual_n": 0.0,
+          "max_open_axle_fx_difference_n": 0.0,
+          "max_slip_closure_n": 0.0,
+          "width_yaw_moment_nm": 0.0,
+          "front_lateral_yaw_moment_nm": -0.2124201436075569,
+          "rear_lateral_yaw_moment_nm": -0.2124201436075569,
+          "min_wheel_load_n": 4.903325,
+          "saturated_wheel_flags": 0
+        },
+        "exact_receipt": {
+          "schema": "apex.control/2",
+          "session": "hf-final-preflight",
+          "endpoint_id": "exact-native",
+          "application_id": 1,
+          "proposal_id": 0,
+          "application_time": 0.005,
+          "disposition": "exact_native_latch",
+          "native_latched": {
+            "delta": 0.005,
+            "a_cmd": 0.1
+          }
+        },
+        "seam_progress_m": [
+          154.7614549273102,
+          154.77446405662184
+        ],
+        "refinement_max_abs_component_si": {
+          "startup": [
+            7.069012042393297e-11,
+            5.61634294626856e-10,
+            3.361872724649828e-09,
+            8.998490841349849e-11,
+            1.2958870088120023e-12,
+            5.2383375415132605e-12
+          ],
+          "positive": [
+            1.0477148038035011e-09,
+            1.0697625008049272e-09,
+            8.325903189110306e-09,
+            2.0044899073923261e-10,
+            9.737011197330503e-11,
+            6.358802373540584e-12
+          ],
+          "negative": [
+            1.97257987721855e-09,
+            7.01154821702854e-10,
+            5.813632020235104e-09,
+            1.0616263423912642e-10,
+            1.5577639178587788e-10,
+            7.697759096814139e-12
+          ]
+        },
+        "stages_checked": 4633,
+        "wheel_audit": {
+          "max_wheel_utilization": 0.37130761511147,
+          "force_residual_n": 9.998861520976732e-07,
+          "max_open_axle_fx_difference_n": 0.0,
+          "max_slip_closure_n": 1.1102230246251565e-16,
+          "min_wheel_load_n": 4.313953066756305,
+          "saturated_wheel_flags": 0
+        }
+      },
+      "C2-FINAL": {
+        "axle_slope_n_per_rad": [
+          44.99999999999672,
+          44.99999999999672
+        ],
+        "reset": {
+          "event": "slipx_initial",
+          "t": 0,
+          "state": [
+            2.63476525459,
+            0.0,
+            0.5565047719611866,
+            -0.09678921322589984,
+            0.0,
+            -0.0815680079953
+          ],
+          "alpha_lag": [
+            0.03229207274064477,
+            0.031074931552761115,
+            -0.03229207274064477,
+            -0.031074931552761115
+          ],
+          "omega_w": [
+            68.00324527214558,
+            70.66861023259126,
+            68.00324527214558,
+            70.66861023259126
+          ],
+          "parameters": {
+            "mass_kg": 2.0,
+            "yaw_inertia_kg_m2": 0.025,
+            "lf_m": 0.15,
+            "lr_m": 0.15,
+            "wheelbase_m": 0.3,
+            "cg_height_m": 0.04,
+            "steering_limit_rad": 0.4,
+            "axle_slope_n_rad": [
+              45.0,
+              45.0
+            ],
+            "per_tire_slope_n_rad": [
+              22.5,
+              22.5
+            ],
+            "nominal_contact_load_n": [
+              4.903325,
+              4.903325
+            ],
+            "front_track_m": 0.182,
+            "rear_track_m": 0.182,
+            "wheel_radius_m": 0.038,
+            "c_kappa_n_per_slip": 68.6,
+            "differential": "Open",
+            "drive_layout": "AllWheelDrive",
+            "axle_demand_fraction": [
+              0.5,
+              0.5
+            ],
+            "tires": [
+              {
+                "mu_x0": 1.0,
+                "mu_y0": 1.0,
+                "load_exponent": 0.15,
+                "relaxation_m": 0.02,
+                "shape_c": 1.68,
+                "curvature_e": 0.42
+              },
+              {
+                "mu_x0": 1.0,
+                "mu_y0": 1.0,
+                "load_exponent": 0.15,
+                "relaxation_m": 0.02,
+                "shape_c": 1.68,
+                "curvature_e": 0.42
+              }
+            ]
+          }
+        },
+        "neutral_stage": {
+          "fraction": 0.0,
+          "motion": [
+            2.63476525459,
+            0.0,
+            0.5565047719611866
+          ],
+          "steer": 0.0,
+          "demand": 0.0,
+          "body_fx": 0.0,
+          "body_fy": 0.0,
+          "resistance": 0.0,
+          "yaw_moment": -0.42472848483748,
+          "dvx": 0.0,
+          "dr": -16.989139393499197,
+          "evaluations": 1,
+          "force_evaluated": true,
+          "fx": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fy": [
+            -0.7212876689983825,
+            -0.6944739471265509,
+            0.7212876689983825,
+            0.6944739471265509
+          ],
+          "fz": [
+            4.903325,
+            4.903325,
+            4.903325,
+            4.903325
+          ],
+          "fx_max": [
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999
+          ],
+          "fy_max": [
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999,
+            4.903324999999999
+          ],
+          "alpha": [
+            0.03229207274064477,
+            0.031074931552761115,
+            -0.03229207274064477,
+            -0.031074931552761115
+          ],
+          "kappa": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vx_wheel": [
+            2.584123320341532,
+            2.685407188838468,
+            2.584123320341532,
+            2.685407188838468
+          ],
+          "alpha_lag": [
+            0.03229207274064477,
+            0.031074931552761115,
+            -0.03229207274064477,
+            -0.031074931552761115
+          ],
+          "saturated": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "status": "ok",
+          "unloaded": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "utilization": [
+            0.14710174605974163,
+            0.14163326867514411,
+            0.14710174605974163,
+            0.14163326867514411
+          ]
+        },
+        "neutral_moments": {
+          "max_wheel_utilization": 0.1471017460597416,
+          "force_residual_n": 0.0,
+          "max_open_axle_fx_difference_n": 0.0,
+          "max_slip_closure_n": 0.0,
+          "width_yaw_moment_nm": 0.0,
+          "front_lateral_yaw_moment_nm": -0.21236424241874,
+          "rear_lateral_yaw_moment_nm": -0.21236424241874,
+          "min_wheel_load_n": 4.903325,
+          "saturated_wheel_flags": 0
+        },
+        "exact_receipt": {
+          "schema": "apex.control/2",
+          "session": "hf-final-preflight",
+          "endpoint_id": "exact-native",
+          "application_id": 1,
+          "proposal_id": 0,
+          "application_time": 0.005,
+          "disposition": "exact_native_latch",
+          "native_latched": {
+            "delta": 0.005,
+            "a_cmd": 0.1
+          }
+        },
+        "seam_progress_m": [
+          154.7614549273102,
+          154.77446406021951
+        ],
+        "refinement_max_abs_component_si": {
+          "startup": [
+            4.408202691763563e-10,
+            1.7333476806657977e-09,
+            2.356999090347145e-08,
+            2.0213120066614465e-10,
+            1.8419675507086453e-12,
+            7.91376686404277e-12
+          ],
+          "positive": [
+            1.638138513726517e-10,
+            3.915019516909091e-09,
+            3.5001804898904254e-08,
+            4.961315802631816e-10,
+            9.292816516293101e-11,
+            6.774474037296585e-11
+          ],
+          "negative": [
+            1.4995094055336722e-09,
+            3.236690443442214e-09,
+            2.9220327824042158e-08,
+            4.463642788721245e-10,
+            3.747641086349063e-11,
+            5.887962339912178e-11
+          ]
+        },
+        "stages_checked": 4633,
+        "wheel_audit": {
+          "max_wheel_utilization": 0.38220048986491867,
+          "force_residual_n": 9.99852150407321e-07,
+          "max_open_axle_fx_difference_n": 0.0,
+          "max_slip_closure_n": 1.1102230246251565e-16,
+          "min_wheel_load_n": 4.13844798337605,
+          "saturated_wheel_flags": 0
+        }
+      }
+    },
+    "component_refinement_tolerance_si": 1e-05,
+    "force_tolerance_n": 1e-06,
+    "inherited_frame_and_frozen_modes": "HF-W3 qualification on identical reference and controller",
+    "body_geometry": {
+      "upstream_overall_length_m": 0.55,
+      "upstream_overall_width_m": 0.3,
+      "role": "Source schema metadata, absent from L2 model parameters and HF-W3 clearance metric"
+    }
+  }
+}

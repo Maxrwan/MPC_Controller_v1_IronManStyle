@@ -1,3 +1,21 @@
+# HF-FINAL comparative campaign
+
+**CAMPAIGN_STOP_STAGE_1_TERMINAL_SERIALIZATION.** Independent Engineering
+Review and focused Verification of the stopped evidence are complete.
+Execution `100f523b1bd10e21ab89d7f1787368eba8ce61b2` on
+`codex/workbench-high-fidelity`. Both open-AWD L2 treatments passed
+optimizer-free qualification. C2-OPEN reached 3.000 s in closed loop,
+renewed through plan 19 and reduced the plan 2 sampled yaw residual
+from −1.04743 to −0.35319 rad/s under the unchanged bound. The worker
+then failed to serialize its terminal NumPy Boolean. One attempt,
+28.780 worker-wall seconds, zero subsequent reservations or lap results.
+Scope awaits Primary disposition before any corrective execution.
+[Results and artifacts](workbench_m1_lab/HF_FINAL_RESULT.md) ·
+[Verification](workbench_m1_lab/hf_final_evidence/VERIFICATION.md) ·
+[Workbench continuation](workbench_m1_lab/HF_FINAL_WORKBENCH.md)
+
+---
+
 # HF-W3-R1 Experiment C yaw-mismatch diagnosis
 
 **VERIFIED_AWAITING_ACCEPTANCE** for the bounded diagnosis on
