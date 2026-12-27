@@ -1,3 +1,20 @@
+# HF-FINAL paired qualification complete
+
+**VERIFIED_AWAITING_ACCEPTANCE.** Primary's corrective continuation ran
+at `10b227236b8f0cc7d0e5c5bc6d47c31cc13795d2`. Stage 1 was accepted
+scientifically offline after its terminal serializer defect. The original
+STOP and consumed reservation remain intact. Stages 2–5 passed. The
+C2-FINAL section crossed 41.1 m at 17.455979 s. The SlipX and matched V2
+laps completed at 59.451194 and 59.451445 s. Five total reservations,
+418.711 worker-wall seconds. Independent evidence review checked raw
+digests, scientific gates, paired bindings, terminal crossings and timing.
+Frozen control and existing Workbench source remain unchanged. Await
+Primary acceptance. [Scientific closure](workbench_m1_lab/HF_FINAL_CLOSURE.md) ·
+[Continued evidence](workbench_m1_lab/hf_final_continued/README.md) ·
+[Workbench entry points](workbench_m1_lab/HF_FINAL_WORKBENCH.md)
+
+---
+
 # HF-FINAL comparative campaign
 
 **CAMPAIGN_STOP_STAGE_1_TERMINAL_SERIALIZATION.** Independent Engineering

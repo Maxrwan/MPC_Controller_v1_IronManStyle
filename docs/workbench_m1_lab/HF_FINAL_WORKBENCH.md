@@ -1,5 +1,12 @@
 # Workbench continuation after HF-FINAL
 
+The continued campaign now provides independently verified C2-FINAL and
+matched V2 full-lap journals, with sample-aligned commands and prediction
+telemetry for Workbench replay integration. The headless evidence reader
+can reconstruct the archived lap without advancing the simulation.
+[Paired scientific result](HF_FINAL_CLOSURE.md) ·
+[Archived journals and readback](hf_final_continued/README.md)
+
 The standalone experiment uses the headless M1 Workbench host, the original
 independent V2 plant, the pinned SlipX connector and an additive campaign
 runner. This delivery changes no interactive Workbench source.
