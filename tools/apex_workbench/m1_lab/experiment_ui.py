@@ -8,17 +8,20 @@ from . import treatment_ui
 from .weights import COST_LABELS, DESIGN_LABELS, EXPERIMENT, EXACT, baseline, parse
 
 
-def settings(disabled):
-    mode = st.radio("Controller mode", [EXACT, EXPERIMENT], horizontal=True, disabled=disabled,
-                    format_func=lambda mode: "Experimental" if mode == EXPERIMENT else mode)
+def settings(disabled, saved=None, generation=0):
+    saved = saved or baseline()
+    namespace = f"scenario-{generation}"
+    mode = st.radio("Controller mode", [EXACT, EXPERIMENT], horizontal=True, disabled=disabled, index=int(saved["mode"] == EXPERIMENT),
+                    key=f"{namespace}-mode", format_func=lambda mode: "Experimental" if mode == EXPERIMENT else mode)
     configuration = baseline(mode)
     if mode == EXPERIMENT:
-        configuration["treatments"] = treatment_ui.edit(disabled)
+        configuration["treatments"] = treatment_ui.edit(disabled, saved.get("treatments"), namespace)
         with st.expander("Experimental weights"):
-            generation = st.session_state.get("weight_generation", 0)
+            weight_key = f"{namespace}-weight-generation"
+            generation = st.session_state.get(weight_key, 0)
             if st.button("Reset to M1 weights", disabled=disabled):
                 generation += 1
-                st.session_state["weight_generation"] = generation
+                st.session_state[weight_key] = generation
             left, right = st.columns(2)
             with left:
                 st.markdown("**NMPC objective multipliers [1]**")
@@ -26,19 +29,19 @@ def settings(disabled):
                     normal = configuration["nmpc"][key]
                     configuration["nmpc"][key] = st.number_input(
                         label, min_value=0.0 if key in ("terminal", "alpha_vy", "alpha_r") else 0.001,
-                        max_value=100.0, value=float(normal), step=0.1, format="%.4f",
+                        max_value=100.0, value=float(saved["nmpc"][key] if generation == 0 else normal), step=0.1, format="%.4f",
                         help=f"Frozen M1 default {normal:g}. Multiplies the named objective component.",
-                        key=f"nmpc-{key}-{generation}", disabled=disabled,
+                        key=f"{namespace}-nmpc-{key}-{generation}", disabled=disabled,
                     )
             with right:
                 st.markdown("**TVLQR design scales**")
                 for key, label in DESIGN_LABELS.items():
                     normal = configuration["tvlqr"][key]
                     configuration["tvlqr"][key] = st.number_input(
-                        label, min_value=0.001, max_value=100.0, value=float(normal),
+                        label, min_value=0.001, max_value=100.0, value=float(saved["tvlqr"][key] if generation == 0 else normal),
                         step=0.05, format="%.4f",
                         help=f"Frozen M1 default {normal:g}. The design weight is the inverse square of this scale.",
-                        key=f"tvlqr-{key}-{generation}", disabled=disabled,
+                        key=f"{namespace}-tvlqr-{key}-{generation}", disabled=disabled,
                     )
                 _, design = parse({k: v for k, v in configuration.items() if k != "treatments"})
                 q, r = design.weights()

@@ -22,11 +22,13 @@ SERIES = {
     ),
     "Plant and application": (
         ("Longitudinal speed [m/s]", "states", "vx"),
+        ("Yaw rate [rad/s]", "states", "r"),
         ("Applied steering [rad]", "applied", "delta"),
         ("Elapsed application slew [rad/s]", "applied", "slew"),
         ("Applied Fx/m [m/s²]", "applied", "a_cmd"),
-        ("Front combined utilization [1]", "states", "front_utilization"),
-        ("Rear combined utilization [1]", "states", "rear_utilization"),
+        ("Front axle combined utilization [1]", "states", "front_utilization"),
+        ("Rear axle combined utilization [1]", "states", "rear_utilization"),
+        ("Peak wheel combined utilization [1]", "wheels", "peak_utilization"),
     ),
     "Preparation and authority": (
         ("Preparation wall [ms]", "released", "preparation_ms"),
@@ -78,7 +80,9 @@ def capture(record):
         delay = request.get("availability_delay_ns")
         row["availability_ms"] = delay / 1e6 if delay is not None else None
         row["stitch_ms"] = (request["stitch"] - request["t"]) / 1e6
-    return dict(states=record.states, proposals=record.proposals, activations=record.activations,
+    wheels = [dict(time=row["t"]/1e9, peak_utilization=max(row["stage"]["utilization"]))
+              for row in record.wheel_samples]
+    return dict(states=record.states, wheels=wheels, proposals=record.proposals, activations=record.activations,
                 matched_truth=robustness.truth_tracking(record),
                 released=sorted(released, key=lambda row: row["time"]), applied=applied)
 
@@ -144,22 +148,26 @@ def view(runs, load):
     if len(runs) < 2:
         st.info("Run two experiments to compare their recorded prefixes.")
         return
-    exact, experimental = st.columns(2)
-    available_baselines = [name for name, metadata in runs.items() if metadata["mode"] == "Exact frozen M1"]
-    available_experiments = [name for name, metadata in runs.items() if metadata["mode"] == "Experimental weights"]
-    if not available_baselines or not available_experiments:
-        st.info("Comparison requires an exact M1 baseline and an experimental-weight recording.")
-        return
-
+    first, second = st.columns(2)
     def format_name(name):
-        return f"{name} · {runs[name]['stop_ns']/1e9:g} s requested"
+        metadata = runs[name]
+        plant = metadata.get("scenario", {}).get("plant_id", "V2")
+        return f"{plant} · {metadata['mode']} · {name}"
 
-    a = exact.selectbox("Exact M1 baseline", available_baselines, format_func=format_name)
-    b = experimental.selectbox("Experimental recording", available_experiments, format_func=format_name)
-    label = "WB-M3 treatment" if runs[b]["configuration"].get("treatments") else "Experimental weights"
-    records = [("Exact M1", load(a)), (label, load(b))]
+    a = first.selectbox("First recording", list(runs), format_func=format_name)
+    reference = runs[a].get("scenario", {}).get("reference_id", "frozen-m1")
+    eligible = [name for name in runs if name != a and
+                runs[name].get("scenario", {}).get("reference_id", "frozen-m1") == reference]
+    if not eligible:
+        st.info("Choose a second recording with the same Planning reference.")
+        return
+    b = second.selectbox("Second recording", eligible, format_func=format_name)
+    records = [(format_name(a), load(a)), (format_name(b), load(b))]
     if any(len(record.states) < 2 for _, record in records):
         st.info("At least two native states are required in each recording.")
+        return
+    if records[0][1].planning_sha256 != records[1][1].planning_sha256:
+        st.warning("The recordings have different bound Planning references.")
         return
     a_config, b_config = runs[a], runs[b]
     changes = []
@@ -209,7 +217,24 @@ def view(runs, load):
                    "Each metric uses its own recorded prefix.")
         st.dataframe([robustness.metrics(label, record, capture(record)["applied"])
                       for label, record in records], hide_index=True)
-    selection = st.segmented_control("Signals", list(SERIES), default="Tracking")
+    selection = st.segmented_control("Signals", ["Trajectory overlay", *SERIES], default="Tracking")
+    if selection == "Trajectory overlay":
+        overlay = go.Figure()
+        for name, record in records:
+            points = [state for state in record.states if domain[0] <= state[field] <= domain[1]]
+            xs, ys = [], []
+            for state in points:
+                if state["jump_before"]:
+                    xs.append(None)
+                    ys.append(None)
+                xs.append(state["x"])
+                ys.append(state["y"])
+            overlay.add_scatter(x=xs, y=ys, name=name, mode="lines")
+        overlay.update_layout(template="plotly_dark", xaxis_title="World X [m]", yaxis_title="World Y [m]",
+                              yaxis_scaleanchor="x", height=540)
+        st.plotly_chart(overlay, width="stretch")
+        st.caption("Actual plant paths over common recorded support.")
+        return
     if selection == "Tracking":
         st.caption("Active error uses controller feedback. Truth minus active prediction uses matching "
                    "native sample times and is a closed-loop difference.")

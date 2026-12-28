@@ -1,3 +1,13 @@
+# WB-W1 — Unified engineering laboratory
+
+WORK implementation for `codex/workbench-unified-lab`, based on accepted
+HF-FINAL `ea4fc20959bd6164758cce299b19c3bc73e02ed6`. See the
+[launch and usage guide](workbench_m1_lab/WB_W1.md) for plant configurations,
+replay, comparisons, experiment boundaries and the existing SID entry point.
+SIRL evaluation belongs to the subsequent Workbench assignment.
+
+---
+
 # HF-FINAL paired qualification complete
 
 **VERIFIED_AWAITING_ACCEPTANCE.** Primary's corrective continuation ran

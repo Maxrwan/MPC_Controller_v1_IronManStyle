@@ -77,6 +77,8 @@ def panel(record, feedback, key):
         solve_text = f"{solver_s*1000:.2f} ms" if solver_s is not None else "unavailable"
         st.caption(f"IPOPT iterations {obs['iterations']} · Solve {solve_text} · "
                    f"{'Shifted warm start' if obs['warm_start'] else 'Cold start'}")
+        if obs.get("objective_native") is not None:
+            st.caption(f"Native optimizer objective {obs['objective_native']:.9g}")
         clicked_node = clicked.get("node", 0) if preferred == picked else 0
         k = st.slider("Prediction node", 0, 8, clicked_node, key=f"{key}-node-{picked}-{clicked_node}")
         st.caption(f"Source reference progress {obs['reference_progress_m'][k]:.5f} m · "
@@ -93,7 +95,9 @@ def panel(record, feedback, key):
         with decision:
             guess = obs["guess"]
             if "optimized" not in obs:
-                st.info("The solver did not return an available optimized decision.")
+                st.info("The solver returned a decision. Inspect admitted nodes on the track. "
+                        "Enable supplementary capture to inspect the raw decision."
+                        if obs.get("decision_returned") else "The raw optimized decision is unavailable.")
                 st.dataframe(vectors(STATES, guess[0][k], [None]*6, [None]*6), hide_index=True)
             else:
                 raw = obs["optimized"]
@@ -124,7 +128,8 @@ def panel(record, feedback, key):
                     st.dataframe([dict(Node=i, **entry["terms"]) for i, entry in enumerate(obs["stages"])],
                                  hide_index=True)
             else:
-                st.info("Post-solve accounting is unavailable for this attempt.")
+                st.info("Supplementary expression accounting was disabled." if obs.get("detail_level") == "native"
+                        else "Post-solve accounting is unavailable for this attempt.")
         with constraints:
             if "constraints" in obs:
                 st.caption("M1 uses direct multiple shooting with eight 100 ms prediction intervals, "

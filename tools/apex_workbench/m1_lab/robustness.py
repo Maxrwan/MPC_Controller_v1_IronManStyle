@@ -55,6 +55,7 @@ def metrics(label, record, applied):
     def peak(rows, field):
         return max((abs(r[field]) for r in rows if r.get(field) is not None), default=None)
 
+    wheels = getattr(record, "wheel_samples", ())
     held_angle = peak(applied, "delta")
     slew = peak(applied, "slew")
     counts = [r for r in record.events if r["kind"] in ("failure", "authority_stop")]
@@ -65,8 +66,9 @@ def metrics(label, record, applied):
         "Time-weighted RMS Planning lateral [m]": rms,
         "Peak steering / box [1]": held_angle / profile.UPPER[0] if held_angle is not None else None,
         "Peak elapsed slew / limit [1]": slew / profile.PHYSICAL_RATE if slew is not None else None,
-        "Peak front utilization [1]": peak(record.states, "front_utilization"),
-        "Peak rear utilization [1]": peak(record.states, "rear_utilization"),
+        "Peak front axle utilization [1]": peak(record.states, "front_utilization") if not wheels else None,
+        "Peak rear axle utilization [1]": peak(record.states, "rear_utilization") if not wheels else None,
+        "Peak sampled wheel utilization [1]": max((max(row["stage"]["utilization"]) for row in wheels), default=None),
         "Minimum proposal reserve [s]": min((p["reserve_s"] for p in record.proposals
                                              if p.get("reserve_s") is not None), default=None),
         "Lease cancellations": sum(event["kind"] == "stitch_lease_cancellation" for event in record.events),

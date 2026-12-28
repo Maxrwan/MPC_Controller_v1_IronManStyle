@@ -1637,3 +1637,12 @@ the committed plant state. Use integer-nanosecond holds and log stage forces
 and canonical Frenet truth. Mode B retains the stock upstream actuator model.
 The opt-in headless path carries no controller receipts or solver activity.
 See the [HF-W1 protocol](workbench_m1_lab/HF_W1_PROTOCOL.md).
+
+## WB-W1 — Unified Workbench integration
+
+Use the pinned M1 native event driver with a source-checked composition for
+independent plant and reference selection. The archived replay and wheel
+panels read native journal observations and remain available without optional
+SlipX. Browser transport reads retained history on a separate display clock.
+Use additive scenario and replay adapters so historical worker, V2 renderer
+and research evidence identities remain available for audit.

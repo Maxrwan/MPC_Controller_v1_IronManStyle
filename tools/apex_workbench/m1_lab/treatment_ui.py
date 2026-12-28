@@ -28,25 +28,30 @@ def summary(configuration):
     return items
 
 
-def edit(disabled):
+def edit(disabled, saved=None, namespace="m3"):
     controls = defaults()
+    if saved:
+        controls.update(saved)
+    reset_key, preset_key, clear_key = (f"{namespace}-{suffix}" for suffix in ("reset", "preset", "clear"))
     with st.expander("Vehicle, disturbances and timing", expanded=True):
         preset, reset = st.columns([3, 1])
-        name = preset.selectbox("Exploratory preset", ["Custom", *PRESETS], disabled=disabled)
-        revision = st.session_state.get("m3_reset", 0)
+        name = preset.selectbox("Exploratory preset", ["Custom", *PRESETS], key=preset_key+"-widget", disabled=disabled)
+        revision = st.session_state.get(reset_key, 0)
         if reset.button("Reset treatments to M1", disabled=disabled):
             revision += 1
-            st.session_state["m3_reset"] = revision
-            st.session_state["m3_clear_preset"] = name
+            st.session_state[reset_key] = revision
+            st.session_state[clear_key] = name
         # A different preset provides defaults in a fresh control namespace.
-        if name != st.session_state.get("m3_preset"):
-            st.session_state["m3_preset"] = name
-            st.session_state.pop("m3_clear_preset", None)
+        if name != st.session_state.get(preset_key):
+            st.session_state[preset_key] = name
+            st.session_state.pop(clear_key, None)
             revision += 1
-            st.session_state["m3_reset"] = revision
-        if name != st.session_state.get("m3_clear_preset"):
+            st.session_state[reset_key] = revision
+        if name != st.session_state.get(clear_key):
             controls |= PRESETS.get(name, {})
-        key = f"m3-{revision}"
+        else:
+            controls = defaults()
+        key = f"{namespace}-m3-{revision}"
         physical, disturbance, timing = st.tabs(
             ["Model and plant", "Disturbance", "Preparation timing"], key="m3-treatment-tabs", on_change="rerun"
         )
@@ -90,7 +95,7 @@ def edit(disabled):
                     value=float(prior.get("magnitude", 0.04)), step=0.01, format="%.5f",
                     key=f"{key}-{channel}-amplitude-{kind}", disabled=disabled,
                 )
-                trigger = st.radio("Trigger", ["time", "progress"], horizontal=True, key=f"{key}-trigger",
+                trigger = st.radio("Trigger", ["time", "progress"], horizontal=True, index=int(prior.get("trigger") == "progress"), key=f"{key}-trigger",
                                    disabled=disabled, format_func=lambda k: ("Simulated time" if k=="time" else
                                                                               "Unwrapped progress"))
                 at = st.number_input("Trigger time [s]" if trigger == "time" else "Trigger progress [m]",
@@ -103,11 +108,11 @@ def edit(disabled):
                                "This treatment does not model a force or moment.")
                 else:
                     spec["duration_s"] = st.number_input("Observation duration [s] · zero gives one sample",
-                        0.0, 5.0, 0.0, step=0.05, key=f"{key}-duration", disabled=disabled)
+                        0.0, 5.0, float(prior.get("duration_s", 0.0)), step=0.05, key=f"{key}-duration", disabled=disabled)
                     st.caption("Observation treatments alter the feedback sample only. "
                                "Triggering uses the first eligible native 100 Hz sample.")
                 if noise:
-                    spec["seed"] = st.number_input("Random seed", 0, 2**32-1, 1,
+                    spec["seed"] = st.number_input("Random seed", 0, 2**32-1, prior.get("seed", 1),
                                                    key=f"{key}-seed", disabled=disabled)
                     st.caption("Independent seeded Gaussian draws are clipped to ±3σ.")
                 if trigger == "progress":
@@ -126,7 +131,7 @@ def edit(disabled):
                 controls["timing"]["ms"] = [duration]
             if kind == TIMING_MODES[2]:
                 values = st.text_input("Ordered preparation durations [ms], separated by commas",
-                    "143, 155, 140", max_chars=2200, key=f"{key}-timing-sequence", disabled=disabled)
+                    ", ".join(str(v) for v in prior.get("ms", [143, 155, 140])), max_chars=2200, key=f"{key}-timing-sequence", disabled=disabled)
                 try:
                     controls["timing"]["ms"] = [float(value.strip()) for value in values.split(",")]
                 except ValueError:

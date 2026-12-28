@@ -227,3 +227,8 @@ demand and achieved force independently. These fixtures are scripted and keep
 NMPC and TVLQR inactive. See the [protocol](HF_W1_PROTOCOL.md) and [WORK record](HF_W1_WORK.md).
 
 The ordinary M1 Workbench uses `./Launch_APEX_Workbench_M1.command`.
+
+## WB-W1 unified laboratory
+
+See the [unified Workbench launch and usage guide](WB_W1.md) for plant
+selection, scenario editing, vehicle dynamics and HF-FINAL archive replay.

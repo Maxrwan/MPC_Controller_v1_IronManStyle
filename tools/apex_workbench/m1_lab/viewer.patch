@@ -1,0 +1,115 @@
+diff --git a/index.html b/index.html
+index 3083492..c692343 100644
+--- a/index.html
++++ b/index.html
+@@ -6,7 +6,7 @@
+ <canvas id="track" role="img" aria-label="Recorded vehicle position, canonical track and selected prediction"></canvas>
+ <div class="legend"><span class="actual">Actual history</span><span class="prediction">NMPC prediction</span><span class="reference">Planning reference</span></div>
+ <p id="horizon-status" class="horizon-status"></p><div class="transport"><button id="play" class="primary">Play</button><button id="restart">Restart</button><button id="back" aria-label="Previous sample">←</button><button id="next" aria-label="Next sample">→</button><label>Rate <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><output id="time" aria-live="off"></output></div>
+-<label class="check continuation"><input id="continue" type="checkbox" checked>Automatically continue to the next verified window</label><div id="m1-events" class="transport" hidden><button id="event-back" aria-label="Previous journal event">‹ Event</button><button id="event-next" aria-label="Next journal event">Event ›</button><output id="event-value"></output></div><p id="transition-status" class="semantic-note"></p><label class="timeline-label">Native sample timeline<input id="timeline" type="range" min="0" step="1" value="0"></label>
++<label class="check continuation"><input id="continue" type="checkbox" checked>Automatically continue to the next verified window</label><div id="m1-events" class="transport" hidden><button id="event-back" aria-label="Previous journal event">‹ Event</button><button id="event-next" aria-label="Next journal event">Event ›</button><button id="inspect-event">Inspect event in panels</button><output id="event-value"></output></div><p id="transition-status" class="semantic-note"></p><label class="timeline-label">Native sample timeline<input id="timeline" type="range" min="0" step="1" value="0"></label>
+ </section><aside class="instrument-panel" aria-label="Synchronized vehicle instruments">
+ <div class="panel-header">LIVE FROM RECORDING<span class="dot"></span></div>
+ <div class="speed"><span>LONGITUDINAL SPEED</span><strong id="speed-value">—</strong><small>m/s</small></div>
+@@ -14,8 +14,8 @@
+ <div class="steering"><div class="section-label">APPLIED FRONT STEERING <strong id="steering-value">—</strong><span id="steering-degrees">—</span></div>
+ <canvas id="steering" role="img" aria-label="Illustrative steering wheel mapped from actual recorded applied front steering"></canvas>
+ <label class="check"><input id="nominal" type="checkbox">Overlay tracker nominal</label><label class="ratio-label">Visual ratio <input id="ratio" type="number" min="0.1" max="100" step="0.1" value="12"> : 1</label><p id="ratio-error" role="status"></p><p>Illustrative passenger-car-style mapping<br>θ visual = ratio × applied front δ<br>Not a measured steering column or RC-servo ratio<br>Nominal overlay belongs to the applied request</p></div>
+-<div class="grip"><div class="section-label">COMBINED GRIP UTILIZATION</div><div><span>Front</span><meter id="front-meter" min="0" max="1" value="0"></meter><output id="front-value">—</output></div><div><span>Rear</span><meter id="rear-meter" min="0" max="1" value="0"></meter><output id="rear-value">—</output></div></div>
+-<div id="m1-grip" class="authority-box" hidden><span>PEAK AXLE UTILIZATION</span><strong id="m1-grip-value">—</strong></div>
++<div class="grip" id="axle-grip"><div class="section-label">COMBINED GRIP UTILIZATION</div><div><span>Front</span><meter id="front-meter" min="0" max="1" value="0"></meter><output id="front-value">—</output></div><div><span>Rear</span><meter id="rear-meter" min="0" max="1" value="0"></meter><output id="rear-value">—</output></div></div>
++<div id="m1-grip" class="authority-box" hidden><span id="m1-grip-label">PEAK AXLE UTILIZATION</span><strong id="m1-grip-value">—</strong></div>
+ <div class="authority-box"><span>RECORDED AUTHORITY</span><strong id="packet-value">—</strong><p id="authority"></p></div>
+ </aside></div>
+ <div class="progress-panel"><div><span>TRACK PHASE</span><strong id="progress-value">—</strong><small>Not lap completion</small></div><progress id="progress" max="1" value="0"></progress><div><span>COMPLETED LAPS</span><strong id="lap-value">0</strong><small id="lap-time">Partial launch crossing excluded</small></div><div><span>COMPLETED SECTORS</span><strong id="sector-value">—</strong><small>First complete circuit · native crossing clock</small></div></div>
+diff --git a/viewer.mjs b/viewer.mjs
+index ecb76e8..2e830dd 100644
+--- a/viewer.mjs
++++ b/viewer.mjs
+@@ -7,7 +7,7 @@ const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...
+ const report=value=>send('streamlit:setComponentValue',{value,dataType:'json'});
+ const fmt=(v,d=3)=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(d):'unavailable';
+ const css=getComputedStyle(document.documentElement),token=n=>css.getPropertyValue('--apex-'+n).trim();
+-const colors={plant:token('copper'),prediction:token('mint'),reference:token('lime'),center:token('line'),left:token('dim'),right:token('dim')};
++const colors={queued:token('sky')||'#a9b7ff',plant:token('copper'),prediction:token('mint'),reference:token('lime'),center:token('line'),left:token('dim'),right:token('dim')};
+ let data=null,epoch=null,clock=null,verified=0,raf=0,lastPaint=-Infinity,lastReadout=-Infinity,lastPlot=-Infinity;
+ let camera=new SmoothCamera(),microCamera=new SmoothCamera(),moving=false,tableKey='',ratio=12,received=0;
+ let segment=null,frames=0,lastFrame=null,maxGap=0,pending=null,waiting=false,historyXY=[];
+@@ -66,13 +66,28 @@ function drawTrack(s,p,now){
+   path(ctx,data.planning_reference,map,colors.reference,1);
+   path(ctx,historyXY,map,colors.plant,2.4,s.index+1,historyBreaks);
+   ctx.setLineDash([6,4]);
+-  for(const queued of s.queued??[])path(ctx,queued.xy,map,colors.prediction,2);
++  for(const queued of s.queued??[])path(ctx,queued.xy,map,colors.queued,2);
+   ctx.setLineDash([]);
+   hitPoints.track=p?.xy.map(map)??[];
+   if(data.meta.m1)$('track').dataset.predictionNodes=JSON.stringify(hitPoints.track);
++  if(data.meta.m1 && s.active && p!==s.active)path(ctx,s.active.xy,map,colors.prediction,2.2);
+   drawHorizon(ctx,p,map,$('all-labels').checked,Number($('node').value));
++  const footprint=data.meta.footprint;
++  if(footprint){
++    const c=Math.cos(s.native.psi),q=Math.sin(s.native.psi);
++    const points=[
++      [footprint.lf_m,footprint.front_track_m/2],
++      [footprint.lf_m,-footprint.front_track_m/2],
++      [-footprint.lr_m,-footprint.rear_track_m/2],
++      [-footprint.lr_m,footprint.rear_track_m/2],
++      [footprint.lf_m,footprint.front_track_m/2],
++    ].map(([x,y])=>[s.position[0]+c*x-q*y,s.position[1]+q*x+c*y]);
++    path(ctx,points,map,colors.plant,1.5);
++  }
+   const xy=map(s.position);ctx.fillStyle=colors.plant;ctx.beginPath();ctx.arc(...xy,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle=token('text');ctx.lineWidth=1.3;ctx.stroke();
+-  ctx.fillStyle=token('muted');ctx.font='10px '+token('font');ctx.fillText(`GLOBAL XY [m] · ${fmt(w/frame.scale,1)} m visible width · schematic position marker`,14,h-14);
++  ctx.fillStyle=token('muted');ctx.font='10px '+token('font');
++  const marker=footprint?'contact layout, schematic':'schematic position marker';
++  ctx.fillText(`GLOBAL XY [m] · ${fmt(w/frame.scale,1)} m visible width · ${marker}`,14,h-14);
+   if(data.meta.m1){
+     const angle=s.native.psi+(s.applied?.delta??s.native.delta);
+     path(ctx,[xy,[xy[0]+13*Math.cos(angle),xy[1]-13*Math.sin(angle)]],p=>p,colors.plant,2);
+@@ -228,7 +243,7 @@ function render(now,force=false){
+         {rows:data.controls,x:'application_time',y:'a_cmd',color:colors.plant,step:true},
+       ],'Fx/m [m/s²] · proposed mint / applied copper');
+       chart('m1-grip-trace',data.states,[{x:'time',y:'max_utilization',color:colors.plant}],
+-        'Peak combined axle utilization [1]');
++        data.meta.grip_kind==='wheel'?'Peak combined wheel utilization [1]':'Peak combined axle utilization [1]');
+     }else{chart('error',data.states,[{x:'time',y:'error_y',color:colors.plant}],'Native racing-reference lateral error [m]');chart('command',data.controls,[{x:'time',y:'requested_delta',color:colors.reference,step:true},{x:'application_time',y:'delta',color:colors.prediction,step:true}],'Recorded request / applied steering [rad] · ZOH');}lastPlot=now;}
+ }
+ function requestContinuation(){
+@@ -250,9 +265,14 @@ $('speed').onchange=()=>{const now=performance.now();clock.advance(now);stopSegm
+ $('view').onchange=()=>{camera.wall=performance.now();render(performance.now(),true);animate();};
+ function reportInspection(){
+   if(!data?.meta.m1)return;
+-  const p=packet(current());
+-  if(p)report({epoch,loaded:true,inspection:{packet:p.id,node:Number($('node').value)}});
++  const s=current(),p=packet(s);
++  report({epoch,loaded:true,event_index:s.eventIndex,
++    ...(p?{inspection:{packet:p.id,node:Number($('node').value)}}:{})});
+ }
++$('inspect-event').onclick=()=>{
++  liveFollow=false;paceWhileAvailable=false;pause();
++  reportInspection();render(performance.now(),true);
++};
+ $('packet').onchange=()=>{pause();$('node').value=0;tableKey='';render(performance.now(),true);animate();reportInspection();};
+ $('node').onchange=reportInspection;
+ for(const id of ['track','microscope'])$(id).onclick=event=>{
+@@ -302,7 +322,7 @@ window.addEventListener('message',event=>{
+   }
+   if(args.payload&&(!data||args.epoch!==epoch)){
+     const resume=!!pending&&args.resume?.from_epoch===pending.epoch&&args.payload.states[0].time===pending.end&&$('continue').checked;
+-    const rate=pending?.speed??1;pause();data=args.payload;epoch=args.epoch;clock=new ReplayClock(data.states[0].time,data.meta.m1?data.events.at(-1).time:data.states.at(-1).time);
++    const rate=pending?.speed??(data?.run_id===args.payload.run_id?clock.speed:1);pause();data=args.payload;epoch=args.epoch;clock=new ReplayClock(data.states[0].time,data.meta.m1?data.events.at(-1).time:data.states.at(-1).time);
+     selectedEvent=null;liveFollow=!!args.live;paceWhileAvailable=!!args.paced;
+     if(liveFollow)clock.seek(clock.end);
+     if(data.meta.m1 && Number.isInteger(args.seek_event)){
+@@ -311,7 +331,10 @@ window.addEventListener('message',event=>{
+     }
+     for(const id of ['m1-events','m1-grip','m1-acceleration','m1-grip-trace','tracker-details'])$(id).hidden=!data.meta.m1;
+     document.querySelector('.continuation').hidden=!!data.meta.m1;
+-    $('marker-note').textContent=data.meta.m1?'Vehicle position uses native samples. The front steering glyph is schematic. Dashed horizons show committed future trajectories.':'XY marker interpolates for display only and holds across recorded state kicks. Instruments use native states and actual command-application events.';
++    const wheelGrip=data.meta.grip_kind==='wheel';
++    $('axle-grip').hidden=wheelGrip;
++    $('m1-grip-label').textContent=wheelGrip?'PEAK WHEEL UTILIZATION':'PEAK AXLE UTILIZATION';
++    $('marker-note').textContent=data.meta.m1?'Vehicle position uses native samples. The position and steering glyphs are schematic. Solid mint shows the active prediction and dashed violet shows committed future trajectories.':'XY marker interpolates for display only and holds across recorded state kicks. Instruments use native states and actual command-application events.';
+     clock.rate(rate,performance.now());
+     historyXY=data.states.map(s=>[s.x,s.y]);historyBreaks=data.states.map(s=>s.jump_before);waiting=false;pending=null;tableKey='';$('transition-status').textContent=resume?'Continued after source verification; no simulated time added during the boundary pause.':'';
+     $('speed').value=String(rate);$('timeline').max=data.states.length-1;$('timeline').value=0;$('packet').replaceChildren(new Option('Follow active packet','active'),...data.packets.map(p=>new Option('Historical packet '+p.id,String(p.id))));$('node').value=0;
