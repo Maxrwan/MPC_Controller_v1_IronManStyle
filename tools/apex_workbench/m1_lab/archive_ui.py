@@ -108,6 +108,7 @@ def render_archive(component, *, dynamics=None):
     if dynamics is not None:
         dynamics(record, selected, epoch)
     microscope.panel(record, selected, epoch)
+    microscope.evolution(record, epoch)
     with st.expander("Source and recorded results"):
         files, digest = archive.archive_parts(source)
         st.code("\n".join(str((source.folder / name).relative_to(archive.ROOT)) for name in files))

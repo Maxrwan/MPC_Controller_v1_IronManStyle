@@ -275,6 +275,7 @@ elif mode == "Simulation":
             dynamics_ui.render(record, selected, name)
             if not running_this:
                 microscope.panel(record, selected, name)
+                microscope.evolution(record, name)
                 experiment_ui.note_editor(folder, request)
                 if request.get("scenario") and st.button("Reopen this configuration", key=f"{name}-reopen"):
                     st.session_state["wb-w1-snapshot"] = scenario_ui.encode(

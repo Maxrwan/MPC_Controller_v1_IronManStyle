@@ -1,5 +1,6 @@
 """Read-only NMPC decision and constraint panels for genuine run data."""
 
+import plotly.graph_objects as go
 import streamlit as st
 
 from .inspection import INPUTS, REFERENCE, STATES
@@ -140,3 +141,35 @@ def panel(record, feedback, key):
                 st.dataframe(constraint_rows(k, obs), hide_index=True)
             else:
                 st.info("Evaluated constraints are unavailable for this attempt.")
+
+
+def evolution(record, key):
+    """Plot native state against its causal active-trajectory sample."""
+    if not any(row.get("active_nominal") is not None for row in record.states):
+        return
+    panel = st.expander("Active prediction versus actual state", key=f"{key}-evolution", on_change="rerun")
+    if not panel.open:
+        return
+    channels = ("vx", "vy", "r", "e_psi", "s_abs", "e_y")
+    with panel:
+        index = st.selectbox("State channel", range(len(STATES)), format_func=lambda i: STATES[i],
+                             key=f"{key}-evolution-state")
+        time, actual, nominal = [], [], []
+        for state in record.states:
+            if state["jump_before"]:
+                time.append(state["time"])
+                actual.append(None)
+                nominal.append(None)
+            time.append(state["time"])
+            actual.append(state[channels[index]])
+            prediction = state.get("active_nominal")
+            nominal.append(prediction[index] if prediction is not None else None)
+        chart = go.Figure()
+        chart.add_scatter(x=time, y=actual, name="Native plant truth", mode="lines",
+                          line=dict(color="#efaf82"))
+        chart.add_scatter(x=time, y=nominal, name="Active trajectory at the same native time", mode="lines",
+                          line=dict(color="#83ded2", dash="dash"))
+        chart.update_layout(template="plotly_dark", xaxis_title="Simulated time [s]", yaxis_title=STATES[index],
+                            hovermode="x unified", height=340, margin=dict(l=35, r=20, t=10, b=50))
+        st.plotly_chart(chart, key=f"{key}-evolution-figure")
+        st.caption("Samples use each event’s active trajectory. Gaps mark absent trajectory authority or state kicks.")

@@ -37,7 +37,7 @@ def wheel_rows(stage, steer_rad):
 
 
 def ellipses(stage):
-    fig = make_subplots(rows=2, cols=2, subplot_titles=WHEELS, vertical_spacing=0.15)
+    fig = make_subplots(rows=2, cols=2, subplot_titles=WHEELS, vertical_spacing=0.25)
     theta = [i * pi / 40 for i in range(81)]
     limit = max(*stage["fx_max"], *stage["fy_max"]) * 1.1
     for i, color in enumerate(COLORS):
@@ -72,7 +72,7 @@ def ellipses(stage):
             col=col,
         )
     fig.update_layout(
-        template="plotly_dark", height=510, showlegend=False, margin=dict(l=40, r=40, t=35, b=40)
+        template="plotly_dark", height=590, showlegend=False, margin=dict(l=40, r=40, t=35, b=40)
     )
     return fig
 

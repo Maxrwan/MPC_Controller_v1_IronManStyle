@@ -5,7 +5,7 @@ import json
 import streamlit as st
 
 from . import treatment_ui
-from .weights import COST_LABELS, DESIGN_LABELS, EXPERIMENT, EXACT, baseline, parse
+from .weights import COST_LABELS, DESIGN_LABELS, EXACT, EXPERIMENT, baseline, parse
 
 
 def settings(disabled, saved=None, generation=0):
