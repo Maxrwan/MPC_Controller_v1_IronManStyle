@@ -1,3 +1,15 @@
+# APEX Lite commissioning discovery
+
+**BLOCKED_PENDING_DEPARTMENTAL_INTERFACE_DECISION.** The current Supervisor
+grants standstill launch to Backup, requires active-plan fields for nominal
+command eligibility, and rejects the Perception schema its own fixture
+reports as deployed. The isolated Lite branch records the pinned interfaces,
+confirmed rejections and decisions needed to resume. Controller implementation,
+Lite verification and commissioning selection remain pending.
+[APEX Lite handoff](apex_lite/HANDOFF.md)
+
+---
+
 # M1 synthetic freeze · apex-control-m1-v1.0.1
 
 [Authoritative release, installation, traces and limitations](m1_consolidation/recovery/README.md).
