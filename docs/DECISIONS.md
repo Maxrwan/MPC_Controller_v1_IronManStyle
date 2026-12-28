@@ -1415,3 +1415,14 @@ Use the existing held-input V2 prediction from the source estimate to the initia
 ASAP stitch. A release snapshot assigned to that later time left persistent
 progress error. Preserve the original activation checks, nominal-only recurring
 anchors and prospective lease cuts. See [recovery protocol](m1_consolidation/recovery/PLAN.md).
+
+## APEX Lite standalone commissioning
+
+Primary authorized a separate synchronous ROS command source on the
+existing ESP bridge input. Autonomous, SID and manual entry points share
+command limits, feedback, acquisition and the single publisher boundary.
+Perception schema 1.2 and local Task 007A reference files supply autonomous
+geometry. Native longitudinal force per mass is preserved through the
+bridge interface. Bridge arming, watchdog, braking and disarm remain with
+Embedded. See the [Lite handoff](apex_lite/HANDOFF.md) for commissioning
+prerequisites and verified software scope.

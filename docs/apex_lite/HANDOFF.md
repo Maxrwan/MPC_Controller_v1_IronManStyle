@@ -1,129 +1,182 @@
-# APEX Lite commissioning handoff
+# APEX Lite standalone commissioning handoff
 
-**BLOCKED_PENDING_DEPARTMENTAL_INTERFACE_DECISION**
+**VERIFIED_AWAITING_PRIMARY_ACCEPTANCE for software.** Physical commissioning
+requires genuine E-stop readiness and approval of the embedded longitudinal
+mapping, physical envelope and configuration listed below. No hardware or
+live ROS transport was exercised.
 
-Source discovery and interface checks are complete. The current Supervisor
-cannot grant Lite the requested standstill authority through the nominal
-Control interface. Implementation and Lite verification are pending the decisions
-below. The branch contains this audit and the Codex handoff entry.
+## Source revisions
 
-## Pinned sources
-
-| Source | Revision | Role |
+| Source | Revision | Applicability |
 | --- | --- | --- |
-| Control `codex/m1-consolidation` and `apex-control-m1-v1.0.1` | `11ee315b0653213df494230d1fab8b28829b5550` | Isolated branch base. It preserves the frozen primary controller and includes the Supervisor-facing port and shared vehicle profile. |
-| Control `codex/control-supervisor-integration` | `dc7dab9ed5161d861269c12b28b0bda1ad02ad01` | Departmental handoff for the shared profile, nominal wire contract and the bounded Backup launch. Its code and handoff were compared with the frozen base and live Supervisor. |
-| Supervisor `main` | `8213d7f9d60356da070836eecc95cb2fa8a25942` | Current authority for command admission, selection, startup and watchdog behavior. Includes changes since the prior handoff. |
-| Planning `T7_obstacle_avoidance` | `b70b2e96fdd2b6f2b0bc1b8f7b7e1983c1ef6ba9` | Owner branch named by Supervisor for the ROS message interfaces. |
-| Workbench `codex/workbench-m1-lab` | `4ced26de43ff9df9bddebe8d11a2c97120e968fa` | Source of the offline SID maneuver shapes and observation import contract. |
+| Control frozen primary APEX | `11ee315b0653213df494230d1fab8b28829b5550` | Branch base, authoritative controller dynamics and reusable simulator, geometry and wire helpers. |
+| Control departmental handoff | `dc7dab9ed5161d861269c12b28b0bda1ad02ad01` | Prior native command and estimator interface evidence. |
+| Supervisor | `8213d7f9d60356da070836eecc95cb2fa8a25942` | Reference for cross-department message provenance. The earlier launch audit is retained in commit `ed0c1d3`. |
+| Perception and ESP bridge | `917fe1ee0825c7b73b8e37257d357b04d040368e` | Current actual StateEstimate publisher, car bringup and standalone ROS-to-ESP implementation. |
+| Planning | `b70b2e96fdd2b6f2b0bc1b8f7b7e1983c1ef6ba9` | Owner message source. Lite reads the earlier Task 007A compatible local CSV representation. |
+| Workbench SID | `4ced26de43ff9df9bddebe8d11a2c97120e968fa` | Waveform definitions and offline observation importer. |
 
-Control main was `48adbdf64d492592d15e23c917aca71fa58aa8a5`.
-The newer Levine SDK work at `8099a9c43e5d7a56c54901c695c956974fd167bb`
-covers offline Simulation integration. The Supervisor port is unchanged
-between that revision and the frozen M1 base. The original checkout was on
-`codex/simple-controller` at `4d8b20612aeae8b7cad642028dcb76bee4b3c6b4`
-with an untracked `exports/` directory. It was left in place.
+## Runtime behavior
 
-## Decisions required before implementation
+Choose one independent command source. Each uses the same 100 Hz synchronous
+loop and writes directly to the bridge's existing command topic. The host lock
+prevents concurrent Lite processes. Graph checks reject a second ROS command
+publisher and require one `esp_bridge` subscription plus the disarm service.
+Launch in a dedicated ROS domain on the designated Control host with a single
+trusted command publisher. ROS graph discovery does not provide a distributed
+security or access-control guarantee.
 
-1. **Standstill authority.** In STANDBY, Supervisor selects zero or a
-   grant-tagged Backup command. Even a fresh, paired, ready nominal proposal
-   cannot drive in this state. The existing operator start service grants
-   authority to Backup and requires its independent speed and LiDAR leases.
-   Nominal entry additionally requires the existing 0.5 m/s threshold
-   from both Perception and Backup's independent speed observation, clean
-   dwell and steering compatibility. The speed threshold is a
-   Supervisor gate even though Pure Pursuit can calculate steering at rest.
-   Decide whether to authorize a scoped Supervisor contract change for Lite
-   standstill authority, or narrow Lite to takeover after authorized Backup
-   launch and revise the SID and manual standstill requirements accordingly.
-   The current Control-only boundary precludes changing the selector or
-   assigning Lite the Backup producer identity.
-   [Supervisor start and selection callbacks](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/apex_supervisor/node.py#L194)
-   [Supervisor state transition](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/apex_supervisor/state_machine.py#L64)
+The operator explicitly authorizes motion at invocation. Given a fresh valid
+stationary estimate and actuator interlock, Lite sends neutral to satisfy the
+bridge's pre-arm command prerequisite and waits for the operator's separate
+`/esp/arm` request. It requires fresh armed status and a neutral native latch.
+Autonomous Lite aligns steering using the confirmed command value, requests
+bounded forward force per mass and transitions at the configured forward
+speed. The entire align-and-launch interval is bounded independently of the
+arming wait. The bridge keeps its own stationary wheel dwell and firmware
+arming rules.
 
-2. **Plan-free command eligibility.** Current `VALID` health needs a matching
-   original stamp and frame, valid feedback, valid applied history, a
-   nonnegative integer `active_plan_id` and positive finite `remaining_s`.
-   The incumbent uses those plan fields for actual active packet identity and
-   remaining coverage. Agree with Supervisor on how a synchronous source
-   represents and revokes its command lease without inventing an MPC packet,
-   and on who can grant that source motion. The nominal inbox accepts a
-   different controller or session with a newer timestamp. Exclusivity
-   therefore also requires one selected Control publisher at deployment.
-   [Supervisor health and pairing](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/apex_supervisor/transport.py#L43)
-   [Control nominal adapter](https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle/blob/11ee315b0653213df494230d1fab8b28829b5550/src/apex/supervision/adapter.py#L250)
+Pure Pursuit uses the rear-axle position and a fixed distance along the sampled
+rear-axle reference to select its target. The steering law uses the actual
+Euclidean distance and relative heading to that target. A target behind the
+rear axle terminates the run. Closed references wrap only lookup and complete
+one circuit measured from initial unwrapped progress. Finite references stop
+proposing at the terminal station. Task 007A CSVs need their original
+`s_track_m,x_ref_m,y_ref_m,psi_ref_rad` columns with map coordinates, CG
+positions and heading, and the repeated seam row for closed paths. Approve
+the track ID/hash/frame, exact CSV SHA-256 and closure together in the Lite
+configuration. No Planning process is required for this local reference.
 
-3. **Perception schema.** The current Supervisor full-chain fixture reports
-   that Perception sends `apex-state-estimate/1.2` and deliberately simulates
-   `/1.1` to pass the launch gate. The frozen Control adapter also pins
-   `/1.1`. Confirm the deployed Perception source and agree on its supported
-   original schema with Supervisor. Changing only Control's subscriber
-   cannot make Supervisor admit the original `/1.2` message at launch.
-   [Supervisor full-chain fixture](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/tools/full_chain.py#L17)
-   [Supervisor launch localization validator](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/apex_supervisor/startup.py#L11)
+The authoritative body-frame dynamics use
+`dv_x/dt = F_x/m + r*v_y`. Lite sends
+`a_cmd = Kp*(v_ref-v_x) - r*v_y` as native force per mass through
+`AckermannDrive.acceleration`. Startup, SID and manual inputs are already
+native values. The bridge forwards the numerical value through SET within its
+transport bounds. Its software ESP simulator integrates this number as a speed
+derivative. That model does not establish how a physical drive realizes force
+per mass. [Control equations](../../src/apex/models/vehicle/dynamic_bicycle.py)
+[Bridge command link](https://github.com/FatmaAshraf23/grad-perception/blob/917fe1ee0825c7b73b8e37257d357b04d040368e/apex_esp_bridge/apex_esp_bridge/command_link.py)
 
-## Integration findings for implementation
-
-- State arrives on `/state_estimate` with its original stamp, validity
-  window, sequence, flags and track/frame identity. The canonical Control
-  geometry is CG referenced with unwrapped Frenet progress. Rear-axle Pure
-  Pursuit requires the measured CG-to-rear-axle distance in addition to
-  wheelbase and should use the original chart or original pose.
-- Planning publishes `ReferenceTrajectory` on `/planning/global_reference`
-  and `/planning/local_reference`, with separate `/planning/status`.
-  The global reference is periodic and excludes a duplicated seam sample.
-  A local reference is an unwrapped finite window on the track. End of a
-  moving preview window is distinct from mission completion. The inspected
-  reference message has no finite-mission completion marker. An explicitly
-  invalid local reference cannot silently fall back to a global line that
-  may omit an obstacle detour. Preserve Planning's LIMITED speed cap.
-- Eligible Control proposals use paired `/drive_proposed` and
-  `/control/status` at the published 100 Hz Control/Perception cadence.
-  Supervisor forwards callback-driven and publishes state and runs its
-  watchdog at 50 Hz. Supervisor owns `/pre_drive`; Embedded owns `/drive`.
-  Selection, native latch and physical measurement are distinct. The
-  existing command convention carries road-wheel steering in rad and the
-  requested native longitudinal force divided by mass in
-  `AckermannDrive.acceleration`. Embedded approval is still outstanding in
-  the Supervisor contract. Confirm the physical interpretation, sign,
-  expiry and braking before use. Zero acceleration can mean hold speed.
-- Reuse the wire transport conventions, pure native-latch validation and
-  lightweight telemetry in `src/apex/supervision/`. The incumbent
-  `ControlAdapter` enforces its own active-plan and native-history rules.
-  Reuse the kinematic plant and existing simulator for demonstration only,
-  with the simulator's longitudinal derivative convention identified in
-  the evidence. Record acceptance tolerances before running.
-- Workbench SID's seven pure waveform definitions are reusable without its
-  synthetic amplitudes, initial speeds, timing or actuator settings.
-  Workbench import requires calibrated actual held steering and native
-  longitudinal force per mass with aligned timestamps and an observed
-  initial state. Complete recordings need declared calibration and separate
-  training and validation maneuvers. Record raw provenance where physical
-  channels are unavailable and withhold SID-fit conversion for those data.
-- Physical prerequisites include identified wheelbase and CG offset,
-  approved steering angle and slew limits, longitudinal command limits and
-  signs, confirmed actuator readiness and expiry, independent stopping,
-  time/frame synchronization and real sensor/application availability.
-  The shared profile used in the software fixture is synthetic. The current
-  shared-profile loader accepts only `synthetic_only` qualification, so the
-  owners must agree on a compatible approved physical profile before
-  commissioning.
-
-## Interface checks
-
-At the pinned Supervisor revision, **150 existing Supervisor tests passed**
-with its ROS test doubles and the selected base's shared synthetic profile.
-Three focused probes through the pinned code reproduced these outcomes.
-
-| Probe | Observed result |
+| Interface | Type and meaning |
 | --- | --- |
-| Stock healthy launch fixture with schema string changed to `/1.2` | The actual start callback rejected it with `LAUNCH_LOCALIZATION_INVALID`. The same inputs with `/1.1` received the grant. |
-| Valid nominal health/proposal pair during the resulting standstill launch | The actual node callbacks paired nominal input and continued forwarding Backup. |
-| Otherwise valid nominal status with null active plan identity and coverage | The actual health parser rejected it with `Control health lacks valid authority or feedback`. |
+| `/state_estimate` | `apex_msgs/StateEstimate`, schema `apex-state-estimate/1.2`. Original stamp, sequence, track identity, CG pose, body-frame velocity, yaw rate, flags and original validity up to 50 ms. Lite requires fresh OK state and rejects critical faults. |
+| `/pre_drive` | `ackermann_msgs/AckermannDriveStamped`. Steering in rad, left positive, native acceleration field in m/s². Speed, steering velocity and jerk default to zero. |
+| `/embedded/actuator_status` | `std_msgs/String`, `apex.embedded.actuator-status/1`. Matching producer, profile digest, ROS clock and original validity, with genuine interlock and independent expiry readiness. |
+| `/embedded/native_latch` | `std_msgs/String`, `apex.embedded.native-latch/1`. Bridge's PWM-write command acknowledgement. Standalone reports use `EXTERNAL` and may have null command correlation. |
+| `/vehicle/measured`, `/imu/data` | Bridge wheel-speed observation and steering **target**, plus calibrated-axis IMU samples. Logging uses original sample stamps. There is no physical steering observation on this bridge. |
+| `/esp/arm`, `/esp/disarm` | Existing bridge `std_srvs/Trigger` services. Operator arms. Lite withdraws publication and requests disarm at termination. A response is service evidence, not measured standstill. |
 
-Independent engineering review reconciled the pinned source, command
-authority findings and interface probes. These were interface-level checks with simulated messages. ROS endpoints,
-vehicle operation and Lite execution were outside this result. Selection
-instructions and end-to-end Lite verification depend on the agreed authority
-and wire semantics.
+Loss of required feedback, a bad state, an actuator inhibition, communication
+loss, missed deadline or operator exit ends commanding. A final zero command
+is not sent as a stopping action. The bridge owns braking and disarm and has
+its own silence path. The independent physical stop remains with Embedded
+and the operator.
+
+## Future physical launch order
+
+These commands describe the setup after the prerequisites are cleared and
+physical operation is separately authorized.
+
+1. Source ROS Humble and the pinned Perception workspace. Start its LiDAR,
+   deskew, static frames, map server, map filter, AMCL, lifecycle activator
+   and merged `state_pipeline` with the existing car launch. Supply the real
+   map YAML, matched track ID and confirmed initial CG pose.
+
+   ```sh
+   ros2 launch apex_bringup car.launch.py lidar:=true localization:=true esp:=false \
+     map:="$MAP_YAML" track:="$TRACK_ID" x0:="$X0" y0:="$Y0" yaw0:="$YAW0"
+   ```
+
+2. Start one command-enabled bridge with the approved actuator-status
+   implementation, profile 12 firmware and real IMU/port configuration.
+   Use the same approved profile digest and producer in both configurations.
+   Start with the bridge disarmed. Its IMU/wheel inputs feed the estimator
+   pipeline from step 1.
+
+   ```sh
+   ros2 run apex_esp_bridge esp_bridge --ros-args \
+     -p enable_commands:=true -p command_topic:=/pre_drive -p frame_id:=est/base_link \
+     -p port:="$ESP_PORT" -p imu_axes:="$IMU_AXES" \
+     -p latch_producer:=apex_esp_bridge -p vehicle_profile_sha256:="$PROFILE_SHA256"
+   ```
+
+3. Source that same ROS environment in the Control terminal. With the
+   standalone package or Lite checkout as the current directory, use
+   `export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"`. Substitute an
+   approved configuration and new log path, and run **one** source below.
+   The packaged example is software-only and rejected by live launch.
+   When the neutral command is present and genuine readiness is confirmed,
+   the operator calls `ros2 service call /esp/arm std_srvs/srv/Trigger '{}'`
+   in a second terminal. Ctrl-C requests normal termination in all three
+   programs. Manual also accepts a line containing `quit`.
+
+   ```sh
+   python3 -m apex.lite.autonomous --config approved.json --log autonomous.jsonl \
+     --ready-timeout 20 --authorize-motion reference.csv
+   python3 -m apex.lite.sid --config approved.json --log sid.jsonl \
+     --ready-timeout 20 --authorize-motion approved_sequence.json
+   python3 -m apex.lite.manual --config approved.json --log manual.jsonl \
+     --ready-timeout 20 --authorize-motion --ttl 1
+   ```
+
+Add `--closed` for an approved closed reference and set `reference_closed`
+accordingly. SID takes explicit timestamped native command pairs with a
+finite duration, or an explicit duration and amplitudes with one of
+`straight`, `steady`, `step`, `doublet`, `sinusoidal`, `progressive` or
+`combined`. The first timestamp is zero and each interval holds until the
+next command or termination. Manual reads interactive lines of
+`steering_rad a_cmd_mps2`. Its validity starts at receipt and is bounded by
+`--ttl` (maximum 2 s). An expired or closed input ends the run and requires
+a fresh arm to resume.
+
+This selection starts Lite in place of the complete nominal Control process,
+with only the measurement pipeline and Embedded bridge. When returning to
+the primary controller, terminate Lite and have the operator and Embedded
+confirm disarm before starting the normal primary stack.
+
+## Logging and SID conversion
+
+The JSONL log carries configuration and file/module identities, Perception
+states, raw wheel and IMU observations, separate requested, limited and
+transmitted events, readiness, latches, faults and termination. The Lite
+transmitted event means ROS publication to the bridge. ESP acknowledgement
+means a reported native output target. Physical steering and native tire
+force are unavailable in those reports.
+
+`python3 -m apex.lite.export_sid --help` describes the offline converter.
+Supply an independently calibrated and aligned CSV with exact
+`timestamp,delta,a_cmd` columns, original integer ROS nanoseconds, and
+measured/applied holds at both window endpoints and every transition. Declare
+the calibration provenance and a straight CG chart. Use a rolling segment
+with a valid initial stamp and complete CG initial state. The current
+Workbench importer requires at least 0.5 m/s at the start of the selected
+window. A stationary SID launch may be logged in full and cannot be passed
+as a complete stationary-start Workbench fit. Supply separate training and
+validation recordings. The default Perception sideslip model flags initial
+`vy` as kinematic. In that case the converter requires an independently
+calibrated signed CG initial value via `--initial-vy-mps` and records its
+provenance. Ongoing kinematic `vy` stays blank. The converter does not source
+applied inputs from commands, latches or wheel velocity.
+
+## Remaining physical prerequisites
+
+- The pinned bridge sets `estop_clear` solely from its documented
+  test override. Embedded must supply genuine E-stop status and the
+  independent physical stop before any ground operation. Lite requires
+  this field and does not provide an override. The owner still needs to
+  verify profile 12 arming, expiry, brake and disarm on the target.
+- Embedded must confirm the native force-per-mass interpretation and its
+  sign/translation through the physical drive, including negative commands
+  and final stopping behavior. Bridge binary bounds alone are protocol
+  bounds. Approve measured physical steering magnitude and rate, longitudinal
+  limits, startup threshold/effort, and testing envelope.
+- Perception's axle weighing gives wheelbase 0.2570 m and CG-to-rear-axle
+  0.1248 m for its documented loaded setup. Confirm that loading and
+  calibrated road-wheel steering, speed and sensor mounting on the actual car.
+  Synthetic configuration values are separate. Physical tire force and
+  real-time cadence remain unidentified or unverified here.
+- Verify live ROS QoS, common clock, matched track, localization health,
+  actuation expiry and measured stop behavior in a separately authorized
+  commissioning activity.
+
+[Prospective test criteria](VERIFICATION_PLAN.md) · [Software verification evidence](VERIFICATION.md)

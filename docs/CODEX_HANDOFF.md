@@ -1,12 +1,12 @@
-# APEX Lite commissioning discovery
+# APEX Lite standalone commissioning
 
-**BLOCKED_PENDING_DEPARTMENTAL_INTERFACE_DECISION.** The current Supervisor
-grants standstill launch to Backup, requires active-plan fields for nominal
-command eligibility, and rejects the Perception schema its own fixture
-reports as deployed. The isolated Lite branch records the pinned interfaces,
-confirmed rejections and decisions needed to resume. Controller implementation,
-Lite verification and commissioning selection remain pending.
-[APEX Lite handoff](apex_lite/HANDOFF.md)
+**VERIFIED_AWAITING_PRIMARY_ACCEPTANCE for software.** APEX Lite provides
+separate autonomous, SID and manual ROS command sources. The 100 Hz path
+uses Perception schema 1.2 directly and sends native commands to the
+standalone ESP bridge. The branch preserves the frozen primary controller.
+Ground commissioning still requires genuine E-stop readiness and confirmation
+of physical native command semantics. See the [standalone handoff](apex_lite/HANDOFF.md)
+for exact source pins, launch order and software evidence.
 
 ---
 
