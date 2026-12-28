@@ -1,10 +1,17 @@
 # WB-W1 — Unified engineering laboratory
 
-WORK implementation for `codex/workbench-unified-lab`, based on accepted
-HF-FINAL `ea4fc20959bd6164758cce299b19c3bc73e02ed6`. See the
-[launch and usage guide](workbench_m1_lab/WB_W1.md) for plant configurations,
-replay, comparisons, experiment boundaries and the existing SID entry point.
-SIRL evaluation belongs to the subsequent Workbench assignment.
+**VERIFIED_AWAITING_ACCEPTANCE** on `codex/workbench-unified-lab`. Independent
+Engineering Review passed `2a0f565c81a8ec08d65774bebd605f96a8db9857`. Two
+browser-launched 2.000 s smokes on the unchanged execution source consumed
+56.504 aggregate worker-wall seconds. V2 and C2-FINAL both completed with
+13 activations and 178 exact-native applications. The frozen controller and
+accepted HF-FINAL campaign are preserved.
+
+[Launch and usage](workbench_m1_lab/WB_W1.md) ·
+[Verification, known limits and evidence](workbench_m1_lab/WB_W1_VERIFICATION.md).
+Stop for Primary acceptance. The next assignment can define the SID input
+semantics for new plant traces and the independently scoped SIRL advisory
+workflow. Offline SID remains available and SIRL is disabled.
 
 ---
 
