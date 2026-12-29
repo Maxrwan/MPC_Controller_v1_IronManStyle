@@ -6,7 +6,7 @@ maneuver, or accepts live commands from a terminal. It reads the Perception
 state estimate and sends steering and native longitudinal effort to the ESP
 bridge. It does not require the primary APEX controller or its checkout.
 
-**Software accepted for handover. Physical operation needs separate
+**Software provisionally accepted for handover. Physical operation needs separate
 authorization and the releases in the [commissioning checklist](COMMISSIONING_CHECKLIST.md).**
 Start with [Quick start](QUICK_START.md). It covers archive verification,
 offline command inspection, installation, measurement-only checkout, and the

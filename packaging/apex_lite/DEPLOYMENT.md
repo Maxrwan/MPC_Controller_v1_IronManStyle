@@ -36,7 +36,11 @@ bridge checkout. No controller dependency supplies them.
 ## Build the measurement overlay and install Lite
 
 On the Pi host, extract the checked archive into `$HOME/APEX-Lite-0.1.0`.
-Install the host tools if needed. Use the Pi owner’s established method of
+The clone commands assume a fresh workspace. If an existing Pi already
+uses an approved Perception checkout directly as the `src` directory,
+reuse that pinned layout or use a fresh workspace. Avoid a second checkout
+of the same ROS packages in the same workspace. Install the host tools if
+needed. Use the Pi owner’s established method of
 authorizing Docker access. A Docker group membership change requires a new
 login session.
 
