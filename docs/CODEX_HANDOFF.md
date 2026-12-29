@@ -1,3 +1,16 @@
+# APEX Lite recipient release
+
+**PACKAGED_AND_DOCUMENTED_AWAITING_PHYSICAL_COMMISSIONING.** Version 0.1.0
+packages the accepted standalone software at
+`453c1a469973e2e2b672f93215a279977082c437`. See the
+[package entry point](../packaging/apex_lite/README.md),
+[handoff](../packaging/apex_lite/HANDOFF.md) and
+[packaging acceptance](../packaging/apex_lite/PACKAGING_ACCEPTANCE.md).
+The retained controller verification was reused. Physical E-stop readiness
+and native command realization remain Embedded release items.
+
+---
+
 # APEX Lite standalone commissioning
 
 **VERIFIED_AWAITING_PRIMARY_ACCEPTANCE for software.** APEX Lite provides

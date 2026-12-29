@@ -1,0 +1,38 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1797000000,
+      "nanosec": 30000000
+    },
+    "frame_id": "map"
+  },
+  "schema_version": "apex-state-estimate/1.2",
+  "sequence_id": 2041,
+  "stamp_us": 1797000000030000,
+  "publish_us": 1797000000033000,
+  "track_id": "commissioning_example",
+  "track_hash": "192d0af38f7c24b1",
+  "x_m": 1.22,
+  "y_m": 0.14,
+  "psi_rad": 0.16,
+  "vx_mps": 0.62,
+  "vy_mps": 0.039,
+  "r_radps": 0.3,
+  "s_abs_m": 1.22,
+  "e_y_m": 0.04,
+  "e_psi_rad": 0.045,
+  "s_track_m": 1.22,
+  "lap": 0,
+  "ax_mps2": 0.0,
+  "ay_mps2": 0.0,
+  "std_xy_m": 0.012,
+  "std_psi_rad": 0.019,
+  "std_vx_mps": 0.02,
+  "std_vy_mps": 0.03,
+  "std_r_radps": 0.015,
+  "std_e_y_m": 0.012,
+  "std_e_psi_rad": 0.019,
+  "mode": 1,
+  "flags": 16,
+  "valid_for_ms": 50
+}

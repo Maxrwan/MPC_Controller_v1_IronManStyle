@@ -1,5 +1,10 @@
 # APEX Lite standalone commissioning handoff
 
+The version 0.1.0 recipient package supersedes the distribution instructions
+below. Start at the [package README](../../packaging/apex_lite/README.md)
+and [release handoff](../../packaging/apex_lite/HANDOFF.md). This document
+retains the accepted software implementation record.
+
 **VERIFIED_AWAITING_PRIMARY_ACCEPTANCE for software.** Physical commissioning
 requires genuine E-stop readiness and approval of the embedded longitudinal
 mapping, physical envelope and configuration listed below. No hardware or

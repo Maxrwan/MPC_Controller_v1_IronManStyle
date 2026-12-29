@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>apex_lite</name>
+  <version>0.1.0</version>
+  <description>Standalone APEX commissioning command sources</description>
+  <maintainer email="apex-lite@example.invalid">APEX Control department</maintainer>
+  <license>Unspecified by upstream</license>
+  <url type="repository">https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle</url>
+
+  <buildtool_depend>python3-setuptools</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ackermann_msgs</exec_depend>
+  <exec_depend>apex_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

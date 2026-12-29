@@ -1,0 +1,58 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1797000000,
+      "nanosec": 40000000
+    },
+    "frame_id": "est/base_link"
+  },
+  "orientation": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "w": 0.0
+  },
+  "orientation_covariance": [
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "angular_velocity": {
+    "x": 0.006,
+    "y": -0.008,
+    "z": 0.315
+  },
+  "angular_velocity_covariance": [
+    2.5e-05,
+    0.0,
+    0.0,
+    0.0,
+    2.5e-05,
+    0.0,
+    0.0,
+    0.0,
+    2.5e-05
+  ],
+  "linear_acceleration": {
+    "x": 0.21,
+    "y": 0.33,
+    "z": 9.78
+  },
+  "linear_acceleration_covariance": [
+    0.0025,
+    0.0,
+    0.0,
+    0.0,
+    0.0025,
+    0.0,
+    0.0,
+    0.0,
+    0.0025
+  ]
+}

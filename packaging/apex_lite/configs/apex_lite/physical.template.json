@@ -1,0 +1,27 @@
+{
+  "qualification": "awaiting_commissioning_approval",
+  "track_id": null,
+  "track_hash": null,
+  "frame": "map",
+  "reference_sha256": null,
+  "reference_closed": null,
+  "bridge_producer": "apex_esp_bridge",
+  "bridge_profile_sha256": null,
+  "limits": {
+    "steering_rad": null,
+    "steering_rate_radps": null,
+    "min_a_cmd_mps2": null,
+    "max_a_cmd_mps2": null
+  },
+  "autonomous": {
+    "wheelbase_m": null,
+    "cg_to_rear_m": null,
+    "lookahead_m": null,
+    "kp_per_s": null,
+    "speed_mps": null,
+    "startup_a_cmd_mps2": null,
+    "startup_speed_mps": null,
+    "startup_timeout_s": null,
+    "alignment_rad": null
+  }
+}
