@@ -1,22 +1,19 @@
 # Primary decision handoff
 
-**AUDIT_COMPLETE_AWAITING_PRIMARY_DECISION**
+**REDUCED_SCOPE_ASSESSED_AWAITING_PRIMARY_DECISION**
 
-Conditioned single-path transfer is viable in a demonstrated low-speed overlap while preserving one departmental Control subsystem. The strongest reuse is the exact-native observation and lease machinery, causal M1 startup anchor, existing NMPC admission and dense packet/gains, TVLQR steering preview and ordinary renewal, plus Lite rear-axle pursuit and proportional native effort. A private candidate/epoch lifecycle, honest Lite finite coverage, compatible first application gates and a bounded diagnostic replay are the main additions. No numerical activity or architecture change was authorized or carried out.
+**DEFER Hybrid during the ten-day commissioning window.** The work is too uncertain for a credible three-day commitment on the pinned deployment. Once coverage, estimate/schema and endpoint gates close, the bounded implementation and verification is estimated at 18–29 active Codex agent-hours and about 2.5–4 elapsed calendar days, plus owner turnaround and prerequisite intake. Keep confidence/adaptation and broad numerical work deferred.
 
-| Primary decision | Disposition requested |
-| --- | --- |
-| Coverage and external boundary | Determine whether an admitted finite Lite coverage record fulfills every existing plan/coverage consumer. If no, document the incompatibility and stop. Preserve external startup and nominal re-entry, with measured readiness under the existing Backup cap and dwell. Resolve the observed estimate schema 1.1/1.2 and per-proposal expiry mismatches for the pinned owner sources, and confirm actual Embedded native semantics. |
-| Candidate scope | Authorize only the next bounded package if the contract path is credible. Select the separately versioned composition against frozen M1 and preserve standalone Lite. Use diagnostic-only confidence before considering influence. |
-| Operating criteria | Approve the method for defining speed/demand overlap, steering intersection, longitudinal handoff increments, freshness, latency, dwell, residual behavior and stop margins. Adopt numbers only with justified provenance and prospective verification. |
-| Target and physical prerequisites | Assign profile/native build ownership, confirm real expiry and actuation/estimation evidence, then authorize the limited Pi and physical plans separately. Missing achieved inputs, no usable overlap or timing overruns constrain or block commissioning. |
+The immediate assignment for Primary to authorize is **standalone Lite readiness and rapid SID data intake**. Fit the first conservative operating envelope from as-built geometry, loaded mass/axle distribution, actual steering, trustworthy rolling feedback and native longitudinal drive/neutral/brake evidence. Bench work and passive recording can begin independently. Bounded rolling data could start Day 2 with owner release; the Lite operating-approximation target is Days 3–5, and a separately identified dynamic approximation is plausible Days 5–7 if the measured inputs and tooling are available. Preserve frozen packages. A dynamic profile, and any integrated test, require independent evidence and separate authorization.
 
-Risks with the greatest bearing on the recommendation are unknown native/realized actuation, low-speed slip sensitivity and explicit integration, closure of the feasible overlap under curvature/latency, false residual confidence from a kinematic estimator, and stale remote proposals. Benchmark and SID evidence support designing focused checks. Physical acceptance and unrestricted fallback are outside that evidence.
+The pinned deployment sources expose launch-incompatible estimate versions and missing original proposal lease enforcement. They are shared integrated commissioning dependencies. Truthful finite Lite coverage under the existing contract adds a Hybrid-specific decision. The minimum future proof consists of exact event/lease fixtures, one short matched overlap sequence with baseline comparison and one independent plant or parameter-mismatch exposure. No implementation or numerical work was performed during reassessment.
 
-The implementation estimate is **9–15 engineer-days** through confidence logic plus **3–5** for focused verification delivery, excluding physical, external and provisioning work. First run deterministic contract fixtures, then a small same-law motion campaign, an independently modeled mismatch exposure and target timing checks. Workbench can fit a bounded subset offline. Standalone Lite can record and issue bounded excitation under separate authorization. Current logs still require calibrated road-wheel response, trustworthy rolling state and defensible applied longitudinal input before physical fit or residual acceptance.
+- [Reduced scope and five gate dispositions](REDUCED_SCOPE_PROPOSAL.md)
+- [Conditional allocation and sequencing](REVISED_IMPLEMENTATION_PLAN.md)
+- [Minimum credible verification](REDUCED_VERIFICATION_PLAN.md)
+- [Rapid SID checklist](RAPID_SID_CHECKLIST.md)
+- [Ten-day schedule and next assignment](COMMISSIONING_SCHEDULE.md)
 
-- [Source audit and decision blockers](AUDIT.md)
-- [Architecture, options and literature](ARCHITECTURE_PROPOSAL.md)
-- [Bounded work packages](IMPLEMENTATION_PLAN.md)
-- [Prospective verification gates](VERIFICATION_PLAN.md)
-- [Rapid SID and commissioning](RAPID_SID_PLAN.md)
+## Accepted Phase 0 baseline
+
+The original audit at `30d1d52b6560a64bcc34c009bbad3e0ff71f81d2` remains planning evidence. See the [original decision handoff](https://github.com/Maxrwan/MPC_Controller_v1_IronManStyle/blob/30d1d52b6560a64bcc34c009bbad3e0ff71f81d2/docs/apex_hybrid_phase0/HANDOFF.md) and [source audit](AUDIT.md).
