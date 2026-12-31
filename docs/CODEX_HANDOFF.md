@@ -1,3 +1,9 @@
+# APEX Hybrid Phase 0 audit
+
+**AUDIT_COMPLETE_AWAITING_PRIMARY_DECISION.** The isolated documentation delivery proposes conditioned internal transfer between Lite and ASAP Preview/TVLQR. Existing Supervisor authority and standstill launch remain the governing boundary. Lite coverage semantics, native application/expiry and a physically qualified overlap require disposition before proceeding. No implementation or numerical campaign ran. See the [audit handoff](apex_hybrid_phase0/HANDOFF.md).
+
+---
+
 # M1 synthetic freeze · apex-control-m1-v1.0.1
 
 [Authoritative release, installation, traces and limitations](m1_consolidation/recovery/README.md).
