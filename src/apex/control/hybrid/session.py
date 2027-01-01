@@ -31,7 +31,7 @@ class HybridConfig:
     effort_min: float
     effort_max: float
     transition_delta: float
-    transition_effort: float
+    transition_effort: float | None  # None explicitly selects synthetic diagnostic-only mode.
     dwell_ns: int
     coverage_ns: int
     lite_progress_window_m: tuple[float, float]
@@ -49,7 +49,6 @@ class HybridConfig:
             self.effort_min,
             self.effort_max,
             self.transition_delta,
-            self.transition_effort,
             low,
             high,
             self.stopping_decel_mps2,
@@ -60,7 +59,15 @@ class HybridConfig:
             or not 0 < self.steering_limit <= profile.UPPER[0]
             or not 0 < self.steering_rate <= profile.PHYSICAL_RATE
             or not profile.LOWER[1] <= self.effort_min < 0 < self.effort_max <= profile.UPPER[1]
-            or min(self.transition_delta, self.transition_effort) <= 0
+            or self.transition_delta <= 0
+            or (
+                self.transition_effort is not None
+                and (
+                    type(self.transition_effort) not in (int, float)
+                    or not isfinite(self.transition_effort)
+                    or self.transition_effort <= 0
+                )
+            )
             or type(self.dwell_ns) is not int
             or self.dwell_ns <= 0
             or type(self.coverage_ns) is not int
@@ -77,7 +84,10 @@ class HybridConfig:
 class HybridSession(DynamicSession):
     """Own the observation history, outgoing command slot and conditioned switch."""
 
-    def __init__(self, *args, lite, config, **kwargs):
+    def __init__(self, *args, lite, config, reference_identity=profile.REFERENCE_HASH, **kwargs):
+        if not isinstance(reference_identity, str) or not reference_identity:
+            raise ValueError("INVALID_REFERENCE_IDENTITY")
+        self.reference_identity = reference_identity
         self.lite, self.config = lite, config
         super().__init__(*args, **kwargs)
 
@@ -110,6 +120,7 @@ class HybridSession(DynamicSession):
         self._lite_id = 0
         self._authority_status = "EXTERNAL_AUTHORITY_UNAVAILABLE"
         self.transition = "RESET"
+        self.last_handoff = None
 
     def _withdraw(self, now, reason):
         if self.authority is not None:
@@ -235,11 +246,18 @@ class HybridSession(DynamicSession):
         return result
 
     def _conditioned(self, desired, native, anchor):
+        effort_limit = self.config.transition_effort
         return (
-            abs(native[0] - anchor[0]) <= self.config.transition_delta
-            and abs(native[1] - anchor[1]) <= self.config.transition_effort
+            self._within_box(native)
+            and abs(native[0] - anchor[0]) <= self.config.transition_delta
             and abs(native[0] - desired[0]) <= self.config.transition_delta
-            and abs(native[1] - desired[1]) <= self.config.transition_effort
+            and (
+                effort_limit is None
+                or (
+                    abs(native[1] - anchor[1]) <= effort_limit
+                    and abs(native[1] - desired[1]) <= effort_limit
+                )
+            )
         )
 
     def _unused_slot(self, estimate):
@@ -282,6 +300,14 @@ class HybridSession(DynamicSession):
         self._first_key = (assessment.estimate.sequence, assessment.estimate.stamp_ns)
         self._first_targets = (assessment.nominal, assessment.desired)
         self._first_anchor = assessment.latch.identity
+        self.last_handoff = {
+            "direction": "LITE_TO_DYNAMIC",
+            "previous": assessment.latch.native,
+            "nominal": assessment.nominal,
+            "desired": assessment.desired,
+            "proposed": assessment.proposed,
+            "reachable": native,
+        }
         return True
 
     def startup_activated(self, now):
@@ -322,6 +348,14 @@ class HybridSession(DynamicSession):
         self._first_key = estimate.sequence, estimate.stamp_ns
         self._first_targets = (tuple(evaluation.command),)
         self._first_anchor = latch.identity
+        self.last_handoff = {
+            "direction": "DYNAMIC_TO_LITE",
+            "previous": latch.native,
+            "nominal": None,
+            "desired": tuple(map(float, evaluation.command)),
+            "proposed": offered,
+            "reachable": offered,
+        }
         self._entry_since = None
         self._attempts = 0
         self.transition = "DYNAMIC_TO_LITE"
@@ -463,7 +497,7 @@ class HybridSession(DynamicSession):
             Coverage(
                 "lite_tracking",
                 authority.plan_id,
-                profile.REFERENCE_HASH,
+                self.reference_identity,
                 now,
                 expiry,
                 self.config.lite_progress_window_m,
@@ -514,7 +548,7 @@ class HybridSession(DynamicSession):
         self._coverage = Coverage(
             "nmpc_packet",
             proposal.plan_id,
-            profile.REFERENCE_HASH,
+            self.reference_identity,
             self._origin_ns + round(self._active.timestamps[0] * NS),
             self._origin_ns + round(self._active.horizon_end_time * NS),
         )

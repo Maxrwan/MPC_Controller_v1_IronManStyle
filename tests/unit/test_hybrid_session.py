@@ -3,6 +3,7 @@
 from dataclasses import replace
 from json import loads
 
+import numpy as np
 import pytest
 from test_m1_control import EPOCH, latch, sample, success, template  # noqa: F401
 
@@ -11,7 +12,7 @@ from apex.control.hybrid.interface import (
     AuthorityWithdrawal,
     ExternalAuthority,
 )
-from apex.control.hybrid.lite import LiteConfig, LiteTracker
+from apex.control.hybrid.lite import LiteConfig, LiteEvaluation, LiteTracker
 from apex.control.hybrid.session import CONTROLLER, HybridConfig, HybridSession
 from apex.control.m1 import profile
 from apex.control.m1.session import Selection
@@ -109,7 +110,7 @@ def apply(session, publication, sequence):
     assert not session.observe_application(feedback, now)
 
 
-def stage_dynamic(session):
+def stage_dynamic(session, *, first_native=None):
     initialize(session)
     assert session.service(EPOCH) is None
     now = EPOCH + TICK
@@ -118,7 +119,12 @@ def stage_dynamic(session):
     assert token.predecessor is None
     sample(session, token.stitch_ns - TICK, 2, token.anchor)
     now = token.stitch_ns - 1
-    assert session.complete(success(token, session), now, lambda: now) is None
+    result = success(token, session)
+    if first_native is not None:
+        controls = result.packet.controls.copy()
+        controls[0] = first_native
+        result = replace(result, packet=replace(result.packet, controls=controls))
+    assert session.complete(result, now, lambda: now) is None
     return token
 
 
@@ -248,3 +254,71 @@ def test_withdrawal_received_before_its_older_grant(session):
     assert not session.set_authority(older, EPOCH + 1)
     next_grant = ExternalAuthority("owner-2", EPOCH + 1, EPOCH + TICK, True, sequence=3)
     assert session.set_authority(next_grant, EPOCH + 1)
+
+
+@pytest.mark.parametrize("effort_limit", [0.7, None])
+def test_longitudinal_opt_out_is_explicit_in_both_handoffs(session, effort_limit, monkeypatch):
+    session.config = replace(session.config, transition_effort=effort_limit)
+    token = stage_dynamic(session, first_native=(0.0, 1.2))
+    stitch = token.stitch_ns
+    sample(session, stitch, 3, token.anchor)
+    session.service(stitch)
+    if effort_limit is not None:
+        assert session.mode == "LITE"
+        assert session._handoff == "LITE_TO_DYNAMIC_FIRST_COMMAND_INCOMPATIBLE"
+        return
+    assert session.mode == "DYNAMIC"
+    first = select(session, stitch)
+    assert first.proposal.command[1] == pytest.approx(1.2)
+    apply(session, first, 1)
+
+    exit_ns = stitch + 2 * TICK
+    state = list(token.anchor)
+    state[0] = 2.75
+    state[4] += 0.05
+    monkeypatch.setattr(
+        session.lite,
+        "evaluate",
+        lambda state: LiteEvaluation(np.array([0.0, -1.2]), state[4] + 0.5, 2.75),
+    )
+    sample(session, exit_ns, 4, state)
+    session.service(exit_ns)
+    assert session.mode == "LITE"
+    incoming = select(session, exit_ns)
+    assert incoming.proposal.command[1] == pytest.approx(-1.2)
+    apply(session, incoming, 2)
+
+
+@pytest.mark.parametrize(
+    ("first_native", "yaw_offset", "reason"),
+    [
+        ((0.0, 2.1), 0.0, "COMMAND_BOUNDS"),
+        ((0.09, 0.0), 0.0, "LITE_TO_DYNAMIC_FIRST_COMMAND_INCOMPATIBLE"),
+        ((0.0, 0.0), 1.1, "ACTIVATION_STATE_MISMATCH"),
+    ],
+)
+def test_other_cold_gates_hold_with_effort_diagnostic_only(
+    session, first_native, yaw_offset, reason
+):
+    session.config = replace(session.config, transition_effort=None, transition_delta=0.02)
+    token = stage_dynamic(session, first_native=first_native)
+    state = list(token.anchor)
+    state[2] += yaw_offset
+    sample(session, token.stitch_ns, 3, state)
+    session.service(token.stitch_ns)
+    assert session.mode == "LITE"
+    assert session._active is None
+    assert session._handoff == reason
+
+
+def test_diagnostic_only_keeps_native_box_and_elapsed_steering_reach(session):
+    session.config = replace(session.config, transition_effort=None, transition_delta=0.02)
+    initialize(session)
+    hold = session._io.history_for(EPOCH, EPOCH)[-1]
+    assert not session._conditioned((0.0, 2.1), (0.0, 2.1), hold.native)
+    assert session._reachable((0.02, 1.8), hold, EPOCH + TICK // 2, limit_effort=False) == (
+        0.005,
+        1.8,
+    )
+    with pytest.raises(ValueError, match="COMMAND_OUTSIDE_COMMON_LIMITS"):
+        session._reachable((0.0, 2.1), hold, EPOCH + TICK, limit_effort=False)

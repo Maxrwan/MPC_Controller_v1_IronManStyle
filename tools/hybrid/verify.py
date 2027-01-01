@@ -172,9 +172,14 @@ def observed_state(port, now, x):
 
 
 class Run:
+    hybrid_limits = HYBRID
+    terminal_progress_m = 28.0
+    stop_at_progress_m = None
+    build_session = staticmethod(make_session)
+
     def __init__(self, case, journal, parameters, tire):
         self.case, self.record = case, journal.record
-        self.session, self.controller_id = make_session(case, parameters)
+        self.session, self.controller_id = self.build_session(case, parameters)
         self.ref = self.session.reference
         plant_params = replace(
             parameters,
@@ -331,8 +336,10 @@ class Run:
                 plan=proposal.plan_id,
                 delta_abs=step,
             )
-            require(step[0] <= HYBRID["transition_delta"] + 1e-10, "HANDOFF_DELTA_STEP")
-            require(step[1] <= HYBRID["transition_effort"] + 1e-10, "HANDOFF_EFFORT_STEP")
+            require(step[0] <= self.hybrid_limits["transition_delta"] + 1e-10, "HANDOFF_DELTA_STEP")
+            effort_limit = self.hybrid_limits["transition_effort"]
+            if effort_limit is not None:
+                require(step[1] <= effort_limit + 1e-10, "HANDOFF_EFFORT_STEP")
 
     def service(self):
         if self.pending and self.pending[0] == self.now:
@@ -415,9 +422,9 @@ class Run:
         self.last_estimate = self.x.copy()
         require(observed_state(self.port, self.now, self.x), "FEEDBACK_REJECTED")
         qualified = (
-            self.x[0] >= HYBRID["entry_speed"]
+            self.x[0] >= self.hybrid_limits["entry_speed"]
             if self.mode == "LITE"
-            else self.x[0] <= HYBRID["exit_speed"]
+            else self.x[0] <= self.hybrid_limits["exit_speed"]
         )
         if qualified and self.crossing_ns is None:
             self.crossing_ns = self.now
@@ -515,7 +522,9 @@ class Run:
 
     def loop(self):
         finish = ORIGIN + self.case.duration_ns
-        while self.now < finish:
+        while self.now < finish and (
+            self.stop_at_progress_m is None or self.x[4] < self.stop_at_progress_m
+        ):
             error = self.physical_state()
             self.apply_due()
             sample = self.now == self.tick
@@ -566,7 +575,8 @@ class Run:
                     "FIRST_SWITCH_APPLICATION_AGE",
                 )
             require(
-                self.x[4] >= 28.0 and self.now - self.switches[-1][0] >= 500_000_000,
+                self.x[4] >= self.terminal_progress_m
+                and self.now - self.switches[-1][0] >= 500_000_000,
                 "POST_SWITCH_SETTLING_COVERAGE",
             )
             require(
@@ -615,10 +625,10 @@ class Run:
         )
 
 
-def run_case(case, directory, parameters, tire):
+def run_case(case, directory, parameters, tire, *, run_type=Run):
     with (directory / f"{case.name}.jsonl").open("x") as stream:
         journal = Journal(stream)
-        run = Run(case, journal, parameters, tire)
+        run = run_type(case, journal, parameters, tire)
         failure = None
         try:
             run.loop()
