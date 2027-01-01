@@ -89,3 +89,22 @@ def test_failed_validation_metrics_use_same_available_prefix(monkeypatch):
     assert comparison["initial"]["metrics"]["vx"]["samples"] == 1
     assert comparison["fitted"]["metrics"]["vx"]["samples"] == 1
     assert comparison["fitted"]["failure"]["time_s"] == 0.01
+
+
+def test_validation_channels_share_time_prefix_with_independent_observation_masks():
+    record = {"observed": [
+        {"vy": None, "r": 0.0},
+        {"vy": 0.0, "r": None},
+        {"vy": None, "r": 1.0},
+        {"vy": 1.0, "r": 0.0},
+    ]}
+    prediction = {"rows": [
+        {"vy": 0.0, "r": 0.0},
+        {"vy": 0.0, "r": 0.0},
+        {"vy": 0.0, "r": 3.0},
+        {"vy": 0.0, "r": 50.0},
+    ]}
+    metrics = execution.metrics(record, prediction, {"vy": 0.1, "r": 0.1}, count=3)
+    assert metrics["vy"]["samples"] == 1
+    assert metrics["r"]["samples"] == 2
+    assert metrics["r"]["rmse"] == pytest.approx(np.sqrt(2))

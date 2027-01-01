@@ -9,13 +9,14 @@ from . import data, estimate, maneuvers, model
 
 def metrics(record, prediction, sigma, count=None):
     output = {}
+    rows = prediction["rows"][:count]
     for channel, uncertainty in sigma.items():
-        errors = [row[channel]-obs[channel] for row, obs in zip(prediction["rows"][:count], record["observed"])
+        errors = [row[channel]-obs[channel] for row, obs in zip(rows, record["observed"])
                   if obs.get(channel) is not None]
-        count = len(errors)
-        if count:
-            rmse = sqrt(sum(e*e for e in errors)/count)
-            output[channel] = dict(samples=count, rmse=rmse, peak=max(map(abs, errors)), bias=sum(errors)/count,
+        samples = len(errors)
+        if samples:
+            rmse = sqrt(sum(e*e for e in errors)/samples)
+            output[channel] = dict(samples=samples, rmse=rmse, peak=max(map(abs, errors)), bias=sum(errors)/samples,
                                    normalized_rmse=rmse/uncertainty, unit=data.FIT_CHANNELS[channel])
     return output
 

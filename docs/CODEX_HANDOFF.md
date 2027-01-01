@@ -1,3 +1,15 @@
+# Rapid physical SID readiness
+
+**SID_READY_AWAITING_PHYSICAL_DATA_AND_PRIMARY_ACCEPTANCE.** Lite 0.1.0 already
+ships an exporter for its JSONL plus independently calibrated inputs.
+The isolated branch fixes sparse-channel validation reporting and verifies
+the Lite-to-Workbench fit, independent synthetic holdout and candidate readback.
+First physical dependencies are the laden survey, genuine stop/expiry evidence,
+measured steering, verified rolling state and signed longitudinal response.
+See the [readiness handoff](physical_sid/HANDOFF.md) and [field procedure](physical_sid/FIELD.md).
+
+---
+
 # WB-W1 — Unified engineering laboratory
 
 **VERIFIED_AWAITING_ACCEPTANCE** on `codex/workbench-unified-lab`. Independent
