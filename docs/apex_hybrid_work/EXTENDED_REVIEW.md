@@ -7,3 +7,7 @@ The reviewer checked the corrected frozen manifest key and the versioned test-on
 [Timing readback](EXTENDED_TIMING.md) · [Prospective verification plan](../../tools/hybrid/EXTENDED_PLAN.md)
 
 Focused regression completed before movement: **86 passed**, including Hybrid owner, DynamicSession, Lite and interface checks, frozen M1 and asynchronous chronology. Ruff and the staged command's static preflight passed. Full repository regression and any external endpoint work remain outside this bounded gate.
+
+## Post-run independent readback
+
+**PASS.** Independent reviewer reconstructed all three pass statuses, renewal timing, real proposal-to-latch pairs, mode changes and seam progression from the original journals. Every applied command joined exactly one original proposal by stamp, source, mode and plan, with 5 ms application age before expiry. Minimum observed visibility slack for activating renewals was 16.000 ms. Stage A and C had 28/54 ms on the first renewals after the two returns from Lite; B had 54/31 ms. B rejected its deliberately late first packet and carried Lite commands. The full-lap path crossed the periodic seam with monotone unwrapped station and both required curved Lite sections. The reviewer recommended independent synthetic freeze readiness for Primary, with external and physical deployment qualification still outside this scope.

@@ -1,3 +1,9 @@
+# APEX Hybrid extended independent verification
+
+**HYBRID_INDEPENDENT_VERIFICATION_COMPLETE_AWAITING_PRIMARY_FREEZE.** A and B passed five applied switches, low-speed curved Lite sections and ordinary M1 renewals. B rejected deliberately late work. The conditional full lap passed and crossed the periodic seam. The same-worker recurring timing lifecycle correction and retained evidence are isolated. No physical deployment, departmental implementation or freeze action ran. [Extended result](apex_hybrid_work/EXTENDED_VERIFICATION.md) · [Hybrid handoff](apex_hybrid_work/HANDOFF.md)
+
+---
+
 # APEX Hybrid corrective verification
 
 **HYBRID_MATCHED_VIABILITY_DEMONSTRATED_MISMATCH_RENEWAL_VERIFICATION_FAILED.** The matched corridor demonstrated all three moving transfers and ordinary renewal. The mismatch case also transferred three times and rejected stale work, then stopped on a post-return logical renewal deadline. No retry ran. See the [corrective result](apex_hybrid_work/CORRECTIVE_VERIFICATION.md) and [Hybrid handoff](apex_hybrid_work/HANDOFF.md).

@@ -1,5 +1,13 @@
 # APEX Hybrid handoff
 
+**HYBRID_INDEPENDENT_VERIFICATION_COMPLETE_AWAITING_PRIMARY_FREEZE**
+
+The matched and stiffness-mismatch extended cases and one conditional full lap passed after retaining recurring worker timing across internal retirement. Each case applied five switches and included two curved Lite sections and ordinary dynamic renewals after each reactivation. B rejected the deliberately late solved packet while continuing eligible Lite. C crossed the periodic seam and completed the full progress interval. All 86 focused deterministic tests and independent evidence readback passed. No physical, ROS or target-time gate was run.
+
+Primary can review the independently verified synthetic freeze candidate. The physical adaptation checklist and departmental interface proposal remain preparation for separate authorization. No tag, merge or promotion occurred. [Extended verification and freeze readiness](EXTENDED_VERIFICATION.md) · [Timing finding and correction](EXTENDED_TIMING.md) · [Full-lap engineering figure](extended-evidence/C.png)
+
+## Corrective baseline and earlier timing failure
+
 **HYBRID_MATCHED_VIABILITY_DEMONSTRATED_MISMATCH_RENEWAL_VERIFICATION_FAILED**
 
 The one authorized corrective pass demonstrated Lite → M1 → Lite → M1 and ordinary M1 renewal on the conservative matched corridor. The 5% front-stiffness and delayed-completion exposure applied all three handoffs and rejected the stale candidate. It stopped at the first post-return M1 renewal deadline, when scheduled visibility was 4.539 ms beyond the stitch. The campaign remains incomplete, with no further retry. See the [corrective results](CORRECTIVE_VERIFICATION.md), [prospective fixture](../../tools/hybrid/CORRECTIVE_PLAN.md), and [corrective Engineering Review](CORRECTIVE_REVIEW.md).
