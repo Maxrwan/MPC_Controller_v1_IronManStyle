@@ -1,8 +1,8 @@
 # APEX Hybrid WORK handoff
 
-**WORK_COMPLETE_PENDING_REVIEW**
+**HYBRID_WORK_COMPLETE_FOCUSED_VERIFICATION_FAILED**
 
-This branch contains a separate Hybrid Control composition, exact-native contract adapters, deterministic Hybrid and unchanged-M1 checks, and a prospective four-case focused software fixture. The fixture remains gated on independent Engineering Review. No controller source on frozen M1, Lite, Planning, Workbench, SID or external repositories is changed.
+This branch contains a separate Hybrid Control composition, exact-native contract adapters, deterministic Hybrid and unchanged-M1 checks, and a prospective four-case focused software fixture. Independent Engineering Review closed the deterministic fixture gate. The stock/Hybrid dynamic-only moving comparison matched exactly. The matched handoff exposure failed its signed clearance gate after both incoming dynamic candidates were refused for first-command incompatibility. The planned mismatch exposure was held. No controller source on frozen M1, Lite, Planning, Workbench, SID or external repositories is changed.
 
 | Source role | Exact identity |
 | --- | --- |
@@ -20,3 +20,5 @@ Internally one Control session receives the state and native hold streams. It pr
 - [Prospective campaign and acceptance criteria](../../tools/hybrid/PLAN.md)
 
 Confidence monitoring, physical commissioning and departmental edits are deferred. The interface proposal delineates physical endpoint expiry and timing obligations.
+
+[Verification result and retained evidence](VERIFICATION.md) · [Independent Engineering Review](ENGINEERING_REVIEW.md)

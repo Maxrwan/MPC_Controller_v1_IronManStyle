@@ -1,6 +1,6 @@
 # Isolated APEX Hybrid WORK
 
-Primary authorized reduced Hybrid implementation and scoped software verification on an isolated branch. The [Hybrid handoff](apex_hybrid_work/HANDOFF.md) records source identities, evidence, configuration and departmental requirements. Frozen M1 and standalone Lite remain separate.
+**HYBRID_WORK_COMPLETE_FOCUSED_VERIFICATION_FAILED.** Deterministic tests and stock/Hybrid dynamic-only equivalence passed. The matched moving exposure recorded zero transfers and failed clearance after first-command incompatibility; the mismatch exposure was held. The [Hybrid handoff](apex_hybrid_work/HANDOFF.md) records evidence, configuration and departmental requirements. Frozen M1 and standalone Lite remain separate.
 
 ---
 
