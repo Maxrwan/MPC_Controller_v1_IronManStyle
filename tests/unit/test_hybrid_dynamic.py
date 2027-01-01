@@ -156,7 +156,7 @@ def test_retirement_drains_old_work_and_preserves_external_session_and_history(d
     request = release(dynamic)
     identity, io = dynamic.session_id, dynamic._io
     now = request.release_ns + 1
-    dynamic.retire_dynamic(now, "EXTERNAL_AUTHORITY_WITHDRAWN")
+    dynamic.retire_dynamic(now, "EXTERNAL_AUTHORITY_WITHDRAWN", reset_delay=True)
     assert dynamic.startup_stitch_ns is None
     assert dynamic.next_service_ns() is None
     assert dynamic.session_id == identity and dynamic._io is io
@@ -179,3 +179,30 @@ def test_retirement_discards_already_staged_packet(dynamic):
     assert dynamic.startup_stitch_ns is None
     assert dynamic.publication(now).proposal is None
     assert not dynamic.assessments and not dynamic.activations
+
+
+def test_internal_retirement_preserves_renewal_estimate_but_not_cold_lead(dynamic):
+    request = release(dynamic)
+    accepted = (0.167, 0.152, 0.146, 0.161, 0.138)
+    for duration in accepted:
+        dynamic._delay.observe(duration)
+    now = request.release_ns + 1_000
+    dynamic.retire_dynamic(now, "DYNAMIC_TO_LITE")
+    assert tuple(dynamic._delay.samples) == accepted
+
+    assert dynamic.enable_startup()
+    assert dynamic.service(now) is None
+    assert dynamic.complete(success(request, dynamic), now, lambda: now) is None
+    assert tuple(dynamic._delay.samples) == accepted
+
+    cold = dynamic.service(now)
+    assert cold.warm_seed is None and cold.predecessor is None
+    assert cold.stitch_ns == now + round(1e9 * (profile.INITIAL_DELAY + profile.MARGIN))
+    stage(dynamic, cold)
+    now = cold.stitch_ns
+    latch(dynamic, now, 1)
+    sample(dynamic, now, 1, cold.anchor)
+    renewal = dynamic.service(now)
+    assert renewal.predecessor == cold.plan_id
+    assert renewal.stitch_ns - now == 192_000_000
+    assert tuple(dynamic._delay.samples) == accepted

@@ -46,8 +46,8 @@ class DynamicSession(ControlSession):
         self._startup_enabled = True
         return True
 
-    def retire_dynamic(self, now, reason):
-        """Revoke only the dynamic path; preserve authentic history and wire identity."""
+    def retire_dynamic(self, now, reason, *, reset_delay=False):
+        """Revoke trajectory authority; retain timing across internal Hybrid switches."""
         self._clock(now)
         self._generation += 1
         self._startup_enabled = False
@@ -56,7 +56,10 @@ class DynamicSession(ControlSession):
         self._timeline = Timeline(())
         self._active = None
         self._seed = None
-        self._delay = RollingDelay(profile.INITIAL_DELAY, profile.DELAY_WINDOW, profile.DELAY_CAP)
+        if reset_delay:
+            self._delay = RollingDelay(
+                profile.INITIAL_DELAY, profile.DELAY_WINDOW, profile.DELAY_CAP
+            )
         self._halted = False
         self._offered = None
         self._selected = None
@@ -126,7 +129,8 @@ class DynamicSession(ControlSession):
             estimate, latch = self._observations(now)
             if estimate.mode != MODE_OK:
                 return None
-            nominal_stitch = now + round(NS * (self._delay.estimate() + profile.MARGIN))
+            # A cold solve keeps its original lead; recurring samples describe renewals.
+            nominal_stitch = now + round(NS * (profile.INITIAL_DELAY + profile.MARGIN))
             stitch = self.cold_stitch_ns(nominal_stitch)
             if type(stitch) is not int or stitch < nominal_stitch:
                 raise ValueError("INVALID_COLD_STITCH")

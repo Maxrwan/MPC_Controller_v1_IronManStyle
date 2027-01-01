@@ -322,3 +322,19 @@ def test_diagnostic_only_keeps_native_box_and_elapsed_steering_reach(session):
     )
     with pytest.raises(ValueError, match="COMMAND_OUTSIDE_COMMON_LIMITS"):
         session._reachable((0.0, 2.1), hold, EPOCH + TICK, limit_effort=False)
+
+
+@pytest.mark.parametrize("event", ("withdrawal", "replacement", "reset"))
+def test_external_lifecycle_discards_worker_timing_history(session, event):
+    initialize(session)
+    session._delay.observe(0.152)
+    now = EPOCH + 1
+    if event == "withdrawal":
+        assert session.set_authority(None, now)
+    elif event == "replacement":
+        lease = ExternalAuthority("owner-2", now, now + TICK, True, sequence=1)
+        assert session.set_authority(lease, now)
+    else:
+        session.reset(now)
+    assert not session._delay.samples
+    assert session._delay.estimate() == profile.INITIAL_DELAY

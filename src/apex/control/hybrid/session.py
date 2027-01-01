@@ -125,7 +125,7 @@ class HybridSession(DynamicSession):
     def _withdraw(self, now, reason):
         if self.authority is not None:
             self._authority_floor = max(self._authority_floor, now)
-            self.retire_dynamic(now, reason)
+            self.retire_dynamic(now, reason, reset_delay=True)
             self._issued.clear()
             self.mode = self.config.startup_mode
             self._switch_ns = now
