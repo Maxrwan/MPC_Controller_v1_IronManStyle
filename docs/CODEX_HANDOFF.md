@@ -1,3 +1,9 @@
+# APEX Hybrid corrective verification
+
+**HYBRID_MATCHED_VIABILITY_DEMONSTRATED_MISMATCH_RENEWAL_VERIFICATION_FAILED.** The matched corridor demonstrated all three moving transfers and ordinary renewal. The mismatch case also transferred three times and rejected stale work, then stopped on a post-return logical renewal deadline. No retry ran. See the [corrective result](apex_hybrid_work/CORRECTIVE_VERIFICATION.md) and [Hybrid handoff](apex_hybrid_work/HANDOFF.md).
+
+---
+
 # Isolated APEX Hybrid WORK
 
 **HYBRID_WORK_COMPLETE_FOCUSED_VERIFICATION_FAILED.** Deterministic tests and stock/Hybrid dynamic-only equivalence passed. The matched moving exposure recorded zero transfers and failed clearance after first-command incompatibility; the mismatch exposure was held. The [Hybrid handoff](apex_hybrid_work/HANDOFF.md) records evidence, configuration and departmental requirements. Frozen M1 and standalone Lite remain separate.

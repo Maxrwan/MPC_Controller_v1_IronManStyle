@@ -1,6 +1,10 @@
-# APEX Hybrid WORK handoff
+# APEX Hybrid handoff
 
-**HYBRID_WORK_COMPLETE_FOCUSED_VERIFICATION_FAILED**
+**HYBRID_MATCHED_VIABILITY_DEMONSTRATED_MISMATCH_RENEWAL_VERIFICATION_FAILED**
+
+The one authorized corrective pass demonstrated Lite → M1 → Lite → M1 and ordinary M1 renewal on the conservative matched corridor. The 5% front-stiffness and delayed-completion exposure applied all three handoffs and rejected the stale candidate. It stopped at the first post-return M1 renewal deadline, when scheduled visibility was 4.539 ms beyond the stitch. The campaign remains incomplete, with no further retry. See the [corrective results](CORRECTIVE_VERIFICATION.md), [prospective fixture](../../tools/hybrid/CORRECTIVE_PLAN.md), and [corrective Engineering Review](CORRECTIVE_REVIEW.md).
+
+## Original WORK and failed exposure
 
 This branch contains a separate Hybrid Control composition, exact-native contract adapters, deterministic Hybrid and unchanged-M1 checks, and a prospective four-case focused software fixture. Independent Engineering Review closed the deterministic fixture gate. The stock/Hybrid dynamic-only moving comparison matched exactly. The matched handoff exposure failed its signed clearance gate after both incoming dynamic candidates were refused for first-command incompatibility. The planned mismatch exposure was held. No controller source on frozen M1, Lite, Planning, Workbench, SID or external repositories is changed.
 
