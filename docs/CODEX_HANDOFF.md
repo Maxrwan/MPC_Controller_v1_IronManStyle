@@ -1,3 +1,9 @@
+# Isolated APEX Hybrid WORK
+
+Primary authorized reduced Hybrid implementation and scoped software verification on an isolated branch. The [Hybrid handoff](apex_hybrid_work/HANDOFF.md) records source identities, evidence, configuration and departmental requirements. Frozen M1 and standalone Lite remain separate.
+
+---
+
 # APEX Hybrid deadline reassessment
 
 **REDUCED_SCOPE_ASSESSED_AWAITING_PRIMARY_DECISION.** The planning recommendation defers Hybrid during the ten-day vehicle commissioning window. Prioritize standalone Lite readiness and rapid physical SID, with primary dynamic integration conditional on source, native artifact and endpoint compatibility. No controller changes or numerical campaign ran. [Decision handoff](apex_hybrid_phase0/HANDOFF.md)

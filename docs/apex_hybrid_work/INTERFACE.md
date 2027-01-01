@@ -1,0 +1,41 @@
+# Hybrid departmental interface proposal
+
+Control-side source and isolated exact-native fixtures are the scope of this delivery. The general Supervisor, bridge and Embedded remain separate owners. Their changes below require a separate integration assignment. Keep the existing Ackermann proposal, readiness, startup, withdrawal and recovery architecture. Internal controller choice and private generations stay inside Control.
+
+## Supervisor to Control
+
+Publish authenticated authority updates to Control on the approved ROS clock as JSON `apex.control.authority/1`. An update binds the external controller ID, Control session, authority epoch and monotonic sequence across all authority epochs in that Control session. Start is fixed for each epoch and increases on replacement. The lease ends at the exclusive `until_ns`. `selected:false` authorizes readiness proposals only, with no internal transitions or nominal application. `selected:true` permits internal control while the original external lease remains valid. Use a same-epoch, later sequence for promotion. Issue an explicit epoch-qualified withdrawal on external revocation and replace the epoch on re-entry. Receiver treats expiry as withdrawal. An exact lease replay is idempotent. Control retains the sequence high-water on withdrawal even if the receiver has yet to see that epoch’s grant. Stale updates cannot extend or restore an interval.
+
+```json
+{"schema":"apex.control.authority/1","controller":"apex.control.hybrid/1","session":"run-1","clock":"ros","epoch":"authorization-7","sequence":2,"start_ns":1000000000,"until_ns":1250000000,"selected":true}
+{"schema":"apex.control.authority/1","controller":"apex.control.hybrid/1","session":"run-1","clock":"ros","epoch":"authorization-7","sequence":3,"revoked":true}
+```
+
+Control decodes with `receive_authority` and qualifies readiness and publication from original feedback, coverage and the lease. Supervisor should originate the stream from its existing authority state, independent of any individual proposal/selection to avoid a readiness deadlock. Retain existing `apex.supervisor.selection/1` for selecting individual proposals and authoritative external cancellation. Reuse the selected original proposal timestamp in nanoseconds as its ID within the same Control session. Keep clock, frame, controller, original proposal stamp, selected timestamp, selected state/driver and exclusive selection validity. Do not use a new publish timestamp to extend a selected proposal. [Control authority and selection](../../src/apex/control/hybrid/session.py) · [Wire codecs](../../src/apex/control/hybrid/interface.py)
+
+## Control to Supervisor
+
+Use the existing Ackermann native pair in SI, steering angle and longitudinal tire force per mass. Preserve original proposal header and the existing paired health topic. Accept `apex.control.status/2` for Hybrid. `coverage` replaces `active_plan_id` and `remaining_s`. Legacy Control profiles can continue to use status/1. For either kind, Supervisor verifies that original proposal stamp and frame match eligible status, preparation/readiness semantics retain their existing meaning, and all deadlines are live. Validate `start_ns <= stamp_ns < valid_until_ns <= end_ns`, and keep paired proposal validity at most the original selected deadline and external authority expiry. Missing or invalid coverage means ineligible. Honor explicit inhibition by invalidating eligible old proposals in that session.
+
+```json
+{"schema":"apex.control.status/2","controller":"apex.control.hybrid/1","session":"run-1","sequence":4,"stamp_ns":1010000000,"valid_until_ns":1020000000,"eligibility":"VALID","nominal_ready":true,"reasons":[],"preparation":"RESET","handoff":"WAITING","feedback_valid":true,"applied_history_valid":true,"command_stamp_ns":1010000000,"command_frame":"map","coverage":{"kind":"lite_tracking","coverage_id":4,"reference":"6206e18ce3cb105d58d0923564336e28c00ec44aee3fd8a06ff7a37bcf84e2df","start_ns":1010000000,"end_ns":1020000000,"progress_m":[0.0,55.0]}}
+```
+
+- `lite_tracking` covers one native command opportunity, at most one 10 ms slot. It requires an admitted original estimate and hold, admissible tracking demand and lookahead on the identified reference within the configured unwrapped progress window, plus a synthetic stopping-margin screen. `progress_m` describes the admitted configuration window, not a prediction of where the car will be at expiry. A newer slot rechecks coverage. There are no future optimized commands or guaranteed terminal states.
+- `nmpc_packet` covers the admitted trajectory packet's actual start-to-end interval. `progress_m` is null. Reference is the pinned Planning reference CSV digest under the separately bound M1 asset manifest and track identity. `coverage_id` is scoped by kind and session. Use proposal stamp and session for application pairing. An INHIBITED row supplies `coverage:null` and no proposed command. Supervisor uses the coverage for validity, without selecting the internal controller.
+
+## StateEstimate ingress
+
+Hybrid validates the pinned Perception 1.2 message against the compatible canonical M1 ordering and retains actual source schema, source and publish timestamps, lifetime, frame/track identity, SI state and original flags. The local 1.2 path admits the pinned source range and inhibits on its reported fault flags. State 1.1 remains supported for historical fixtures. Supervisor's check at standstill request and while a launch grant is active must accept the same pinned actual 1.2 source under version-specific field and health validation. Keep CRASH/SPIN/STALL event meanings and owners' fault precedence. A 1.2 estimate stays 1.2 on the wire. [Actual message](https://github.com/FatmaAshraf23/grad-perception/blob/917fe1ee0825c7b73b8e37257d357b04d040368e/apex_msgs/msg/StateEstimate.msg) · [Supervisor launch validation](https://github.com/mohamedehab2901/apex_supervisor/blob/8213d7f9d60356da070836eecc95cb2fa8a25942/apex_supervisor/startup.py#L11)
+
+## Application endpoint to Control
+
+Every nominal application needs the exact selected pair, expiry and original identity at the application endpoint. Pair command and selection arriving in either order. Compare current external epoch/selection, proposal deadline and safety precedence **before** applying or repeating a command. Revoke expired/superseded entries including queued USB/actuator work. The endpoint owns timeout/fallback behavior under the existing Supervisor contract. Align clock domains without replacing original event timestamps.
+
+```json
+{"schema":"apex.embedded.application-feedback/1","producer":"admitted-embedded","epoch":"embedded-boot-3","sequence":31,"clock":"ros","session":"run-1","proposal_id":1010000000,"application_ns":1015000000,"hold_until_ns":1025000000,"status":"APPLIED","delta_rad":0.0125,"a_cmd_mps2":0.25}
+```
+
+`epoch` here is the application producer's boot/sequence epoch. `proposal_id` is the selected original stamp. `application_ns` is the time the pair was latched at the command boundary. `hold_until_ns` bounds authenticated history coverage and cannot imply permission to execute the old proposal again. `REJECTED` and `EXPIRED` report disposition with null hold and native fields. A message or serial ACK stating receipt alone is insufficient. Actual wheel angle, ground motion and realized force remain separate measurements. The existing exact-native latch ingress can carry genuine nonnominal startup/Backup or Supervisor holds. The initial/synthetic neutral latch must come from that endpoint. An unknown, expired or previously withdrawn nominal application is not admitted as usable command history.
+
+Before live deployment independently demonstrate selected expiry at actual application, same-time transitions, clock and queue behavior, feedback cadence and consistent Float32 encoding at the common actuator bounds. The exact-native fixture uses Python numeric values. A future endpoint must agree canonical encoded values and enforce the common reachable set. Numeric clipping or a matching target alone does not establish native realization. If the first switched application is unconfirmed at the next 10 ms slot, Hybrid clears internal authority and inhibits until a fresh external epoch. Endpoint enforcement is still necessary for anything already sent.
